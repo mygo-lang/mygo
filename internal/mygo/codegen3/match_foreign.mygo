@@ -1,0 +1,412 @@
+package codegen3
+# Foreign enum and Option[Ref] switch emission.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func preludeImportPath() -> String
+  "github.com/mygo-lang/mygo/prelude"
+end
+
+# Prelude Option/Result are interface-based (codegen2 ABI), so matching them
+# must use a Go type switch over the variant struct types.
+func foreignEnumPrefix(typ: Option[ast2.MonoType]) -> Option[String]
+  switch typ
+    case Some(TApp(ctor, args)) then
+      switch ctor.value()
+        case TCon(name) then
+          if name == "Option" then
+            if isCanonicalImportPath(preludeImportPath()) then
+              None
+            else
+              Some("Option__")
+            end
+          elsif name == "Result" then
+            if isCanonicalImportPath(preludeImportPath()) then
+              None
+            else
+              Some("Result__")
+            end
+          else
+            None
+          end
+        end
+        case _ => None
+      end
+    end
+    # An enum imported from another MyGO package uses the interface representation
+    # when that package is still compiled by the legacy backend, and the
+    # canonical tagged representation when the overlay serves codegen3 output.
+    case Some(TQualifiedName(path, inner)) then
+      if isCanonicalImportPath(path) then
+        None
+      else
+        switch inner.value()
+          case TApp(ctor, _) then
+            qualifiedEnumPrefix(typ, ctor.value())
+          end
+          case TCon(_) => Some(goTypeText(typ) + "__")
+          case _ => None
+        end
+      end
+    end
+    case _ => None
+  end
+end
+
+func qualifiedEnumPrefix(typ: Option[ast2.MonoType], ctor: ast2.MonoType) -> Option[String]
+  switch typ
+    case Some(TQualifiedName(path, _)) then
+      Some(ir3.GoTypeString(ast2.MonoType.TQualifiedName(path, Ref.new(ctor)), []) + "__")
+    end
+    case _ => None
+  end
+end
+
+func foreignEnumSwitch(
+  goSubject: goast.Expr,
+  typ: Option[ast2.MonoType],
+  prefix: String,
+  cases: Slice[ir3.SwitchCase],
+  defaultCase: Option[Ref[ir3.Expr]],
+  ctx: JoinCtx,
+  pos: ast2.SourcePos,
+  subjectName: String
+) -> Result[Slice[goast.Stmt], String]
+  switch optionRefElement(typ)
+    case Some(_) => optionRefSwitch(goSubject, typ, cases, defaultCase, ctx, pos)
+    case None then
+      # Go rejects a type-switch binding that no case reads. A subject
+      # variable is always shadowed with the variant value so nested field
+      # selections (`subject.F0`) stay valid.
+      let binder = if foreignCasesNeedBinder(cases, 0) || subjectName != "" then
+        "__mygo_type_switch"
+      else
+        ""
+      end
+      let args = enumTypeArgsText(typ)
+      switch foreignEnumClauses(cases, prefix, args, binder, subjectName, 0, [], ctx)
+        case Ok(clauses) then
+          switch defaultSwitchCase(defaultCase, clauses, ctx)
+            case Ok(items) => Ok([goast.TypeSwitch(binder, goSubject, items)])
+            case Err(message) => Err(message)
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+  end
+end
+
+# Option[Ref[T]] compiles to *T, so Some/None are nil checks, not a type switch.
+# A legacy prelude keeps the interface representation, so its matches use the
+# ordinary (external) type switch instead.
+func optionRefElement(typ: Option[ast2.MonoType]) -> Option[ast2.MonoType]
+  if !ir3.CanonicalOptionRepresentation() then
+    None
+  else
+    switch typ
+      case Some(TApp(ctor, args)) then
+        switch ctor.value()
+          case TCon(name) then
+            if name == "Option" then
+              switch args.Get(0)
+                case Some(inner) then
+                  switch inner
+                    case TApp(innerCtor, innerArgs) then
+                      switch innerCtor.value()
+                        case TCon(innerName) then
+                          if innerName == "Ref" then
+                            innerArgs.Get(0)
+                          else
+                            None
+                          end
+                        end
+                        case _ => None
+                      end
+                    end
+                    case _ => None
+                  end
+                end
+                case None => None
+              end
+            else
+              None
+            end
+          end
+          case _ => None
+        end
+      end
+      case _ => None
+    end
+  end
+end
+
+func optionRefSwitch(
+  goSubject: goast.Expr,
+  typ: Option[ast2.MonoType],
+  cases: Slice[ir3.SwitchCase],
+  defaultCase: Option[Ref[ir3.Expr]],
+  ctx: JoinCtx,
+  pos: ast2.SourcePos
+) -> Result[Slice[goast.Stmt], String]
+  let subjectName = "__mygo_optref_subject"
+  switch findSwitchCase(cases, "Some", 0)
+    case None then
+      # A nested pattern (a tuple element, or a single-arm sub-pattern) may test
+      # only the None side: `if value == nil then <arm> else <fail> end`.  The
+      # Some arm is only required when nothing else describes the value.
+      switch findSwitchCase(cases, "None", 0)
+        case None then
+          Err("codegen3 Option[Ref] match has no Some arm; tags:" +
+            switchTagList(cases, 0, "") +
+            " type:" +
+            goTypeText(typ) +
+            " at " +
+            ast2.RenderSourcePos(pos))
+        end
+        case Some(noneCase) then
+          switch noneCase.Guard
+            case Some(_) => Err("codegen3 Option[Ref] guards are not supported")
+            case None then
+              switch goStmtsWith(noneCase.Body.value(), ctx)
+                case Ok(thenStmts) then
+                  Ok([goast.ScopedBlock([
+                    goast.LocalFromParts(subjectName, "", goSubject),
+                    goast.If(
+                      goast.Binary(goast.Ident(subjectName), "==", goast.Ident("nil")),
+                      thenStmts,
+                      optionRefElseStmts(defaultCase, ctx)
+                    ),
+                  ])])
+                end
+                case Err(message) => Err(message)
+              end
+            end
+          end
+        end
+      end
+    end
+    case Some(someCase) then
+      switch someCase.Guard
+        case Some(_) => Err("codegen3 Option[Ref] guards are not supported")
+        case None then
+          switch findSwitchCase(cases, "None", 0)
+            case None then
+              switch optionRefSomeStmts(someCase, subjectName, ctx)
+                case Err(message) => Err(message)
+                case Ok(thenStmts) then
+                  Ok([goast.ScopedBlock([
+                    goast.LocalFromParts(subjectName, "", goSubject),
+                    goast.If(
+                      goast.Binary(goast.Ident(subjectName), "!=", goast.Ident("nil")),
+                      thenStmts,
+                      optionRefElseStmts(defaultCase, ctx)
+                    ),
+                  ])])
+                end
+              end
+            end
+            case Some(noneCase) then
+              switch noneCase.Guard
+                case Some(_) => Err("codegen3 Option[Ref] guards are not supported")
+                case None then
+                  switch optionRefSomeStmts(someCase, subjectName, ctx)
+                    case Err(message) => Err(message)
+                    case Ok(thenStmts) then
+                      switch goStmtsWith(noneCase.Body.value(), ctx)
+                        case Ok(elseStmts) then
+                          Ok([goast.ScopedBlock([
+                            goast.LocalFromParts(subjectName, "", goSubject),
+                            goast.If(
+                              goast.Binary(goast.Ident(subjectName), "!=", goast.Ident("nil")),
+                              thenStmts,
+                              goast.AppendStmts(optionRefElseStmts(defaultCase, ctx), elseStmts)
+                            ),
+                          ])])
+                        end
+                        case Err(message) => Err(message)
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+func optionRefElseStmts(defaultCase: Option[Ref[ir3.Expr]], ctx: JoinCtx) -> Slice[goast.Stmt]
+  switch defaultCase
+    case Some(body) then
+      switch goStmtsWith(body.value(), ctx)
+        case Ok(stmts) => stmts
+        case Err(_) => [] as Slice[goast.Stmt]
+      end
+    end
+    case None => [] as Slice[goast.Stmt]
+  end
+end
+
+func optionRefSomeStmts(
+  someCase: ir3.SwitchCase,
+  subjectName: String,
+  ctx: JoinCtx
+) -> Result[Slice[goast.Stmt], String]
+  let bindings = switch someCase.Bindings.Get(0)
+    case Some(name) then
+      if name == "" then
+        [] as Slice[goast.Stmt]
+      else
+        [
+          goast.LocalFromParts(localGoName(name), "", goast.Ident(subjectName)),
+          goast.Assign([goast.Ident("_")], "=", [goast.Ident(localGoName(name))]),
+        ]
+      end
+    end
+    case None => [] as Slice[goast.Stmt]
+  end
+  switch goStmtsWith(someCase.Body.value(), ctx)
+    case Ok(stmts) => Ok(goast.AppendStmts(bindings, stmts))
+    case Err(message) => Err(message)
+  end
+end
+
+func foreignCasesNeedBinder(cases: Slice[ir3.SwitchCase], index: Int) -> Bool
+  if index >= cases.Len() then
+    false
+  else
+    switch cases.Get(index)
+      case Some(current) then
+        if bindingsHaveName(current.Bindings, 0) then
+          true
+        else
+          foreignCasesNeedBinder(cases, index + 1)
+        end
+      end
+      case None => foreignCasesNeedBinder(cases, index + 1)
+    end
+  end
+end
+
+func bindingsHaveName(bindings: Slice[String], index: Int) -> Bool
+  if index >= bindings.Len() then
+    false
+  else
+    switch bindings.Get(index)
+      case Some(name) then
+        if name == "" then
+          bindingsHaveName(bindings, index + 1)
+        else
+          true
+        end
+      end
+      case None => bindingsHaveName(bindings, index + 1)
+    end
+  end
+end
+
+func foreignEnumClauses(
+  cases: Slice[ir3.SwitchCase],
+  prefix: String,
+  args: String,
+  binder: String,
+  subjectName: String,
+  index: Int,
+  out: Slice[goast.Stmt],
+  ctx: JoinCtx
+) -> Result[Slice[goast.Stmt], String]
+  if index >= cases.Len() then
+    Ok(out)
+  else
+    switch cases.Get(index)
+      case Some(current) then
+        let typeName = prefix + current.Tag + args
+        let bindings = foreignCaseBindings(current.Bindings, binder, 0, [])
+        # The IR selects variant fields from the subject variable. Inside this
+        # type-switch case the subject names the variant struct, so shadow the
+        # variable to keep `subject.F<i>` valid for nested patterns. When the
+        # pattern itself binds the subject's name (`case InlineGo(typ, _)` over
+        # `switch typ`), that binding takes over and a second declaration in the
+        # same case block would be a redeclaration.
+        let shadow = if subjectName != "" && binder != "" &&
+          !caseBindsName(current.Bindings, subjectName, 0) then
+          [
+            goast.LocalFromParts(subjectName, "", goast.Ident(localGoName(binder))),
+            goast.Assign([goast.Ident("_")], "=", [goast.Ident(subjectName)]),
+          ]
+        else
+          [] as Slice[goast.Stmt]
+        end
+        switch goStmtsWith(current.Body.value(), ctx)
+          case Ok(stmts) then
+            foreignEnumClauses(
+              cases,
+              prefix,
+              args,
+              binder,
+              subjectName,
+              index + 1,
+              out.Append(goast.TypeCase(
+                [goast.MustExpr(typeName)],
+                goast.AppendStmts(goast.AppendStmts(shadow, bindings), stmts)
+              )),
+              ctx
+            )
+          end
+          case Err(message) => Err(message)
+        end
+      end
+      case None => foreignEnumClauses(cases, prefix, args, binder, subjectName, index + 1, out, ctx)
+    end
+  end
+end
+
+func caseBindsName(bindings: Slice[String], name: String, index: Int) -> Bool
+  if index >= bindings.Len() then
+    false
+  else
+    switch bindings.Get(index)
+      case Some(item) => item == name || caseBindsName(bindings, name, index + 1)
+      case None => caseBindsName(bindings, name, index + 1)
+    end
+  end
+end
+
+func foreignCaseBindings(
+  bindings: Slice[String],
+  binder: String,
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Slice[goast.Stmt]
+  if index >= bindings.Len() then
+    out
+  else
+    switch bindings.Get(index)
+      case Some(name) then
+        if name == "" then
+          foreignCaseBindings(bindings, binder, index + 1, out)
+        else
+          let declared = goast.LocalFromParts(
+            localGoName(name),
+            "",
+            goast.Selector(goast.Ident(localGoName(binder)), "F" + index.ToString())
+          )
+          # A variant pattern can bind a field the arm never reads; Go rejects
+          # the unused local, so mark it used explicitly.
+          foreignCaseBindings(
+            bindings,
+            binder,
+            index + 1,
+            out.Append(declared).Append(goast.Assign([goast.Ident("_")], "=", [goast.Ident(localGoName(name))]))
+          )
+        end
+      end
+      case None => foreignCaseBindings(bindings, binder, index + 1, out)
+    end
+  end
+end

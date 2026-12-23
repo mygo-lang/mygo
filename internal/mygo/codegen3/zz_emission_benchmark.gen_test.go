@@ -4,138 +4,362 @@ package codegen3
 
 import "github.com/mygo-lang/mygo/internal/mygo/ast2"
 import "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import "github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import "strings"
 import "testing"
 import . "github.com/mygo-lang/mygo/prelude"
 
- /*line emission_benchmark_test.mygo:11:1*/func benchmarkEmissionPackage(files int, declarations int) ir3.Package {
+ /*line emission_benchmark_test.mygo:13:1*/func benchmarkEmissionPackage(files int, declarations int) ir3.Package {
 	var decls []ir3.Decl = []ir3.Decl{}
 	perFile := declarations / files
 	fileIndex := 0
- /*line emission_benchmark_test.mygo:15:9*/	for fileIndex < files {
- /*line emission_benchmark_test.mygo:11:1*/		remainingFiles := files - fileIndex - 1
+ /*line emission_benchmark_test.mygo:17:9*/	for fileIndex < files {
+ /*line emission_benchmark_test.mygo:13:1*/		remainingFiles := files - fileIndex - 1
 		var __mygo_expr_0 int
 		if remainingFiles == 0 {
 			__mygo_expr_0 = declarations - MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls)
 		} else {
 			__mygo_expr_0 = perFile
- /*line zz_emission_benchmark.gen_test.go:21:1*/		}
- /*line emission_benchmark_test.mygo:11:1*/		wanted := __mygo_expr_0
+ /*line zz_emission_benchmark.gen_test.go:23:1*/		}
+ /*line emission_benchmark_test.mygo:13:1*/		wanted := __mygo_expr_0
 		path := "file_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(fileIndex) + ".mygo"
 		declarationIndex := 0
- /*line emission_benchmark_test.mygo:24:11*/		for declarationIndex < wanted {
- /*line emission_benchmark_test.mygo:11:1*/			name := "value_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls)+1)
- /*line emission_benchmark_test.mygo:26:7*/			decls = MygoIN5SliceM6Append(decls, cg3Function(name, []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), path))
- /*line emission_benchmark_test.mygo:11:1*/			declarationIndex = declarationIndex + 1
- /*line zz_emission_benchmark.gen_test.go:29:1*/		}
- /*line emission_benchmark_test.mygo:11:1*/		fileIndex = fileIndex + 1
- /*line zz_emission_benchmark.gen_test.go:31:1*/	}
- /*line emission_benchmark_test.mygo:37:3*/	return cg3Package(decls)
- /*line zz_emission_benchmark.gen_test.go:33:1*/}
- /*line emission_benchmark_test.mygo:40:1*/func benchmarkCodegen3FileScaling(b *testing.B, files int, declarations int) {
+ /*line emission_benchmark_test.mygo:26:11*/		for declarationIndex < wanted {
+ /*line emission_benchmark_test.mygo:13:1*/			name := "value_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls)+1)
+ /*line emission_benchmark_test.mygo:28:7*/			decls = MygoIN5SliceM6Append(decls, cg3Function(name, []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), path))
+ /*line emission_benchmark_test.mygo:13:1*/			declarationIndex = declarationIndex + 1
+ /*line zz_emission_benchmark.gen_test.go:31:1*/		}
+ /*line emission_benchmark_test.mygo:13:1*/		fileIndex = fileIndex + 1
+ /*line zz_emission_benchmark.gen_test.go:33:1*/	}
+ /*line emission_benchmark_test.mygo:39:3*/	return cg3Package(decls)
+ /*line zz_emission_benchmark.gen_test.go:35:1*/}
+ /*line emission_benchmark_test.mygo:42:1*/func benchmarkCodegen3FileScaling(b *testing.B, files int, declarations int) {
 	pkg := benchmarkEmissionPackage(files, declarations)
- /*line emission_benchmark_test.mygo:46:3*/	b.ReportAllocs()
- /*line emission_benchmark_test.mygo:47:3*/	b.ResetTimer()
- /*line emission_benchmark_test.mygo:40:1*/	index := 0
- /*line emission_benchmark_test.mygo:49:9*/	for index < b.N {
- /*line emission_benchmark_test.mygo:50:5*/		__mygo_expr_0 := GenerateFiles(pkg)
+ /*line emission_benchmark_test.mygo:48:3*/	b.ReportAllocs()
+ /*line emission_benchmark_test.mygo:49:3*/	b.ResetTimer()
+ /*line emission_benchmark_test.mygo:42:1*/	index := 0
+ /*line emission_benchmark_test.mygo:51:9*/	for index < b.N {
+ /*line emission_benchmark_test.mygo:52:5*/		__mygo_expr_0 := GenerateFiles(pkg)
 		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line emission_benchmark_test.mygo:51:28*/			b.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_1.F0)
- /*line emission_benchmark_test.mygo:50:5*/		} else {
+ /*line emission_benchmark_test.mygo:53:28*/			b.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_1.F0)
+ /*line emission_benchmark_test.mygo:52:5*/		} else {
 			if _, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 			} else {
- /*line zz_emission_benchmark.gen_test.go:46:1*/			}
+ /*line zz_emission_benchmark.gen_test.go:48:1*/			}
 		}
- /*line emission_benchmark_test.mygo:40:1*/		index = index + 1
- /*line zz_emission_benchmark.gen_test.go:49:1*/	}
- /*line emission_benchmark_test.mygo:40:1*/	return
- /*line zz_emission_benchmark.gen_test.go:51:1*/}
- /*line emission_benchmark_test.mygo:58:1*/func BenchmarkCodegen3FileScalingFiles1(b *testing.B) {
- /*line emission_benchmark_test.mygo:59:3*/	benchmarkCodegen3FileScaling(b, 1, 128)
+ /*line emission_benchmark_test.mygo:42:1*/		index = index + 1
+ /*line zz_emission_benchmark.gen_test.go:51:1*/	}
+ /*line emission_benchmark_test.mygo:42:1*/	return
+ /*line zz_emission_benchmark.gen_test.go:53:1*/}
+ /*line emission_benchmark_test.mygo:60:1*/func BenchmarkCodegen3FileScalingFiles1(b *testing.B) {
+ /*line emission_benchmark_test.mygo:61:3*/	benchmarkCodegen3FileScaling(b, 1, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:55:1*/}
- /*line emission_benchmark_test.mygo:62:1*/func BenchmarkCodegen3FileScalingFiles4(b *testing.B) {
- /*line emission_benchmark_test.mygo:63:3*/	benchmarkCodegen3FileScaling(b, 4, 128)
+ /*line zz_emission_benchmark.gen_test.go:57:1*/}
+ /*line emission_benchmark_test.mygo:64:1*/func BenchmarkCodegen3FileScalingFiles4(b *testing.B) {
+ /*line emission_benchmark_test.mygo:65:3*/	benchmarkCodegen3FileScaling(b, 4, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:59:1*/}
- /*line emission_benchmark_test.mygo:66:1*/func BenchmarkCodegen3FileScalingFiles16(b *testing.B) {
- /*line emission_benchmark_test.mygo:67:3*/	benchmarkCodegen3FileScaling(b, 16, 128)
+ /*line zz_emission_benchmark.gen_test.go:61:1*/}
+ /*line emission_benchmark_test.mygo:68:1*/func BenchmarkCodegen3FileScalingFiles16(b *testing.B) {
+ /*line emission_benchmark_test.mygo:69:3*/	benchmarkCodegen3FileScaling(b, 16, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:63:1*/}
- /*line emission_benchmark_test.mygo:70:1*/func BenchmarkCodegen3FileScalingFiles64(b *testing.B) {
- /*line emission_benchmark_test.mygo:71:3*/	benchmarkCodegen3FileScaling(b, 64, 128)
+ /*line zz_emission_benchmark.gen_test.go:65:1*/}
+ /*line emission_benchmark_test.mygo:72:1*/func BenchmarkCodegen3FileScalingFiles64(b *testing.B) {
+ /*line emission_benchmark_test.mygo:73:3*/	benchmarkCodegen3FileScaling(b, 64, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:67:1*/}
- /*line emission_benchmark_test.mygo:74:1*/func benchmarkCodegen3SingleFileEntry(b *testing.B, files int, declarations int) {
+ /*line zz_emission_benchmark.gen_test.go:69:1*/}
+ /*line emission_benchmark_test.mygo:76:1*/func benchmarkCodegen3SingleFileEntry(b *testing.B, files int, declarations int) {
 	pkg := benchmarkEmissionPackage(files, declarations)
 	paths := declarationPaths(pkg.Decls, 0, []string{})
- /*line emission_benchmark_test.mygo:81:3*/	b.ReportAllocs()
- /*line emission_benchmark_test.mygo:82:3*/	b.ResetTimer()
- /*line emission_benchmark_test.mygo:74:1*/	index := 0
- /*line emission_benchmark_test.mygo:84:9*/	for index < b.N {
- /*line emission_benchmark_test.mygo:74:1*/		pathIndex := 0
- /*line emission_benchmark_test.mygo:86:11*/		for pathIndex < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(paths) {
- /*line emission_benchmark_test.mygo:87:7*/			__mygo_expr_0 := GenerateFile(pkg, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(paths, pathIndex), ""))
+ /*line emission_benchmark_test.mygo:83:3*/	b.ReportAllocs()
+ /*line emission_benchmark_test.mygo:84:3*/	b.ResetTimer()
+ /*line emission_benchmark_test.mygo:76:1*/	index := 0
+ /*line emission_benchmark_test.mygo:86:9*/	for index < b.N {
+ /*line emission_benchmark_test.mygo:76:1*/		pathIndex := 0
+ /*line emission_benchmark_test.mygo:88:11*/		for pathIndex < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(paths) {
+ /*line emission_benchmark_test.mygo:89:7*/			__mygo_expr_0 := GenerateFile(pkg, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(paths, pathIndex), ""))
 			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[string, string]); ok {
- /*line emission_benchmark_test.mygo:88:30*/				b.Fatalf("GenerateFile: %s", __mygo_match___mygo_expr_1.F0)
- /*line emission_benchmark_test.mygo:87:7*/			} else {
+ /*line emission_benchmark_test.mygo:90:30*/				b.Fatalf("GenerateFile: %s", __mygo_match___mygo_expr_1.F0)
+ /*line emission_benchmark_test.mygo:89:7*/			} else {
 				if _, ok := __mygo_expr_0.(Result__Ok[string, string]); ok {
 				} else {
- /*line zz_emission_benchmark.gen_test.go:83:1*/				}
+ /*line zz_emission_benchmark.gen_test.go:85:1*/				}
 			}
- /*line emission_benchmark_test.mygo:74:1*/			pathIndex = pathIndex + 1
- /*line zz_emission_benchmark.gen_test.go:86:1*/		}
- /*line emission_benchmark_test.mygo:74:1*/		index = index + 1
- /*line zz_emission_benchmark.gen_test.go:88:1*/	}
- /*line emission_benchmark_test.mygo:74:1*/	return
- /*line zz_emission_benchmark.gen_test.go:90:1*/}
- /*line emission_benchmark_test.mygo:97:1*/func BenchmarkCodegen3SingleFileEntryFiles1(b *testing.B) {
- /*line emission_benchmark_test.mygo:98:3*/	benchmarkCodegen3SingleFileEntry(b, 1, 128)
+ /*line emission_benchmark_test.mygo:76:1*/			pathIndex = pathIndex + 1
+ /*line zz_emission_benchmark.gen_test.go:88:1*/		}
+ /*line emission_benchmark_test.mygo:76:1*/		index = index + 1
+ /*line zz_emission_benchmark.gen_test.go:90:1*/	}
+ /*line emission_benchmark_test.mygo:76:1*/	return
+ /*line zz_emission_benchmark.gen_test.go:92:1*/}
+ /*line emission_benchmark_test.mygo:99:1*/func BenchmarkCodegen3SingleFileEntryFiles1(b *testing.B) {
+ /*line emission_benchmark_test.mygo:100:3*/	benchmarkCodegen3SingleFileEntry(b, 1, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:94:1*/}
- /*line emission_benchmark_test.mygo:101:1*/func BenchmarkCodegen3SingleFileEntryFiles4(b *testing.B) {
- /*line emission_benchmark_test.mygo:102:3*/	benchmarkCodegen3SingleFileEntry(b, 4, 128)
+ /*line zz_emission_benchmark.gen_test.go:96:1*/}
+ /*line emission_benchmark_test.mygo:103:1*/func BenchmarkCodegen3SingleFileEntryFiles4(b *testing.B) {
+ /*line emission_benchmark_test.mygo:104:3*/	benchmarkCodegen3SingleFileEntry(b, 4, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:98:1*/}
- /*line emission_benchmark_test.mygo:105:1*/func BenchmarkCodegen3SingleFileEntryFiles16(b *testing.B) {
- /*line emission_benchmark_test.mygo:106:3*/	benchmarkCodegen3SingleFileEntry(b, 16, 128)
+ /*line zz_emission_benchmark.gen_test.go:100:1*/}
+ /*line emission_benchmark_test.mygo:107:1*/func BenchmarkCodegen3SingleFileEntryFiles16(b *testing.B) {
+ /*line emission_benchmark_test.mygo:108:3*/	benchmarkCodegen3SingleFileEntry(b, 16, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:102:1*/}
- /*line emission_benchmark_test.mygo:109:1*/func BenchmarkCodegen3SingleFileEntryFiles64(b *testing.B) {
- /*line emission_benchmark_test.mygo:110:3*/	benchmarkCodegen3SingleFileEntry(b, 64, 128)
+ /*line zz_emission_benchmark.gen_test.go:104:1*/}
+ /*line emission_benchmark_test.mygo:111:1*/func BenchmarkCodegen3SingleFileEntryFiles64(b *testing.B) {
+ /*line emission_benchmark_test.mygo:112:3*/	benchmarkCodegen3SingleFileEntry(b, 64, 128)
 	return
- /*line zz_emission_benchmark.gen_test.go:106:1*/}
- /*line emission_benchmark_test.mygo:113:1*/func TestCodegen3EmissionContextMatchesSingleFileEntry(t *testing.T) {
+ /*line zz_emission_benchmark.gen_test.go:108:1*/}
+ /*line emission_benchmark_test.mygo:115:1*/func TestCodegen3EmissionContextMatchesSingleFileEntry(t *testing.T) {
 	pkg := benchmarkEmissionPackage(8, 64)
- /*line emission_benchmark_test.mygo:115:3*/	__mygo_expr_0 := GenerateFiles(pkg)
+ /*line emission_benchmark_test.mygo:117:3*/	__mygo_expr_0 := GenerateFiles(pkg)
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line emission_benchmark_test.mygo:116:26*/		t.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_5.F0)
- /*line zz_emission_benchmark.gen_test.go:112:1*/	} else {
- /*line emission_benchmark_test.mygo:115:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+ /*line emission_benchmark_test.mygo:118:26*/		t.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_5.F0)
+ /*line zz_emission_benchmark.gen_test.go:114:1*/	} else {
+ /*line emission_benchmark_test.mygo:117:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 			paths := []string{"file_0.mygo", "file_1.mygo", "file_2.mygo", "file_3.mygo", "file_4.mygo", "file_5.mygo", "file_6.mygo", "file_7.mygo"}
 			index := 0
- /*line emission_benchmark_test.mygo:120:13*/			for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(paths) {
- /*line emission_benchmark_test.mygo:115:3*/				path := MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(paths, index), "")
- /*line emission_benchmark_test.mygo:122:9*/				__mygo_expr_2 := GenerateFile(pkg, path)
+ /*line emission_benchmark_test.mygo:122:13*/			for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(paths) {
+ /*line emission_benchmark_test.mygo:117:3*/				path := MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(paths, index), "")
+ /*line emission_benchmark_test.mygo:124:9*/				__mygo_expr_2 := GenerateFile(pkg, path)
 				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[string, string]); ok {
- /*line emission_benchmark_test.mygo:123:32*/					t.Fatalf("GenerateFile %s: %s", path, __mygo_match___mygo_expr_4.F0)
- /*line zz_emission_benchmark.gen_test.go:121:1*/				} else {
- /*line emission_benchmark_test.mygo:122:9*/					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, string]); ok {
+ /*line emission_benchmark_test.mygo:125:32*/					t.Fatalf("GenerateFile %s: %s", path, __mygo_match___mygo_expr_4.F0)
+ /*line zz_emission_benchmark.gen_test.go:123:1*/				} else {
+ /*line emission_benchmark_test.mygo:124:9*/					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, string]); ok {
 						bulk := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_match___mygo_expr_1.F0, generatedName(path)), "")
- /*line emission_benchmark_test.mygo:126:13*/						if bulk == "" {
- /*line emission_benchmark_test.mygo:127:15*/							t.Fatalf("multi-file output for %s is missing its declarations", path)
- /*line emission_benchmark_test.mygo:126:13*/						} else {
- /*line zz_emission_benchmark.gen_test.go:127:1*/						}
- /*line emission_benchmark_test.mygo:129:16*/						if bulk != __mygo_match___mygo_expr_3.F0 {
- /*line emission_benchmark_test.mygo:130:15*/							t.Fatalf("single-file entry differs for %s", path)
- /*line emission_benchmark_test.mygo:122:9*/						} else {
- /*line zz_emission_benchmark.gen_test.go:131:1*/						}
- /*line emission_benchmark_test.mygo:122:9*/					} else {
- /*line zz_emission_benchmark.gen_test.go:133:1*/					}
+ /*line emission_benchmark_test.mygo:128:13*/						if bulk == "" {
+ /*line emission_benchmark_test.mygo:129:15*/							t.Fatalf("multi-file output for %s is missing its declarations", path)
+ /*line emission_benchmark_test.mygo:128:13*/						} else {
+ /*line zz_emission_benchmark.gen_test.go:129:1*/						}
+ /*line emission_benchmark_test.mygo:131:16*/						if bulk != __mygo_match___mygo_expr_3.F0 {
+ /*line emission_benchmark_test.mygo:132:15*/							t.Fatalf("single-file entry differs for %s", path)
+ /*line emission_benchmark_test.mygo:124:9*/						} else {
+ /*line zz_emission_benchmark.gen_test.go:133:1*/						}
+ /*line emission_benchmark_test.mygo:124:9*/					} else {
+ /*line zz_emission_benchmark.gen_test.go:135:1*/					}
 				}
- /*line emission_benchmark_test.mygo:115:3*/				index = index + 1
- /*line zz_emission_benchmark.gen_test.go:136:1*/			}
- /*line emission_benchmark_test.mygo:115:3*/		} else {
- /*line zz_emission_benchmark.gen_test.go:138:1*/		}
+ /*line emission_benchmark_test.mygo:117:3*/				index = index + 1
+ /*line zz_emission_benchmark.gen_test.go:138:1*/			}
+ /*line emission_benchmark_test.mygo:117:3*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:140:1*/		}
 	}
- /*line emission_benchmark_test.mygo:115:3*/	return
- /*line zz_emission_benchmark.gen_test.go:141:1*/}
+ /*line emission_benchmark_test.mygo:117:3*/	return
+ /*line zz_emission_benchmark.gen_test.go:143:1*/}
+ /*line emission_benchmark_test.mygo:142:1*/func TestCodegen3PackageEmissionContextIndexes(t *testing.T) {
+	unitBody := cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor())
+	decl := cg3Function("Show", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, unitBody, "a.mygo")
+	helper := cg3Function("helper", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, unitBody, "a.mygo")
+	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{decl, helper}, Imports: []ir3.ImportSpec{cg3Import("fmt", "go:fmt", "a.mygo"), cg3Import("pre", preludeImportPath(), "a.mygo")}, TypeShapes: map[string]ir3.TypeShape{}, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{"Show"}, CanonicalPackages: []string{preludeImportPath()}, CompactEnums: []string{"Show"}}
+	context := newPackageEmissionContext(pkg)
+ /*line emission_benchmark_test.mygo:161:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(MygoIN22PackageEmissionContextM8DeclsFor(context, "a.mygo")) != 2 {
+ /*line emission_benchmark_test.mygo:162:5*/		t.Fatalf("declaration index lost entries: %d", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(MygoIN22PackageEmissionContextM8DeclsFor(context, "a.mygo")))
+ /*line emission_benchmark_test.mygo:161:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:153:1*/	}
+ /*line emission_benchmark_test.mygo:164:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(MygoIN22PackageEmissionContextM10ImportsFor(context, "a.mygo")) != 2 {
+ /*line emission_benchmark_test.mygo:165:5*/		t.Fatalf("import index lost entries: %d", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(MygoIN22PackageEmissionContextM10ImportsFor(context, "a.mygo")))
+ /*line emission_benchmark_test.mygo:164:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:157:1*/	}
+ /*line emission_benchmark_test.mygo:167:3*/	if MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(MygoIN22PackageEmissionContextM10AliasesFor(context, "a.mygo"), preludeImportPath()), "") != "pre" {
+ /*line emission_benchmark_test.mygo:168:5*/		t.Fatal("alias index lost the prelude alias")
+ /*line emission_benchmark_test.mygo:167:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:161:1*/	}
+ /*line emission_benchmark_test.mygo:170:3*/	if MygoIN22PackageEmissionContextM14InterfaceOwner(context, "Show") != "a.mygo" {
+ /*line emission_benchmark_test.mygo:171:5*/		t.Fatalf("interface owner = %q", MygoIN22PackageEmissionContextM14InterfaceOwner(context, "Show"))
+ /*line emission_benchmark_test.mygo:170:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:165:1*/	}
+ /*line emission_benchmark_test.mygo:173:3*/	if !MygoIN22PackageEmissionContextM15IsCanonicalPath(context, "example.com/sample") || !MygoIN22PackageEmissionContextM15IsCanonicalPath(context, preludeImportPath()) {
+ /*line emission_benchmark_test.mygo:175:5*/		t.Fatal("canonical package set is incomplete")
+ /*line emission_benchmark_test.mygo:173:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:169:1*/	}
+ /*line emission_benchmark_test.mygo:177:3*/	if !MygoIN22PackageEmissionContextM16IsCanonicalAlias(context, "pre") {
+ /*line emission_benchmark_test.mygo:178:5*/		t.Fatal("canonical alias set is incomplete")
+ /*line emission_benchmark_test.mygo:177:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:173:1*/	}
+ /*line emission_benchmark_test.mygo:180:3*/	if !MygoIN22PackageEmissionContextM13IsCompactEnum(context, "Show") {
+ /*line emission_benchmark_test.mygo:181:5*/		t.Fatal("compact enum set is incomplete")
+ /*line emission_benchmark_test.mygo:180:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:177:1*/	}
+ /*line emission_benchmark_test.mygo:183:3*/	if !MygoIN22PackageEmissionContextM9HasHelper(context, "helper") || MygoIN22PackageEmissionContextM9HasHelper(context, "missing") {
+ /*line emission_benchmark_test.mygo:184:5*/		t.Fatal("helper lookup returned the wrong result")
+ /*line emission_benchmark_test.mygo:183:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:181:1*/	}
+ /*line emission_benchmark_test.mygo:186:3*/	if !MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM8Contains(context.GoImportPaths, "fmt", MygoIT2EqFN6StringGN6StringEM6Equals) {
+ /*line emission_benchmark_test.mygo:187:5*/		t.Fatal("Go import path index lost fmt")
+ /*line emission_benchmark_test.mygo:186:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:185:1*/	}
+ /*line emission_benchmark_test.mygo:189:3*/	if context.IsPrelude {
+ /*line emission_benchmark_test.mygo:190:5*/		t.Fatal("sample package was marked as prelude")
+		return
+ /*line emission_benchmark_test.mygo:189:3*/	} else {
+		return
+ /*line zz_emission_benchmark.gen_test.go:191:1*/	}
+}
+ /*line emission_benchmark_test.mygo:194:1*/func TestCodegen3JoinFactsAccumulation(t *testing.T) {
+	intType := ast2.MonoType__TCon__Ctor("Int")
+	stringType := ast2.MonoType__TCon__Ctor("String")
+	facts := newJoinFacts()
+	facts = MygoIN9JoinFactsM10WithTarget(facts, "join", []ir3.Param{cg3Param("value", "Int")})
+	facts = MygoIN9JoinFactsM9WithHoist(facts, "first", intType)
+	facts = MygoIN9JoinFactsM9WithHoist(facts, "first", stringType)
+	facts = MygoIN9JoinFactsM9WithHoist(facts, "second", intType)
+	facts = MygoIN9JoinFactsM9WithLabel(facts, "retry")
+	facts = MygoIN9JoinFactsM9WithLabel(facts, "retry")
+	facts = MygoIN9JoinFactsM9WithLabel(facts, "done")
+ /*line emission_benchmark_test.mygo:205:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(facts.Hoists) != 2 {
+ /*line emission_benchmark_test.mygo:206:5*/		t.Fatalf("hoist dedup failed: %d entries", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(facts.Hoists))
+ /*line emission_benchmark_test.mygo:205:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:207:1*/	}
+ /*line emission_benchmark_test.mygo:208:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(facts.Hoists, 0)
+	if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[HoistSpec]); ok {
+ /*line emission_benchmark_test.mygo:210:10*/		if __mygo_match___mygo_expr_1.F0.Name != "first" || !ast2.MygoIT2EqFN10MonoTypeEqGN8MonoTypeEM6Equals(__mygo_match___mygo_expr_1.F0.Type, intType) {
+ /*line emission_benchmark_test.mygo:211:9*/			t.Fatal("first hoist changed order or type")
+ /*line emission_benchmark_test.mygo:208:3*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:213:1*/		}
+ /*line emission_benchmark_test.mygo:208:3*/	} else {
+		if _, ok := __mygo_expr_0.(Option__None[HoistSpec]); ok {
+			t.Fatal("first hoist is missing")
+		} else {
+ /*line zz_emission_benchmark.gen_test.go:218:1*/		}
+	}
+ /*line emission_benchmark_test.mygo:216:3*/	__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(facts.Hoists, 1)
+	if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[HoistSpec]); ok {
+ /*line emission_benchmark_test.mygo:218:10*/		if __mygo_match___mygo_expr_3.F0.Name != "second" {
+ /*line emission_benchmark_test.mygo:219:9*/			t.Fatal("second hoist changed order")
+ /*line emission_benchmark_test.mygo:216:3*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:225:1*/		}
+ /*line emission_benchmark_test.mygo:216:3*/	} else {
+		if _, ok := __mygo_expr_2.(Option__None[HoistSpec]); ok {
+			t.Fatal("second hoist is missing")
+		} else {
+ /*line zz_emission_benchmark.gen_test.go:230:1*/		}
+	}
+ /*line emission_benchmark_test.mygo:224:3*/	if MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM3Len(facts.UsedSet) != 2 || !MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(facts.UsedSet, "retry", MygoIT2EqFN6StringGN6StringEM6Equals) || !MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(facts.UsedSet, "done", MygoIT2EqFN6StringGN6StringEM6Equals) {
+ /*line emission_benchmark_test.mygo:225:5*/		t.Fatal("label set lost or duplicated labels")
+ /*line emission_benchmark_test.mygo:224:3*/	} else {
+ /*line zz_emission_benchmark.gen_test.go:235:1*/	}
+ /*line emission_benchmark_test.mygo:227:3*/	__mygo_expr_4 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(facts.Targets, "join")
+	if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[[]ir3.Param]); ok {
+ /*line emission_benchmark_test.mygo:229:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F0) != 1 {
+ /*line emission_benchmark_test.mygo:230:9*/			t.Fatalf("join target lost parameters: %d", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F0))
+ /*line emission_benchmark_test.mygo:229:7*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:241:1*/		}
+ /*line emission_benchmark_test.mygo:227:3*/		__mygo_expr_6 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_5.F0, 0)
+		if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Option__Some[ir3.Param]); ok {
+ /*line emission_benchmark_test.mygo:234:14*/			if __mygo_match___mygo_expr_7.F0.Name != "value" {
+ /*line emission_benchmark_test.mygo:235:13*/				t.Fatalf("join target parameter = %q", __mygo_match___mygo_expr_7.F0.Name)
+ /*line emission_benchmark_test.mygo:227:3*/			} else {
+ /*line zz_emission_benchmark.gen_test.go:247:1*/			}
+ /*line emission_benchmark_test.mygo:227:3*/		} else {
+			if _, ok := __mygo_expr_6.(Option__None[ir3.Param]); ok {
+				t.Fatal("join target parameter is missing")
+			} else {
+ /*line zz_emission_benchmark.gen_test.go:252:1*/			}
+		}
+ /*line emission_benchmark_test.mygo:227:3*/	} else {
+		if _, ok := __mygo_expr_4.(Option__None[[]ir3.Param]); ok {
+			t.Fatal("join target is missing")
+		} else {
+ /*line zz_emission_benchmark.gen_test.go:258:1*/		}
+	}
+ /*line emission_benchmark_test.mygo:227:3*/	return
+ /*line zz_emission_benchmark.gen_test.go:261:1*/}
+ /*line emission_benchmark_test.mygo:245:1*/func TestCodegen3JoinHoistRequiresLocalType(t *testing.T) {
+	body := cg3TypedExpr(ir3.ExprKind__LetExpr__Ctor("x", &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0], &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__SeqExpr__Ctor(&[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__JumpExpr__Ctor("done", []ir3.Expr{}))}[0], &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__BlockExpr__Ctor("done", []ir3.Param{}, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__ReturnExpr__Ctor(None[*ir3.Expr]()))}[0]))}[0]))}[0]), ast2.MonoType__TUnit__Ctor())
+	decl := cg3Function("bad_hoist", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, body, "sample.mygo")
+ /*line emission_benchmark_test.mygo:262:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+	if _, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+		t.Fatal("missing hoist type was accepted")
+ /*line zz_emission_benchmark.gen_test.go:268:1*/	} else {
+ /*line emission_benchmark_test.mygo:262:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line emission_benchmark_test.mygo:265:11*/			if !strings.Contains(__mygo_match___mygo_expr_1.F0, "requires a type for hoisted local x") {
+ /*line emission_benchmark_test.mygo:266:9*/				t.Fatalf("unexpected diagnostic: %s", __mygo_match___mygo_expr_1.F0)
+ /*line emission_benchmark_test.mygo:262:3*/			} else {
+ /*line zz_emission_benchmark.gen_test.go:273:1*/			}
+ /*line emission_benchmark_test.mygo:262:3*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:275:1*/		}
+	}
+ /*line emission_benchmark_test.mygo:262:3*/	return
+ /*line zz_emission_benchmark.gen_test.go:278:1*/}
+ /*line emission_benchmark_test.mygo:272:1*/func benchmarkJoinHeavyCase(tag string, body ir3.Expr) ir3.SwitchCase {
+ /*line emission_benchmark_test.mygo:273:3*/	return ir3.SwitchCase{Tag: tag, Bindings: []string{}, Guard: None[*ir3.Expr](), Body: &body, Pos: cg3Pos()}
+ /*line zz_emission_benchmark.gen_test.go:281:1*/}
+ /*line emission_benchmark_test.mygo:284:1*/func benchmarkJoinHeavyBody() ir3.Expr {
+	boolType := ast2.MonoType__TCon__Ctor("Bool")
+	intType := ast2.MonoType__TCon__Ctor("Int")
+	flag := cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor("flag"), boolType)
+	seed := cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("seed"))
+	switchBody := cg3UnitExpr(ir3.ExprKind__SwitchExpr__Ctor(&flag, []ir3.SwitchCase{benchmarkJoinHeavyCase("literal:bool:true", cg3UnitExpr(ir3.ExprKind__JumpExpr__Ctor("inner", []ir3.Expr{seed}))), benchmarkJoinHeavyCase("wildcard", cg3UnitExpr(ir3.ExprKind__RaiseExpr__Ctor("retry", []ir3.Expr{})))}, None[*ir3.Expr]()))
+	retry := cg3UnitExpr(ir3.ExprKind__BlockExpr__Ctor("retry", []ir3.Param{}, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__JumpExpr__Ctor("inner", []ir3.Expr{cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("0"))}))}[0]))
+	inner := cg3UnitExpr(ir3.ExprKind__BlockExpr__Ctor("inner", []ir3.Param{cg3Param("value", "Int")}, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__JumpExpr__Ctor("done", []ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("value"))}))}[0]))
+	done := cg3UnitExpr(ir3.ExprKind__BlockExpr__Ctor("done", []ir3.Param{cg3Param("final", "Int")}, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__ReturnExpr__Ctor(Some[*ir3.Expr](&[]ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("final"))}[0])))}[0]))
+	sequence := cg3UnitExpr(ir3.ExprKind__SeqExpr__Ctor(&switchBody, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__SeqExpr__Ctor(&retry, &[]ir3.Expr{cg3UnitExpr(ir3.ExprKind__SeqExpr__Ctor(&inner, &done))}[0]))}[0]))
+ /*line emission_benchmark_test.mygo:333:3*/	return cg3TypedExpr(ir3.ExprKind__LetExpr__Ctor("seed", &[]ir3.Expr{cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0], &sequence), intType)
+ /*line zz_emission_benchmark.gen_test.go:293:1*/}
+ /*line emission_benchmark_test.mygo:343:1*/func benchmarkJoinHeavyPackage(files int, perFile int) ir3.Package {
+	var decls []ir3.Decl = []ir3.Decl{}
+	fileIndex := 0
+ /*line emission_benchmark_test.mygo:346:9*/	for fileIndex < files {
+ /*line emission_benchmark_test.mygo:343:1*/		path := "join_file_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(fileIndex) + ".mygo"
+		declarationIndex := 0
+ /*line emission_benchmark_test.mygo:349:11*/		for declarationIndex < perFile {
+ /*line emission_benchmark_test.mygo:350:7*/			decls = MygoIN5SliceM6Append(decls, cg3Function("join_heavy_"+MygoIT8ToStringFN3IntGN3IntEM8ToString(fileIndex)+"_"+MygoIT8ToStringFN3IntGN3IntEM8ToString(declarationIndex), []ir3.Param{cg3Param("flag", "Bool")}, []ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")}, benchmarkJoinHeavyBody(), path))
+ /*line emission_benchmark_test.mygo:343:1*/			declarationIndex = declarationIndex + 1
+ /*line zz_emission_benchmark.gen_test.go:303:1*/		}
+ /*line emission_benchmark_test.mygo:343:1*/		fileIndex = fileIndex + 1
+ /*line zz_emission_benchmark.gen_test.go:305:1*/	}
+ /*line emission_benchmark_test.mygo:361:3*/	return cg3Package(decls)
+ /*line zz_emission_benchmark.gen_test.go:307:1*/}
+ /*line emission_benchmark_test.mygo:364:1*/func BenchmarkCodegen3JoinHeavy(b *testing.B) {
+	pkg := benchmarkJoinHeavyPackage(8, 8)
+ /*line emission_benchmark_test.mygo:366:3*/	b.ReportAllocs()
+ /*line emission_benchmark_test.mygo:367:3*/	b.ResetTimer()
+ /*line emission_benchmark_test.mygo:364:1*/	index := 0
+ /*line emission_benchmark_test.mygo:369:9*/	for index < b.N {
+ /*line emission_benchmark_test.mygo:370:5*/		__mygo_expr_0 := GenerateFiles(pkg)
+		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line emission_benchmark_test.mygo:371:28*/			b.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_1.F0)
+ /*line emission_benchmark_test.mygo:370:5*/		} else {
+			if _, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+			} else {
+ /*line zz_emission_benchmark.gen_test.go:320:1*/			}
+		}
+ /*line emission_benchmark_test.mygo:364:1*/		index = index + 1
+ /*line zz_emission_benchmark.gen_test.go:323:1*/	}
+ /*line emission_benchmark_test.mygo:364:1*/	return
+ /*line zz_emission_benchmark.gen_test.go:325:1*/}
+ /*line emission_benchmark_test.mygo:378:1*/func TestCodegen3JoinHeavyOutputParity(t *testing.T) {
+	pkg := benchmarkJoinHeavyPackage(4, 4)
+ /*line emission_benchmark_test.mygo:380:3*/	__mygo_expr_0 := GenerateFiles(pkg)
+	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line emission_benchmark_test.mygo:381:26*/		t.Fatalf("GenerateFiles: %s", __mygo_match___mygo_expr_5.F0)
+ /*line zz_emission_benchmark.gen_test.go:331:1*/	} else {
+ /*line emission_benchmark_test.mygo:380:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+			paths := []string{"join_file_0.mygo", "join_file_1.mygo", "join_file_2.mygo", "join_file_3.mygo"}
+			index := 0
+ /*line emission_benchmark_test.mygo:390:13*/			for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(paths) {
+ /*line emission_benchmark_test.mygo:380:3*/				path := MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(paths, index), "")
+ /*line emission_benchmark_test.mygo:392:9*/				__mygo_expr_2 := GenerateFile(pkg, path)
+				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[string, string]); ok {
+ /*line emission_benchmark_test.mygo:393:32*/					t.Fatalf("GenerateFile %s: %s", path, __mygo_match___mygo_expr_4.F0)
+ /*line zz_emission_benchmark.gen_test.go:340:1*/				} else {
+ /*line emission_benchmark_test.mygo:392:9*/					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, string]); ok {
+						bulk := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_match___mygo_expr_1.F0, generatedName(path)), "")
+ /*line emission_benchmark_test.mygo:396:16*/						if bulk != __mygo_match___mygo_expr_3.F0 {
+ /*line emission_benchmark_test.mygo:397:15*/							t.Fatalf("join-heavy output differs for %s", path)
+ /*line emission_benchmark_test.mygo:396:13*/						} else {
+ /*line zz_emission_benchmark.gen_test.go:346:1*/						}
+ /*line emission_benchmark_test.mygo:399:17*/						if !strings.Contains(__mygo_match___mygo_expr_3.F0, "switch flag") || !strings.Contains(__mygo_match___mygo_expr_3.F0, "var seed int") || !strings.Contains(__mygo_match___mygo_expr_3.F0, "goto inner") || !strings.Contains(__mygo_match___mygo_expr_3.F0, "goto done") {
+ /*line emission_benchmark_test.mygo:403:15*/							t.Fatalf("join-heavy output lacks expected control flow:\n%s", __mygo_match___mygo_expr_3.F0)
+ /*line emission_benchmark_test.mygo:399:13*/						} else {
+ /*line zz_emission_benchmark.gen_test.go:350:1*/						}
+ /*line emission_benchmark_test.mygo:392:9*/						failure := goast.TypeCheckSource(__mygo_match___mygo_expr_3.F0)
+ /*line emission_benchmark_test.mygo:406:16*/						if failure != "" {
+ /*line emission_benchmark_test.mygo:407:15*/							t.Fatalf("join-heavy output does not type-check: %s\n%s", failure, __mygo_match___mygo_expr_3.F0)
+ /*line emission_benchmark_test.mygo:392:9*/						} else {
+ /*line zz_emission_benchmark.gen_test.go:355:1*/						}
+ /*line emission_benchmark_test.mygo:392:9*/					} else {
+ /*line zz_emission_benchmark.gen_test.go:357:1*/					}
+				}
+ /*line emission_benchmark_test.mygo:380:3*/				index = index + 1
+ /*line zz_emission_benchmark.gen_test.go:360:1*/			}
+ /*line emission_benchmark_test.mygo:380:3*/		} else {
+ /*line zz_emission_benchmark.gen_test.go:362:1*/		}
+	}
+ /*line emission_benchmark_test.mygo:380:3*/	return
+ /*line zz_emission_benchmark.gen_test.go:365:1*/}

@@ -1,0 +1,166 @@
+package codegen3
+# Enum tag layout and compact payload helpers.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+
+func goTypeText(typ: Option[ast2.MonoType]) -> String
+  switch typ
+    case Some(current) => ir3.GoTypeString(current, [])
+    case None => "?"
+  end
+end
+
+func switchTagList(cases: Slice[ir3.SwitchCase], index: Int, out: String) -> String
+  if index >= cases.Len() then
+    out
+  else
+    switch cases.Get(index)
+      case Some(current) => switchTagList(cases, index + 1, out + " " + current.Tag)
+      case None => switchTagList(cases, index + 1, out)
+    end
+  end
+end
+
+func findSwitchCase(cases: Slice[ir3.SwitchCase], tag: String, index: Int) -> Option[ir3.SwitchCase]
+  if index >= cases.Len() then
+    None
+  else
+    switch cases.Get(index)
+      case Some(current) then
+        if current.Tag == tag then
+          Some(current)
+        else
+          findSwitchCase(cases, tag, index + 1)
+        end
+      end
+      case None => findSwitchCase(cases, tag, index + 1)
+    end
+  end
+end
+
+func isCompactTaggedType(typ: Option[ast2.MonoType]) -> Bool
+  switch typ
+    case Some(value) => activeCompactEnums.Contains(compactEnumLayoutKey(value))
+    case _ => false
+  end
+end
+
+func enumTagLayoutForType(typ: Option[ast2.MonoType]) -> Option[ir3.EnumTagLayout]
+  switch typ
+    case Some(value) then
+      let key = compactEnumLayoutKey(value)
+      switch activeEnumTagLayouts.Get(key)
+        case Some(layout) => Some(layout)
+        case None then
+          switch enumTagLayoutForBuiltin(value)
+            case Some(layout) => Some(layout)
+            case None then
+              switch activeTypeShapes.Get(compactEnumTypeName(value))
+                case Some(EnumShape(variants)) => Some(ir3.EnumTagLayoutFromNames(shapeVariantNames(variants, 0, [])))
+                case _ => None
+              end
+            end
+          end
+        end
+      end
+    end
+    case None => None
+  end
+end
+
+func enumTagLayoutForBuiltin(typ: ast2.MonoType) -> Option[ir3.EnumTagLayout]
+  let name = compactEnumTypeName(typ)
+  if name == "Option" || name == "Result" then
+    activeEnumTagLayouts.Get(ir3.EnumTagLayoutKey(preludeImportPath(), name))
+  else
+    None
+  end
+end
+
+func shapeVariantNames(variants: Slice[ir3.ShapeVariant], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= variants.Len() then
+    out
+  else
+    switch variants.Get(index)
+      case Some(variant) => shapeVariantNames(variants, index + 1, out.Append(variant.Name))
+      case None => shapeVariantNames(variants, index + 1, out)
+    end
+  end
+end
+
+func compactEnumLayoutKey(typ: ast2.MonoType) -> String
+  switch typ
+    case TCon(name) => activePackageImportPath + "::" + name
+    case TApp(ctor, _) => compactEnumLayoutKey(ctor.value())
+    case TQualifiedName(path, inner) => path + "::" + compactEnumTypeName(inner.value())
+    case _ => ""
+  end
+end
+
+func compactEnumTypeName(typ: ast2.MonoType) -> String
+  switch typ
+    case TCon(name) => name
+    case TApp(ctor, _) => compactEnumTypeName(ctor.value())
+    case TQualifiedName(_, inner) => compactEnumTypeName(inner.value())
+    case _ => ""
+  end
+end
+
+func compactPayloadGoType(typ: Option[ast2.MonoType], variant: String) -> String
+  switch typ
+    case Some(TCon(name)) => name + "__" + variant + "__Payload"
+    case Some(TApp(ctor, args)) =>
+      compactPayloadGoTypeForCtor(ctor.value(), args, variant)
+    case Some(TQualifiedName(path, inner)) =>
+      compactPayloadGoTypeQualified(path, inner.value(), variant)
+    case _ => ""
+  end
+end
+
+func compactPayloadGoTypeForCtor(
+  ctor: ast2.MonoType,
+  args: Slice[ast2.MonoType],
+  variant: String
+) -> String
+  let base = switch ctor
+    case TCon(name) => name + "__" + variant + "__Payload"
+    case TQualifiedName(path, inner) =>
+      let qualified = ast2.MonoType.TQualifiedName(path, Ref.new(inner.value()))
+      ir3.GoTypeString(qualified, []) + "__" + variant + "__Payload"
+    case _ => ir3.GoTypeString(ctor, []) + "__" + variant + "__Payload"
+  end
+  let typeArgs = compactPayloadTypeArgs(args, 0, "")
+  if typeArgs == "" then base else base + "[" + typeArgs + "]" end
+end
+
+func compactPayloadGoTypeQualified(
+  path: String,
+  inner: ast2.MonoType,
+  variant: String
+) -> String
+  switch inner
+    case TCon(name) =>
+      ir3.GoTypeString(ast2.MonoType.TQualifiedName(path, Ref.new(ast2.MonoType.TCon(name))), []) +
+        "__" + variant + "__Payload"
+    case TApp(ctor, args) =>
+      let qualifiedCtor = ast2.MonoType.TQualifiedName(path, Ref.new(ctor.value()))
+      let base = ir3.GoTypeString(qualifiedCtor, []) + "__" + variant + "__Payload"
+      let typeArgs = compactPayloadTypeArgs(args, 0, "")
+      if typeArgs == "" then base else base + "[" + typeArgs + "]" end
+    case _ => ""
+  end
+end
+
+func compactPayloadTypeArgs(args: Slice[ast2.MonoType], index: Int, out: String) -> String
+  if index >= args.Len() then out else
+    switch args.Get(index)
+      case Some(typ) then
+        let text = ir3.GoTypeString(typ, [])
+        let next = if out == "" then text else out + ", " + text end
+        compactPayloadTypeArgs(args, index + 1, next)
+      end
+      case None => compactPayloadTypeArgs(args, index + 1, out)
+    end
+  end
+end

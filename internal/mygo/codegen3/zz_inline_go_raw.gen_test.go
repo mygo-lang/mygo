@@ -51,7 +51,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 }
  /*line inline_go_raw_test.mygo:42:1*/func TestInlineGoRawEmitOptionRefLegacy(t *testing.T) {
  /*line inline_go_raw_test.mygo:43:3*/	ir3.SetCanonicalOptionRepresentation(false)
- /*line inline_go_raw_test.mygo:42:1*/	activeCanonicalPackages = []string{}
+ /*line inline_go_raw_test.mygo:42:1*/	activeCanonicalPackages = MygoIN3SetM3New[string]()
 	intT := ast2.MonoType__TCon__Ctor("Int")
 	refInt := ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Ref")}[0], []ast2.MonoType{intT})
 	optRef := ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Option")}[0], []ast2.MonoType{refInt})

@@ -705,3 +705,56 @@ go test -run '^$' -bench 'BenchmarkCodegen3FileScaling|BenchmarkCodegen3SingleFi
   -benchmem -benchtime=5x ./internal/mygo/codegen3
 go test -run 'TestCodegen3Summary' -count=1 ./internal/mygo/compiler
 ```
+
+## Shared emission optimization
+
+Measurements below used Go 1.26.10 on Linux/amd64 with an AMD EPYC 7601,
+`GOCACHE=/tmp/mygo-explore-gocache`, and in-memory generation with no MyGO
+cache. Before values came from a clean `HEAD` source copy with the same
+benchmark code. After values came from the working tree. The file-scaling and
+provenance rows are single local samples; the join-heavy row is the median of
+three samples of five iterations. These are trend measurements rather than
+performance guarantees.
+
+The shared `goast` provenance path now pairs generated and formatted ASTs
+directly, uses ancestor-inherited marks, and falls back to structural matching
+when the trees differ. codegen3 precomputes package-wide lookup data, combines
+import and prelude analysis into one walk, and reduces function-body scans to a
+presence scan plus one join-fact collection scan. Emission modules are split by
+responsibility.
+
+| Files | Before (128 declarations) | After |
+| ---: | ---: | ---: |
+| 1 | 16.53 ms / 3.02 MB / 22,364 allocs | 4.36 ms / 1.12 MB / 6,038 allocs |
+| 4 | 16.31 ms / 3.03 MB / 23,006 allocs | 4.89 ms / 0.98 MB / 6,401 allocs |
+| 16 | 15.66 ms / 3.07 MB / 24,970 allocs | 4.94 ms / 1.02 MB / 7,680 allocs |
+| 64 | 19.20 ms / 3.42 MB / 30,404 allocs | 6.45 ms / 1.29 MB / 11,783 allocs |
+
+| Benchmark | Before | After |
+| --- | ---: | ---: |
+| codegen2 `BenchmarkApplyLineDirectives` | 142.35 ms / 27.02 MB / 190,223 allocs | 48.73 ms / 10.74 MB / 24,805 allocs |
+| codegen3 `BenchmarkCodegen3JoinHeavy` | 95.59 ms / 15.30 MB / 117,807 allocs | 26.67 ms / 5.36 MB / 33,104 allocs |
+
+The codegen3 join-heavy workload has eight files and 64 functions with nested
+joins, hoisted locals, jumps, raises, and switch fallback. Output parity was
+checked with two compiler binaries built from the same toolchain: the baseline
+binary from `HEAD` and the optimized binary from the working tree. Both
+compiled a two-file fixture containing enums, guarded switches, repeated
+declarations, a loop with `continue`, and a Unit function. The generated
+`zz_a.gen.go` and `zz_b.gen.go` files and the codegen3 emitted directory were
+byte-identical.
+
+The codegen2 and codegen3 package suites, direct-versus-fallback provenance
+tests, differential behavior tests, repository-clean checks, and targeted
+compiler integration tests passed. Full self-host `sync .` timing is not
+included here; compiler tests required the available toolchain and module
+cache. Reproduce the package measurements with:
+
+~~~sh
+go test -run '^$' -bench '^BenchmarkCodegen3FileScalingFiles(1|4|16|64)$' \
+  -benchmem -benchtime=5x ./internal/mygo/codegen3
+go test -run '^$' -bench '^BenchmarkApplyLineDirectives$' \
+  -benchmem -benchtime=1x ./internal/mygo/codegen2
+go test -run '^$' -bench '^BenchmarkCodegen3JoinHeavy$' \
+  -benchmem -benchtime=5x -count=3 ./internal/mygo/codegen3
+~~~

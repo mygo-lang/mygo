@@ -1,0 +1,237 @@
+package codegen3
+# Declaration lowering for codegen3.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func lowerGoDecls(
+  decls: Slice[ir3.Decl],
+  shapes: Map[String, ir3.TypeShape],
+  interfaces: Slice[String],
+  index: Int,
+  out: Slice[goast.Decl]
+) -> Result[Slice[goast.Decl], String]
+  if index >= decls.Len() then
+    Ok(out)
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch lowerGoDecl(decl, shapes, interfaces)
+          case Ok(items) then
+            lowerGoDecls(decls, shapes, interfaces, index + 1, appendGoDecls(out, items, 0))
+          end
+          # Name the declaration: backend diagnostics raised below it carry no
+          # source position of their own.
+          case Err(message) => Err(decl.Name + ": " + message)
+        end
+      end
+      case None => lowerGoDecls(decls, shapes, interfaces, index + 1, out)
+    end
+  end
+end
+
+func appendInterfaceWrappersForContext(
+  context: PackageEmissionContext,
+  path: String,
+  out: Slice[goast.Decl]
+) -> Slice[goast.Decl]
+  context.Package.InterfaceTypes.Fold(
+    out,
+    func(acc: Slice[goast.Decl], name: String) -> Slice[goast.Decl]
+      if context.InterfaceOwner(name) == path then
+        appendGoDecls(acc, goast.DynamicValueDecls("MygoDynamic" + name), 0)
+      else
+        acc
+      end
+    end
+  )
+end
+
+# `InterfaceTypes` only ever lists source interface names, and a package cannot
+# declare another value or type under the same name, so name plus owning file
+# identifies the declaration.
+func interfaceDeclaredIn(decls: Slice[ir3.Decl], name: String, path: String, index: Int) -> Bool
+  if index >= decls.Len() then
+    false
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        if decl.Path == path && decl.Name == name then
+          true
+        else
+          interfaceDeclaredIn(decls, name, path, index + 1)
+        end
+      end
+      case None => interfaceDeclaredIn(decls, name, path, index + 1)
+    end
+  end
+end
+
+func appendGoDecls(
+  out: Slice[goast.Decl],
+  items: Slice[goast.Decl],
+  index: Int
+) -> Slice[goast.Decl]
+  if index >= items.Len() then
+    out
+  else
+    switch items.Get(index)
+      case Some(item) => appendGoDecls(out.Append(item), items, index + 1)
+      case None => appendGoDecls(out, items, index + 1)
+    end
+  end
+end
+
+func lowerGoDecl(
+  decl: ir3.Decl,
+  shapes: Map[String, ir3.TypeShape],
+  interfaces: Slice[String]
+) -> Result[Slice[goast.Decl], String]
+  switch decl.Kind
+    case FunctionDecl(typeParams, params, results, body) then
+      # Inferred expression types can mention the function's own parameters.
+      ir3.SetGoTypeParams(typeParams)
+      # `names` keeps the IR spelling for body bookkeeping (hoists, self-tail
+      # temporaries); `goNames` is the escaped Go signature.
+      let names = paramNames(params, 0, [])
+      let goNames = goParamNames(params, 0, [])
+      let types = paramTypes(params, 0, [])
+      let returns = goReturnTypes(results, 0, [])
+      switch functionBodyStmtsFunction(decl.Name, names, body)
+        case Ok(stmts) then
+          Ok([goast.ConstrainMapKeyParams(goast.MustFuncDeclFromStmtsMulti(
+            localGoName(decl.Name),
+            typeParams,
+            goNames,
+            types,
+            returns,
+            stmts,
+            false
+          ))])
+        end
+        case Err(message) => Err(message)
+      end
+    end
+    case ValueDecl(annotation, body) then
+      ir3.SetGoTypeParams([])
+      let resolved = switch annotation
+        case Some(typ) => Some(typ)
+        case None => body.Type
+      end
+      switch resolved
+        case Some(typ) then
+          switch goExpr(body)
+            case Ok(value) then
+              Ok([goast.PackageVarDecl(localGoName(decl.Name), goast.TypeName(ir3.GoTypeString(typ, [])), value)])
+            end
+            case Err(message) => Err(message)
+          end
+        end
+        case None => Err("codegen3 requires a resolved type for package value declarations")
+      end
+    end
+    case ImplDecl(data) => implDeclGo(data)
+    case TypeDecl(typeParams, repr) then
+      if interfaces.Contains(decl.Name) then
+        Ok([])
+      else
+        switch typeDeclGo(decl.Name, typeParams, repr, shapes)
+          case Ok(item) then
+            switch shapes.Get(decl.Name)
+              case Some(EnumShape(variants)) then
+                let compact = isCompactRepr(repr)
+                let tagLayout = enumTagLayoutForLocal(decl.Name, variants)
+                let payloads = if compact then
+                  compactEnumPayloadDecls(decl.Name, typeParams, variants)
+                else
+                  [] as Slice[goast.Decl]
+                end
+                Ok(([item] as Slice[goast.Decl]).Concat(payloads).Concat(
+                  enumCtorDecls(decl.Name, typeParams, variants, isRecursiveRepr(repr), compact, tagLayout)
+                ))
+              end
+              case _ => Ok([item])
+            end
+          end
+          case Err(message) => Err(message)
+        end
+      end
+    end
+    case ExternalDecl(params, results) => Err("codegen3 does not emit external declarations")
+  end
+end
+
+func paramNames(params: Slice[ir3.Param], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) => paramNames(params, index + 1, out.Append(param.Name))
+      case None => paramNames(params, index + 1, out)
+    end
+  end
+end
+
+# goParamNames escapes keyword-shaped parameter names for the Go signature.
+func goParamNames(params: Slice[ir3.Param], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) => goParamNames(params, index + 1, out.Append(localGoName(param.Name)))
+      case None => goParamNames(params, index + 1, out)
+    end
+  end
+end
+
+func paramTypes(params: Slice[ir3.Param], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) then
+        paramTypes(params, index + 1, out.Append(ir3.GoTypeString(param.Type, [])))
+      end
+      case None => paramTypes(params, index + 1, out)
+    end
+  end
+end
+
+func goReturnTypes(results: Slice[ast2.MonoType], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= results.Len() then
+    out
+  else
+    switch results.Get(index)
+      case Some(result) then
+        if isUnitMono(result) then
+          goReturnTypes(results, index + 1, out)
+        else
+          goReturnTypes(results, index + 1, out.Append(ir3.GoTypeString(result, [])))
+        end
+      end
+      case None => goReturnTypes(results, index + 1, out)
+    end
+  end
+end
+
+func goTypeArgs(
+  types: Slice[ast2.MonoType],
+  index: Int,
+  out: Slice[goast.Expr]
+) -> Slice[goast.Expr]
+  if index >= types.Len() then
+    out
+  else
+    switch types.Get(index)
+      case Some(mono) then
+        goTypeArgs(
+          types,
+          index + 1,
+          out.Append(goast.MustTypeExpr(ir3.GoTypeString(mono, [])))
+        )
+      end
+      case None => goTypeArgs(types, index + 1, out)
+    end
+  end
+end

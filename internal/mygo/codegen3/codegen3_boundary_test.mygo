@@ -1,0 +1,249 @@
+package codegen3
+# Codegen3 Go FFI and boundary emission tests.
+
+import testing "go:testing"
+import strings "go:strings"
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func TestCodegen3InlineGoAdapter(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let body = cg3TypedExpr(
+    ir3.ExprKind.ForeignExpr(
+      "{value} + 1",
+      [],
+      [ir3.ForeignOperand { Name: "value", Value: cg3IntExpr(ir3.ExprKind.VarExpr("x")) }],
+      ir3.Effect.Foreign
+    ),
+    ast2.MonoType.TCon("Int")
+  )
+  let decl = cg3Function(
+    "inlineAdd",
+    [cg3Param("x", "Int")],
+    [ast2.MonoType.TCon("Int")],
+    body,
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "return x + 1") then
+        t.Fatal("inline Go operands were not substituted:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("inline Go output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3RejectsCantonalIncompatibleInlineGo(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let body = cg3TypedExpr(
+    ir3.ExprKind.ForeignExpr(
+      "value.(Option__)",
+      [],
+      [ir3.ForeignOperand { Name: "value", Value: cg3IntExpr(ir3.ExprKind.VarExpr("x")) }],
+      ir3.Effect.Foreign
+    ),
+    ast2.MonoType.TCon("Int")
+  )
+  let decl = cg3Function(
+    "badInline",
+    [cg3Param("x", "Int")],
+    [ast2.MonoType.TCon("Int")],
+    body,
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(_) => t.Fatal("incompatible inline Go was emitted")
+    case Err(message) then
+      if !strings.Contains(message, "sample.mygo:1:1") then
+        t.Fatal("inline Go diagnostic is not located: " + message)
+      end
+      if !strings.Contains(message, "inline Go boundary") then
+        t.Fatal("inline Go diagnostic lacks the boundary label: " + message)
+      end
+    end
+  end
+end
+
+func TestCodegen3OptionRefAdapter(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let refInt = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Ref")), [intType])
+  let optRef = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Option")), [refInt])
+  let someCall = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3TypedExpr(ir3.ExprKind.VarExpr("Some"), optRef)),
+      [cg3TypedExpr(ir3.ExprKind.VarExpr("ref"), refInt)],
+      ir3.CallKind.Direct,
+      false,
+      ir3.Effect.Pure
+    ),
+    optRef
+  )
+  let refParam = ir3.Param { Name: "ref", Type: refInt, Repr: None }
+  let someDecl = cg3Function(
+    "someRef",
+    [refParam],
+    [optRef],
+    someCall,
+    "sample.mygo"
+  )
+  let noneDecl = cg3Function(
+    "noRef",
+    [],
+    [optRef],
+    cg3TypedExpr(ir3.ExprKind.VarExpr("None"), optRef),
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3CanonicalPackage([someDecl, noneDecl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "return ref") then
+        t.Fatal("Some(ref) was not adapted to the reference itself:\n" + source)
+      end
+      if !strings.Contains(source, "return (*int)(nil)") then
+        t.Fatal("None was not adapted to nil:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("Option[Ref] adapter output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3ResultFFIAdapter(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let unitType = ast2.MonoType.TUnit
+  let errorType = ast2.MonoType.TCon("Error")
+  let resultType = ast2.MonoType.TApp(
+    Ref.new(ast2.MonoType.TCon("Result")),
+    [intType, errorType]
+  )
+  let unitResult = ast2.MonoType.TApp(
+    Ref.new(ast2.MonoType.TCon("Result")),
+    [unitType, errorType]
+  )
+  let receiverType = ast2.MonoType.TQualifiedName(
+    "go:sample",
+    Ref.new(ast2.MonoType.TCon("goClient"))
+  )
+  let receiver = ir3.Param { Name: "c", Type: receiverType, Repr: None }
+  let readBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.FieldNamedExpr(Ref.new(cg3Expr(ir3.ExprKind.VarExpr("c"))), "Read"),
+        ast2.MonoType.TCon("goClient")
+      )),
+      [],
+      ir3.CallKind.Foreign,
+      false,
+      ir3.Effect.Foreign
+    ),
+    resultType
+  )
+  let readDecl = cg3Function("readFirst", [receiver], [resultType], readBody, "sample.mygo")
+  let closeBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.FieldNamedExpr(Ref.new(cg3Expr(ir3.ExprKind.VarExpr("c"))), "Close"),
+        ast2.MonoType.TCon("goClient")
+      )),
+      [],
+      ir3.CallKind.Foreign,
+      false,
+      ir3.Effect.Foreign
+    ),
+    unitResult
+  )
+  let closeDecl = cg3Function("closeIt", [receiver], [unitResult], closeBody, "sample.mygo")
+  switch GenerateFiles(cg3Package([readDecl, closeDecl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "func() Result[int, error]") ||
+        !strings.Contains(source, "__mygo_ffi_value_0, __mygo_ffi_error := c.Read()") then
+        t.Fatal("Go FFI Result adapter is missing:\n" + source)
+      end
+      if !strings.Contains(source, "Ok[int, error](__mygo_ffi_value_0)") ||
+        !strings.Contains(source, "Err[int, error](__mygo_ffi_error)") then
+        t.Fatal("Go FFI Result constructors are missing:\n" + source)
+      end
+      if !strings.Contains(source, "__mygo_ffi_error := c.Close()") ||
+        !strings.Contains(source, "Ok[struct{}, error](") then
+        t.Fatal("a lone error result was not adapted to Result[Unit, Error]:\n" + source)
+      end
+      let checkable = strings.ReplaceAll(
+        source,
+        "import . \"github.com/mygo-lang/mygo/prelude\"\n",
+        ""
+      )
+      let failure = goast.TypeCheckSource(checkable + resultHelperSource())
+      if failure != "" then
+        t.Fatal("FFI Result adapter output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3RejectsUnadaptableFFIResult(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let resultType = ast2.MonoType.TApp(
+    Ref.new(ast2.MonoType.TCon("Result")),
+    [ast2.MonoType.TCon("Int"), ast2.MonoType.TCon("String")]
+  )
+  let decl = cg3Function(
+    "badResult",
+    [cg3Param("c", "goClient")],
+    [resultType],
+    cg3ForeignCall("Read", resultType),
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(_) => t.Fatal("an unadaptable FFI Result was emitted")
+    case Err(message) then
+      if !strings.Contains(message, "sample.mygo:1:1") ||
+        !strings.Contains(message, "Go FFI boundary") then
+        t.Fatal("FFI Result diagnostic is not located: " + message)
+      end
+      if !strings.Contains(message, "must be `error`") then
+        t.Fatal("FFI Result diagnostic does not explain the payload rule: " + message)
+      end
+    end
+  end
+end
+
+func TestCodegen3RejectsUnadaptableFFIOption(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let optionType = ast2.MonoType.TApp(
+    Ref.new(ast2.MonoType.TCon("Option")),
+    [ast2.MonoType.TCon("Int")]
+  )
+  let decl = cg3Function(
+    "badOption",
+    [cg3Param("c", "goClient")],
+    [optionType],
+    cg3ForeignCall("Lookup", optionType),
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(_) => t.Fatal("an unadaptable FFI Option was emitted")
+    case Err(message) then
+      if !strings.Contains(message, "sample.mygo:1:1") ||
+        !strings.Contains(message, "Go FFI boundary") then
+        t.Fatal("FFI Option diagnostic is not located: " + message)
+      end
+      if !strings.Contains(message, "Option without Ref") then
+        t.Fatal("FFI Option diagnostic does not name the unsupported shape: " + message)
+      end
+    end
+  end
+end

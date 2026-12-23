@@ -1,0 +1,130 @@
+package codegen3
+# Constant literal and type-shape helpers for codegen3.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import strconv "go:strconv"
+import strings "go:strings"
+
+# IR constants keep surface literal text for numbers and booleans, while
+# inference stores String/Rune constants as decoded values. A decoded string can
+# itself begin and end with a quote character (for example after decoding an
+# escaped quoted word), so it must still be re-quoted as a Go literal; treating
+# it as pre-quoted Go text would silently drop those quotes.
+func constantExpr(raw: String, typ: Option[ast2.MonoType]) -> goast.Expr
+  # "()" is the Unit constant only when its inferred type says so; a String
+  # literal with that text must stay a string.
+  if raw == "()" && isUnitTypeOption(typ) then
+    goast.Unit()
+  elsif isNamedTypeOption(typ, "String") then
+    goast.MustExpr(strconv.Quote(raw))
+  elsif isNamedTypeOption(typ, "Rune") then
+    goast.MustExpr(runeConstantText(raw))
+  else
+    numericConstantExpr(raw, typ)
+  end
+end
+
+# MyGO numeric literals carry their type as a suffix (`42i16`, `3.14f32`) and
+# the IR keeps the raw text because the suffix drives inference. Go needs the
+# bare number plus an explicit conversion: `int16(42)`.
+func numericConstantExpr(raw: String, typ: Option[ast2.MonoType]) -> goast.Expr
+  switch typ
+    case Some(mono) then
+      let normalized = stripNumericLiteralSuffix(raw, 0)
+      if normalized != raw then
+        goast.Call(goast.MustExpr(ir3.GoTypeString(mono, [])), [numericLiteralExpr(normalized)])
+      else
+        plainConstantExpr(raw)
+      end
+    end
+    case None => plainConstantExpr(raw)
+  end
+end
+
+# Numbers, booleans, and pre-quoted literals parse as expressions. Any other
+# text is a decoded string constant whose type was lost (for example a
+# dictionary key or pattern literal), so quote it rather than throwing a parser
+# panic.
+func plainConstantExpr(raw: String) -> goast.Expr
+  switch goast.ParseExpression(raw)
+    case Ok(parsed) => parsed
+    case Err(_) => goast.String(strconv.Quote(raw))
+  end
+end
+
+func numericLiteralExpr(text: String) -> goast.Expr
+  if strings.HasPrefix(text, "-") then
+    goast.Unary("-", goast.Number(strings.TrimPrefix(text, "-")))
+  else
+    goast.Number(text)
+  end
+end
+
+func stripNumericLiteralSuffix(value: String, index: Int) -> String
+  let suffixes = ["i8", "u8", "i16", "u16", "i32", "u32", "i64", "u64", "u", "f32", "f64"] as Slice[String]
+  if index >= suffixes.Len() then
+    value
+  else
+    switch suffixes.Get(index)
+      case Some(suffix) then
+        if strings.HasSuffix(value, suffix) then
+          strings.TrimSuffix(value, suffix)
+        else
+          stripNumericLiteralSuffix(value, index + 1)
+        end
+      end
+      case None => stripNumericLiteralSuffix(value, index + 1)
+    end
+  end
+end
+
+func isNamedTypeOption(typ: Option[ast2.MonoType], name: String) -> Bool
+  switch typ
+    case Some(TCon(value)) => value == name
+    case _ => false
+  end
+end
+
+func runeConstantText(raw: String) -> String
+  let runes = raw as Slice[Rune]
+  if runes.Len() == 1 then
+    strconv.QuoteRune(runes.Get(0).Unwrap())
+  else
+    strconv.Quote(raw)
+  end
+end
+
+func isOptionType(typ: Option[ast2.MonoType]) -> Bool
+  switch typ
+    case Some(TApp(ctor, args)) then
+      switch ctor.value()
+        case TCon(name) => name == "Option"
+        case _ => false
+      end
+    end
+    case _ => false
+  end
+end
+
+# Go cannot infer None's type parameter from the result context, so None calls
+# need the option's element type spelled out.
+func optionTypeArgText(typ: Option[ast2.MonoType]) -> String
+  switch typ
+    case Some(TApp(ctor, args)) then
+      switch args.Get(0)
+        case Some(arg) => "[" + ir3.GoTypeString(arg, []) + "]"
+        case None => ""
+      end
+    end
+    case _ => ""
+  end
+end
+
+func isUnitMono(mono: ast2.MonoType) -> Bool
+  switch mono
+    case TUnit => true
+    case _ => false
+  end
+end

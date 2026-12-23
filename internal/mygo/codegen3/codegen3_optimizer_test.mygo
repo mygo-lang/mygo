@@ -1,0 +1,239 @@
+package codegen3
+# Codegen3 optimizer and unboxing emission tests.
+
+import testing "go:testing"
+import strings "go:strings"
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import optimizer3 "github.com/mygo-lang/mygo/internal/mygo/optimizer3"
+
+func TestCodegen3InlinedLeafCall(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let incBody = cg3IntExpr(ir3.ExprKind.PrimExpr(
+    "+",
+    [cg3IntExpr(ir3.ExprKind.VarExpr("x")), cg3IntExpr(ir3.ExprKind.ConstExpr("1"))],
+    ir3.Effect.Pure
+  ))
+  let inc = cg3PrivateFunction("inc", [cg3Param("x", "Int")], [intType], incBody, "sample.mygo")
+  let mainBody = cg3TypedExpr(
+    ir3.ExprKind.LetExpr(
+      "a",
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.ApplyExpr(
+          Ref.new(cg3Expr(ir3.ExprKind.VarExpr("inc"))),
+          [cg3IntExpr(ir3.ExprKind.ConstExpr("2"))],
+          ir3.CallKind.Direct,
+          false,
+          ir3.Effect.Pure
+        ),
+        intType
+      )),
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("a")))
+    ),
+    intType
+  )
+  let main = cg3Function("main", [], [intType], mainBody, "sample.mygo")
+  let optimized = optimizer3.Inline3(cg3Package([inc, main]))
+  switch GenerateFiles(optimized)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if strings.Contains(source, "= inc(") || !strings.Contains(source, "2 + 1") then
+        t.Fatal("inlined call was not substituted:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("inlined output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3SpecializedDictionaryCall(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let boolType = ast2.MonoType.TCon("Bool")
+  let eqBody = cg3TypedExpr(
+    ir3.ExprKind.PrimExpr(
+      "==",
+      [cg3Expr(ir3.ExprKind.VarExpr("a")), cg3Expr(ir3.ExprKind.VarExpr("b"))],
+      ir3.Effect.Pure
+    ),
+    boolType
+  )
+  let eqInt = cg3PrivateFunction(
+    "eqInt",
+    [cg3Param("a", "Int"), cg3Param("b", "Int")],
+    [boolType],
+    eqBody,
+    "sample.mygo"
+  )
+  let sameBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("dict"))),
+      [cg3Expr(ir3.ExprKind.VarExpr("x")), cg3IntExpr(ir3.ExprKind.ConstExpr("0"))],
+      ir3.CallKind.Direct,
+      false,
+      ir3.Effect.Pure
+    ),
+    boolType
+  )
+  let same = cg3PrivateFunction(
+    "same",
+    [cg3DictParam("dict"), cg3Param("x", "Int")],
+    [boolType],
+    sameBody,
+    "sample.mygo"
+  )
+  let mainBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("same"))),
+      [cg3Expr(ir3.ExprKind.VarExpr("eqInt")), cg3IntExpr(ir3.ExprKind.ConstExpr("5"))],
+      ir3.CallKind.Direct,
+      false,
+      ir3.Effect.Pure
+    ),
+    boolType
+  )
+  let main = cg3Function("main", [], [boolType], mainBody, "sample.mygo")
+  let optimized = optimizer3.Specialize3(cg3Package([eqInt, same, main]))
+  switch GenerateFiles(optimized)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "func __mygo_spec_same_0_eqInt(x int) bool") then
+        t.Fatal("Specialize3 clone is missing from generated Go:\n" + source)
+      end
+      if strings.Contains(source, "same(eqInt") then
+        t.Fatal("specialized call site still passes the dictionary:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("specialized output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3LiftedClosedLambda(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let funcType = ast2.MonoType.TFunc([intType], Ref.new(intType))
+  let lambda = cg3TypedExpr(
+    ir3.ExprKind.FunctionExpr(
+      [cg3Param("x", "Int")],
+      Ref.new(cg3IntExpr(ir3.ExprKind.PrimExpr(
+        "+",
+        [cg3IntExpr(ir3.ExprKind.VarExpr("x")), cg3IntExpr(ir3.ExprKind.ConstExpr("1"))],
+        ir3.Effect.Pure
+      )))
+    ),
+    funcType
+  )
+  let body = cg3TypedExpr(
+    ir3.ExprKind.LetExpr(
+      "f",
+      Ref.new(lambda),
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.ApplyExpr(
+          Ref.new(cg3Expr(ir3.ExprKind.VarExpr("f"))),
+          [cg3IntExpr(ir3.ExprKind.ConstExpr("2"))],
+          ir3.CallKind.Closure,
+          false,
+          ir3.Effect.Pure
+        ),
+        intType
+      ))
+    ),
+    intType
+  )
+  let decl = cg3Function("run", [], [intType], body, "sample.mygo")
+  let optimized = optimizer3.Closure3(cg3Package([decl]))
+  switch GenerateFiles(optimized)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "func __mygo_lift_run_0") then
+        t.Fatal("lifted lambda is missing from generated Go:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("lifted lambda output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3UnboxedOptionMultiReturn(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let optionType = cg3OptionInt()
+  let someBody = cg3TypedExpr(
+    ir3.ExprKind.IfExpr(
+      Ref.new(cg3IsZero("n")),
+      Ref.new(cg3Constructor("Some", [cg3IntExpr(ir3.ExprKind.ConstExpr("7"))], optionType)),
+      Ref.new(cg3Constructor("None", [], optionType))
+    ),
+    optionType
+  )
+  let chooseDecl = cg3PrivateFunction(
+    "choose",
+    [cg3Param("n", "Int")],
+    [optionType],
+    someBody,
+    "sample.mygo"
+  )
+  let matchBody = cg3TypedExpr(
+    ir3.ExprKind.SwitchExpr(
+      Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("v"))),
+      [
+        cg3OptionCase("Some", "y", cg3IntExpr(ir3.ExprKind.VarExpr("y"))),
+        ir3.SwitchCase {
+          Tag: "None",
+          Bindings: [],
+          Guard: None,
+          Body: Ref.new(cg3IntExpr(ir3.ExprKind.ConstExpr("0"))),
+          Pos: cg3Pos(),
+        },
+      ],
+      None
+    ),
+    intType
+  )
+  let call = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("choose"))),
+      [cg3IntExpr(ir3.ExprKind.VarExpr("n"))],
+      ir3.CallKind.Direct,
+      false,
+      ir3.Effect.Foreign
+    ),
+    optionType
+  )
+  let useBody = cg3TypedExpr(
+    ir3.ExprKind.LetExpr("v", Ref.new(call), Ref.new(matchBody)),
+    intType
+  )
+  let useDecl = cg3PrivateFunction("use", [cg3Param("n", "Int")], [intType], useBody, "sample.mygo")
+  let optimized = optimizer3.Unbox3(cg3Package([chooseDecl, useDecl]))
+  switch GenerateFiles(optimized)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "return true, 7") then
+        t.Fatal("unboxed Some did not return a multi-value pair:\n" + source)
+      end
+      if !strings.Contains(source, "*new(int)") then
+        t.Fatal("unboxed None did not use a zero value:\n" + source)
+      end
+      if !strings.Contains(source, ":= choose(n)") then
+        t.Fatal("the call site did not consume the multi-value result:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("unboxed Option output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end

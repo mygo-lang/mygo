@@ -1,0 +1,346 @@
+package codegen3
+# Join facts, presence scans, and hoist helpers.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+struct HoistSpec
+  Name: String
+  Type: ast2.MonoType
+end
+
+struct JoinCtx
+  HoistedSet: Set[String]
+  Targets: Map[String, Slice[ir3.Param]]
+  UsedSet: Set[String]
+  SelfName: String
+  ParamNames: Slice[String]
+  # LoopLabel names the innermost enclosing Go loop. `break` targets a loop in
+  # MyGO, but inside a Go switch (a lowered match) a plain `break` would leave
+  # the switch instead, so the backend always breaks the label explicitly.
+  LoopLabel: String
+end
+
+struct JoinFacts
+  Hoists: Slice[HoistSpec]
+  HoistSet: Set[String]
+  Targets: Map[String, Slice[ir3.Param]]
+  UsedSet: Set[String]
+end
+
+struct JoinCollectMode
+  Targets: Bool
+  Labels: Bool
+  Hoists: Bool
+end
+
+struct BodyPresence
+  HasJoin: Bool
+  HasSelfTail: Bool
+end
+
+var emptyJoinSet: Set[String] = Set.New[String]()
+
+var emptyJoinTargets: Map[String, Slice[ir3.Param]] = {}
+
+func newJoinFacts() -> JoinFacts
+  JoinFacts {
+    Hoists: [],
+    HoistSet: Set.New[String](),
+    Targets: {},
+    UsedSet: Set.New[String](),
+  }
+end
+
+func allJoinCollectors() -> JoinCollectMode
+  JoinCollectMode { Targets: true, Labels: true, Hoists: true }
+end
+
+func emptyJoinCtx(selfName: String, bound: Slice[String]) -> JoinCtx
+  JoinCtx {
+    HoistedSet: emptyJoinSet,
+    Targets: emptyJoinTargets,
+    UsedSet: emptyJoinSet,
+    SelfName: selfName,
+    ParamNames: bound,
+    LoopLabel: "",
+  }
+end
+
+impl JoinFacts
+  func WithTarget(self: JoinFacts, label: String, params: Slice[ir3.Param]) -> JoinFacts
+    var next = self
+    next.Targets.Set(label, params)
+    next
+  end
+  func WithHoist(self: JoinFacts, name: String, typ: ast2.MonoType) -> JoinFacts
+    if self.HoistSet.Contains(name) then
+      self
+    else
+      var next = self
+      next.Hoists = next.Hoists.Append(HoistSpec { Name: name, Type: typ })
+      next.HoistSet = next.HoistSet.Add(name)
+      next
+    end
+  end
+  func WithLabel(self: JoinFacts, label: String) -> JoinFacts
+    if self.UsedSet.Contains(label) then
+      self
+    else
+      var next = self
+      next.UsedSet = next.UsedSet.Add(label)
+      next
+    end
+  end
+end
+
+func noBodyPresence() -> BodyPresence
+  BodyPresence { HasJoin: false, HasSelfTail: false }
+end
+
+func mergeBodyPresence(left: BodyPresence, right: BodyPresence) -> BodyPresence
+  BodyPresence {
+    HasJoin: left.HasJoin || right.HasJoin,
+    HasSelfTail: left.HasSelfTail || right.HasSelfTail,
+  }
+end
+
+func joinOnlyPresence(value: BodyPresence) -> BodyPresence
+  BodyPresence { HasJoin: value.HasJoin, HasSelfTail: false }
+end
+
+func scanBodyPresence(expr: ir3.Expr, selfName: String) -> BodyPresence
+  switch expr.Kind
+    case ApplyExpr(callee, args, kind, tail, effect) then
+      if tail then
+        switch callee.value().Kind
+          case VarExpr(calleeName) then
+            let argsPresence = scanExprsPresence(args, 0, selfName)
+            BodyPresence {
+              HasJoin: argsPresence.HasJoin,
+              HasSelfTail: calleeName == selfName || argsPresence.HasSelfTail,
+            }
+          end
+          case _ then
+            let calleePresence = scanBodyPresence(callee.value(), selfName)
+            let argsPresence = scanExprsPresence(args, 0, selfName)
+            BodyPresence {
+              HasJoin: calleePresence.HasJoin || argsPresence.HasJoin,
+              HasSelfTail: argsPresence.HasSelfTail,
+            }
+          end
+        end
+      else
+        mergeBodyPresence(
+          scanBodyPresence(callee.value(), selfName),
+          scanExprsPresence(args, 0, selfName)
+        )
+      end
+    end
+    case FunctionExpr(_, _) => noBodyPresence()
+    case LetRecExpr(_, body) => scanBodyPresence(body.value(), selfName)
+    case LetExpr(_, value, body) then
+      mergeBodyPresence(
+        scanBodyPresence(value.value(), selfName),
+        scanBodyPresence(body.value(), selfName)
+      )
+    end
+    case SeqExpr(first, second) then
+      mergeBodyPresence(
+        scanBodyPresence(first.value(), selfName),
+        scanBodyPresence(second.value(), selfName)
+      )
+    end
+    case IfExpr(condition, thenExpr, elseExpr) then
+      mergeBodyPresence(
+        scanBodyPresence(condition.value(), selfName),
+        mergeBodyPresence(
+          scanBodyPresence(thenExpr.value(), selfName),
+          scanBodyPresence(elseExpr.value(), selfName)
+        )
+      )
+    end
+    case WhileExpr(condition, body) then
+      mergeBodyPresence(
+        scanBodyPresence(condition.value(), selfName),
+        scanBodyPresence(body.value(), selfName)
+      )
+    end
+    case BlockExpr(_, _, body) then
+      let bodyPresence = scanBodyPresence(body.value(), selfName)
+      BodyPresence { HasJoin: true, HasSelfTail: bodyPresence.HasSelfTail }
+    end
+    case JumpExpr(_, _) => BodyPresence { HasJoin: true, HasSelfTail: false }
+    case RaiseExpr(_, _) => BodyPresence { HasJoin: true, HasSelfTail: false }
+    case SwitchExpr(subject, cases, defaultCase) then
+      mergeBodyPresence(
+        scanBodyPresence(subject.value(), selfName),
+        mergeBodyPresence(
+          scanSwitchCasesPresence(cases, 0, selfName),
+          scanOptionPresence(defaultCase, selfName)
+        )
+      )
+    end
+    case CastExpr(base, _) => scanBodyPresence(base.value(), selfName)
+    case TypeApplyExpr(base, _) => scanBodyPresence(base.value(), selfName)
+    case ReturnExpr(value) => scanOptionPresence(value, selfName)
+    case AllocExpr(_, args) then
+      joinOnlyPresence(scanExprsPresence(args, 0, selfName))
+    end
+    case FieldExpr(base, _) then
+      joinOnlyPresence(scanBodyPresence(base.value(), selfName))
+    end
+    case SetFieldExpr(base, _, value) then
+      joinOnlyPresence(mergeBodyPresence(
+        scanBodyPresence(base.value(), selfName),
+        scanBodyPresence(value.value(), selfName)
+      ))
+    end
+    case FieldNamedExpr(base, _) then
+      joinOnlyPresence(scanBodyPresence(base.value(), selfName))
+    end
+    case SetFieldNamedExpr(base, _, value) then
+      joinOnlyPresence(mergeBodyPresence(
+        scanBodyPresence(base.value(), selfName),
+        scanBodyPresence(value.value(), selfName)
+      ))
+    end
+    case PrimExpr(_, args, _) then
+      joinOnlyPresence(scanExprsPresence(args, 0, selfName))
+    end
+    case ForeignExpr(_, _, operands, _) then
+      BodyPresence {
+        HasJoin: scanForeignJoinPresence(operands, 0, selfName),
+        HasSelfTail: false,
+      }
+    end
+    case DynamicBoxExpr(value, _, _, _, _) then
+      joinOnlyPresence(scanBodyPresence(value.value(), selfName))
+    end
+    case MultiReturnExpr(values) then
+      joinOnlyPresence(scanExprsPresence(values, 0, selfName))
+    end
+    case MultiLetExpr(_, producer, body) then
+      joinOnlyPresence(mergeBodyPresence(
+        scanBodyPresence(producer.value(), selfName),
+        scanBodyPresence(body.value(), selfName)
+      ))
+    end
+    case ZeroExpr(_) => noBodyPresence()
+    case _ => noBodyPresence()
+  end
+end
+
+func scanExprsPresence(exprs: Slice[ir3.Expr], index: Int, selfName: String) -> BodyPresence
+  if index >= exprs.Len() then
+    noBodyPresence()
+  else
+    switch exprs.Get(index)
+      case Some(expr) then
+        let current = scanBodyPresence(expr, selfName)
+        if current.HasJoin && current.HasSelfTail then
+          current
+        else
+          mergeBodyPresence(current, scanExprsPresence(exprs, index + 1, selfName))
+        end
+      end
+      case None => scanExprsPresence(exprs, index + 1, selfName)
+    end
+  end
+end
+
+func scanSwitchCasesPresence(
+  cases: Slice[ir3.SwitchCase],
+  index: Int,
+  selfName: String
+) -> BodyPresence
+  if index >= cases.Len() then
+    noBodyPresence()
+  else
+    switch cases.Get(index)
+      case Some(item) then
+        let current = mergeBodyPresence(
+          scanBodyPresence(item.Body.value(), selfName),
+          scanOptionPresence(item.Guard, selfName)
+        )
+        if current.HasJoin && current.HasSelfTail then
+          current
+        else
+          mergeBodyPresence(current, scanSwitchCasesPresence(cases, index + 1, selfName))
+        end
+      end
+      case None => scanSwitchCasesPresence(cases, index + 1, selfName)
+    end
+  end
+end
+
+func scanOptionPresence(value: Option[Ref[ir3.Expr]], selfName: String) -> BodyPresence
+  switch value
+    case Some(expr) => scanBodyPresence(expr.value(), selfName)
+    case None => noBodyPresence()
+  end
+end
+
+func scanForeignJoinPresence(
+  operands: Slice[ir3.ForeignOperand],
+  index: Int,
+  selfName: String
+) -> Bool
+  if index >= operands.Len() then
+    false
+  else
+    switch operands.Get(index)
+      case Some(operand) then
+        scanBodyPresence(operand.Value, selfName).HasJoin ||
+          scanForeignJoinPresence(operands, index + 1, selfName)
+      end
+      case None => scanForeignJoinPresence(operands, index + 1, selfName)
+    end
+  end
+end
+
+func hoistType(expr: ir3.Expr, name: String) -> Result[ast2.MonoType, String]
+  switch expr.Type
+    case Some(typ) => Ok(typ)
+    case None => Err("codegen3 requires a type for hoisted local " + name)
+  end
+end
+
+func hoistNames(hoists: Slice[HoistSpec], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= hoists.Len() then
+    out
+  else
+    switch hoists.Get(index)
+      case Some(item) => hoistNames(hoists, index + 1, out.Append(item.Name))
+      case None => hoistNames(hoists, index + 1, out)
+    end
+  end
+end
+
+func hoistedVarDecls(
+  hoists: Slice[HoistSpec],
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= hoists.Len() then
+    Ok(out)
+  else
+    switch hoists.Get(index)
+      case Some(item) then
+        # A hoist can belong to a nested statement-expression that codegen
+        # later wraps in an IIFE; the outer declaration then has no use, so
+        # mark it used explicitly.
+        hoistedVarDecls(
+          hoists,
+          index + 1,
+          out.Append(goast.DeclareFromType(
+            localGoName(item.Name),
+            ir3.GoTypeString(item.Type, [])
+          )).Append(goast.Assign([goast.Ident("_")], "=", [goast.Ident(localGoName(item.Name))]))
+        )
+      end
+      case None => hoistedVarDecls(hoists, index + 1, out)
+    end
+  end
+end

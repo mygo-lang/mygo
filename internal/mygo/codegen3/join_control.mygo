@@ -1,0 +1,302 @@
+package codegen3
+# Join labels, tail-call control flow, and jump emission.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+var loopLabelCounter: Int = 0
+
+# Only loops that actually contain a `break` get a label: Go rejects a label
+# that no branch statement uses, and most loops never break.
+var usedLoopLabels: Slice[String] = []
+
+func resetLoopLabels() -> ()
+  loopLabelCounter = 0
+  usedLoopLabels = []
+end
+
+func nextLoopLabel() -> String
+  loopLabelCounter = loopLabelCounter + 1
+  "__mygo_loop_" + loopLabelCounter.ToString()
+end
+
+func markLoopLabelUsed(label: String) -> ()
+  if label == "" || usedLoopLabels.Contains(label) then
+    ()
+  else
+    usedLoopLabels = usedLoopLabels.Append(label)
+  end
+end
+
+func loopLabelUsed(label: String) -> Bool
+  usedLoopLabels.Contains(label)
+end
+
+func withLoopLabel(ctx: JoinCtx, label: String) -> JoinCtx
+  JoinCtx {
+    HoistedSet: ctx.HoistedSet,
+    Targets: ctx.Targets,
+    UsedSet: ctx.UsedSet,
+    SelfName: ctx.SelfName,
+    ParamNames: ctx.ParamNames,
+    LoopLabel: label,
+  }
+end
+
+func selfTailOrReturn(
+  expr: ir3.Expr,
+  ctx: JoinCtx,
+  inTail: Bool
+) -> Result[Slice[goast.Stmt], String]
+  switch expr.Kind
+    case ApplyExpr(callee, args, kind, tail, effect) then
+      let selfTail = tail && isSelfCallee(callee.value(), ctx.SelfName)
+      if selfTail then
+        selfTailStmtsWithTemps(args, ctx.ParamNames, 0, [], [])
+      else
+        if inTail then
+          valueReturnStmt(expr)
+        else
+          switch goExpr(expr)
+            case Ok(value) => Ok([goast.ExpressionStmt(value)])
+            case Err(message) => Err(message)
+          end
+        end
+      end
+    end
+    case _ then
+      if inTail then
+        valueReturnStmt(expr)
+      else
+        Err("expected an application")
+      end
+    end
+  end
+end
+
+func isSelfCallee(callee: ir3.Expr, selfName: String) -> Bool
+  if selfName == "" then
+    false
+  else
+    switch callee.Kind
+      case VarExpr(name) => name == selfName
+      case _ => false
+    end
+  end
+end
+
+func selfTailStmtsWithTemps(
+  args: Slice[ir3.Expr],
+  params: Slice[String],
+  index: Int,
+  temps: Slice[String],
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= args.Len() then
+    if args.Len() != params.Len() then
+      Err("codegen3 self tail call argument count mismatch")
+    else
+      selfTailAssignments(params, temps, 0, out)
+    end
+  else
+    switch args.Get(index)
+      case Some(arg) then
+        switch goExpr(arg)
+          case Ok(value) then
+            let temp = "__mygo_tail_" + index.ToString()
+            selfTailStmtsWithTemps(
+              args,
+              params,
+              index + 1,
+              temps.Append(temp),
+              out.Append(goast.LocalFromParts(temp, "", value))
+            )
+          end
+          case Err(message) => Err(message)
+        end
+      end
+      case None => Err("codegen3 self tail call argument is missing")
+    end
+  end
+end
+
+func selfTailAssignments(
+  params: Slice[String],
+  temps: Slice[String],
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= params.Len() then
+    Ok(out.Append(goast.Continue()))
+  else
+    switch params.Get(index)
+      case Some(param) then
+        switch temps.Get(index)
+          case Some(temp) then
+            selfTailAssignments(
+              params,
+              temps,
+              index + 1,
+              out.Append(goast.Assign(
+                [goast.Ident(localGoName(param))],
+                "=",
+                [goast.Ident(localGoName(temp))]
+              ))
+            )
+          end
+          case None => Err("codegen3 self tail call is missing a temporary")
+        end
+      end
+      case None => Err("codegen3 self tail call parameter is missing")
+    end
+  end
+end
+
+# A Unit-valued tail expression must not be returned by value: Go has no value
+# for `()`, and the canonical representation is struct{}{}. Emit the expression
+# for its effects (which ExpressionStmt normalizes to an empty statement for
+# Unit) and then a bare return.
+func valueReturnStmt(expr: ir3.Expr) -> Result[Slice[goast.Stmt], String]
+  switch goExpr(expr)
+    case Ok(value) then
+      if isUnitTypeOption(expr.Type) then
+        Ok(unitTailStmts(expr, value))
+      else
+        Ok([goast.Return([value])])
+      end
+    end
+    case Err(message) => Err(message)
+  end
+end
+
+# A Unit tail expression only needs its effects; a join-result variable has
+# none, so it is not emitted as a bare Go expression statement.
+func unitTailStmts(expr: ir3.Expr, value: goast.Expr) -> Slice[goast.Stmt]
+  switch expr.Kind
+    case VarExpr(_) => [goast.Return([])]
+    case _ => [goast.ExpressionStmt(value), goast.Return([])]
+  end
+end
+
+func isUnitTypeOption(typ: Option[ast2.MonoType]) -> Bool
+  switch typ
+    case Some(TUnit) => true
+    case _ => false
+  end
+end
+
+func allHoisted(bindings: Slice[ir3.Param], ctx: JoinCtx, index: Int) -> Bool
+  if index >= bindings.Len() then
+    true
+  else
+    switch bindings.Get(index)
+      case Some(binding) => isHoisted(ctx, binding.Name) && allHoisted(bindings, ctx, index + 1)
+      case None => allHoisted(bindings, ctx, index + 1)
+    end
+  end
+end
+
+func joinLabelUsed(ctx: JoinCtx, label: String) -> Bool
+  ctx.UsedSet.Contains(label)
+end
+
+func isHoisted(ctx: JoinCtx, name: String) -> Bool
+  ctx.HoistedSet.Contains(name)
+end
+
+func jumpStmts(
+  label: String,
+  args: Slice[ir3.Expr],
+  ctx: JoinCtx
+) -> Result[Slice[goast.Stmt], String]
+  switch ctx.Targets.Get(label)
+    case Some(params) then
+      switch jumpAssignments(params, args, 0, [])
+        case Ok(assignments) => Ok(goast.AppendStmts(assignments, [goast.Goto(localGoName(label))]))
+        case Err(message) => Err(message)
+      end
+    end
+    case None => Err("codegen3 jump targets an unknown block: " + label)
+  end
+end
+
+# A `return` leaves the enclosing function; it is not a join value.  Emitting it
+# in place keeps `switch ... case x => return v` correct even though the match
+# lowering models the arm as a jump to the join block.
+func returnStmts(expr: ir3.Expr) -> Result[Slice[goast.Stmt], String]
+  switch expr.Kind
+    case ReturnExpr(value) then
+      switch value
+        case Some(inner) then
+          switch goExpr(inner.value())
+            case Ok(goValue) => Ok([goast.Return([goValue])])
+            case Err(message) => Err(message)
+          end
+        end
+        case None => Ok([goast.Return([])])
+      end
+    end
+    case _ => Err("codegen3 expected a return expression")
+  end
+end
+
+func jumpAssignments(
+  params: Slice[ir3.Param],
+  args: Slice[ir3.Expr],
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= params.Len() then
+    if index == args.Len() then
+      Ok(out)
+    else
+      Err("codegen3 jump has more arguments than the target block parameters")
+    end
+  else
+    if index >= args.Len() then
+      Err("codegen3 jump has fewer arguments than the target block parameters")
+    else
+      switch params.Get(index)
+        case Some(param) then
+          switch args.Get(index)
+            case Some(arg) then
+              switch arg.Kind
+                case ReturnExpr(_) then
+                  switch returnStmts(arg)
+                    case Ok(stmts) => Ok(goast.AppendStmts(out, stmts))
+                    case Err(message) => Err(message)
+                  end
+                end
+                case _ then
+                  switch goExpr(arg)
+                    case Ok(goValue) then
+                      # Unit has no Go value, so a Unit join parameter keeps its
+                      # zero value and the argument is emitted for its effects.
+                      let next = if isUnitMono(param.Type) then
+                        unitJumpStmts(out, arg, goValue)
+                      else
+                        out.Append(goast.Assign([goast.Ident(localGoName(param.Name))], "=", [goValue]))
+                      end
+                      jumpAssignments(params, args, index + 1, next)
+                    end
+                    case Err(message) => Err(message)
+                  end
+                end
+              end
+            end
+            case None => Err("codegen3 jump argument is missing")
+          end
+        end
+        case None => Err("codegen3 jump target parameter is missing")
+      end
+    end
+  end
+end
+
+func unitJumpStmts(out: Slice[goast.Stmt], arg: ir3.Expr, value: goast.Expr) -> Slice[goast.Stmt]
+  switch arg.Kind
+    case VarExpr(_) => out
+    case _ => out.Append(goast.ExpressionStmt(value))
+  end
+end

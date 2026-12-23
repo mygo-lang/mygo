@@ -1,0 +1,205 @@
+package codegen3
+# Generated-Go import selection and per-file import names.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import strings "go:strings"
+
+func goImportPaths(imports: Slice[ir3.ImportSpec], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= imports.Len() then
+    out
+  else
+    switch imports.Get(index)
+      case Some(item) then
+        if isGoImport(item.Path) then
+          goImportPaths(imports, index + 1, out.Append(goImportPath(item.Path)))
+        else
+          goImportPaths(imports, index + 1, out)
+        end
+      end
+      case None => goImportPaths(imports, index + 1, out)
+    end
+  end
+end
+
+# Only Go imports that the generated file actually references survive. Dot and
+# blank imports are preserved because their effect is not an identifier use.
+func appendInferredImports(
+  imports: Slice[ir3.ImportSpec],
+  aliases: Slice[String],
+  index: Int,
+  out: Slice[goast.Import]
+) -> Slice[goast.Import]
+  if index >= imports.Len() then
+    out
+  else
+    switch imports.Get(index)
+      case Some(item) then
+        let alias = effectiveImportAlias(item)
+        if alias != "" &&
+          alias != "." &&
+          alias != "_" &&
+          aliases.Contains(alias) &&
+          !hasGoImportAlias(out, alias, 0) then
+          appendInferredImports(
+            imports,
+            aliases,
+            index + 1,
+            out.Append(goast.Import {
+              Alias: importAliasFor(item),
+              Path: importPathFor(item),
+            })
+          )
+        else
+          appendInferredImports(imports, aliases, index + 1, out)
+        end
+      end
+      case None => appendInferredImports(imports, aliases, index + 1, out)
+    end
+  end
+end
+
+func hasGoImportAlias(imports: Slice[goast.Import], alias: String, index: Int) -> Bool
+  if index >= imports.Len() then
+    false
+  else
+    switch imports.Get(index)
+      case Some(item) then
+        let current = if item.Alias == "" then
+          goPathBase(item.Path)
+        else
+          item.Alias
+        end
+        if current == alias then
+          true
+        else
+          hasGoImportAlias(imports, alias, index + 1)
+        end
+      end
+      case None => hasGoImportAlias(imports, alias, index + 1)
+    end
+  end
+end
+
+func goImportsForFileWithContext(
+  context: PackageEmissionContext,
+  path: String,
+  aliases: Slice[String],
+  index: Int,
+  out: Slice[goast.Import]
+) -> Slice[goast.Import]
+  let imports = context.ImportsFor(path)
+  if index >= imports.Len() then
+    out
+  else
+    switch imports.Get(index)
+      case Some(item) then
+        if keepImport(item, aliases) then
+          goImportsForFileWithContext(
+            context,
+            path,
+            aliases,
+            index + 1,
+            out.Append(goast.Import {
+              Alias: importAliasFor(item),
+              Path: importPathFor(item),
+            })
+          )
+        else
+          goImportsForFileWithContext(context, path, aliases, index + 1, out)
+        end
+      end
+      case None => goImportsForFileWithContext(context, path, aliases, index + 1, out)
+    end
+  end
+end
+
+func isGoImport(path: String) -> Bool
+  strings.HasPrefix(path, "go:")
+end
+
+func goImportPath(path: String) -> String
+  strings.TrimPrefix(path, "go:")
+end
+
+func effectiveImportAlias(item: ir3.ImportSpec) -> String
+  if item.Alias == "" then
+    goPathBase(goImportPath(item.Path))
+  else
+    item.Alias
+  end
+end
+
+# Both `go:` imports and ordinary MyGO package imports become Go imports when
+# the generated file references their alias. MyGO packages compile to Go
+# packages under the same canonical path, so the path is used unchanged.
+func keepImport(item: ir3.ImportSpec, aliases: Slice[String]) -> Bool
+  if isGoImport(item.Path) then
+    importAliasReferenced(item, aliases)
+  else
+    let alias = effectiveImportAlias(item)
+    alias == "." || alias == "_" || importAliasReferenced(item, aliases)
+  end
+end
+
+func importPathFor(item: ir3.ImportSpec) -> String
+  if isGoImport(item.Path) then
+    goImportPath(item.Path)
+  else
+    item.Path
+  end
+end
+
+func importAliasFor(item: ir3.ImportSpec) -> String
+  if isGoImport(item.Path) then
+    goImportAlias(item)
+  else
+    item.Alias
+  end
+end
+
+func goImportAlias(item: ir3.ImportSpec) -> String
+  let alias = effectiveImportAlias(item)
+  if alias == goPathBase(goImportPath(item.Path)) then
+    ""
+  else
+    alias
+  end
+end
+
+func importAliasReferenced(item: ir3.ImportSpec, aliases: Slice[String]) -> Bool
+  let alias = effectiveImportAlias(item)
+  if alias == "." || alias == "_" then
+    true
+  else
+    aliases.Contains(alias)
+  end
+end
+
+func goPathBase(path: String) -> String
+  let parts = strings.Split(path, "/")
+  switch parts.Get(parts.Len() - 1)
+    case Some(base) => base
+    case None => path
+  end
+end
+
+# `foo_test.mygo` belongs to the package's test scope, so its Go file must be
+# `_test.go`-suffixed; otherwise `go build` compiles test-only declarations and
+# helpers from hand-written test files are missing.
+func generatedName(path: String) -> String
+  let base = strings.TrimSuffix(pathBase(path), ".mygo")
+  if strings.HasSuffix(base, "_test") then
+    "zz_" + strings.TrimSuffix(base, "_test") + ".gen_test.go"
+  else
+    "zz_" + base + ".gen.go"
+  end
+end
+
+func pathBase(path: String) -> String
+  let parts = strings.Split(path, "/")
+  switch parts.Get(parts.Len() - 1)
+    case Some(base) => base
+    case None => path
+  end
+end

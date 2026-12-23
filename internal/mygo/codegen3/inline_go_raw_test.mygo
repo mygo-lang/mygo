@@ -41,7 +41,7 @@ end
 
 func TestInlineGoRawEmitOptionRefLegacy(t: Ref[testing.T]) -> ()
   ir3.SetCanonicalOptionRepresentation(false)
-  activeCanonicalPackages = []
+  activeCanonicalPackages = Set.New[String]()
   let intT = ast2.MonoType.TCon("Int")
   let refInt = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Ref")), [intT])
   let optRef = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Option")), [refInt])

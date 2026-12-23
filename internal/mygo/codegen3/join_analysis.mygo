@@ -1,0 +1,248 @@
+package codegen3
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+
+func collectJoinFacts(
+  expr: ir3.Expr,
+  bound: Slice[String],
+  mode: JoinCollectMode,
+  facts: JoinFacts
+) -> Result[JoinFacts, String]
+  switch expr.Kind
+    case LetExpr(name, value, body) then
+      if mode.Hoists && name != "_" then
+        switch hoistType(value.value(), name)
+          case Ok(typ) then
+            var next = facts
+            if !bound.Contains(name) && !next.HoistSet.Contains(name) then
+              next = next.WithHoist(name, typ)
+            end
+            switch collectJoinFacts(value.value(), bound, mode, next)
+              case Ok(afterValue) => collectJoinFacts(body.value(), bound, mode, afterValue)
+              case Err(message) => Err(message)
+            end
+          end
+          case Err(message) => Err(message)
+        end
+      else
+        switch collectJoinFacts(value.value(), bound, mode, facts)
+          case Ok(afterValue) => collectJoinFacts(body.value(), bound, mode, afterValue)
+          case Err(message) => Err(message)
+        end
+      end
+    end
+    case BlockExpr(label, params, body) then
+      var next = facts
+      if mode.Targets then
+        next = next.WithTarget(label, params)
+      end
+      if mode.Hoists then
+        next = addParamHoists(params, bound, next, 0)
+      end
+      collectJoinFacts(body.value(), bound, mode, next)
+    end
+    case FunctionExpr(_, _) => Ok(facts)
+    case LetRecExpr(_, body) => collectJoinFacts(body.value(), bound, mode, facts)
+    case SeqExpr(first, second) then
+      switch collectJoinFacts(first.value(), bound, mode, facts)
+        case Ok(next) => collectJoinFacts(second.value(), bound, mode, next)
+        case Err(message) => Err(message)
+      end
+    end
+    case IfExpr(condition, thenExpr, elseExpr) then
+      switch collectJoinFacts(condition.value(), bound, mode, facts)
+        case Ok(afterCondition) then
+          switch collectJoinFacts(thenExpr.value(), bound, mode, afterCondition)
+            case Ok(afterThen) => collectJoinFacts(elseExpr.value(), bound, mode, afterThen)
+            case Err(message) => Err(message)
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+    case WhileExpr(condition, body) then
+      switch collectJoinFacts(condition.value(), bound, mode, facts)
+        case Ok(next) => collectJoinFacts(body.value(), bound, mode, next)
+        case Err(message) => Err(message)
+      end
+    end
+    case SwitchExpr(subject, cases, defaultCase) then
+      switch collectJoinFacts(subject.value(), bound, mode, facts)
+        case Ok(afterSubject) then
+          switch collectSwitchCaseFacts(cases, 0, bound, mode, afterSubject)
+            case Ok(afterCases) then
+              switch defaultCase
+                case Some(expr) => collectJoinFacts(expr.value(), bound, mode, afterCases)
+                case None => Ok(afterCases)
+              end
+            end
+            case Err(message) => Err(message)
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+    case ApplyExpr(callee, args, kind, tail, effect) then
+      switch collectJoinFacts(callee.value(), bound, mode, facts)
+        case Ok(next) => collectJoinFactsInExprs(args, 0, bound, mode, next)
+        case Err(message) => Err(message)
+      end
+    end
+    case AllocExpr(_, args) => collectJoinFactsInExprs(args, 0, bound, mode, facts)
+    case FieldExpr(base, _) => collectJoinFacts(base.value(), bound, mode, facts)
+    case CastExpr(base, _) => collectJoinFacts(base.value(), bound, mode, facts)
+    case TypeApplyExpr(base, _) => collectJoinFacts(base.value(), bound, mode, facts)
+    case SetFieldExpr(base, _, value) then
+      switch collectJoinFacts(base.value(), bound, mode, facts)
+        case Ok(next) => collectJoinFacts(value.value(), bound, mode, next)
+        case Err(message) => Err(message)
+      end
+    end
+    case FieldNamedExpr(base, _) => collectJoinFacts(base.value(), bound, mode, facts)
+    case SetFieldNamedExpr(base, _, value) then
+      switch collectJoinFacts(base.value(), bound, mode, facts)
+        case Ok(next) => collectJoinFacts(value.value(), bound, mode, next)
+        case Err(message) => Err(message)
+      end
+    end
+    case PrimExpr(_, args, _) => collectJoinFactsInExprs(args, 0, bound, mode, facts)
+    case ForeignExpr(_, _, operands, _) => collectForeignFacts(operands, 0, bound, mode, facts)
+    case DynamicBoxExpr(value, _, _, _, _) => collectJoinFacts(value.value(), bound, mode, facts)
+    case ReturnExpr(value) then
+      switch value
+        case Some(expr) => collectJoinFacts(expr.value(), bound, mode, facts)
+        case None => Ok(facts)
+      end
+    end
+    case JumpExpr(label, args) then
+      let next = if mode.Labels then facts.WithLabel(label) else facts end
+      let argMode = JoinCollectMode { Targets: false, Labels: mode.Labels, Hoists: mode.Hoists }
+      collectJoinFactsInExprs(args, 0, bound, argMode, next)
+    end
+    case RaiseExpr(label, args) then
+      let next = if mode.Labels then facts.WithLabel(label) else facts end
+      let argMode = JoinCollectMode { Targets: false, Labels: mode.Labels, Hoists: mode.Hoists }
+      collectJoinFactsInExprs(args, 0, bound, argMode, next)
+    end
+    case MultiReturnExpr(values) => collectJoinFactsInExprs(values, 0, bound, mode, facts)
+    case MultiLetExpr(bindings, producer, body) then
+      let next = if mode.Hoists then addParamHoists(bindings, bound, facts, 0) else facts end
+      switch collectJoinFacts(producer.value(), bound, mode, next)
+        case Ok(after) => collectJoinFacts(body.value(), bound, mode, after)
+        case Err(message) => Err(message)
+      end
+    end
+    case ZeroExpr(_) => Ok(facts)
+    case _ => Ok(facts)
+  end
+end
+
+func collectJoinFactsInExprs(
+  exprs: Slice[ir3.Expr],
+  index: Int,
+  bound: Slice[String],
+  mode: JoinCollectMode,
+  facts: JoinFacts
+) -> Result[JoinFacts, String]
+  if index >= exprs.Len() then
+    Ok(facts)
+  else
+    switch exprs.Get(index)
+      case Some(expr) then
+        switch collectJoinFacts(expr, bound, mode, facts)
+          case Ok(next) => collectJoinFactsInExprs(exprs, index + 1, bound, mode, next)
+          case Err(message) => Err(message)
+        end
+      end
+      case None => collectJoinFactsInExprs(exprs, index + 1, bound, mode, facts)
+    end
+  end
+end
+
+func collectSwitchCaseFacts(
+  cases: Slice[ir3.SwitchCase],
+  index: Int,
+  bound: Slice[String],
+  mode: JoinCollectMode,
+  facts: JoinFacts
+) -> Result[JoinFacts, String]
+  if index >= cases.Len() then
+    Ok(facts)
+  else
+    switch cases.Get(index)
+      case Some(item) then
+        switch item.Guard
+          case Some(guard) then
+            switch collectJoinFacts(guard.value(), bound, mode, facts)
+              case Ok(afterGuard) then
+                let bodyMode = JoinCollectMode {
+                  Targets: mode.Targets,
+                  Labels: mode.Labels,
+                  Hoists: false,
+                }
+                switch collectJoinFacts(item.Body.value(), bound, bodyMode, afterGuard)
+                  case Ok(afterBody) => collectSwitchCaseFacts(cases, index + 1, bound, mode, afterBody)
+                  case Err(message) => Err(message)
+                end
+              end
+              case Err(message) => Err(message)
+            end
+          end
+          case None then
+            switch collectJoinFacts(item.Body.value(), bound, mode, facts)
+              case Ok(afterBody) => collectSwitchCaseFacts(cases, index + 1, bound, mode, afterBody)
+              case Err(message) => Err(message)
+            end
+          end
+        end
+      end
+      case None => collectSwitchCaseFacts(cases, index + 1, bound, mode, facts)
+    end
+  end
+end
+
+func collectForeignFacts(
+  operands: Slice[ir3.ForeignOperand],
+  index: Int,
+  bound: Slice[String],
+  mode: JoinCollectMode,
+  facts: JoinFacts
+) -> Result[JoinFacts, String]
+  if index >= operands.Len() then
+    Ok(facts)
+  else
+    switch operands.Get(index)
+      case Some(operand) then
+        switch collectJoinFacts(operand.Value, bound, mode, facts)
+          case Ok(next) => collectForeignFacts(operands, index + 1, bound, mode, next)
+          case Err(message) => Err(message)
+        end
+      end
+      case None => collectForeignFacts(operands, index + 1, bound, mode, facts)
+    end
+  end
+end
+
+func addParamHoists(
+  params: Slice[ir3.Param],
+  bound: Slice[String],
+  facts: JoinFacts,
+  index: Int
+) -> JoinFacts
+  if index >= params.Len() then
+    facts
+  else
+    switch params.Get(index)
+      case Some(param) then
+        let next = if bound.Contains(param.Name) || facts.HoistSet.Contains(param.Name) then
+          facts
+        else
+          facts.WithHoist(param.Name, param.Type)
+        end
+        addParamHoists(params, bound, next, index + 1)
+      end
+      case None => addParamHoists(params, bound, facts, index + 1)
+    end
+  end
+end

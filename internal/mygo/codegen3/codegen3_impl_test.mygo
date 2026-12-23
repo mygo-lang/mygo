@@ -1,0 +1,326 @@
+package codegen3
+# Codegen3 impl and typeclass emission tests.
+
+import testing "go:testing"
+import strings "go:strings"
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func TestCodegen3EmitsInherentImplAndCall(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let implMethod = ir3.ImplMethod {
+    Name: "Get",
+    TypeParams: [],
+    Params: [ir3.Param { Name: "self", Type: intType, Repr: None }],
+    Results: [intType],
+    Body: cg3TypedExpr(ir3.ExprKind.VarExpr("self"), intType),
+    Pos: cg3Pos(),
+  }
+  let implDecl = ir3.Decl {
+    Name: "impl:Int",
+    Exported: false,
+    Kind: ir3.DeclKind.ImplDecl(ir3.ImplData {
+      TypeParams: [],
+      Target: ast2.TypeExpr.NamedType("Int", []),
+      TargetType: intType,
+      Interface: None,
+      ReceiverName: "Int",
+      Methods: [implMethod],
+    }),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  let callBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.FieldNamedExpr(
+          Ref.new(cg3TypedExpr(ir3.ExprKind.VarExpr("x"), intType)),
+          "Get"
+        ),
+        intType
+      )),
+      [],
+      ir3.CallKind.Method,
+      false,
+      ir3.Effect.Pure
+    ),
+    intType
+  )
+  let runDecl = cg3Function("run", [cg3Param("x", "Int")], [intType], callBody, "sample.mygo")
+  switch GenerateFiles(cg3Package([implDecl, runDecl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "func MygoIN3IntM3Get(self int) int") then
+        t.Fatal("inherent impl helper is missing:\n" + source)
+      end
+      if !strings.Contains(source, "return MygoIN3IntM3Get(x)") then
+        t.Fatal("inherent method call was not rewritten to its helper:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("inherent impl output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+# An interface impl must also emit a dynamic-typeclass adapter that recovers the
+# erased payload and forwards to the mangled helper.
+func TestCodegen3EmitsDynamicAdapter(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let implMethod = ir3.ImplMethod {
+    Name: "Show",
+    TypeParams: [],
+    Params: [ir3.Param { Name: "self", Type: intType, Repr: None }],
+    Results: [intType],
+    Body: cg3TypedExpr(ir3.ExprKind.VarExpr("self"), intType),
+    Pos: cg3Pos(),
+  }
+  let implDecl = ir3.Decl {
+    Name: "impl:Show:Int",
+    Exported: false,
+    Kind: ir3.DeclKind.ImplDecl(ir3.ImplData {
+      TypeParams: [],
+      Target: ast2.TypeExpr.NamedType("Int", []),
+      TargetType: intType,
+      Interface: Some(ast2.TypeExpr.NamedType("Show", [ast2.TypeExpr.NamedType("Int", [])])),
+      ReceiverName: "Int",
+      Methods: [implMethod],
+    }),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  switch GenerateFiles(cg3Package([implDecl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "func MygoIT") then
+        t.Fatal("interface impl helper is missing:\n" + source)
+      end
+      if !strings.Contains(source, "func MygoDynamicAdapter") then
+        t.Fatal("dynamic typeclass adapter is missing:\n" + source)
+      end
+      if !strings.Contains(source, "payload.(int)") then
+        t.Fatal("dynamic adapter does not recover the erased payload:\n" + source)
+      end
+      if !strings.Contains(source, "return MygoIT") then
+        t.Fatal("dynamic adapter does not forward to the impl helper:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("dynamic adapter output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3EmitsResolvedDictionaryCall(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let stringType = ast2.MonoType.TCon("String")
+  let callBody = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("__dict_Show_Show"))),
+      [cg3Expr(ir3.ExprKind.VarExpr("x"))],
+      ir3.CallKind.Direct,
+      false,
+      ir3.Effect.Foreign
+    ),
+    stringType
+  )
+  let decl = cg3Function(
+    "render",
+    [cg3Param("x", "Int"), cg3ShowDictParam("__dict_Show_Show")],
+    [stringType],
+    callBody,
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "__dict_Show_Show func(int) string") then
+        t.Fatal("dictionary parameter is missing from the Go signature:\n" + source)
+      end
+      if !strings.Contains(source, "return __dict_Show_Show(x)") then
+        t.Fatal("resolved dictionary call is not a direct Go call:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("resolved dictionary output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3RejectsUnresolvedDictionaryCall(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let stringType = ast2.MonoType.TCon("String")
+  let body = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3Expr(ir3.ExprKind.VarExpr("Show:Int:Show"))),
+      [cg3Expr(ir3.ExprKind.VarExpr("x"))],
+      ir3.CallKind.Dictionary,
+      false,
+      ir3.Effect.Foreign
+    ),
+    stringType
+  )
+  let decl = cg3Function("bad", [cg3Param("x", "Int")], [stringType], body, "sample.mygo")
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(_) => t.Fatal("an unresolved dictionary call was emitted")
+    case Err(message) then
+      if !strings.Contains(message, "sample.mygo:1:1") ||
+        !strings.Contains(message, "unresolved typeclass dictionary call: Show:Int:Show") then
+        t.Fatal("unresolved dictionary diagnostic is unclear: " + message)
+      end
+    end
+  end
+end
+
+func TestCodegen3DynamicBoxing(t: Ref[testing.T]) -> ()
+  t.Helper()
+  var shapes: Map[String, ir3.TypeShape] = {}
+  shapes.Set("Show", ir3.TypeShape.InterfaceShape)
+  let iface = ir3.Decl {
+    Name: "Show",
+    Exported: true,
+    Kind: ir3.DeclKind.TypeDecl([], Some(ir3.Repr.InterfaceRepr("Show"))),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  let boxed = cg3TypedExpr(
+    ir3.ExprKind.DynamicBoxExpr(
+      Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("x"))),
+      "",
+      "Show",
+      "show-int",
+      "ShowInt"
+    ),
+    ast2.MonoType.TCon("MygoDynamicShow")
+  )
+  let boxDecl = cg3Function(
+    "box",
+    [cg3Param("x", "Int")],
+    [ast2.MonoType.TCon("MygoDynamicShow")],
+    boxed,
+    "sample.mygo"
+  )
+  let pkg = ir3.Package {
+    Name: "sample",
+    ImportPath: "example.com/sample",
+    Decls: [iface, boxDecl],
+    Imports: [],
+    TypeShapes: shapes,
+    EnumTags: {},
+    InterfaceTypes: ["Show"],
+    CanonicalPackages: [],
+    CompactEnums: [],
+  }
+  switch GenerateFiles(pkg)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "type MygoDynamicShow struct") then
+        t.Fatal("dynamic wrapper type is missing:\n" + source)
+      end
+      if !strings.Contains(source, "type Show = MygoDynamicShow") then
+        t.Fatal("interface alias is missing from generated Go:\n" + source)
+      end
+      if !strings.Contains(source, "NewMygoDynamicShow(x, \"show-int\")") then
+        t.Fatal("dynamic boxing call is missing:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("dynamic boxing output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3DynamicRoundTrip(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let refInt = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Ref")), [intType])
+  let optRef = ast2.MonoType.TApp(Ref.new(ast2.MonoType.TCon("Option")), [refInt])
+  let boxType = ast2.MonoType.TCon("MygoDynamicShow")
+  let boxed = cg3TypedExpr(
+    ir3.ExprKind.DynamicBoxExpr(
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.ApplyExpr(
+          Ref.new(cg3TypedExpr(ir3.ExprKind.VarExpr("Some"), optRef)),
+          [cg3TypedExpr(ir3.ExprKind.VarExpr("ref"), refInt)],
+          ir3.CallKind.Direct,
+          false,
+          ir3.Effect.Pure
+        ),
+        optRef
+      )),
+      "",
+      "Show",
+      "show-int",
+      "ShowInt"
+    ),
+    boxType
+  )
+  let boxDecl = cg3Function(
+    "box",
+    [ir3.Param { Name: "ref", Type: refInt, Repr: None }],
+    [boxType],
+    boxed,
+    "sample.mygo"
+  )
+  let payloadBody = cg3TypedExpr(
+    ir3.ExprKind.FieldNamedExpr(Ref.new(cg3Expr(ir3.ExprKind.VarExpr("boxed"))), "payload"),
+    ast2.MonoType.TCon("Any")
+  )
+  let payloadDecl = cg3Function(
+    "payloadOf",
+    [ir3.Param { Name: "boxed", Type: boxType, Repr: None }],
+    [ast2.MonoType.TCon("Any")],
+    payloadBody,
+    "sample.mygo"
+  )
+  var shapes: Map[String, ir3.TypeShape] = {}
+  shapes.Set("Show", ir3.TypeShape.InterfaceShape)
+  let iface = ir3.Decl {
+    Name: "Show",
+    Exported: true,
+    Kind: ir3.DeclKind.TypeDecl([], Some(ir3.Repr.InterfaceRepr("Show"))),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  let pkg = ir3.Package {
+    Name: "sample",
+    ImportPath: "example.com/sample",
+    Decls: [iface, boxDecl, payloadDecl],
+    Imports: [],
+    TypeShapes: shapes,
+    EnumTags: {},
+    InterfaceTypes: ["Show"],
+    CanonicalPackages: [preludeImportPath()],
+    CompactEnums: [],
+  }
+  switch GenerateFiles(pkg)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "NewMygoDynamicShow(ref, \"show-int\")") then
+        t.Fatal("dynamic boxing lost the canonical Option[Ref] payload:\n" + source)
+      end
+      if !strings.Contains(source, "return boxed.payload") then
+        t.Fatal("dynamic round-trip lost the boxed payload:\n" + source)
+      end
+      if !strings.Contains(source, "func MygoDynamicShowPayload(") then
+        t.Fatal("dynamic wrapper accessors are missing:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("dynamic round-trip output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end

@@ -10,11 +10,89 @@ struct PackageEmissionContext
   ImportsByPath: Map[String, Slice[ir3.ImportSpec]]
   AliasesByPath: Map[String, Map[String, String]]
   HelperNames: Slice[String]
+  HelperNameMap: Map[String, Bool]
   InterfaceOwners: Map[String, String]
+  CanonicalPackages: Set[String]
+  CanonicalAliases: Set[String]
+  CompactEnums: Set[String]
+  GoImportPaths: Slice[String]
+  IsPrelude: Bool
+end
+
+impl PackageEmissionContext
+  func DeclsFor(self: PackageEmissionContext, path: String) -> Slice[ir3.Decl]
+    self.DeclarationsByPath.Get(path).UnwrapOr([])
+  end
+  func ImportsFor(self: PackageEmissionContext, path: String) -> Slice[ir3.ImportSpec]
+    self.ImportsByPath.Get(path).UnwrapOr([])
+  end
+  func AliasesFor(self: PackageEmissionContext, path: String) -> Map[String, String]
+    self.AliasesByPath.Get(path).UnwrapOr({})
+  end
+  func InterfaceOwner(self: PackageEmissionContext, name: String) -> String
+    self.InterfaceOwners.Get(name).UnwrapOr("")
+  end
+  func IsCanonicalPath(self: PackageEmissionContext, path: String) -> Bool
+    self.CanonicalPackages.Contains(path)
+  end
+  func IsCanonicalAlias(self: PackageEmissionContext, alias: String) -> Bool
+    self.CanonicalAliases.Contains(alias)
+  end
+  func IsCompactEnum(self: PackageEmissionContext, key: String) -> Bool
+    self.CompactEnums.Contains(key)
+  end
+  func HasHelper(self: PackageEmissionContext, name: String) -> Bool
+    self.HelperNameMap.Get(name).UnwrapOr(false)
+  end
+end
+
+func stringSet(items: Slice[String]) -> Set[String]
+  items.Fold(
+    Set.New[String](),
+    func(acc: Set[String], item: String) -> Set[String]
+      acc.Add(item)
+    end
+  )
+end
+
+func canonicalAliasSet(
+  imports: Slice[ir3.ImportSpec],
+  packages: Set[String],
+  index: Int,
+  out: Set[String]
+) -> Set[String]
+  if index >= imports.Len() then
+    out
+  else
+    switch imports.Get(index)
+      case Some(item) then
+        if !isGoImport(item.Path) && packages.Contains(item.Path) then
+          canonicalAliasSet(imports, packages, index + 1, out.Add(effectiveImportAlias(item)))
+        else
+          canonicalAliasSet(imports, packages, index + 1, out)
+        end
+      end
+      case None => canonicalAliasSet(imports, packages, index + 1, out)
+    end
+  end
+end
+
+func stringBoolMap(items: Slice[String]) -> Map[String, Bool]
+  items.Fold(
+    {} as Map[String, Bool],
+    func(acc: Map[String, Bool], item: String) -> Map[String, Bool]
+      var next = acc
+      next.Set(item, true)
+      next
+    end
+  )
 end
 
 func newPackageEmissionContext(pkg: ir3.Package) -> PackageEmissionContext
   let paths = declarationPaths(pkg.Decls, 0, [])
+  let helperNames = localHelperNames(pkg.Decls, 0, [])
+  let canonicalPackages = stringSet(pkg.CanonicalPackages.Append(pkg.ImportPath))
+  let canonicalAliases = canonicalAliasSet(pkg.Imports, canonicalPackages, 0, Set.New[String]())
   let declarationPathsByName = pkg.Decls.Fold(
     {} as Map[String, String],
     func(acc: Map[String, String], decl: ir3.Decl) -> Map[String, String]
@@ -81,7 +159,13 @@ func newPackageEmissionContext(pkg: ir3.Package) -> PackageEmissionContext
     DeclarationsByPath: declarationsByPath,
     ImportsByPath: importsByPath,
     AliasesByPath: aliasesByPath,
-    HelperNames: localHelperNames(pkg.Decls, 0, []),
+    HelperNames: helperNames,
+    HelperNameMap: stringBoolMap(helperNames),
     InterfaceOwners: interfaceOwners,
+    CanonicalPackages: canonicalPackages,
+    CanonicalAliases: canonicalAliases,
+    CompactEnums: stringSet(pkg.CompactEnums),
+    GoImportPaths: goImportPaths(pkg.Imports, 0, []),
+    IsPrelude: pkg.ImportPath == preludeImportPath(),
   }
 end

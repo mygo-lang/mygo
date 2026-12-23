@@ -1,0 +1,258 @@
+package codegen3
+# Go FFI and inline-Go expression emission.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func foreignExprGo(
+  expr: ir3.Expr,
+  code: String,
+  typeOperands: Slice[ir3.ForeignTypeOperand],
+  operands: Slice[ir3.ForeignOperand]
+) -> Result[goast.Expr, String]
+  let rawType = foreignRawTypeOperand(typeOperands, 0)
+  switch expr.Type
+    case Some(typ) then
+      switch rawType
+        case Some(rawMono) then
+          let rawPlan = inlineGoRawPlan(typ, rawMono)
+          if rawPlan.Kind == "Unsupported" then
+            Err(locatedBoundaryError(
+              expr.Pos,
+              "unsupported inline-Go raw boundary: target " +
+                inlineGoRawTypeText(typ) +
+                ", raw " +
+                inlineGoRawTypeText(rawMono)
+            ))
+          else
+            let valueNames = foreignValueNames(operands, 0, [])
+            let typeNames = foreignTypeNames(typeOperands, 0, [])
+            let typeSources = foreignTypeSources(typeOperands, 0, [])
+            switch foreignValueSources(operands, 0, [])
+              case Ok(valueSources) then
+                if !goast.IsInlineGoExpressionWithOperands(code, valueNames, valueSources, typeNames, typeSources) then
+                  Err(locatedBoundaryError(expr.Pos, "inline-Go raw declaration requires an expression-form body"))
+                else
+                  let raw = goast.MustInlineGoExprWithOperands(code, valueNames, valueSources, typeNames, typeSources)
+                  inlineGoRawEmit(typ, raw, rawPlan)
+                end
+              end
+              case Err(message) => Err(message)
+            end
+          end
+        end
+        case None then
+          let canonicalPrelude = isCanonicalImportPath(preludeImportPath())
+          let plan = ir3.PlanInlineGoBoundaryForABI(typ, code, canonicalPrelude)
+          switch plan.Kind
+            case Incompatible => Err(locatedBoundaryError(expr.Pos, plan.Reason))
+            case _ then
+              let valueNames = foreignValueNames(operands, 0, [])
+              let typeNames = foreignTypeNames(typeOperands, 0, [])
+              let typeSources = foreignTypeSources(typeOperands, 0, [])
+              switch foreignValueSources(operands, 0, [])
+                case Ok(valueSources) then
+                  Ok(goast.MustInlineGoExprWithOperands(
+                    code,
+                    valueNames,
+                    valueSources,
+                    typeNames,
+                    typeSources
+                  ))
+                end
+                case Err(message) => Err(message)
+              end
+            end
+          end
+        end
+      end
+    end
+    case None => Err(locatedBoundaryError(expr.Pos, "inline Go value has no type"))
+  end
+end
+
+# Inline Go in statement position is a Go statement list, not an expression:
+# `x := ...`, `if ... {}` and assignments are all valid there. `final` selects
+# the tail form, where an expression snippet becomes the returned value.
+func foreignStmtStmts(
+  expr: ir3.Expr,
+  code: String,
+  typeOperands: Slice[ir3.ForeignTypeOperand],
+  operands: Slice[ir3.ForeignOperand],
+  final: Bool
+) -> Result[Slice[goast.Stmt], String]
+  let rawType = foreignRawTypeOperand(typeOperands, 0)
+  switch expr.Type
+    case Some(typ) then
+      switch rawType
+        case Some(rawMono) then
+          if !final then
+            Err(locatedBoundaryError(expr.Pos, "inline-Go raw declaration requires a value context"))
+          else
+            let rawPlan = inlineGoRawPlan(typ, rawMono)
+            if rawPlan.Kind == "Unsupported" then
+              Err(locatedBoundaryError(
+                expr.Pos,
+                "unsupported inline-Go raw boundary: target " +
+                  inlineGoRawTypeText(typ) +
+                  ", raw " +
+                  inlineGoRawTypeText(rawMono)
+              ))
+            else
+              let valueNames = foreignValueNames(operands, 0, [])
+              let typeNames = foreignTypeNames(typeOperands, 0, [])
+              let typeSources = foreignTypeSources(typeOperands, 0, [])
+              switch foreignValueSources(operands, 0, [])
+                case Ok(valueSources) then
+                  if !goast.IsInlineGoExpressionWithOperands(code, valueNames, valueSources, typeNames, typeSources) then
+                    Err(locatedBoundaryError(expr.Pos, "inline-Go raw declaration requires an expression-form body"))
+                  else
+                    let raw = goast.MustInlineGoExprWithOperands(code, valueNames, valueSources, typeNames, typeSources)
+                    switch inlineGoRawEmit(typ, raw, rawPlan)
+                      case Ok(value) => Ok([goast.Return([value])])
+                      case Err(message) => Err(locatedBoundaryError(expr.Pos, message))
+                    end
+                  end
+                end
+                case Err(message) => Err(message)
+              end
+            end
+          end
+        end
+        case None then
+          let canonicalPrelude = isCanonicalImportPath(preludeImportPath())
+          let plan = ir3.PlanInlineGoBoundaryForABI(typ, code, canonicalPrelude)
+          switch plan.Kind
+            case Incompatible => Err(locatedBoundaryError(expr.Pos, plan.Reason))
+            case _ then
+              let valueNames = foreignValueNames(operands, 0, [])
+              let typeNames = foreignTypeNames(typeOperands, 0, [])
+              let typeSources = foreignTypeSources(typeOperands, 0, [])
+              switch foreignValueSources(operands, 0, [])
+                case Ok(valueSources) then
+                  if final then
+                    Ok(goast.MustInlineGoFinalStatementsWithOperands(
+                      code,
+                      valueNames,
+                      valueSources,
+                      typeNames,
+                      typeSources
+                    ))
+                  else
+                    Ok(goast.MustInlineGoStatementsWithOperands(
+                      code,
+                      valueNames,
+                      valueSources,
+                      typeNames,
+                      typeSources
+                    ))
+                  end
+                end
+                case Err(message) => Err(message)
+              end
+            end
+          end
+        end
+      end
+    end
+    case None => Err(locatedBoundaryError(expr.Pos, "inline Go statements have no type"))
+  end
+end
+
+func locatedBoundaryError(pos: ast2.SourcePos, message: String) -> String
+  pos.SourceName +
+    ":" +
+    pos.Line.ToString() +
+    ":" +
+    pos.Column.ToString() +
+    ": inline Go boundary: " +
+    message
+end
+
+func locatedFFIError(pos: ast2.SourcePos, message: String) -> String
+  pos.SourceName +
+    ":" +
+    pos.Line.ToString() +
+    ":" +
+    pos.Column.ToString() +
+    ": Go FFI boundary: " +
+    message
+end
+
+func foreignValueNames(
+  operands: Slice[ir3.ForeignOperand],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= operands.Len() then
+    out
+  else
+    switch operands.Get(index)
+      case Some(operand) => foreignValueNames(operands, index + 1, out.Append(operand.Name))
+      case None => foreignValueNames(operands, index + 1, out)
+    end
+  end
+end
+
+func foreignValueSources(
+  operands: Slice[ir3.ForeignOperand],
+  index: Int,
+  out: Slice[String]
+) -> Result[Slice[String], String]
+  if index >= operands.Len() then
+    Ok(out)
+  else
+    switch operands.Get(index)
+      case Some(operand) then
+        switch goExpr(operand.Value)
+          case Ok(value) then
+            foreignValueSources(
+              operands,
+              index + 1,
+              out.Append(goast.MustExprSource(value))
+            )
+          end
+          case Err(message) => Err(message)
+        end
+      end
+      case None => foreignValueSources(operands, index + 1, out)
+    end
+  end
+end
+
+func foreignTypeNames(
+  operands: Slice[ir3.ForeignTypeOperand],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= operands.Len() then
+    out
+  else
+    switch operands.Get(index)
+      case Some(operand) => foreignTypeNames(operands, index + 1, out.Append(operand.Name))
+      case None => foreignTypeNames(operands, index + 1, out)
+    end
+  end
+end
+
+func foreignTypeSources(
+  operands: Slice[ir3.ForeignTypeOperand],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= operands.Len() then
+    out
+  else
+    switch operands.Get(index)
+      case Some(operand) then
+        foreignTypeSources(
+          operands,
+          index + 1,
+          out.Append(ir3.GoTypeString(operand.Type, []))
+        )
+      end
+      case None => foreignTypeSources(operands, index + 1, out)
+    end
+  end
+end

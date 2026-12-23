@@ -1,0 +1,417 @@
+package codegen3
+# Expression and call lowering for codegen3.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func goExpr(expr: ir3.Expr) -> Result[goast.Expr, String]
+  switch expr.Kind
+    case VarExpr(name) then
+      if name == "None" && isOptionRefType(expr.Type) then
+        switch expr.Type
+          case Some(typ) => Ok(goast.MustExpr("(" + ir3.GoTypeString(typ, []) + ")(nil)"))
+          case None => Err("codegen3 requires a type for None")
+        end
+      elsif name == "None" && isOptionType(expr.Type) then
+        # Go cannot infer None's type parameter from the result context.
+        Ok(goast.Call(goast.MustExpr(preludeCtorName("Option", "None") + optionTypeArgText(expr.Type)), []))
+      else
+        Ok(goast.Ident(localGoName(name)))
+      end
+    end
+    case ConstExpr(value) => Ok(constantExpr(value, expr.Type))
+    case PrimExpr(primitive, args, effect) then
+      if args.Len() == 1 then
+        switch args.Get(0)
+          case Some(arg) then
+            switch goExpr(arg)
+              case Ok(value) => Ok(goast.Unary(primitive, value))
+              case Err(message) => Err(message)
+            end
+          end
+          case None => Err("codegen3 primitive argument is missing")
+        end
+      else
+        if args.Len() == 2 then
+          switch args.Get(0)
+            case Some(left) then
+              switch args.Get(1)
+                case Some(right) then
+                  switch goExpr(left)
+                    case Ok(goLeft) then
+                      switch goExpr(right)
+                        case Ok(goRight) => Ok(goast.Binary(goLeft, primitive, goRight))
+                        case Err(message) => Err(message)
+                      end
+                    end
+                    case Err(message) => Err(message)
+                  end
+                end
+                case None => Err("codegen3 primitive right operand is missing")
+              end
+            end
+            case None => Err("codegen3 primitive left operand is missing")
+          end
+        else
+          Err("codegen3 supports only unary and binary primitives for now")
+        end
+      end
+    end
+    case ApplyExpr(callee, args, kind, tail, effect) then
+      applyExprDispatch(expr, callee.value(), args, kind)
+    end
+    case FieldNamedExpr(receiver, name) then
+      switch enumCtorValue(expr, receiver.value(), name)
+        case Err(message) => Err(message)
+        case Ok(Some(value)) => Ok(value)
+        case Ok(None) then
+          switch goExpr(receiver.value())
+            case Ok(goReceiver) => Ok(goast.Selector(goReceiver, name))
+            case Err(message) => Err(message)
+          end
+        end
+      end
+    end
+    case FieldExpr(receiver, index) then
+      switch goExpr(receiver.value())
+        case Ok(goReceiver) then
+          # Inside a tagged case the subject still names the whole tagged value,
+          # so a positional payload read must select the variant's field group.
+          if activeTaggedSubject != "" &&
+            activeTaggedVariant != "" &&
+            irVarName(receiver.value()) == activeTaggedSubject then
+            if activeTaggedPayloadType != "" then
+              Ok(goast.MustExpr(
+                goast.IdentName(goReceiver) + ".Data.(" + activeTaggedPayloadType + ").F" +
+                  index.ToString()
+              ))
+            else
+              Ok(goast.Selector(
+                goast.Selector(goReceiver, activeTaggedVariant),
+                "F" + index.ToString()
+              ))
+            end
+          else
+            Ok(goast.Selector(goReceiver, "F" + index.ToString()))
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+    case CastExpr(value, target) then
+      if isEmptyCollectionAlloc(value.value()) then
+        Ok(goast.Composite(goast.MustTypeExpr(ir3.GoTypeString(target, [])), []))
+      else
+        switch goExpr(value.value())
+          case Ok(goValue) then
+            Ok(goast.Call(goast.MustTypeExpr(ir3.GoTypeString(target, [])), [goValue]))
+          end
+          case Err(message) => Err(message)
+        end
+      end
+    end
+    case TypeApplyExpr(base, typeArgs) then
+      switch goExpr(base.value())
+        case Ok(goBase) => Ok(goast.TypeApply(goBase, goTypeArgs(typeArgs, 0, [])))
+        case Err(message) => Err(message)
+      end
+    end
+    case FunctionExpr(params, body) => functionLiteralExpr(params, body.value(), expr.Type)
+    case AllocExpr(kind, args) then
+      allocExprGo(expr, kind, args)
+      # Statement-shaped expressions in value position become an immediately
+      # invoked function literal so joins, lets, and guards keep their statement
+      # lowering (including hoisted locals and labels).
+    end
+    case IfExpr(condition, thenExpr, elseExpr) => iifeExpr(expr)
+    case SwitchExpr(subject, cases, defaultCase) => iifeExpr(expr)
+    case SeqExpr(first, second) => iifeExpr(expr)
+    case LetExpr(name, value, body) => iifeExpr(expr)
+    case LetRecExpr(bindings, body) => iifeExpr(expr)
+    case BlockExpr(label, params, body) => iifeExpr(expr)
+    case MultiLetExpr(bindings, producer, rest) => iifeExpr(expr)
+    case AssignExpr(name, value) => iifeExpr(expr)
+    case SetFieldNamedExpr(receiver, name, value) => iifeExpr(expr)
+    case SetFieldExpr(receiver, index, value) => iifeExpr(expr)
+    case JumpExpr(label, args) => Err("codegen3 cannot use a jump as a value: " + label)
+    case RaiseExpr(label, args) => Err("codegen3 cannot use a raise as a value: " + label)
+    case ReturnExpr(value) => Err("codegen3 cannot use a return as a value")
+    case BreakExpr => Err("codegen3 cannot use break as a value")
+    case ContinueExpr => Err("codegen3 cannot use continue as a value")
+    case WhileExpr(condition, body) => Err("codegen3 cannot use a while loop as a value")
+    case MultiReturnExpr(values) => Err("codegen3 cannot use a multi-return as a value")
+    case UnsupportedExpr(reason) => Err("codegen3 cannot emit unsupported IR: " + reason)
+    case ForeignExpr(code, typeOperands, operands, effect) then
+      foreignExprGo(expr, code, typeOperands, operands)
+    end
+    case DynamicBoxExpr(value, interfacePackage, interfaceName, implementationID, constructorName) then
+      switch goExpr(value.value())
+        case Ok(payload) then
+          Ok(goast.Call(
+            goast.Ident("NewMygoDynamic" + interfaceName),
+            [payload, goast.MustExpr("\"" + implementationID + "\"")]
+          ))
+        end
+        case Err(message) => Err(message)
+      end
+    end
+    case ZeroExpr(typ) then
+      Ok(goast.Unary(
+        "*",
+        goast.Call(goast.Ident("new"), [goast.TypeName(ir3.GoTypeString(typ, []))])
+      ))
+    end
+    case _ => Err("codegen3 expression lowering is pending for this IR node")
+  end
+end
+
+# An empty collection cast changes only the Go slice/map type. Emitting a
+# composite literal of the destination type avoids invalid conversions such as
+# `json.RawMessage([]any{})` when inference inferred the source as `Slice[Any]`.
+func isEmptyCollectionAlloc(expr: ir3.Expr) -> Bool
+  switch expr.Kind
+    case AllocExpr(kind, args) => (kind == "Slice" || kind == "Map" || kind == "Set") && args.Len() == 0
+    case _ => false
+  end
+end
+
+# Wrap statement lowering in a function literal for expression positions. The
+# join machinery already knows how to produce a value (or a bare return) in the
+# body's tail position, so the wrapper only supplies the signature.
+func iifeExpr(expr: ir3.Expr) -> Result[goast.Expr, String]
+  switch expr.Type
+    case None => Err("codegen3 needs a type for a statement expression")
+    case Some(typ) then
+      # Use the function-body driver so outer labels are collected and locals
+      # that a forward goto can skip are hoisted before the statements.
+      switch functionBodyStmtsCore(expr, [] as Slice[String], "")
+        case Err(message) => Err(message)
+        case Ok(stmts) then
+          let results = if isUnitMono(typ) then
+            [] as Slice[String]
+          else
+            [ir3.GoTypeString(typ, [])]
+          end
+          Ok(goast.Call(
+            goast.FuncLitFromStmts([] as Slice[String], [] as Slice[String], results, stmts),
+            []
+          ))
+        end
+      end
+    end
+  end
+end
+
+# Call dispatch order matters: compiler intrinsics first (Ref), then enum
+# constructors, Result boundary adaptation, impl helpers, and finally ordinary
+# calls/dictionary diagnostics.
+# Explicit generic instantiation is transparent to call resolution; the callee
+# still names the function or constructor being called.
+# irVarName names the IR variable an expression reads, or "" when it is not a
+# plain variable reference.
+func irVarName(expr: ir3.Expr) -> String
+  switch expr.Kind
+    case VarExpr(name) => name
+    case _ => ""
+  end
+end
+
+func typeApplyBase(callee: ir3.Expr) -> ir3.Expr
+  switch callee.Kind
+    case TypeApplyExpr(base, _) => base.value()
+    case _ => callee
+  end
+end
+
+func applyExprDispatch(
+  expr: ir3.Expr,
+  callee: ir3.Expr,
+  args: Slice[ir3.Expr],
+  kind: ir3.CallKind
+) -> Result[goast.Expr, String]
+  let base = typeApplyBase(callee)
+  switch refIntrinsicApply(expr, base, args)
+    case Err(message) => Err(message)
+    case Ok(Some(value)) => Ok(value)
+    case Ok(None) then
+      switch resultCtorApply(expr, base, args)
+        case Err(message) => Err(message)
+        case Ok(Some(value)) => Ok(value)
+        case Ok(None) => applyDispatchAfterCtors(expr, callee, args, kind)
+      end
+    end
+  end
+end
+
+func applyDispatchAfterCtors(
+  expr: ir3.Expr,
+  callee: ir3.Expr,
+  args: Slice[ir3.Expr],
+  kind: ir3.CallKind
+) -> Result[goast.Expr, String]
+  let base = typeApplyBase(callee)
+  switch enumCtorApply(expr, base, args)
+    case Err(message) => Err(message)
+    case Ok(Some(value)) => Ok(value)
+    case Ok(None) then
+      switch ffiResultApply(expr, base, args, kind)
+        case Ok(wrapped) then
+          switch wrapped
+            case Some(value) => Ok(value)
+            case None then
+              switch implMethodApply(base, args)
+                case Ok(implValue) then
+                  switch implValue
+                    case Some(value) => Ok(value)
+                    case None => applyExprOrDictionary(expr, callee, args, kind)
+                  end
+                end
+                case Err(message) => Err(message)
+              end
+            end
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+  end
+end
+
+func refreshGenericReturnFunctions(decls: Slice[ir3.Decl]) -> ()
+  genericReturnFunctions = Set.New[String]()
+  setGenericReturnFunctions(decls, 0)
+end
+
+func setGenericReturnFunctions(decls: Slice[ir3.Decl], index: Int) -> ()
+  if index >= decls.Len() then
+    ()
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch decl.Kind
+          case FunctionDecl(typeParams, _, results, _) then
+            if isGenericReturnSignature(typeParams, results) then
+              # Set.Add returns the updated set; assigning keeps this branch
+              # Unit-valued instead of tail-returning a value.
+              genericReturnFunctions = genericReturnFunctions.Add(decl.Name)
+            end
+          end
+          case _ => ()
+        end
+        setGenericReturnFunctions(decls, index + 1)
+      end
+      case None => setGenericReturnFunctions(decls, index + 1)
+    end
+  end
+end
+
+func isGenericReturnSignature(typeParams: Slice[String], results: Slice[ast2.MonoType]) -> Bool
+  if typeParams.Len() != 1 then
+    false
+  else
+    switch results.Get(0)
+      case Some(TCon(name)) => name == typeParams.Get(0).UnwrapOr("")
+      case _ => false
+    end
+  end
+end
+
+func genericReturnCallee(expr: ir3.Expr, callee: ir3.Expr, goCallee: goast.Expr) -> goast.Expr
+  switch callee.Kind
+    case VarExpr(name) then
+      # `Zero` is declared in the prelude, which is not part of this package's
+      # declarations; its contract is exactly "result is the type argument".
+      if genericReturnFunctions.Contains(name) || name == "Zero" then
+        switch expr.Type
+          case Some(mono) => goast.TypeApply(goCallee, [goast.MustExpr(ir3.GoTypeString(mono, []))])
+          case None => goCallee
+        end
+      else
+        goCallee
+      end
+    end
+    case _ => goCallee
+  end
+end
+
+func applyExprGo(
+  expr: ir3.Expr,
+  callee: ir3.Expr,
+  args: Slice[ir3.Expr]
+) -> Result[goast.Expr, String]
+  switch optionRefApply(expr, callee, args)
+    case Ok(wrapped) then
+      switch wrapped
+        case Some(value) => Ok(value)
+        case None then
+          switch goExpr(callee)
+            case Ok(goCallee) then
+              switch goGenericBoundaryArgs(args, callee.Type, 0, [])
+                case Ok(goArgs) then
+                  let call = goast.Call(genericReturnCallee(expr, callee, goCallee), goArgs)
+                  goGenericBoundaryResult(call, expr.Type, callee.Type)
+                end
+                case Err(message) => Err(message)
+              end
+            end
+            case Err(message) => Err(message)
+          end
+        end
+      end
+    end
+    case Err(message) => Err(message)
+  end
+end
+
+func goCallArgs(
+  args: Slice[ir3.Expr],
+  index: Int,
+  out: Slice[goast.Expr]
+) -> Result[Slice[goast.Expr], String]
+  if index >= args.Len() then
+    Ok(out)
+  else
+    switch args.Get(index)
+      case Some(arg) then
+        switch goExpr(arg)
+          case Ok(value) => goCallArgs(args, index + 1, out.Append(value))
+          case Err(message) => Err(message)
+        end
+      end
+      case None => goCallArgs(args, index + 1, out)
+    end
+  end
+end
+
+func functionLiteralExpr(
+  params: Slice[ir3.Param],
+  body: ir3.Expr,
+  typ: Option[ast2.MonoType]
+) -> Result[goast.Expr, String]
+  let names = paramNames(params, 0, [])
+  let types = paramTypes(params, 0, [])
+  let returns = functionLiteralReturnTypes(typ)
+  switch functionBodyStmtsBound(body, names)
+    case Ok(stmts) => Ok(goast.FuncLitFromStmts(goParamNames(params, 0, []), types, returns, stmts))
+    case Err(message) => Err(message)
+  end
+end
+
+func functionLiteralReturnTypes(typ: Option[ast2.MonoType]) -> Slice[String]
+  switch typ
+    case Some(mono) then
+      switch mono
+        case TFunc(params, ret) then
+          if isUnitMono(ret.value()) then
+            []
+          else
+            [ir3.GoTypeString(ret.value(), [])]
+          end
+        end
+        case _ => []
+      end
+    end
+    case None => []
+  end
+end

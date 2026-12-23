@@ -1,0 +1,268 @@
+package codegen3
+# Join-local bindings, let rec, and multi-return emission.
+
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+
+func letStmt(name: String, value: goast.Expr, ctx: JoinCtx) -> goast.Stmt
+  if name == "_" then
+    # `let _ = expr` evaluates for effect; `_ := expr` is not valid Go.
+    goast.Assign([goast.Ident("_")], "=", [value])
+  elsif isHoisted(ctx, name) then
+    goast.Assign([goast.Ident(localGoName(name))], "=", [value])
+  else
+    goast.LocalFromParts(localGoName(name), "", value)
+  end
+end
+
+func scopedLetStmts(
+  name: String,
+  value: ir3.Expr,
+  ctx: JoinCtx,
+  rest: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  # A discarded value with no Go return value must be emitted as a statement.
+  # In particular, `let _ = callReturningUnit()` cannot become `_ = call()`.
+  if name == "_" && isUnitTypeOption(value.Type) then
+    switch discardedUnitStmts(value, ctx)
+      case Ok(stmts) => Ok(goast.AppendStmts(stmts, rest))
+      case Err(message) => Err(message)
+    end
+  else
+    switch goExpr(value)
+      case Ok(goValue) then
+        let stmts = goast.AppendStmts([letStmt(name, goValue, ctx)], rest)
+        if name == "_" || isHoisted(ctx, name) || ctx.Targets.Len() > 0 then
+          Ok(stmts)
+        else
+          Ok([goast.ScopedBlock(stmts)])
+        end
+      end
+      case Err(message) => Err(message)
+    end
+  end
+end
+
+# Unit-valued pure reads have no observable effect. Composite Unit expressions
+# still recurse through goStmtsWith so calls inside branches remain statements.
+func discardedUnitStmts(expr: ir3.Expr, ctx: JoinCtx) -> Result[Slice[goast.Stmt], String]
+  switch expr.Kind
+    case VarExpr(_) => Ok([])
+    case ConstExpr(_) => Ok([])
+    case FieldExpr(_, _) => Ok([])
+    case FieldNamedExpr(_, _) => Ok([])
+    case TypeApplyExpr(_, _) => Ok([])
+    case FunctionExpr(_, _) => Ok([])
+    case AllocExpr(_, _) => Ok([])
+    case CastExpr(_, _) => Ok([])
+    case ZeroExpr(_) => Ok([])
+    case _ => goStmtsWith(expr, ctx)
+  end
+end
+
+# `let rec` lowers to Go's forward-declaration form: `var f <func type>` for
+# every binding, then one assignment per binding. Declaring all names first is
+# what lets mutually recursive functions reference each other.
+func letRecStmts(
+  bindings: Slice[ir3.LetRecBind],
+  pos: ast2.SourcePos,
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= bindings.Len() then
+    initializeLetRec(bindings, pos, 0, out)
+  else
+    switch bindings.Get(index)
+      case Some(binding) then
+        letRecStmts(
+          bindings,
+          pos,
+          index + 1,
+          out.Append(goast.VarDecl(
+            localGoName(binding.Name),
+            goast.MustExpr(ir3.GoTypeString(letRecFunctionType(binding), []))
+          ))
+        )
+      end
+      case None => letRecStmts(bindings, pos, index + 1, out)
+    end
+  end
+end
+
+func initializeLetRec(
+  bindings: Slice[ir3.LetRecBind],
+  pos: ast2.SourcePos,
+  index: Int,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= bindings.Len() then
+    Ok(out)
+  else
+    switch bindings.Get(index)
+      case Some(binding) then
+        switch goExpr(letRecValue(binding, pos))
+          case Ok(value) then
+            initializeLetRec(
+              bindings,
+              pos,
+              index + 1,
+              out.Append(goast.Assign([goast.Ident(localGoName(binding.Name))], "=", [value]))
+            )
+          end
+          case Err(message) => Err(message)
+        end
+      end
+      case None => initializeLetRec(bindings, pos, index + 1, out)
+    end
+  end
+end
+
+# A `letrec` binding is either a function literal (its body is the function
+# body) or a plain initializer expression.
+func letRecValue(binding: ir3.LetRecBind, pos: ast2.SourcePos) -> ir3.Expr
+  if binding.IsFunction then
+    letRecLiteral(binding, pos)
+  else
+    binding.Body.value()
+  end
+end
+
+func letRecLiteral(binding: ir3.LetRecBind, pos: ast2.SourcePos) -> ir3.Expr
+  ir3.Expr {
+    Kind: ir3.ExprKind.FunctionExpr(binding.Params, binding.Body),
+    Type: Some(letRecLiteralType(binding)),
+    Repr: None,
+    Pos: pos,
+    Span: ast2.SourceSpan { Start: pos, End: pos },
+  }
+end
+
+# The declared type of a `let rec` binding is the type of its forward
+# declaration; it may be a named function type (a parser, for example), so the
+# literal's own signature comes from the binding's parameters and results.
+func letRecFunctionType(binding: ir3.LetRecBind) -> ast2.MonoType
+  binding.Type
+end
+
+func letRecLiteralType(binding: ir3.LetRecBind) -> ast2.MonoType
+  ast2.MonoType.TFunc(
+    letRecParamTypes(binding.Params, 0, []),
+    Ref.new(letRecResultType(binding))
+  )
+end
+
+func letRecParamTypes(
+  params: Slice[ir3.Param],
+  index: Int,
+  out: Slice[ast2.MonoType]
+) -> Slice[ast2.MonoType]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) => letRecParamTypes(params, index + 1, out.Append(param.Type))
+      case None => letRecParamTypes(params, index + 1, out)
+    end
+  end
+end
+
+func letRecResultType(binding: ir3.LetRecBind) -> ast2.MonoType
+  switch binding.Results.Get(0)
+    case Some(mono) => mono
+    case None => ast2.MonoType.TUnit
+  end
+end
+
+func multiReturnStmts(values: Slice[ir3.Expr]) -> Result[Slice[goast.Stmt], String]
+  switch goCallArgs(values, 0, [])
+    case Ok(goValues) then
+      if goValues.Len() < 2 then
+        Err("codegen3 multi return needs at least two values")
+      else
+        Ok([goast.Return(goValues)])
+      end
+    end
+    case Err(message) => Err(message)
+  end
+end
+
+func multiLetStmts(
+  bindings: Slice[ir3.Param],
+  producer: ir3.Expr,
+  ctx: JoinCtx
+) -> Result[Slice[goast.Stmt], String]
+  switch producer.Kind
+    case MultiReturnExpr(values) then
+      if values.Len() != bindings.Len() then
+        Err("codegen3 multi let value count mismatch")
+      else
+        multiBindValues(bindings, values, 0, ctx, [])
+      end
+    end
+    case _ then
+      let names = paramNames(bindings, 0, [])
+      switch goExpr(producer)
+        case Ok(call) then
+          if names.Len() < 2 then
+            Err("codegen3 multi let needs at least two bindings")
+          else
+            let operator = if allHoisted(bindings, ctx, 0) then
+              "="
+            else
+              ":="
+            end
+            Ok([goast.Assign(identList(names, 0, []), operator, [call])])
+          end
+        end
+        case Err(message) => Err(message)
+      end
+    end
+  end
+end
+
+func multiBindValues(
+  bindings: Slice[ir3.Param],
+  values: Slice[ir3.Expr],
+  index: Int,
+  ctx: JoinCtx,
+  out: Slice[goast.Stmt]
+) -> Result[Slice[goast.Stmt], String]
+  if index >= bindings.Len() then
+    Ok(out)
+  else
+    switch bindings.Get(index)
+      case Some(binding) then
+        switch values.Get(index)
+          case Some(value) then
+            switch goExpr(value)
+              case Ok(goValue) then
+                multiBindValues(
+                  bindings,
+                  values,
+                  index + 1,
+                  ctx,
+                  out.Append(letStmt(binding.Name, goValue, ctx))
+                )
+              end
+              case Err(message) => Err(message)
+            end
+          end
+          case None => Err("codegen3 multi let value is missing")
+        end
+      end
+      case None => Err("codegen3 multi let binding is missing")
+    end
+  end
+end
+
+func identList(names: Slice[String], index: Int, out: Slice[goast.Expr]) -> Slice[goast.Expr]
+  if index >= names.Len() then
+    out
+  else
+    switch names.Get(index)
+      case Some(name) => identList(names, index + 1, out.Append(goast.Ident(localGoName(name))))
+      case None => identList(names, index + 1, out)
+    end
+  end
+end

@@ -2,6 +2,8 @@ package codegen3
 
 import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
 import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import strings "go:strings"
 import testing "go:testing"
 
 # Controlled declaration count, varying only source-file cardinality. Run:
@@ -128,6 +130,281 @@ func TestCodegen3EmissionContextMatchesSingleFileEntry(t: Ref[testing.T]) -> ()
             end
             if bulk != single then
               t.Fatalf("single-file entry differs for %s", path)
+            end
+        end
+        end
+        index = index + 1
+      end
+    end
+  end
+end
+
+func TestCodegen3PackageEmissionContextIndexes(t: Ref[testing.T]) -> ()
+  let unitBody = cg3TypedExpr(ir3.ExprKind.ConstExpr("()"), ast2.MonoType.TUnit)
+  let decl = cg3Function("Show", [], [ast2.MonoType.TUnit], unitBody, "a.mygo")
+  let helper = cg3Function("helper", [], [ast2.MonoType.TUnit], unitBody, "a.mygo")
+  let pkg = ir3.Package {
+    Name: "sample",
+    ImportPath: "example.com/sample",
+    Decls: [decl, helper],
+    Imports: [
+      cg3Import("fmt", "go:fmt", "a.mygo"),
+      cg3Import("pre", preludeImportPath(), "a.mygo"),
+    ],
+    TypeShapes: {},
+    EnumTags: {},
+    InterfaceTypes: ["Show"],
+    CanonicalPackages: [preludeImportPath()],
+    CompactEnums: ["Show"],
+  }
+  let context = newPackageEmissionContext(pkg)
+  if context.DeclsFor("a.mygo").Len() != 2 then
+    t.Fatalf("declaration index lost entries: %d", context.DeclsFor("a.mygo").Len())
+  end
+  if context.ImportsFor("a.mygo").Len() != 2 then
+    t.Fatalf("import index lost entries: %d", context.ImportsFor("a.mygo").Len())
+  end
+  if context.AliasesFor("a.mygo").Get(preludeImportPath()).UnwrapOr("") != "pre" then
+    t.Fatal("alias index lost the prelude alias")
+  end
+  if context.InterfaceOwner("Show") != "a.mygo" then
+    t.Fatalf("interface owner = %q", context.InterfaceOwner("Show"))
+  end
+  if !context.IsCanonicalPath("example.com/sample") ||
+    !context.IsCanonicalPath(preludeImportPath()) then
+    t.Fatal("canonical package set is incomplete")
+  end
+  if !context.IsCanonicalAlias("pre") then
+    t.Fatal("canonical alias set is incomplete")
+  end
+  if !context.IsCompactEnum("Show") then
+    t.Fatal("compact enum set is incomplete")
+  end
+  if !context.HasHelper("helper") || context.HasHelper("missing") then
+    t.Fatal("helper lookup returned the wrong result")
+  end
+  if !context.GoImportPaths.Contains("fmt") then
+    t.Fatal("Go import path index lost fmt")
+  end
+  if context.IsPrelude then
+    t.Fatal("sample package was marked as prelude")
+  end
+end
+
+func TestCodegen3JoinFactsAccumulation(t: Ref[testing.T]) -> ()
+  let intType = ast2.MonoType.TCon("Int")
+  let stringType = ast2.MonoType.TCon("String")
+  var facts = newJoinFacts()
+  facts = facts.WithTarget("join", [cg3Param("value", "Int")])
+  facts = facts.WithHoist("first", intType)
+  facts = facts.WithHoist("first", stringType)
+  facts = facts.WithHoist("second", intType)
+  facts = facts.WithLabel("retry")
+  facts = facts.WithLabel("retry")
+  facts = facts.WithLabel("done")
+  if facts.Hoists.Len() != 2 then
+    t.Fatalf("hoist dedup failed: %d entries", facts.Hoists.Len())
+  end
+  switch facts.Hoists.Get(0)
+    case Some(first) then
+      if first.Name != "first" || !first.Type.Equals(intType) then
+        t.Fatal("first hoist changed order or type")
+      end
+    end
+    case None => t.Fatal("first hoist is missing")
+  end
+  switch facts.Hoists.Get(1)
+    case Some(second) then
+      if second.Name != "second" then
+        t.Fatal("second hoist changed order")
+      end
+    end
+    case None => t.Fatal("second hoist is missing")
+  end
+  if facts.UsedSet.Len() != 2 || !facts.UsedSet.Contains("retry") || !facts.UsedSet.Contains("done") then
+    t.Fatal("label set lost or duplicated labels")
+  end
+  switch facts.Targets.Get("join")
+    case Some(params) then
+      if params.Len() != 1 then
+        t.Fatalf("join target lost parameters: %d", params.Len())
+      end
+      switch params.Get(0)
+        case Some(param) then
+          if param.Name != "value" then
+            t.Fatalf("join target parameter = %q", param.Name)
+          end
+        end
+        case None => t.Fatal("join target parameter is missing")
+      end
+    end
+    case None => t.Fatal("join target is missing")
+  end
+end
+
+func TestCodegen3JoinHoistRequiresLocalType(t: Ref[testing.T]) -> ()
+  let body = cg3TypedExpr(
+    ir3.ExprKind.LetExpr(
+      "x",
+      Ref.new(cg3Expr(ir3.ExprKind.ConstExpr("1"))),
+      Ref.new(cg3UnitExpr(ir3.ExprKind.SeqExpr(
+        Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr("done", []))),
+        Ref.new(cg3UnitExpr(ir3.ExprKind.BlockExpr(
+          "done",
+          [],
+          Ref.new(cg3UnitExpr(ir3.ExprKind.ReturnExpr(None)))
+        )))
+      )))
+    ),
+    ast2.MonoType.TUnit
+  )
+  let decl = cg3Function("bad_hoist", [], [ast2.MonoType.TUnit], body, "sample.mygo")
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(_) => t.Fatal("missing hoist type was accepted")
+    case Err(message) then
+      if !strings.Contains(message, "requires a type for hoisted local x") then
+        t.Fatalf("unexpected diagnostic: %s", message)
+      end
+    end
+  end
+end
+
+func benchmarkJoinHeavyCase(tag: String, body: ir3.Expr) -> ir3.SwitchCase
+  ir3.SwitchCase {
+    Tag: tag,
+    Bindings: [],
+    Guard: None,
+    Body: Ref.new(body),
+    Pos: cg3Pos(),
+  }
+end
+
+# The switch arm that raises into retry is the lowered form of a failed case
+# guard. The nested blocks exercise jump targets, hoists, and guard fallback.
+func benchmarkJoinHeavyBody() -> ir3.Expr
+  let boolType = ast2.MonoType.TCon("Bool")
+  let intType = ast2.MonoType.TCon("Int")
+  let flag = cg3TypedExpr(ir3.ExprKind.VarExpr("flag"), boolType)
+  let seed = cg3IntExpr(ir3.ExprKind.VarExpr("seed"))
+  let switchBody = cg3UnitExpr(ir3.ExprKind.SwitchExpr(
+    Ref.new(flag),
+    [
+      benchmarkJoinHeavyCase(
+        "literal:bool:true",
+        cg3UnitExpr(ir3.ExprKind.JumpExpr("inner", [seed]))
+      ),
+      benchmarkJoinHeavyCase(
+        "wildcard",
+        cg3UnitExpr(ir3.ExprKind.RaiseExpr("retry", []))
+      ),
+    ],
+    None
+  ))
+  let retry = cg3UnitExpr(ir3.ExprKind.BlockExpr(
+    "retry",
+    [],
+    Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr(
+      "inner",
+      [cg3IntExpr(ir3.ExprKind.ConstExpr("0"))]
+    )))
+  ))
+  let inner = cg3UnitExpr(ir3.ExprKind.BlockExpr(
+    "inner",
+    [cg3Param("value", "Int")],
+    Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr(
+      "done",
+      [cg3IntExpr(ir3.ExprKind.VarExpr("value"))]
+    )))
+  ))
+  let done = cg3UnitExpr(ir3.ExprKind.BlockExpr(
+    "done",
+    [cg3Param("final", "Int")],
+    Ref.new(cg3UnitExpr(ir3.ExprKind.ReturnExpr(Some(Ref.new(
+      cg3IntExpr(ir3.ExprKind.VarExpr("final"))
+    )))))
+  ))
+  let sequence = cg3UnitExpr(ir3.ExprKind.SeqExpr(
+    Ref.new(switchBody),
+    Ref.new(cg3UnitExpr(ir3.ExprKind.SeqExpr(
+      Ref.new(retry),
+      Ref.new(cg3UnitExpr(ir3.ExprKind.SeqExpr(Ref.new(inner), Ref.new(done))))
+    )))
+  ))
+  cg3TypedExpr(
+    ir3.ExprKind.LetExpr(
+      "seed",
+      Ref.new(cg3IntExpr(ir3.ExprKind.ConstExpr("1"))),
+      Ref.new(sequence)
+    ),
+    intType
+  )
+end
+
+func benchmarkJoinHeavyPackage(files: Int, perFile: Int) -> ir3.Package
+  var decls: Slice[ir3.Decl] = []
+  var fileIndex = 0
+  while fileIndex < files
+    let path = "join_file_" + fileIndex.ToString() + ".mygo"
+    var declarationIndex = 0
+    while declarationIndex < perFile
+      decls = decls.Append(cg3Function(
+        "join_heavy_" + fileIndex.ToString() + "_" + declarationIndex.ToString(),
+        [cg3Param("flag", "Bool")],
+        [ast2.MonoType.TCon("Int")],
+        benchmarkJoinHeavyBody(),
+        path
+      ))
+      declarationIndex = declarationIndex + 1
+    end
+    fileIndex = fileIndex + 1
+  end
+  cg3Package(decls)
+end
+
+func BenchmarkCodegen3JoinHeavy(b: Ref[testing.B]) -> ()
+  let pkg = benchmarkJoinHeavyPackage(8, 8)
+  b.ReportAllocs()
+  b.ResetTimer()
+  var index = 0
+  while index < b.N
+    switch GenerateFiles(pkg)
+      case Err(message) => b.Fatalf("GenerateFiles: %s", message)
+      case Ok(_) => ()
+    end
+    index = index + 1
+  end
+end
+
+func TestCodegen3JoinHeavyOutputParity(t: Ref[testing.T]) -> ()
+  let pkg = benchmarkJoinHeavyPackage(4, 4)
+  switch GenerateFiles(pkg)
+    case Err(message) => t.Fatalf("GenerateFiles: %s", message)
+    case Ok(files) then
+      let paths = [
+        "join_file_0.mygo",
+        "join_file_1.mygo",
+        "join_file_2.mygo",
+        "join_file_3.mygo",
+      ]
+      var index = 0
+      while index < paths.Len()
+        let path = paths.Get(index).UnwrapOr("")
+        switch GenerateFile(pkg, path)
+          case Err(message) => t.Fatalf("GenerateFile %s: %s", path, message)
+          case Ok(single) then
+            let bulk = files.Get(generatedName(path)).UnwrapOr("")
+            if bulk != single then
+              t.Fatalf("join-heavy output differs for %s", path)
+            end
+            if !strings.Contains(single, "switch flag") ||
+              !strings.Contains(single, "var seed int") ||
+              !strings.Contains(single, "goto inner") ||
+              !strings.Contains(single, "goto done") then
+              t.Fatalf("join-heavy output lacks expected control flow:\n%s", single)
+            end
+            let failure = goast.TypeCheckSource(single)
+            if failure != "" then
+              t.Fatalf("join-heavy output does not type-check: %s\n%s", failure, single)
             end
         end
         end

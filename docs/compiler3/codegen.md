@@ -10,10 +10,12 @@ construction/matching syntax, FFI adapters, and cache integration.
 Each IR `Decl.Path` maps back to its originating `.mygo` file. `GenerateFiles`
 builds one package emission context that groups declarations and imports by
 source path, records interface-helper ownership, and collects local helper names
-once. It then emits one `zz_<source>.gen.go` (or `zz_<source>.gen_test.go` for a
-test source) per input without rescanning all package declarations. The
-single-file `GenerateFile` entry point builds the same context for one file and
-produces byte-identical output.
+once. The context also precomputes canonical package and alias sets, compact enum
+membership, Go import paths, and helper lookup data. It then emits one
+`zz_<source>.gen.go` (or `zz_<source>.gen_test.go` for a test source) per input
+without rescanning all package declarations. The single-file `GenerateFile`
+entry point builds the same context for one file and produces byte-identical
+output.
 
 Generated line directives use package-relative source names and the original
 source position. The absolute module checkout path never enters generated text,
@@ -24,7 +26,9 @@ so two roots with identical sources produce byte-identical output.
 The backend collects referenced package identities while emitting code and adds
 only the imports needed by that generated file. Prelude is imported for a file
 that references prelude declarations, except when generating the prelude package
-itself. Go FFI imports preserve the source alias and `go:` resolution boundary.
+itself. One generated-declaration walk collects referenced import aliases and
+checks prelude and helper references using the context helper set. Go FFI imports
+preserve the source alias and `go:` resolution boundary.
 
 ## Values and constructors
 

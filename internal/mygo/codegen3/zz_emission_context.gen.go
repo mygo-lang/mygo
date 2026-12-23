@@ -12,46 +12,143 @@ import . "github.com/mygo-lang/mygo/prelude"
 	ImportsByPath      map[string][]ir3.ImportSpec
 	AliasesByPath      map[string]map[string]string
 	HelperNames        []string
+	HelperNameMap      map[string]bool
 	InterfaceOwners    map[string]string
- /*line zz_emission_context.gen.go:16:1*/}
+	CanonicalPackages  map[string]struct {
+ /*line zz_emission_context.gen.go:18:1*/	}
+ /*line emission_context.mygo:6:1*/	CanonicalAliases map[string]struct {
+ /*line zz_emission_context.gen.go:20:1*/	}
+ /*line emission_context.mygo:6:1*/	CompactEnums map[string]struct {
+ /*line zz_emission_context.gen.go:22:1*/	}
+ /*line emission_context.mygo:6:1*/	GoImportPaths []string
+	IsPrelude     bool
+ /*line zz_emission_context.gen.go:25:1*/}
 
- /*line emission_context.mygo:16:1*/func newPackageEmissionContext(pkg ir3.Package) PackageEmissionContext {
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM8DeclsFor(self PackageEmissionContext, path string) []ir3.Decl {
+ /*line emission_context.mygo:24:5*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(self.DeclarationsByPath, path), []ir3.Decl{})
+ /*line zz_emission_context.gen.go:29:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM10ImportsFor(self PackageEmissionContext, path string) []ir3.ImportSpec {
+ /*line emission_context.mygo:27:5*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(self.ImportsByPath, path), []ir3.ImportSpec{})
+ /*line zz_emission_context.gen.go:32:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM10AliasesFor(self PackageEmissionContext, path string) map[string]string {
+ /*line emission_context.mygo:30:5*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(self.AliasesByPath, path), map[string]string{})
+ /*line zz_emission_context.gen.go:35:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM14InterfaceOwner(self PackageEmissionContext, name string) string {
+ /*line emission_context.mygo:33:5*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(self.InterfaceOwners, name), "")
+ /*line zz_emission_context.gen.go:38:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM15IsCanonicalPath(self PackageEmissionContext, path string) bool {
+ /*line emission_context.mygo:36:5*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(self.CanonicalPackages, path, MygoIT2EqFN6StringGN6StringEM6Equals)
+ /*line zz_emission_context.gen.go:41:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM16IsCanonicalAlias(self PackageEmissionContext, alias string) bool {
+ /*line emission_context.mygo:39:5*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(self.CanonicalAliases, alias, MygoIT2EqFN6StringGN6StringEM6Equals)
+ /*line zz_emission_context.gen.go:44:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM13IsCompactEnum(self PackageEmissionContext, key string) bool {
+ /*line emission_context.mygo:42:5*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(self.CompactEnums, key, MygoIT2EqFN6StringGN6StringEM6Equals)
+ /*line zz_emission_context.gen.go:47:1*/}
+ /*line emission_context.mygo:22:1*/func MygoIN22PackageEmissionContextM9HasHelper(self PackageEmissionContext, name string) bool {
+ /*line emission_context.mygo:45:5*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(self.HelperNameMap, name), false)
+ /*line zz_emission_context.gen.go:50:1*/}
+ /*line emission_context.mygo:49:1*/func stringSet(items []string) map[string]struct {
+} {
+ /*line emission_context.mygo:50:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, MygoIN3SetM3New[string](), func(acc map[string]struct{}, item string) map[string]struct{} {
+ /*line emission_context.mygo:53:7*/		return MygoIN3SetM3Add(acc, item)
+ /*line zz_emission_context.gen.go:55:1*/	})
+}
+ /*line emission_context.mygo:58:1*/func canonicalAliasSet(imports []ir3.ImportSpec, packages map[string]struct{}, index int, out map[string]struct{}) map[string]struct{} {
+	return __mygo_mt_codegen3_canonicalAliasSet(imports, packages, index, out, 0)
+ /*line zz_emission_context.gen.go:59:1*/}
+ /*line emission_context.mygo:80:1*/func stringBoolMap(items []string) map[string]bool {
+ /*line emission_context.mygo:81:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, map[string]bool(map[string]bool{}), func(acc map[string]bool, item string) map[string]bool {
+ /*line emission_context.mygo:83:5*/		next := acc
+ /*line emission_context.mygo:85:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, item, true)
+ /*line emission_context.mygo:86:7*/		return next
+ /*line zz_emission_context.gen.go:65:1*/	})
+}
+ /*line emission_context.mygo:91:1*/func newPackageEmissionContext(pkg ir3.Package) PackageEmissionContext {
 	paths := declarationPaths(pkg.Decls, 0, []string{})
+	helperNames := localHelperNames(pkg.Decls, 0, []string{})
+	canonicalPackages := stringSet(MygoIN5SliceM6Append(pkg.CanonicalPackages, pkg.ImportPath))
+	canonicalAliases := canonicalAliasSet(pkg.Imports, canonicalPackages, 0, MygoIN3SetM3New[string]())
 	declarationPathsByName := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Decls, map[string]string(map[string]string{}), func(acc map[string]string, decl ir3.Decl) map[string]string {
- /*line emission_context.mygo:20:5*/		next := acc
- /*line emission_context.mygo:22:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, decl.Name, decl.Path)
- /*line emission_context.mygo:23:7*/		return next
- /*line zz_emission_context.gen.go:24:1*/	})
- /*line emission_context.mygo:16:1*/	declarationsByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Decls, map[string][]ir3.Decl(map[string][]ir3.Decl{}), func(acc_1 map[string][]ir3.Decl, decl_1 ir3.Decl) map[string][]ir3.Decl {
- /*line emission_context.mygo:28:5*/		next_1 := acc_1
- /*line emission_context.mygo:33:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_1, decl_1.Path, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(next_1, decl_1.Path), []ir3.Decl{}), decl_1))
- /*line emission_context.mygo:34:7*/		return next_1
- /*line zz_emission_context.gen.go:29:1*/	})
- /*line emission_context.mygo:16:1*/	importsByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Imports, map[string][]ir3.ImportSpec(map[string][]ir3.ImportSpec{}), func(acc_2 map[string][]ir3.ImportSpec, item ir3.ImportSpec) map[string][]ir3.ImportSpec {
- /*line emission_context.mygo:39:5*/		next_2 := acc_2
- /*line emission_context.mygo:44:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_2, item.File, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(next_2, item.File), []ir3.ImportSpec{}), item))
- /*line emission_context.mygo:45:7*/		return next_2
- /*line zz_emission_context.gen.go:34:1*/	})
- /*line emission_context.mygo:16:1*/	aliasesByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Imports, map[string]map[string]string(map[string]map[string]string{}), func(acc_3 map[string]map[string]string, item_1 ir3.ImportSpec) map[string]map[string]string {
- /*line emission_context.mygo:54:7*/		if item_1.Alias == "" || item_1.Alias == "." || item_1.Alias == "_" {
- /*line emission_context.mygo:55:9*/			return acc_3
- /*line emission_context.mygo:54:7*/		} else {
+ /*line emission_context.mygo:98:5*/		next := acc
+ /*line emission_context.mygo:100:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, decl.Name, decl.Path)
+ /*line emission_context.mygo:101:7*/		return next
+ /*line zz_emission_context.gen.go:76:1*/	})
+ /*line emission_context.mygo:91:1*/	declarationsByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Decls, map[string][]ir3.Decl(map[string][]ir3.Decl{}), func(acc_1 map[string][]ir3.Decl, decl_1 ir3.Decl) map[string][]ir3.Decl {
+ /*line emission_context.mygo:106:5*/		next_1 := acc_1
+ /*line emission_context.mygo:111:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_1, decl_1.Path, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(next_1, decl_1.Path), []ir3.Decl{}), decl_1))
+ /*line emission_context.mygo:112:7*/		return next_1
+ /*line zz_emission_context.gen.go:81:1*/	})
+ /*line emission_context.mygo:91:1*/	importsByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Imports, map[string][]ir3.ImportSpec(map[string][]ir3.ImportSpec{}), func(acc_2 map[string][]ir3.ImportSpec, item ir3.ImportSpec) map[string][]ir3.ImportSpec {
+ /*line emission_context.mygo:117:5*/		next_2 := acc_2
+ /*line emission_context.mygo:122:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_2, item.File, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(next_2, item.File), []ir3.ImportSpec{}), item))
+ /*line emission_context.mygo:123:7*/		return next_2
+ /*line zz_emission_context.gen.go:86:1*/	})
+ /*line emission_context.mygo:91:1*/	aliasesByPath := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Imports, map[string]map[string]string(map[string]map[string]string{}), func(acc_3 map[string]map[string]string, item_1 ir3.ImportSpec) map[string]map[string]string {
+ /*line emission_context.mygo:132:7*/		if item_1.Alias == "" || item_1.Alias == "." || item_1.Alias == "_" {
+ /*line emission_context.mygo:133:9*/			return acc_3
+ /*line emission_context.mygo:132:7*/		} else {
 			next_3 := acc_3
 			aliases := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(next_3, item_1.File), map[string]string{})
- /*line emission_context.mygo:59:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(aliases, importPathFor(item_1), item_1.Alias)
- /*line emission_context.mygo:60:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_3, item_1.File, aliases)
- /*line emission_context.mygo:61:9*/			return next_3
- /*line zz_emission_context.gen.go:44:1*/		}
+ /*line emission_context.mygo:137:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(aliases, importPathFor(item_1), item_1.Alias)
+ /*line emission_context.mygo:138:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_3, item_1.File, aliases)
+ /*line emission_context.mygo:139:9*/			return next_3
+ /*line zz_emission_context.gen.go:96:1*/		}
 	})
- /*line emission_context.mygo:16:1*/	interfaceOwners := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.InterfaceTypes, map[string]string(map[string]string{}), func(acc_4 map[string]string, name string) map[string]string {
- /*line emission_context.mygo:67:5*/		path := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(declarationPathsByName, name), "")
- /*line emission_context.mygo:69:7*/		if path == "" {
- /*line emission_context.mygo:70:9*/			return acc_4
- /*line emission_context.mygo:69:7*/		} else {
+ /*line emission_context.mygo:91:1*/	interfaceOwners := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.InterfaceTypes, map[string]string(map[string]string{}), func(acc_4 map[string]string, name string) map[string]string {
+ /*line emission_context.mygo:145:5*/		path := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(declarationPathsByName, name), "")
+ /*line emission_context.mygo:147:7*/		if path == "" {
+ /*line emission_context.mygo:148:9*/			return acc_4
+ /*line emission_context.mygo:147:7*/		} else {
 			next_4 := acc_4
- /*line emission_context.mygo:73:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_4, name, path)
- /*line emission_context.mygo:74:9*/			return next_4
- /*line zz_emission_context.gen.go:54:1*/		}
+ /*line emission_context.mygo:151:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next_4, name, path)
+ /*line emission_context.mygo:152:9*/			return next_4
+ /*line zz_emission_context.gen.go:106:1*/		}
 	})
- /*line emission_context.mygo:78:3*/	return PackageEmissionContext{Package: pkg, Paths: paths, DeclarationsByPath: declarationsByPath, ImportsByPath: importsByPath, AliasesByPath: aliasesByPath, HelperNames: localHelperNames(pkg.Decls, 0, []string{}), InterfaceOwners: interfaceOwners}
- /*line zz_emission_context.gen.go:57:1*/}
+ /*line emission_context.mygo:156:3*/	return PackageEmissionContext{Package: pkg, Paths: paths, DeclarationsByPath: declarationsByPath, ImportsByPath: importsByPath, AliasesByPath: aliasesByPath, HelperNames: helperNames, HelperNameMap: stringBoolMap(helperNames), InterfaceOwners: interfaceOwners, CanonicalPackages: canonicalPackages, CanonicalAliases: canonicalAliases, CompactEnums: stringSet(pkg.CompactEnums), GoImportPaths: goImportPaths(pkg.Imports, 0, []string{}), IsPrelude: pkg.ImportPath == preludeImportPath()}
+ /*line zz_emission_context.gen.go:109:1*/}
+func __mygo_mt_codegen3_canonicalAliasSet(__mygo_mt_p0 []ir3.ImportSpec, __mygo_mt_p1 map[string]struct{}, __mygo_mt_p2 int, __mygo_mt_p3 map[string]struct{}, __mygo_state int) map[string]struct{} {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line emission_context.mygo:64:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line emission_context.mygo:65:5*/				return __mygo_mt_p3
+ /*line zz_emission_context.gen.go:116:1*/			} else {
+ /*line emission_context.mygo:67:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.ImportSpec]); ok {
+ /*line emission_context.mygo:69:13*/					if !isGoImport(__mygo_match___mygo_expr_1.F0.Path) && MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Path, MygoIT2EqFN6StringGN6StringEM6Equals) {
+ /*line emission_context.mygo:70:11*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := MygoIN3SetM3Add(__mygo_mt_p3, effectiveImportAlias(__mygo_match___mygo_expr_1.F0))
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line emission_context.mygo:69:9*/					} else {
+ /*line emission_context.mygo:72:11*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := __mygo_mt_p3
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line zz_emission_context.gen.go:135:1*/					}
+ /*line emission_context.mygo:67:5*/				} else {
+					if _, ok := __mygo_expr_0.(Option__None[ir3.ImportSpec]); ok {
+ /*line emission_context.mygo:75:20*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := __mygo_mt_p3
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line emission_context.mygo:67:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_emission_context.gen.go:147:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}

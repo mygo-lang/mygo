@@ -1,0 +1,182 @@
+package codegen3
+# Codegen3 join and tail-call emission tests.
+
+import testing "go:testing"
+import strings "go:strings"
+import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
+import optimizer3 "github.com/mygo-lang/mygo/internal/mygo/optimizer3"
+
+func TestCodegen3JoinLowering(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let assignment = cg3UnitExpr(ir3.ExprKind.AssignExpr(
+    "result",
+    Ref.new(cg3IntExpr(ir3.ExprKind.ConstExpr("2")))
+  ))
+  let branch = cg3UnitExpr(ir3.ExprKind.IfExpr(
+    Ref.new(cg3TypedExpr(ir3.ExprKind.VarExpr("flag"), ast2.MonoType.TCon("Bool"))),
+    Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr("inner", [cg3IntExpr(ir3.ExprKind.VarExpr("result"))]))),
+    Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr("done", [cg3IntExpr(ir3.ExprKind.ConstExpr("0"))])))
+  ))
+  let innerBlock = cg3UnitExpr(ir3.ExprKind.BlockExpr(
+    "inner",
+    [cg3Param("x", "Int")],
+    Ref.new(cg3UnitExpr(ir3.ExprKind.JumpExpr("done", [cg3IntExpr(ir3.ExprKind.VarExpr("x"))])))
+  ))
+  let doneBlock = cg3UnitExpr(ir3.ExprKind.BlockExpr(
+    "done",
+    [cg3Param("y", "Int")],
+    Ref.new(cg3UnitExpr(ir3.ExprKind.ReturnExpr(Some(Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("y")))))))
+  ))
+  let afterBranch = cg3UnitExpr(ir3.ExprKind.SeqExpr(Ref.new(innerBlock), Ref.new(doneBlock)))
+  let sequence = cg3UnitExpr(ir3.ExprKind.SeqExpr(
+    Ref.new(assignment),
+    Ref.new(cg3UnitExpr(ir3.ExprKind.SeqExpr(Ref.new(branch), Ref.new(afterBranch))))
+  ))
+  let body = cg3TypedExpr(
+    ir3.ExprKind.LetExpr(
+      "result",
+      Ref.new(cg3IntExpr(ir3.ExprKind.ConstExpr("1"))),
+      Ref.new(sequence)
+    ),
+    ast2.MonoType.TCon("Int")
+  )
+  let decl = cg3Function(
+    "choose",
+    [cg3Param("flag", "Bool")],
+    [ast2.MonoType.TCon("Int")],
+    body,
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "var result int") then
+        t.Fatal("generated source lacks the hoisted let:\n" + source)
+      end
+      if !strings.Contains(source, "var x int") || !strings.Contains(source, "var y int") then
+        t.Fatal("generated source lacks hoisted join parameters:\n" + source)
+      end
+      if !strings.Contains(source, "goto inner") || !strings.Contains(source, "goto done") then
+        t.Fatal("generated source lacks goto targets:\n" + source)
+      end
+      if !strings.Contains(source, "inner:") || !strings.Contains(source, "done:") then
+        t.Fatal("generated source lacks join labels:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("join fallback does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3SelfTailCallLoop(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let done = cg3UnitExpr(ir3.ExprKind.ReturnExpr(Some(Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("acc"))))))
+  let recurse = cg3TypedExpr(
+    ir3.ExprKind.ApplyExpr(
+      Ref.new(cg3TypedExpr(ir3.ExprKind.VarExpr("sum"), intType)),
+      [
+        cg3IntExpr(ir3.ExprKind.PrimExpr(
+          "-",
+          [cg3IntExpr(ir3.ExprKind.VarExpr("n")), cg3IntExpr(ir3.ExprKind.ConstExpr("1"))],
+          ir3.Effect.Pure
+        )),
+        cg3IntExpr(ir3.ExprKind.PrimExpr(
+          "+",
+          [cg3IntExpr(ir3.ExprKind.VarExpr("acc")), cg3IntExpr(ir3.ExprKind.VarExpr("n"))],
+          ir3.Effect.Pure
+        )),
+      ],
+      ir3.CallKind.Direct,
+      true,
+      ir3.Effect.Pure
+    ),
+    intType
+  )
+  let body = cg3TypedExpr(
+    ir3.ExprKind.IfExpr(
+      Ref.new(cg3TypedExpr(
+        ir3.ExprKind.PrimExpr(
+          "==",
+          [cg3IntExpr(ir3.ExprKind.VarExpr("n")), cg3IntExpr(ir3.ExprKind.ConstExpr("0"))],
+          ir3.Effect.Pure
+        ),
+        ast2.MonoType.TCon("Bool")
+      )),
+      Ref.new(done),
+      Ref.new(recurse)
+    ),
+    intType
+  )
+  let decl = cg3Function(
+    "sum",
+    [cg3Param("n", "Int"), cg3Param("acc", "Int")],
+    [intType],
+    body,
+    "sample.mygo"
+  )
+  switch GenerateFiles(cg3Package([decl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "for {") || !strings.Contains(source, "continue") then
+        t.Fatal("self tail call was not lowered to a loop:\n" + source)
+      end
+      if strings.Contains(source, "return sum(") then
+        t.Fatal("self tail call still grows the stack:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("tail-call loop does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func TestCodegen3MutualTailCallSccLoop(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let boolType = ast2.MonoType.TCon("Bool")
+  let evenBody = cg3TypedExpr(
+    ir3.ExprKind.IfExpr(
+      Ref.new(cg3IsZero("n")),
+      Ref.new(cg3TypedExpr(ir3.ExprKind.ConstExpr("true"), boolType)),
+      Ref.new(cg3TailStep("odd", cg3MinusOne("n")))
+    ),
+    boolType
+  )
+  let oddBody = cg3TypedExpr(
+    ir3.ExprKind.IfExpr(
+      Ref.new(cg3IsZero("n")),
+      Ref.new(cg3TypedExpr(ir3.ExprKind.ConstExpr("false"), boolType)),
+      Ref.new(cg3TailStep("even", cg3MinusOne("n")))
+    ),
+    boolType
+  )
+  let evenDecl = cg3Function("even", [cg3Param("n", "Int")], [boolType], evenBody, "sample.mygo")
+  let oddDecl = cg3Function("odd", [cg3Param("n", "Int")], [boolType], oddBody, "sample.mygo")
+  let optimized = optimizer3.Tailcall3(cg3Package([evenDecl, oddDecl]))
+  switch GenerateFiles(optimized)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "for {") || !strings.Contains(source, "continue") then
+        t.Fatal("mutual tail calls were not lowered to a loop:\n" + source)
+      end
+      if strings.Contains(source, "return odd(") || strings.Contains(source, "return even(") then
+        t.Fatal("mutual tail call still grows the stack:\n" + source)
+      end
+      if !strings.Contains(source, "func even(") || !strings.Contains(source, "func odd(") then
+        t.Fatal("mutual tail-call lowering dropped an exported symbol:\n" + source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("mutual tail-call loop does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
