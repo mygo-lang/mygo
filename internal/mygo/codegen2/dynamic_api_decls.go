@@ -146,6 +146,18 @@ func dynamicDispatchDeclsWithLocal(packageName, packageImportPath string, files 
 	return decls, nil
 }
 
+// dynamicDispatchSourceDiagnostic is the bridge used by codegen3 to emit the
+// same consumer-side dynamic API file as codegen2.
+func dynamicDispatchSourceDiagnostic(packageName, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) prelude.Result[string, ast2.Diagnostic] {
+	source, err := dynamicDispatchSourceWithLocal(packageName, packageImportPath, files, dependencies)
+	if err != nil {
+		return abi.ErrOf[string, ast2.Diagnostic](
+			ast2.NewDiagnostic("generate", "dynamic-dispatch", "generated-support", err.Error()),
+		)
+	}
+	return abi.OkOf[string, ast2.Diagnostic](source)
+}
+
 // The generated Go source uses ordinary import paths, while bootstrap
 // inference distinguishes Go FFI imports with the `go:` marker. Recover that
 // marker from the producer package metadata when exposing generated dynamic

@@ -3396,11 +3396,19 @@ func translateAstCompositeField(
   switch value
     case Err(msg) => Err(msg)
     case Ok(v) then
+      let adapted = adaptGoStructFieldValue(
+        owner,
+        field.Name,
+        field.Value,
+        v.Expr,
+        fieldExpected,
+        ctx
+      )
       translateAstCompositeFields(
         fields,
         ctx,
         index + 1,
-        out.Append(goast.KeyValue(goast.Ident(sanitizeIdent(field.Name)), v.Expr)),
+        out.Append(goast.KeyValue(goast.Ident(sanitizeIdent(field.Name)), adapted)),
         goast.AppendStmts(pre, v.Pre),
         expected,
         owner,
@@ -3947,12 +3955,9 @@ func translateEnumVariantCallAst(
 end
 
 # importedEnumVariantCtor resolves `alias.Enum.Variant` as a constructor for an
-# enum imported from another MyGO package.  The package environment
-# (PackageInfo.Env) registers qualified enum-variant members under the
-# `alias.Enum.Variant` key (see typeinference2's exportMyGoPackageEnumVariants),
-# so a hit confirms the selector is a variant constructor rather than a Go-FFI
-# package member or an inherent static method.  Returns the fully-qualified Go
-# constructor name (e.g. `ast2.Decl__LetDecl__Ctor`) or None.
+# enum imported from another MyGO package.  Ownership is verified against the
+# aliased package's declarations so a Go-FFI static impl method (for example
+# `http.Client.New`) is not mistaken for an imported enum constructor.
 func importedEnumVariantCtor(
   alias: String,
   enumName: String,
@@ -3961,14 +3966,325 @@ func importedEnumVariantCtor(
 ) -> Option[String]
   switch ctx.pkgInfo
     case Some(pkgInfo) then
-      switch typeinference2.LookupEnvEntries(pkgInfo.Env, alias + "." + enumName + "." + variantName)
-        case Some(_) then
-          Some(alias + "." + enumConstructorGoName(sanitizeIdent(enumName), variantName))
-        end
-        case None => None
+      if myGoPackagesOwnEnumVariant(pkgInfo.MyGoPackages, alias, enumName, variantName, 0) then
+        Some(alias + "." + enumConstructorGoName(sanitizeIdent(enumName), variantName))
+      else
+        None
       end
     end
     case None => None
+  end
+end
+
+func myGoPackagesOwnEnumVariant(
+  packages: Slice[typeinference2.MyGoPackageInfo],
+  alias: String,
+  enumName: String,
+  variantName: String,
+  index: Int
+) -> Bool
+  if index >= packages.Len() then
+    false
+  else
+    switch packages.Get(index)
+      case Some(pkg) then
+        if pkg.Alias == alias && declListOwnsEnumVariant(pkg.Decls, enumName, variantName, 0) then
+          true
+        else
+          myGoPackagesOwnEnumVariant(packages, alias, enumName, variantName, index + 1)
+        end
+      end
+      case None => myGoPackagesOwnEnumVariant(packages, alias, enumName, variantName, index + 1)
+    end
+  end
+end
+
+func declListOwnsEnumVariant(
+  decls: Slice[ast2.Decl],
+  enumName: String,
+  variantName: String,
+  index: Int
+) -> Bool
+  if index >= decls.Len() then
+    false
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch decl
+          case EnumDecl(name, _, variants) then
+            if name == enumName then
+              variantsOwnName(variants, variantName, 0)
+            else
+              declListOwnsEnumVariant(decls, enumName, variantName, index + 1)
+            end
+          end
+          case _ => declListOwnsEnumVariant(decls, enumName, variantName, index + 1)
+        end
+      end
+      case None => declListOwnsEnumVariant(decls, enumName, variantName, index + 1)
+    end
+  end
+end
+
+func variantsOwnName(
+  variants: Slice[ast2.Variant],
+  variantName: String,
+  index: Int
+) -> Bool
+  if index >= variants.Len() then
+    false
+  else
+    switch variants.Get(index)
+      case Some(variant) then
+        if variant.Name == variantName then
+          true
+        else
+          variantsOwnName(variants, variantName, index + 1)
+        end
+      end
+      case None => variantsOwnName(variants, variantName, index + 1)
+    end
+  end
+end
+
+# A Go FFI struct field may expose a raw Go callback type whose MyGO visible
+# shape is `func(...) Result[(), Error]`.  Adapt values at the struct field
+# boundary using the same callback helper as Go FFI call arguments.
+func adaptGoStructFieldValue(
+  owner: ast2.MonoType,
+  fieldName: String,
+  source: ast2.Expr,
+  value: goast.Expr,
+  expected: ast2.MonoType,
+  ctx: Ref[egCtx]
+) -> goast.Expr
+  switch goStructFieldRawCallback(owner, fieldName, ctx)
+    case None => value
+    case Some(pair) then
+      let (raw, pkg) = pair
+      let arity = typeinference2.GoCallbackErrorReturnArity(raw, pkg)
+      if arity == 0 then
+        value
+      elsif isZeroValueAstExpr(source) then
+        goast.Ident("nil")
+      else
+        adaptGoCallbackValue(raw, Some(expected), source, value, pkg, ctx)
+      end
+    end
+  end
+end
+
+func isZeroValueAstExpr(expr: ast2.Expr) -> Bool
+  switch expr.Kind
+    case CallExpr(callee, _, args) then
+      args.Len() == 0 && zeroCalleeName(callee) == "Zero"
+    end
+    case _ => false
+  end
+end
+
+func zeroCalleeName(callee: ast2.Expr) -> String
+  switch callee.Kind
+    case IdentExpr(name) => name
+    case _ => ""
+  end
+end
+
+func goStructFieldRawCallback(
+  owner: ast2.MonoType,
+  fieldName: String,
+  ctx: Ref[egCtx]
+) -> Option[(String, typeinference2.GoPackageEntry)]
+  switch goStructOwnerTypeAndPackage(owner, ctx)
+    case None => None
+    case Some(pair) then
+      let (typeName, pkg) = pair
+      switch findGoTypeSignatureInPackage(pkg.Types, typeName, 0)
+        case None => None
+        case Some(signature) then
+          switch findGoFieldSignatureType(signature.Fields, fieldName, 0)
+            case Some(raw) => Some((raw, pkg))
+            case None => goEmbeddedFieldRawCallback(signature.Embeds, pkg, fieldName, 0)
+          end
+        end
+      end
+    end
+  end
+end
+
+func goEmbeddedFieldRawCallback(
+  embeds: Slice[typeinference2.GoEmbedSignature],
+  pkg: typeinference2.GoPackageEntry,
+  fieldName: String,
+  index: Int
+) -> Option[(String, typeinference2.GoPackageEntry)]
+  if index >= embeds.Len() then
+    None
+  else
+    switch embeds.Get(index)
+      case None => goEmbeddedFieldRawCallback(embeds, pkg, fieldName, index + 1)
+      case Some(embedded) then
+        let embeddedName = lastDottedTypeName(embedded.Type)
+        switch findGoTypeSignatureInPackage(pkg.Types, embeddedName, 0)
+          case None => goEmbeddedFieldRawCallback(embeds, pkg, fieldName, index + 1)
+          case Some(signature) then
+            switch findGoFieldSignatureType(signature.Fields, fieldName, 0)
+              case Some(raw) => Some((raw, pkg))
+              case None => goEmbeddedFieldRawCallback(embeds, pkg, fieldName, index + 1)
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+func goStructOwnerTypeAndPackage(
+  owner: ast2.MonoType,
+  ctx: Ref[egCtx]
+) -> Option[(String, typeinference2.GoPackageEntry)]
+  switch owner
+    case TApp(ctor, _) => goStructOwnerTypeAndPackage(ctor.value(), ctx)
+    case TQualifiedName(path, inner) then
+      let typeName = goTypeMemberName(inner.value())
+      if typeName == "" then
+        None
+      else
+        switch findGoPackageByPath(ctx.goPackages, path, 0)
+          case Some(pkg) => Some((typeName, pkg))
+          case None => None
+        end
+      end
+    end
+    case TCon(name) then
+      let dot = strings.LastIndex(name, ".")
+      if dot < 0 then
+        None
+      else
+        let alias = strings.TrimSpace(switch name.Slice(0, dot)
+          case Some(value) => value
+          case None => ""
+        end)
+        let typeName = strings.TrimSpace(switch name.Slice(dot + 1, name.Len())
+          case Some(value) => value
+          case None => ""
+        end)
+        if alias == "" || typeName == "" then
+          None
+        else
+          switch findGoPackageByAlias(ctx.goPackages, alias, 0)
+            case Some(pkg) => Some((typeName, pkg))
+            case None => None
+          end
+        end
+      end
+    end
+    case _ => None
+  end
+end
+
+func goTypeMemberName(typ: ast2.MonoType) -> String
+  switch typ
+    case TCon(name) => lastDottedTypeName(name)
+    case TApp(ctor, _) => goTypeMemberName(ctor.value())
+    case TQualifiedName(_, inner) => goTypeMemberName(inner.value())
+    case _ => ""
+  end
+end
+
+func lastDottedTypeName(name: String) -> String
+  let dot = strings.LastIndex(name, ".")
+  if dot < 0 then
+    name
+  else
+    switch name.Slice(dot + 1, name.Len())
+      case Some(value) => value
+      case None => name
+    end
+  end
+end
+
+func findGoPackageByAlias(
+  packages: Slice[typeinference2.GoPackageEntry],
+  alias: String,
+  index: Int
+) -> Option[typeinference2.GoPackageEntry]
+  if index >= packages.Len() then
+    None
+  else
+    switch packages.Get(index)
+      case Some(pkg) then
+        if pkg.Alias == alias || pkg.GoName == alias then
+          Some(pkg)
+        else
+          findGoPackageByAlias(packages, alias, index + 1)
+        end
+      end
+      case None => findGoPackageByAlias(packages, alias, index + 1)
+    end
+  end
+end
+
+func findGoPackageByPath(
+  packages: Slice[typeinference2.GoPackageEntry],
+  path: String,
+  index: Int
+) -> Option[typeinference2.GoPackageEntry]
+  if index >= packages.Len() then
+    None
+  else
+    switch packages.Get(index)
+      case Some(pkg) then
+        if strings.TrimPrefix(pkg.Path, "go:") == strings.TrimPrefix(path, "go:") then
+          Some(pkg)
+        else
+          findGoPackageByPath(packages, path, index + 1)
+        end
+      end
+      case None => findGoPackageByPath(packages, path, index + 1)
+    end
+  end
+end
+
+func findGoTypeSignatureInPackage(
+  types: Slice[typeinference2.GoTypeSignature],
+  name: String,
+  index: Int
+) -> Option[typeinference2.GoTypeSignature]
+  if index >= types.Len() then
+    None
+  else
+    switch types.Get(index)
+      case Some(signature) then
+        if signature.TypeName == name then
+          Some(signature)
+        else
+          findGoTypeSignatureInPackage(types, name, index + 1)
+        end
+      end
+      case None => findGoTypeSignatureInPackage(types, name, index + 1)
+    end
+  end
+end
+
+func findGoFieldSignatureType(
+  fields: Slice[typeinference2.GoFieldSignature],
+  name: String,
+  index: Int
+) -> Option[String]
+  if index >= fields.Len() then
+    None
+  else
+    switch fields.Get(index)
+      case Some(field) then
+        if field.Name == name then
+          Some(field.Type)
+        else
+          findGoFieldSignatureType(fields, name, index + 1)
+        end
+      end
+      case None => findGoFieldSignatureType(fields, name, index + 1)
+    end
   end
 end
 

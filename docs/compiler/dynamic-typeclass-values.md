@@ -30,6 +30,15 @@ callback are not exposed dynamically. Generic methods are emitted as ordinary
 generic caller-side functions and pass the caller's type arguments to the
 producer adapter when the adapter ABI supports them.
 
+Both codegen2 and codegen3 emit the producer adapters and the consumer-side
+`zz_mygo_dynamic.gen.go` file from the same metadata contract. The consumer file
+contains the interface alias, per-implementation constructor wrappers, and
+dispatch functions such as `MygoDynamicShowCallShow`. Codegen3 writes it to the
+build/cache output and includes it in manifests, overlays, and cache entries,
+so no generated metadata or dynamic API file is written beside `.mygo`
+sources. Cold and warm codegen3 builds produce identical generated Go, and a
+dependency metadata change invalidates the consumer's dynamic API output.
+
 ## Compiled dependencies
 
 Each compiled MyGO package emits `zz_mygo_metadata.gen.go`. Its delimited JSON

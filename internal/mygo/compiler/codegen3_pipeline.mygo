@@ -388,6 +388,7 @@ func bootstrapCodegen3Generate(
   external: Slice[typeinference2.PkgDeclSource],
   imports: Slice[typeinference2.MyGoPackageInfo],
   canonical: Slice[String],
+  goCallbackFields: Map[String, Int],
   typed: Bool,
   level: Int
 ) -> Result[Map[String, String], String]
@@ -448,13 +449,44 @@ func bootstrapCodegen3Generate(
         case Some(message) => Err("codegen3 IR verification: " + message)
         case None then
           let emitStarted = bootstrapTimingStart()
-          let generated = codegen3.GenerateFiles(optimized)
+          let generated = codegen3.GenerateFilesWithGoCallbackFields(optimized, goCallbackFields)
           bootstrapCodegen3Profile("emit", importPath, emitStarted)
           generated
         end
       end
     end
   end
+end
+
+func bootstrapCodegen3GoCallbackFields(
+  packages: Slice[typeinference2.GoPackageEntry]
+) -> Map[String, Int]
+  packages.Fold(
+    {} as Map[String, Int],
+    func(acc: Map[String, Int], pkg: typeinference2.GoPackageEntry) -> Map[String, Int]
+      pkg.Types.Fold(
+        acc,
+        func(typeAcc: Map[String, Int], typ: typeinference2.GoTypeSignature) -> Map[String, Int]
+          typ.Fields.Fold(
+            typeAcc,
+            func(fieldAcc: Map[String, Int], field: typeinference2.GoFieldSignature) -> Map[String, Int]
+              let arity = typeinference2.GoCallbackErrorReturnArity(field.Type, pkg)
+              if arity == 0 then
+                fieldAcc
+              else
+                var next = fieldAcc
+                next.Set(
+                  pkg.Path + "::" + typ.TypeName + "::" + field.Name,
+                  arity
+                )
+                next
+              end
+            end
+          )
+        end
+      )
+    end
+  )
 end
 
 func bootstrapCodegen3EnumTags(
@@ -809,21 +841,64 @@ func bootstrapCodegen3Files(
     info.ExternalTypedDeclSources,
     info.MyGoPackages,
     bootstrapCodegen3CanonicalPackages(state),
+    bootstrapCodegen3GoCallbackFields(info.GoPackages),
     info.TypedDeclSources.Len() > 0,
     state.OptimizationLevel
   )
     case Err(message) => Err(message)
     case Ok(files) then
-      if os.Getenv("MYGO_PROFILE_TIMING") == "1" then
-        let size = files.Fold(0, func(total: Int, source: String) -> Int total + source.Len() end)
-        let _ = fmt.Fprintf(os.Stderr, "[ir3-size] %s %d\n", importPath, size)
-      else
-        ()
+      switch bootstrapCodegen3AppendDynamicAPI(
+        files,
+        name,
+        importPath,
+        inputs.Inputs,
+        info.MyGoPackages
+      )
+        case Err(message) => Err(message)
+        case Ok(withDynamic) then
+          if os.Getenv("MYGO_PROFILE_TIMING") == "1" then
+            let size = withDynamic.Fold(
+              0,
+              func(total: Int, source: String) -> Int total + source.Len() end
+            )
+            let _ = fmt.Fprintf(os.Stderr, "[ir3-size] %s %d\n", importPath, size)
+          else
+            ()
+          end
+          if strings.HasSuffix(name, "_test") then
+            Ok(bootstrapCodegen3TestNames(withDynamic))
+          else
+            Ok(withDynamic)
+          end
+        end
       end
-      if strings.HasSuffix(name, "_test") then
-        Ok(bootstrapCodegen3TestNames(files))
-      else
+    end
+  end
+end
+
+func bootstrapCodegen3AppendDynamicAPI(
+  files: Map[String, String],
+  packageName: String,
+  packageImportPath: String,
+  inputs: Slice[codegen2.SourceFileInput],
+  dependencies: Slice[typeinference2.MyGoPackageInfo]
+) -> Result[Map[String, String], String]
+  switch ast2.RenderDiagnosticResult[String](
+    codegen2.DynamicDispatchSourceDiagnostic(
+      packageName,
+      packageImportPath,
+      inputs,
+      dependencies
+    )
+  )
+    case Err(message) => Err(message)
+    case Ok(source) then
+      if source == "" then
         Ok(files)
+      else
+        var next = files
+        next.Set("zz_mygo_dynamic.gen.go", source)
+        Ok(next)
       end
     end
   end
@@ -1335,28 +1410,141 @@ func bootstrapTryCodegen3EarlyHit(
             switch codegen3MetadataInputs(state, entry, summary.PackagePath)
               case Err(_) => None
               case Ok(inputs) then
-                state.SourcesCache.Set(dir, inputs)
-                state.TypedSourcesCache.Set(dir, inputs.Sources)
-                state.PackageKeys.Set(dir, summary.PackageKey)
-                state.PackageInputKeys.Set(dir, summary.InputKey)
-                bootstrapRecordStage(state, "cache-early-hit")
-                if codegen then
-                  Some(bootstrapFinishCodegen3CacheHit(
-                    dir,
-                    state,
-                    entry,
-                    [],
-                    [],
-                    bootstrapTimingStart()
-                  ))
-                else
-                  Some(Ok([]))
+                switch bootstrapHydrateCodegen3EarlyHitDependencies(
+                  dir,
+                  state,
+                  summary,
+                  0
+                )
+                  case Err(_) => None
+                  case Ok(_) then
+                    state.SourcesCache.Set(dir, inputs)
+                    state.TypedSourcesCache.Set(dir, inputs.Sources)
+                    state.PackageKeys.Set(dir, summary.PackageKey)
+                    state.PackageInputKeys.Set(dir, summary.InputKey)
+                    bootstrapRecordStage(state, "cache-early-hit")
+                    if codegen then
+                      Some(bootstrapFinishCodegen3CacheHit(
+                        dir,
+                        state,
+                        entry,
+                        [],
+                        [],
+                        bootstrapTimingStart()
+                      ))
+                    else
+                      Some(Ok([]))
+                    end
+                  end
                 end
               end
             end
           end
         end
       end
+    end
+  end
+end
+
+# A package cache hit can skip parsing its imports, but the overlay still
+# needs the cached outputs of every MyGO dependency.  Hydrate dependency
+# entries from the validated summary before reporting the root as a hit.
+func bootstrapHydrateCodegen3EarlyHitDependencies(
+  dir: String,
+  state: BootstrapState,
+  summary: codegen3PackageSummary,
+  index: Int
+) -> Result[(), Error]
+  if index >= summary.Dependencies.Len() then
+    Ok(())
+  else
+    switch summary.Dependencies.Get(index)
+      case None => bootstrapHydrateCodegen3EarlyHitDependencies(dir, state, summary, index + 1)
+      case Some(dependency) then
+        switch bootstrapHydrateCodegen3EarlyHitDependency(dir, state, dependency)
+          case Err(err) => Err(err)
+          case Ok(_) => bootstrapHydrateCodegen3EarlyHitDependencies(
+            dir,
+            state,
+            summary,
+            index + 1
+          )
+        end
+      end
+    end
+  end
+end
+
+func bootstrapHydrateCodegen3EarlyHitDependency(
+  dir: String,
+  state: BootstrapState,
+  dependency: codegen3SummaryDependency
+) -> Result[(), Error]
+  let workspace = bootstrapWorkspaceRoot(dir)
+  switch bootstrapResolveImport(workspace, dir, dependency.Path)
+    case Err(err) => Err(bootstrapContext("cache-dependency", dir, err))
+    case Ok(depDir) then
+      switch state.Compiled.Get(depDir)
+        case Some(_) => Ok(())
+        case None then
+          let fingerprint = codegen3SourceFingerprint(depDir, state)
+          switch codegen3ReadPackageSummary(fingerprint)
+            case None then
+              Err(bootstrapCodegen3Error(
+                "cache dependency summary is missing for " + dependency.Path
+              ))
+            end
+            case Some(depSummary) then
+              if depSummary.InputKey != dependency.InputKey then
+                Err(bootstrapCodegen3Error(
+                  "cache dependency summary is stale for " + dependency.Path
+                ))
+              else
+                switch bootstrapHydrateCodegen3EarlyHitDependencies(
+                  depDir,
+                  state,
+                  depSummary,
+                  0
+                )
+                  case Err(err) => Err(err)
+                  case Ok(_) => bootstrapEmitHydratedCodegen3Dependency(
+                    depDir,
+                    state,
+                    depSummary,
+                    dependency
+                  )
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+func bootstrapEmitHydratedCodegen3Dependency(
+  depDir: String,
+  state: BootstrapState,
+  depSummary: codegen3PackageSummary,
+  dependency: codegen3SummaryDependency
+) -> Result[(), Error]
+  let depEntry = codegen3CacheLookup(depSummary.PackageKey)
+  if depEntry == "" then
+    Err(bootstrapCodegen3Error(
+      "cache dependency entry is missing for " + dependency.Path
+    ))
+  else
+    switch bootstrapFinishCodegen3CacheHit(
+      depDir,
+      state,
+      depEntry,
+      [],
+      [],
+      bootstrapTimingStart()
+    )
+      case Err(err) => Err(err)
+      case Ok(_) => Ok(())
     end
   end
 end

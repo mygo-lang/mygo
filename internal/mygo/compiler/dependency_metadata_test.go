@@ -152,8 +152,9 @@ func TestSyncBootstrapCodegen3PackagesCrossPackageDynamicBoxing(t *testing.T) {
 	if listenerGo == "" {
 		t.Fatal("codegen3 sync produced no listener generated Go")
 	}
-	if !strings.Contains(listenerGo, "NewMygoDynamicBackend(") {
-		t.Fatalf("codegen3 listener output lacks dynamic boxing:\n%s", listenerGo)
+	if !strings.Contains(listenerGo, "MygoDynamicBackendFromBackendsMemoryBackend(") ||
+		!strings.Contains(listenerGo, "MygoDynamicBackendCallSend(") {
+		t.Fatalf("codegen3 listener output lacks dynamic constructor or dispatch:\n%s", listenerGo)
 	}
 	// A changed importer re-infers against the cached provider package.
 	mainPath := filepath.Join(dir, "cmd", "app", "main.mygo")

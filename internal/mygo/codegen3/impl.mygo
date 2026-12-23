@@ -8,6 +8,7 @@ import ir3 "github.com/mygo-lang/mygo/internal/mygo/ir3"
 import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
 import goast "go:github.com/mygo-lang/mygo/internal/mygo/codegen2/goast"
 import codegen2 "github.com/mygo-lang/mygo/internal/mygo/codegen2"
+import strings "go:strings"
 # localHelperNames lists the helper functions this package defines itself. An
 # unqualified mangled helper reference that is not in this set must come from
 # the prelude dot-import.
@@ -72,8 +73,8 @@ func implDeclGo(data: ir3.ImplData) -> Result[Slice[goast.Decl], String]
 end
 
 # A dynamic-typeclass impl also needs package-level adapters that recover the
-# erased payload and forward to the impl helper. Method-level generics are not
-# yet represented in IR, so generic impls keep only their helper functions.
+# erased payload and forward to the impl helper.  Generic impls and methods
+# with using-dictionary parameters keep only their helper functions.
 func dynamicAdaptersGo(data: ir3.ImplData) -> Result[Slice[goast.Decl], String]
   # Adapters are not generic; do not inherit the last method's parameters.
   ir3.SetGoTypeParams([])
@@ -81,13 +82,53 @@ func dynamicAdaptersGo(data: ir3.ImplData) -> Result[Slice[goast.Decl], String]
     Ok([])
   else
     switch data.Interface
-      case None => Ok([])
       case Some(iface) then
-        switch iface
-          case NamedType(ifaceName, _) => dynamicAdaptersForMethods(data, ifaceName, 0, [])
-          case _ => Ok([])
-        end
+        dynamicAdaptersForInterface(data, iface)
       end
+      case _ => Ok([])
+    end
+  end
+end
+
+func dynamicAdaptersForInterface(
+  data: ir3.ImplData,
+  iface: ast2.TypeExpr
+) -> Result[Slice[goast.Decl], String]
+  switch iface
+    case NamedType(ifaceName, ifaceArgs) then
+      dynamicAdaptersForInterfaceArgs(data, interfaceShortName(ifaceName), ifaceArgs)
+    end
+    case _ => Ok([])
+  end
+end
+
+func dynamicAdaptersForInterfaceArgs(
+  data: ir3.ImplData,
+  ifaceName: String,
+  ifaceArgs: Slice[ast2.TypeExpr]
+) -> Result[Slice[goast.Decl], String]
+  switch ifaceArgs.Get(0)
+    case Some(dynamicTargetExpr) then
+      dynamicAdaptersForMethods(
+        data,
+        ifaceName,
+        ir3.LowerTypeExpr(dynamicTargetExpr),
+        0,
+        []
+      )
+    end
+    case None => Ok([])
+  end
+end
+
+func interfaceShortName(name: String) -> String
+  let dot = strings.LastIndex(name, ".")
+  if dot < 0 then
+    name
+  else
+    switch name.Slice(dot + 1, name.Len())
+      case Some(value) => value
+      case None => name
     end
   end
 end
@@ -95,6 +136,7 @@ end
 func dynamicAdaptersForMethods(
   data: ir3.ImplData,
   ifaceName: String,
+  dynamicTarget: ast2.MonoType,
   index: Int,
   out: Slice[goast.Decl]
 ) -> Result[Slice[goast.Decl], String]
@@ -102,31 +144,58 @@ func dynamicAdaptersForMethods(
     Ok(out)
   else
     switch data.Methods.Get(index)
-      case None => dynamicAdaptersForMethods(data, ifaceName, index + 1, out)
+      case None => dynamicAdaptersForMethods(data, ifaceName, dynamicTarget, index + 1, out)
       case Some(method) then
-        switch adapterHiddenIndex(method.Params, data.TargetType, 0, -1, 0)
-          case None => dynamicAdaptersForMethods(data, ifaceName, index + 1, out)
-          case Some(hiddenIndex) then
-            let stem = implSymbol(data)
-            let adapterName = codegen2.DynamicAdapterSymbol(stem, ifaceName, method.Name)
-            let result = goast.DynamicAdapterDecl(
-              adapterName,
-              [] as Slice[String],
-              goParamNames(method.Params, 0, []),
-              paramTypes(method.Params, 0, []),
-              hiddenIndex,
-              ir3.GoTypeString(data.TargetType, []),
-              codegen2.ImplMethodSymbol(stem, method.Name),
-              [] as Slice[String],
-              goReturnTypes(method.Results, 0, [])
-            )
-            switch result
-              case Err(err) => Err("dynamic adapter " + method.Name + ": " + err.Error())
-              case Ok(decl) then
-                dynamicAdaptersForMethods(data, ifaceName, index + 1, out.Append(decl))
+        if methodHasUsingDictionaryParam(method.Params, 0) then
+          dynamicAdaptersForMethods(data, ifaceName, dynamicTarget, index + 1, out)
+        else
+          switch adapterHiddenIndex(method.Params, dynamicTarget, 0, -1, 0)
+            case None => dynamicAdaptersForMethods(data, ifaceName, dynamicTarget, index + 1, out)
+            case Some(hiddenIndex) then
+              let stem = implSymbol(data)
+              let adapterName = codegen2.DynamicAdapterSymbol(stem, ifaceName, method.Name)
+              let result = goast.DynamicAdapterDecl(
+                adapterName,
+                method.TypeParams,
+                goParamNames(method.Params, 0, []),
+                paramTypes(method.Params, 0, []),
+                hiddenIndex,
+                ir3.GoTypeString(dynamicTarget, []),
+                codegen2.ImplMethodSymbol(stem, method.Name),
+                method.TypeParams,
+                goReturnTypes(method.Results, 0, [])
+              )
+              switch result
+                case Err(err) => Err("dynamic adapter " + method.Name + ": " + err.Error())
+                case Ok(decl) then
+                  dynamicAdaptersForMethods(
+                    data,
+                    ifaceName,
+                    dynamicTarget,
+                    index + 1,
+                    out.Append(decl)
+                  )
+                end
               end
             end
           end
+        end
+      end
+    end
+  end
+end
+
+func methodHasUsingDictionaryParam(params: Slice[ir3.Param], index: Int) -> Bool
+  if index >= params.Len() then
+    false
+  else
+    switch params.Get(index)
+      case None => methodHasUsingDictionaryParam(params, index + 1)
+      case Some(param) then
+        if strings.HasPrefix(param.Name, "__dict_") then
+          true
+        else
+          methodHasUsingDictionaryParam(params, index + 1)
         end
       end
     end

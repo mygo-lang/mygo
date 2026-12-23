@@ -192,6 +192,21 @@ func DynamicDispatchDeclsDiagnostic(
   end
 end
 
+func DynamicDispatchSourceDiagnostic(
+  packageName: String,
+  packageImportPath: String,
+  files: Slice[SourceFileInput],
+  dependencies: Slice[typeinference2.MyGoPackageInfo]
+) -> Result[String, ast2.Diagnostic]
+  go[Result[String, ast2.Diagnostic]] {
+    code: "dynamicDispatchSourceDiagnostic({packageName}, {packageImportPath}, {files}, {dependencies})"
+    in packageName = packageName
+    in packageImportPath = packageImportPath
+    in files = files
+    in dependencies = dependencies
+  }
+end
+
 # The generated files are Go maps owned by the Go side; the bridge wraps them in
 # the caller's Result representation without naming any ADT in inline Go.
 func appendDynamicDispatchFileBridge(

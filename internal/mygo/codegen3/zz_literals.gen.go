@@ -167,7 +167,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 				__mygo_expr_4 = Err[goast.Expr, string]("codegen3 struct literal is missing its type")
  /*line zz_literals.gen.go:168:1*/			} else {
  /*line literals.mygo:183:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.MonoType]); ok {
- /*line literals.mygo:186:11*/					__mygo_expr_6 := literalStructEntries(strings.Split(__mygo_match___mygo_expr_2.F0, ","), args, 0, []goast.Expr{})
+ /*line literals.mygo:186:11*/					__mygo_expr_6 := literalStructEntries(Some[ast2.MonoType](__mygo_match___mygo_expr_5.F0), strings.Split(__mygo_match___mygo_expr_2.F0, ","), args, 0, []goast.Expr{})
 					var __mygo_expr_7 Result[goast.Expr, string]
 					if __mygo_match___mygo_expr_9, ok := __mygo_expr_6.(Result__Err[[]goast.Expr, string]); ok {
 						__mygo_expr_7 = Err[goast.Expr, string](__mygo_match___mygo_expr_9.F0)
@@ -187,58 +187,507 @@ import . "github.com/mygo-lang/mygo/prelude"
 	}
  /*line literals.mygo:180:3*/	return __mygo_expr_1
  /*line zz_literals.gen.go:189:1*/}
- /*line literals.mygo:198:1*/func literalStructEntries(names []string, args []ir3.Expr, index int, out []goast.Expr) Result[[]goast.Expr, string] {
-	return __mygo_mt_codegen3_literalStructEntries(names, args, index, out, 0)
+ /*line literals.mygo:198:1*/func literalStructEntries(owner Option[ast2.MonoType], names []string, args []ir3.Expr, index int, out []goast.Expr) Result[[]goast.Expr, string] {
+	return __mygo_mt_codegen3_literalStructEntries(owner, names, args, index, out, 0)
  /*line zz_literals.gen.go:192:1*/}
- /*line literals.mygo:235:1*/func literalAppliedArg(typ Option[ast2.MonoType], expected string, index int) Option[ast2.MonoType] {
- /*line literals.mygo:240:3*/	var __mygo_expr_0 Option[ast2.MonoType]
+ /*line literals.mygo:237:1*/func structLiteralFieldValue(owner Option[ast2.MonoType], fieldName string, argument ir3.Expr) Result[goast.Expr, string] {
+	arity := goCallbackFieldArity(owner, fieldName)
+ /*line literals.mygo:243:6*/	if arity == 0 {
+ /*line literals.mygo:244:5*/		return goExpr(argument)
+ /*line zz_literals.gen.go:197:1*/	} else {
+ /*line literals.mygo:245:9*/		if isZeroIRExpr(argument) {
+ /*line literals.mygo:246:5*/			return Ok[goast.Expr, string](goast.Ident("nil"))
+ /*line zz_literals.gen.go:200:1*/		} else {
+ /*line literals.mygo:247:9*/			if isNativeGoCallbackIR(argument) {
+ /*line literals.mygo:248:5*/				return goExpr(argument)
+ /*line zz_literals.gen.go:203:1*/			} else {
+ /*line literals.mygo:250:5*/				__mygo_expr_0 := goExpr(argument)
+				var __mygo_expr_1 Result[goast.Expr, string]
+				if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Result__Err[goast.Expr, string]); ok {
+					__mygo_expr_1 = Err[goast.Expr, string](__mygo_match___mygo_expr_6.F0)
+ /*line zz_literals.gen.go:208:1*/				} else {
+ /*line literals.mygo:250:5*/					if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[goast.Expr, string]); ok {
+ /*line literals.mygo:253:9*/						__mygo_expr_3 := callbackAdapterExpression(argument.Type, arity)
+						var __mygo_expr_4 Result[goast.Expr, string]
+						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[struct {
+							F0 string
+							F1 string
+						}]); ok {
+							__mygo_expr_4 = Ok[goast.Expr, string](goast.Call(goast.MustExpr(__mygo_match___mygo_expr_5.F0.F1), []goast.Expr{__mygo_match___mygo_expr_2.F0}))
+ /*line zz_literals.gen.go:217:1*/						} else {
+ /*line literals.mygo:253:9*/							if _, ok := __mygo_expr_3.(Option__None[struct {
+								F0 string
+								F1 string
+							}]); ok {
+								__mygo_expr_4 = Ok[goast.Expr, string](__mygo_match___mygo_expr_2.F0)
+							} else {
+ /*line zz_literals.gen.go:224:1*/							}
+						}
+ /*line literals.mygo:250:5*/						__mygo_expr_1 = __mygo_expr_4
+					} else {
+ /*line zz_literals.gen.go:228:1*/					}
+				}
+ /*line literals.mygo:250:5*/				return __mygo_expr_1
+ /*line zz_literals.gen.go:231:1*/			}
+		}
+	}
+}
+ /*line literals.mygo:264:1*/func goCallbackFieldArity(owner Option[ast2.MonoType], fieldName string) int {
+ /*line literals.mygo:265:3*/	var __mygo_expr_0 int
+	if __mygo_match___mygo_expr_1, ok := owner.(Option__Some[ast2.MonoType]); ok {
+ /*line literals.mygo:267:7*/		__mygo_expr_2 := goCallbackOwnerIdentity(__mygo_match___mygo_expr_1.F0)
+		var __mygo_expr_3 int
+		if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[struct {
+			F0 string
+			F1 string
+		}]); ok {
+ /*line literals.mygo:269:11*/			var __mygo_expr_5 struct {
+				F0 string
+				F1 string
+ /*line zz_literals.gen.go:247:1*/			}
+ /*line literals.mygo:269:11*/			__mygo_expr_5 = __mygo_match___mygo_expr_4.F0
+			var path string
+			path = __mygo_expr_5.F0
+			var member string
+			member = __mygo_expr_5.F1
+ /*line literals.mygo:267:7*/			__mygo_expr_3 = MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(activeGoCallbackFields, path+"::"+member+"::"+fieldName), 0)
+		} else {
+			if _, ok := __mygo_expr_2.(Option__None[struct {
+				F0 string
+				F1 string
+			}]); ok {
+				__mygo_expr_3 = 0
+			} else {
+ /*line zz_literals.gen.go:261:1*/			}
+		}
+ /*line literals.mygo:265:3*/		__mygo_expr_0 = __mygo_expr_3
+	} else {
+		if _, ok := owner.(Option__None[ast2.MonoType]); ok {
+			__mygo_expr_0 = 0
+		} else {
+ /*line zz_literals.gen.go:268:1*/		}
+	}
+ /*line literals.mygo:265:3*/	return __mygo_expr_0
+ /*line zz_literals.gen.go:271:1*/}
+ /*line literals.mygo:279:1*/func goCallbackOwnerIdentity(typ ast2.MonoType) Option[struct {
+	F0 string
+	F1 string
+}] {
+	return __mygo_mt_codegen3_goCallbackOwnerIdentity(typ, 0)
+ /*line zz_literals.gen.go:277:1*/}
+ /*line literals.mygo:310:1*/func goCallbackTypeMember(typ ast2.MonoType) string {
+	return __mygo_mt_codegen3_goCallbackTypeMember(typ, 0)
+ /*line zz_literals.gen.go:280:1*/}
+ /*line literals.mygo:329:1*/func isZeroIRExpr(expr ir3.Expr) bool {
+ /*line literals.mygo:330:3*/	__mygo_expr_0 := expr.Kind
+	var __mygo_expr_1 bool
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__ApplyExpr); ok {
+		__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F1) == 0 && zeroIRCallee(*__mygo_match___mygo_expr_2.F0)
+	} else {
+		__mygo_expr_1 = false
+ /*line zz_literals.gen.go:288:1*/	}
+ /*line literals.mygo:330:3*/	return __mygo_expr_1
+ /*line zz_literals.gen.go:290:1*/}
+ /*line literals.mygo:338:1*/func zeroIRCallee(callee ir3.Expr) bool {
+	return __mygo_mt_codegen3_zeroIRCallee(callee, 0)
+ /*line zz_literals.gen.go:293:1*/}
+ /*line literals.mygo:346:1*/func isNativeGoCallbackIR(expr ir3.Expr) bool {
+ /*line literals.mygo:347:3*/	__mygo_expr_0 := expr.Kind
+	var __mygo_expr_1 bool
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__ApplyExpr); ok {
+		__mygo_expr_1 = __mygo_match___mygo_expr_2.F2 == ir3.CallKind__Foreign__Ctor()
+	} else {
+		__mygo_expr_1 = false
+ /*line zz_literals.gen.go:301:1*/	}
+ /*line literals.mygo:347:3*/	return __mygo_expr_1
+ /*line zz_literals.gen.go:303:1*/}
+ /*line literals.mygo:353:1*/func callbackAdapterExpression(typ Option[ast2.MonoType], arity int) Option[struct {
+	F0 string
+	F1 string
+ /*line zz_literals.gen.go:307:1*/}] {
+ /*line literals.mygo:357:3*/	var __mygo_expr_0 Option[struct {
+		F0 string
+		F1 string
+ /*line zz_literals.gen.go:311:1*/	}]
+ /*line literals.mygo:357:3*/	if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+		if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TFunc); ok {
+ /*line literals.mygo:359:7*/			var __mygo_expr_3 Option[struct {
+				F0 string
+				F1 string
+ /*line zz_literals.gen.go:317:1*/			}]
+ /*line literals.mygo:359:10*/			if isResultUnitErrorType(*__mygo_match___mygo_expr_2.F1) {
+ /*line literals.mygo:359:7*/				__mygo_expr_3 = callbackAdapterFor(__mygo_match___mygo_expr_2.F0, typ, arity)
+			} else {
+				__mygo_expr_3 = None[struct {
+ /*line literals.mygo:362:9*/					F0 string
+					F1 string
+ /*line zz_literals.gen.go:324:1*/				}]()
+			}
+ /*line literals.mygo:357:3*/			__mygo_expr_0 = __mygo_expr_3
+		} else {
+			__mygo_expr_0 = None[struct {
+ /*line literals.mygo:365:15*/				F0 string
+				F1 string
+ /*line zz_literals.gen.go:331:1*/			}]()
+		}
+ /*line literals.mygo:357:3*/	} else {
+		__mygo_expr_0 = None[struct {
+ /*line literals.mygo:365:15*/			F0 string
+			F1 string
+ /*line zz_literals.gen.go:337:1*/		}]()
+	}
+ /*line literals.mygo:357:3*/	return __mygo_expr_0
+ /*line zz_literals.gen.go:340:1*/}
+ /*line literals.mygo:369:1*/func callbackAdapterFor(params []ast2.MonoType, fullType Option[ast2.MonoType], arity int) Option[struct {
+	F0 string
+	F1 string
+ /*line zz_literals.gen.go:344:1*/}] {
+ /*line literals.mygo:374:22*/	var __mygo_expr_0 string
+	if __mygo_match___mygo_expr_1, ok := fullType.(Option__Some[ast2.MonoType]); ok {
+		__mygo_expr_0 = ir3.GoTypeString(__mygo_match___mygo_expr_1.F0, []string{})
+	} else {
+		if _, ok := fullType.(Option__None[ast2.MonoType]); ok {
+			__mygo_expr_0 = ""
+		} else {
+ /*line zz_literals.gen.go:352:1*/		}
+	}
+ /*line literals.mygo:369:1*/	callbackType := __mygo_expr_0
+	paramTypes := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(params, func(param ast2.MonoType) string {
+ /*line literals.mygo:379:5*/		return ir3.GoTypeString(param, []string{})
+ /*line zz_literals.gen.go:357:1*/	})
+ /*line literals.mygo:369:1*/	paramNames := callbackParamNames(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(params), 0, []string{})
+	paramDecls := callbackParamDecls(paramNames, paramTypes, 0, []string{})
+	callArgs := strings.Join(paramNames, ", ")
+	var __mygo_expr_2 string
+	if arity == 1 {
+		__mygo_expr_2 = "error"
+	} else {
+		__mygo_expr_2 = "(struct{}, error)"
+ /*line zz_literals.gen.go:366:1*/	}
+ /*line literals.mygo:369:1*/	targetReturn := __mygo_expr_2
+	outerReturn := "func(" + strings.Join(paramTypes, ", ") + ") " + targetReturn
+	var __mygo_expr_3 string
+	if arity == 1 {
+		__mygo_expr_3 = "nil"
+	} else {
+		__mygo_expr_3 = "struct{}{}, nil"
+ /*line zz_literals.gen.go:374:1*/	}
+ /*line literals.mygo:369:1*/	successReturn := __mygo_expr_3
+	var __mygo_expr_4 string
+	if arity == 1 {
+		__mygo_expr_4 = "__mygo_callback_result.Err.F0"
+	} else {
+		__mygo_expr_4 = "struct{}{}, __mygo_callback_result.Err.F0"
+ /*line zz_literals.gen.go:381:1*/	}
+ /*line literals.mygo:369:1*/	errorReturn := __mygo_expr_4
+	adapter := "func(__mygo_callback " + callbackType + ") " + outerReturn + " {\n" + "return func(" + strings.Join(paramDecls, ", ") + ") " + targetReturn + " {\n" + "__mygo_callback_result := __mygo_callback(" + callArgs + ")\n" + "if __mygo_callback_result.Tag == 1 {\nreturn " + successReturn + "\n}\n" + "return " + errorReturn + "\n" + "}\n" + "}"
+ /*line literals.mygo:399:3*/	return Some[struct {
+		F0 string
+		F1 string
+ /*line literals.mygo:399:8*/	}](struct {
+		F0 string
+		F1 string
+	}{F0: callbackType, F1: adapter})
+ /*line zz_literals.gen.go:391:1*/}
+ /*line literals.mygo:402:1*/func callbackParamNames(count int, index int, out []string) []string {
+	return __mygo_mt_codegen3_callbackParamNames(count, index, out, 0)
+ /*line zz_literals.gen.go:394:1*/}
+ /*line literals.mygo:410:1*/func callbackParamDecls(names []string, types []string, index int, out []string) []string {
+	return __mygo_mt_codegen3_callbackParamDecls(names, types, index, out, 0)
+ /*line zz_literals.gen.go:397:1*/}
+ /*line literals.mygo:428:1*/func isResultUnitErrorType(typ ast2.MonoType) bool {
+ /*line literals.mygo:429:3*/	var __mygo_expr_0 bool
+	if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TApp); ok {
+ /*line literals.mygo:431:7*/		var __mygo_expr_9 bool
+ /*line literals.mygo:431:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F1) != 2 {
+ /*line literals.mygo:431:7*/			__mygo_expr_9 = false
+ /*line zz_literals.gen.go:404:1*/		} else {
+ /*line literals.mygo:434:9*/			__mygo_expr_2 := *__mygo_match___mygo_expr_1.F0
+			var __mygo_expr_3 bool
+			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(ast2.MonoType__TCon); ok {
+ /*line literals.mygo:436:13*/				var __mygo_expr_8 bool
+ /*line literals.mygo:93:9*/				if __mygo_match___mygo_expr_4.F0 != "Result" {
+ /*line literals.mygo:436:13*/					__mygo_expr_8 = false
+ /*line zz_literals.gen.go:411:1*/				} else {
+ /*line literals.mygo:439:15*/					__mygo_expr_5 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 0)
+					var __mygo_expr_6 bool
+					if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[ast2.MonoType]); ok {
+						__mygo_expr_6 = isUnitMono(__mygo_match___mygo_expr_7.F0) && errorLikeType(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 1))
+					} else {
+						if _, ok := __mygo_expr_5.(Option__None[ast2.MonoType]); ok {
+							__mygo_expr_6 = false
+						} else {
+ /*line zz_literals.gen.go:420:1*/						}
+					}
+ /*line literals.mygo:436:13*/					__mygo_expr_8 = __mygo_expr_6
+ /*line zz_literals.gen.go:423:1*/				}
+ /*line literals.mygo:434:9*/				__mygo_expr_3 = __mygo_expr_8
+			} else {
+				__mygo_expr_3 = false
+ /*line zz_literals.gen.go:427:1*/			}
+ /*line literals.mygo:431:7*/			__mygo_expr_9 = __mygo_expr_3
+ /*line zz_literals.gen.go:429:1*/		}
+ /*line literals.mygo:429:3*/		__mygo_expr_0 = __mygo_expr_9
+	} else {
+		__mygo_expr_0 = false
+ /*line zz_literals.gen.go:433:1*/	}
+ /*line literals.mygo:429:3*/	return __mygo_expr_0
+ /*line zz_literals.gen.go:435:1*/}
+ /*line literals.mygo:455:1*/func errorLikeType(typ Option[ast2.MonoType]) bool {
+ /*line literals.mygo:456:3*/	var __mygo_expr_0 bool
+	if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+		if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TCon); ok {
+			__mygo_expr_0 = __mygo_match___mygo_expr_2.F0 == "Error" || __mygo_match___mygo_expr_2.F0 == "error"
+		} else {
+			__mygo_expr_0 = false
+ /*line zz_literals.gen.go:443:1*/		}
+ /*line literals.mygo:456:3*/	} else {
+		__mygo_expr_0 = false
+ /*line zz_literals.gen.go:446:1*/	}
+ /*line literals.mygo:456:3*/	return __mygo_expr_0
+ /*line zz_literals.gen.go:448:1*/}
+ /*line literals.mygo:462:1*/func literalAppliedArg(typ Option[ast2.MonoType], expected string, index int) Option[ast2.MonoType] {
+ /*line literals.mygo:467:3*/	var __mygo_expr_0 Option[ast2.MonoType]
 	if _, ok := typ.(Option__None[ast2.MonoType]); ok {
 		__mygo_expr_0 = None[ast2.MonoType]()
- /*line zz_literals.gen.go:197:1*/	} else {
- /*line literals.mygo:240:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_literals.gen.go:453:1*/	} else {
+ /*line literals.mygo:467:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 			if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
- /*line literals.mygo:243:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+ /*line literals.mygo:470:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
 				var __mygo_expr_4 Option[ast2.MonoType]
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
- /*line literals.mygo:245:11*/					var __mygo_expr_6 Option[ast2.MonoType]
- /*line literals.mygo:245:22*/					if __mygo_match___mygo_expr_5.F0 == expected {
- /*line literals.mygo:245:11*/						__mygo_expr_6 = MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F1, index)
+ /*line literals.mygo:472:11*/					var __mygo_expr_6 Option[ast2.MonoType]
+ /*line literals.mygo:472:22*/					if __mygo_match___mygo_expr_5.F0 == expected {
+ /*line literals.mygo:472:11*/						__mygo_expr_6 = MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F1, index)
 					} else {
 						__mygo_expr_6 = None[ast2.MonoType]()
- /*line zz_literals.gen.go:208:1*/					}
- /*line literals.mygo:243:7*/					__mygo_expr_4 = __mygo_expr_6
+ /*line zz_literals.gen.go:464:1*/					}
+ /*line literals.mygo:470:7*/					__mygo_expr_4 = __mygo_expr_6
 				} else {
 					__mygo_expr_4 = None[ast2.MonoType]()
- /*line zz_literals.gen.go:212:1*/				}
- /*line literals.mygo:240:3*/				__mygo_expr_0 = __mygo_expr_4
+ /*line zz_literals.gen.go:468:1*/				}
+ /*line literals.mygo:467:3*/				__mygo_expr_0 = __mygo_expr_4
 			} else {
 				if _, ok := typ.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_0 = None[ast2.MonoType]()
 				} else {
- /*line zz_literals.gen.go:218:1*/				}
+ /*line zz_literals.gen.go:474:1*/				}
 			}
- /*line literals.mygo:240:3*/		} else {
+ /*line literals.mygo:467:3*/		} else {
 			if _, ok := typ.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_0 = None[ast2.MonoType]()
 			} else {
- /*line zz_literals.gen.go:224:1*/			}
+ /*line zz_literals.gen.go:480:1*/			}
 		}
 	}
- /*line literals.mygo:240:3*/	return __mygo_expr_0
- /*line zz_literals.gen.go:228:1*/}
+ /*line literals.mygo:467:3*/	return __mygo_expr_0
+ /*line zz_literals.gen.go:484:1*/}
+func __mygo_mt_codegen3_callbackParamDecls(__mygo_mt_p0 []string, __mygo_mt_p1 []string, __mygo_mt_p2 int, __mygo_mt_p3 []string, __mygo_state int) []string {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line literals.mygo:416:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) || __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line literals.mygo:417:5*/				return __mygo_mt_p3
+ /*line zz_literals.gen.go:491:1*/			} else {
+ /*line literals.mygo:419:5*/				__mygo_expr_0 := struct {
+ /*line literals.mygo:419:12*/					F0 Option[string]
+					F1 Option[string]
+				}{F0: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2), F1: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)}
+ /*line literals.mygo:419:5*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.F0.(Option__Some[string]); ok {
+					if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.F1.(Option__Some[string]); ok {
+ /*line literals.mygo:421:9*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0+" "+__mygo_match___mygo_expr_2.F0)
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line literals.mygo:419:5*/					} else {
+ /*line literals.mygo:423:17*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := __mygo_mt_p3
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line zz_literals.gen.go:513:1*/					}
+ /*line literals.mygo:419:5*/				} else {
+ /*line literals.mygo:423:17*/					__tail_0 := __mygo_mt_p0
+					__tail_1 := __mygo_mt_p1
+					__tail_2 := __mygo_mt_p2 + 1
+					__tail_3 := __mygo_mt_p3
+					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+					__mygo_state = 0
+					continue
+ /*line zz_literals.gen.go:522:1*/				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_callbackParamNames(__mygo_mt_p0 int, __mygo_mt_p1 int, __mygo_mt_p2 []string, __mygo_state int) []string {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line literals.mygo:403:3*/			if __mygo_mt_p1 >= __mygo_mt_p0 {
+ /*line literals.mygo:404:5*/				return __mygo_mt_p2
+ /*line literals.mygo:403:3*/			} else {
+ /*line literals.mygo:406:5*/				__tail_0 := __mygo_mt_p0
+				__tail_1 := __mygo_mt_p1 + 1
+				__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, "__mygo_callback_arg"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p1))
+				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_state = 0
+				continue
+ /*line zz_literals.gen.go:542:1*/			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_goCallbackOwnerIdentity(__mygo_mt_p0 ast2.MonoType, __mygo_state int) Option[struct {
+	F0 string
+ /*line literals.mygo:302:11*/	F1 string
+ /*line zz_literals.gen.go:551:1*/}] {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line literals.mygo:280:3*/			if __mygo_match___mygo_expr_8, ok := __mygo_mt_p0.(ast2.MonoType__TQualifiedName); ok {
+ /*line literals.mygo:282:7*/				member_1 := goCallbackTypeMember(*__mygo_match___mygo_expr_8.F1)
+ /*line literals.mygo:283:10*/				if member_1 == "" {
+ /*line literals.mygo:283:28*/					return None[struct {
+						F0 string
+						F1 string
+ /*line zz_literals.gen.go:561:1*/					}]()
+				} else {
+ /*line literals.mygo:283:38*/					return Some[struct {
+						F0 string
+						F1 string
+ /*line literals.mygo:283:43*/					}](struct {
+						F0 string
+						F1 string
+					}{F0: __mygo_match___mygo_expr_8.F0, F1: member_1})
+ /*line zz_literals.gen.go:570:1*/				}
+			} else {
+ /*line literals.mygo:280:3*/				if __mygo_match___mygo_expr_7, ok := __mygo_mt_p0.(ast2.MonoType__TApp); ok {
+ /*line literals.mygo:285:27*/					__tail_0 := *__mygo_match___mygo_expr_7.F0
+					__mygo_mt_p0 = __tail_0
+					__mygo_state = 0
+					continue
+ /*line zz_literals.gen.go:577:1*/				} else {
+ /*line literals.mygo:280:3*/					if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.MonoType__TCon); ok {
+ /*line literals.mygo:287:7*/						dot := strings.LastIndex(__mygo_match___mygo_expr_0.F0, ".")
+ /*line literals.mygo:288:10*/						if dot < 0 {
+ /*line literals.mygo:289:9*/							return None[struct {
+								F0 string
+								F1 string
+ /*line zz_literals.gen.go:584:1*/							}]()
+						} else {
+ /*line literals.mygo:291:21*/							__mygo_expr_1 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(__mygo_match___mygo_expr_0.F0, 0, dot)
+							var __mygo_expr_2 string
+							if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Option__Some[string]); ok {
+								__mygo_expr_2 = __mygo_match___mygo_expr_3.F0
+							} else {
+								if _, ok := __mygo_expr_1.(Option__None[string]); ok {
+									__mygo_expr_2 = ""
+								} else {
+ /*line zz_literals.gen.go:594:1*/								}
+							}
+ /*line literals.mygo:288:7*/							alias := __mygo_expr_2
+ /*line literals.mygo:295:22*/							__mygo_expr_4 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(__mygo_match___mygo_expr_0.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_0.F0))
+							var __mygo_expr_5 string
+							if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[string]); ok {
+								__mygo_expr_5 = __mygo_match___mygo_expr_6.F0
+							} else {
+								if _, ok := __mygo_expr_4.(Option__None[string]); ok {
+									__mygo_expr_5 = ""
+								} else {
+ /*line zz_literals.gen.go:605:1*/								}
+							}
+ /*line literals.mygo:288:7*/							member := __mygo_expr_5
+ /*line literals.mygo:299:9*/							if alias == "" || member == "" {
+ /*line literals.mygo:300:11*/								return None[struct {
+									F0 string
+									F1 string
+ /*line zz_literals.gen.go:612:1*/								}]()
+ /*line literals.mygo:299:9*/							} else {
+ /*line literals.mygo:302:11*/								return Some[struct {
+									F0 string
+									F1 string
+ /*line literals.mygo:302:16*/								}](struct {
+									F0 string
+									F1 string
+								}{F0: MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(activeImportAliasPaths, alias), alias), F1: member})
+ /*line zz_literals.gen.go:621:1*/							}
+						}
+ /*line literals.mygo:280:3*/					} else {
+ /*line literals.mygo:306:15*/						return None[struct {
+							F0 string
+							F1 string
+ /*line zz_literals.gen.go:627:1*/						}]()
+					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_goCallbackTypeMember(__mygo_mt_p0 ast2.MonoType, __mygo_state int) string {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line literals.mygo:311:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_mt_p0.(ast2.MonoType__TCon); ok {
+ /*line literals.mygo:313:7*/				dot := strings.LastIndex(__mygo_match___mygo_expr_2.F0, ".")
+ /*line literals.mygo:314:10*/				if dot < 0 {
+ /*line zz_literals.gen.go:643:1*/					return __mygo_match___mygo_expr_2.F0
+				} else {
+ /*line literals.mygo:317:9*/					__mygo_expr_3 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(__mygo_match___mygo_expr_2.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_2.F0))
+					if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Option__Some[string]); ok {
+ /*line zz_literals.gen.go:647:1*/						return __mygo_match___mygo_expr_4.F0
+					} else {
+ /*line literals.mygo:317:9*/						if _, ok := __mygo_expr_3.(Option__None[string]); ok {
+ /*line zz_literals.gen.go:650:1*/							return __mygo_match___mygo_expr_2.F0
+ /*line literals.mygo:317:9*/						} else {
+							panic("non-exhaustive switch")
+ /*line zz_literals.gen.go:653:1*/						}
+					}
+				}
+			} else {
+ /*line literals.mygo:311:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_mt_p0.(ast2.MonoType__TApp); ok {
+ /*line literals.mygo:323:27*/					__tail_0 := *__mygo_match___mygo_expr_1.F0
+					__mygo_mt_p0 = __tail_0
+					__mygo_state = 0
+					continue
+ /*line zz_literals.gen.go:662:1*/				} else {
+ /*line literals.mygo:311:3*/					if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.MonoType__TQualifiedName); ok {
+ /*line literals.mygo:324:38*/						__tail_0 := *__mygo_match___mygo_expr_0.F1
+						__mygo_mt_p0 = __tail_0
+						__mygo_state = 0
+						continue
+ /*line literals.mygo:311:3*/					} else {
+ /*line literals.mygo:325:15*/						return ""
+ /*line zz_literals.gen.go:670:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
 func __mygo_mt_codegen3_literalExprs(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 int, __mygo_mt_p2 []goast.Expr, __mygo_state int) Result[[]goast.Expr, string] {
 	for {
 		switch __mygo_state {
 		case 0:
  /*line literals.mygo:88:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line literals.mygo:89:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p2)
- /*line zz_literals.gen.go:235:1*/			} else {
+ /*line zz_literals.gen.go:684:1*/			} else {
  /*line literals.mygo:91:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Expr]); ok {
  /*line literals.mygo:93:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
  /*line literals.mygo:94:32*/						return Err[[]goast.Expr, string](__mygo_match___mygo_expr_4.F0)
- /*line zz_literals.gen.go:241:1*/					} else {
+ /*line zz_literals.gen.go:690:1*/					} else {
  /*line literals.mygo:93:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[goast.Expr, string]); ok {
  /*line literals.mygo:95:29*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
@@ -248,7 +697,7 @@ func __mygo_mt_codegen3_literalExprs(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 int, 
 							continue
  /*line literals.mygo:93:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_literals.gen.go:251:1*/						}
+ /*line zz_literals.gen.go:700:1*/						}
 					}
  /*line literals.mygo:91:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Expr]); ok {
@@ -260,7 +709,7 @@ func __mygo_mt_codegen3_literalExprs(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 int, 
 						continue
  /*line literals.mygo:91:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_literals.gen.go:263:1*/					}
+ /*line zz_literals.gen.go:712:1*/					}
 				}
 			}
 		default:
@@ -277,7 +726,7 @@ func __mygo_mt_codegen3_literalMapEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
  /*line literals.mygo:136:7*/					return Ok[[]goast.Expr, string](__mygo_mt_p2)
  /*line literals.mygo:135:5*/				} else {
  /*line literals.mygo:138:7*/					return Err[[]goast.Expr, string]("codegen3 map literal has a key without a value")
- /*line zz_literals.gen.go:280:1*/				}
+ /*line zz_literals.gen.go:729:1*/				}
 			} else {
  /*line literals.mygo:141:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Expr]); ok {
@@ -286,7 +735,7 @@ func __mygo_mt_codegen3_literalMapEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
  /*line literals.mygo:145:13*/						__mygo_expr_4 := mapEntryFrom(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_3.F0, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]goast.Expr, string]); ok {
  /*line literals.mygo:146:36*/							return Err[[]goast.Expr, string](__mygo_match___mygo_expr_6.F0)
- /*line zz_literals.gen.go:289:1*/						} else {
+ /*line zz_literals.gen.go:738:1*/						} else {
  /*line literals.mygo:145:13*/							if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Ok[[]goast.Expr, string]); ok {
  /*line literals.mygo:147:32*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 2
@@ -296,21 +745,21 @@ func __mygo_mt_codegen3_literalMapEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
 								continue
  /*line literals.mygo:145:13*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_literals.gen.go:299:1*/							}
+ /*line zz_literals.gen.go:748:1*/							}
 						}
  /*line literals.mygo:143:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__None[ir3.Expr]); ok {
  /*line literals.mygo:150:24*/							return Err[[]goast.Expr, string]("codegen3 map literal has a key without a value")
  /*line literals.mygo:143:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_literals.gen.go:306:1*/						}
+ /*line zz_literals.gen.go:755:1*/						}
 					}
  /*line literals.mygo:141:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Expr]); ok {
  /*line literals.mygo:153:20*/						return Err[[]goast.Expr, string]("codegen3 map literal has a missing key")
  /*line literals.mygo:141:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_literals.gen.go:313:1*/					}
+ /*line zz_literals.gen.go:762:1*/					}
 				}
 			}
 		default:
@@ -324,13 +773,13 @@ func __mygo_mt_codegen3_literalSetEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
 		case 0:
  /*line literals.mygo:108:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line literals.mygo:109:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p2)
- /*line zz_literals.gen.go:327:1*/			} else {
+ /*line zz_literals.gen.go:776:1*/			} else {
  /*line literals.mygo:111:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Expr]); ok {
  /*line literals.mygo:113:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
  /*line literals.mygo:114:32*/						return Err[[]goast.Expr, string](__mygo_match___mygo_expr_4.F0)
- /*line zz_literals.gen.go:333:1*/					} else {
+ /*line zz_literals.gen.go:782:1*/					} else {
  /*line literals.mygo:113:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[goast.Expr, string]); ok {
  /*line literals.mygo:116:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
@@ -340,7 +789,7 @@ func __mygo_mt_codegen3_literalSetEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
 							continue
  /*line literals.mygo:113:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_literals.gen.go:343:1*/						}
+ /*line zz_literals.gen.go:792:1*/						}
 					}
  /*line literals.mygo:111:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Expr]); ok {
@@ -352,7 +801,7 @@ func __mygo_mt_codegen3_literalSetEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
 						continue
  /*line literals.mygo:111:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_literals.gen.go:355:1*/					}
+ /*line zz_literals.gen.go:804:1*/					}
 				}
 			}
 		default:
@@ -360,63 +809,88 @@ func __mygo_mt_codegen3_literalSetEntries(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 
 		}
 	}
 }
-func __mygo_mt_codegen3_literalStructEntries(__mygo_mt_p0 []string, __mygo_mt_p1 []ir3.Expr, __mygo_mt_p2 int, __mygo_mt_p3 []goast.Expr, __mygo_state int) Result[[]goast.Expr, string] {
+func __mygo_mt_codegen3_literalStructEntries(__mygo_mt_p0 Option[ast2.MonoType], __mygo_mt_p1 []string, __mygo_mt_p2 []ir3.Expr, __mygo_mt_p3 int, __mygo_mt_p4 []goast.Expr, __mygo_state int) Result[[]goast.Expr, string] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line literals.mygo:204:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line literals.mygo:205:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p3)
- /*line zz_literals.gen.go:369:1*/			} else {
- /*line literals.mygo:207:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line literals.mygo:205:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line literals.mygo:206:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p4)
+ /*line zz_literals.gen.go:818:1*/			} else {
+ /*line literals.mygo:208:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line literals.mygo:209:20*/					if __mygo_match___mygo_expr_1.F0 == "" {
- /*line literals.mygo:210:11*/						__tail_0 := __mygo_mt_p0
+ /*line literals.mygo:210:20*/					if __mygo_match___mygo_expr_1.F0 == "" {
+ /*line literals.mygo:211:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
-						__tail_2 := __mygo_mt_p2 + 1
-						__tail_3 := __mygo_mt_p3
-						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__tail_2 := __mygo_mt_p2
+						__tail_3 := __mygo_mt_p3 + 1
+						__tail_4 := __mygo_mt_p4
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line zz_literals.gen.go:380:1*/					} else {
- /*line literals.mygo:212:11*/						__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line zz_literals.gen.go:830:1*/					} else {
+ /*line literals.mygo:213:11*/						__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p3)
 						if _, ok := __mygo_expr_2.(Option__None[ir3.Expr]); ok {
- /*line literals.mygo:213:26*/							return Err[[]goast.Expr, string]("codegen3 struct literal is missing field " + __mygo_match___mygo_expr_1.F0)
- /*line zz_literals.gen.go:384:1*/						} else {
- /*line literals.mygo:212:11*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ir3.Expr]); ok {
- /*line literals.mygo:215:15*/								__mygo_expr_4 := goExpr(__mygo_match___mygo_expr_3.F0)
+ /*line literals.mygo:214:26*/							return Err[[]goast.Expr, string]("codegen3 struct literal is missing field " + __mygo_match___mygo_expr_1.F0)
+ /*line zz_literals.gen.go:834:1*/						} else {
+ /*line literals.mygo:213:11*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ir3.Expr]); ok {
+ /*line literals.mygo:216:15*/								__mygo_expr_4 := structLiteralFieldValue(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_3.F0)
 								if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[goast.Expr, string]); ok {
- /*line literals.mygo:216:38*/									return Err[[]goast.Expr, string](__mygo_match___mygo_expr_6.F0)
- /*line zz_literals.gen.go:389:1*/								} else {
- /*line literals.mygo:215:15*/									if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Ok[goast.Expr, string]); ok {
- /*line literals.mygo:218:19*/										__tail_0 := __mygo_mt_p0
+ /*line literals.mygo:217:38*/									return Err[[]goast.Expr, string](__mygo_match___mygo_expr_6.F0)
+ /*line zz_literals.gen.go:839:1*/								} else {
+ /*line literals.mygo:216:15*/									if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Ok[goast.Expr, string]); ok {
+ /*line literals.mygo:219:19*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1
-										__tail_2 := __mygo_mt_p2 + 1
-										__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, goast.KeyValue(goast.Ident(__mygo_match___mygo_expr_1.F0), __mygo_match___mygo_expr_5.F0))
-										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+										__tail_2 := __mygo_mt_p2
+										__tail_3 := __mygo_mt_p3 + 1
+										__tail_4 := MygoIN5SliceM6Append(__mygo_mt_p4, goast.KeyValue(goast.Ident(__mygo_match___mygo_expr_1.F0), __mygo_match___mygo_expr_5.F0))
+										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 										__mygo_state = 0
 										continue
- /*line literals.mygo:215:15*/									} else {
+ /*line literals.mygo:216:15*/									} else {
 										panic("non-exhaustive switch")
- /*line zz_literals.gen.go:400:1*/									}
+ /*line zz_literals.gen.go:851:1*/									}
 								}
- /*line literals.mygo:212:11*/							} else {
+ /*line literals.mygo:213:11*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_literals.gen.go:404:1*/							}
+ /*line zz_literals.gen.go:855:1*/							}
 						}
 					}
- /*line literals.mygo:207:5*/				} else {
+ /*line literals.mygo:208:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line literals.mygo:230:20*/						__tail_0 := __mygo_mt_p0
+ /*line literals.mygo:232:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
-						__tail_2 := __mygo_mt_p2 + 1
-						__tail_3 := __mygo_mt_p3
-						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__tail_2 := __mygo_mt_p2
+						__tail_3 := __mygo_mt_p3 + 1
+						__tail_4 := __mygo_mt_p4
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line literals.mygo:207:5*/					} else {
+ /*line literals.mygo:208:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_literals.gen.go:418:1*/					}
+ /*line zz_literals.gen.go:870:1*/					}
 				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_zeroIRCallee(__mygo_mt_p0 ir3.Expr, __mygo_state int) bool {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line literals.mygo:339:3*/			__mygo_expr_0 := __mygo_mt_p0.Kind
+			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
+ /*line literals.mygo:340:35*/				return __mygo_match___mygo_expr_2.F0 == "Zero"
+ /*line zz_literals.gen.go:885:1*/			} else {
+ /*line literals.mygo:339:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(ir3.ExprKind__TypeApplyExpr); ok {
+ /*line literals.mygo:341:36*/					__tail_0 := *__mygo_match___mygo_expr_1.F0
+					__mygo_mt_p0 = __tail_0
+					__mygo_state = 0
+					continue
+ /*line literals.mygo:339:3*/				} else {
+ /*line literals.mygo:342:15*/					return false
+ /*line zz_literals.gen.go:893:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")

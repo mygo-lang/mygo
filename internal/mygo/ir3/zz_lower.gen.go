@@ -164,35 +164,38 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line lower.mygo:243:3*/		return __mygo_expr_0
  /*line zz_lower.gen.go:165:1*/	}
 }
- /*line lower.mygo:263:1*/func lowerExpr(expr ast2.Expr) Expr {
- /*line lower.mygo:264:3*/	__mygo_expr_0 := expr.Kind
+ /*line lower.mygo:263:1*/func LowerTypeExpr(typ ast2.TypeExpr) ast2.MonoType {
+ /*line lower.mygo:264:3*/	return lowerTypeExpr(typ)
+ /*line zz_lower.gen.go:169:1*/}
+ /*line lower.mygo:267:1*/func lowerExpr(expr ast2.Expr) Expr {
+ /*line lower.mygo:268:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 Expr
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(ast2.ExprKind__BlockExpr); ok {
 		__mygo_expr_1 = lowerBlock(expr, __mygo_match___mygo_expr_6.F0)
- /*line zz_lower.gen.go:172:1*/	} else {
- /*line lower.mygo:264:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(ast2.ExprKind__SwitchExpr); ok {
+ /*line zz_lower.gen.go:175:1*/	} else {
+ /*line lower.mygo:268:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(ast2.ExprKind__SwitchExpr); ok {
 			__mygo_expr_1 = lowerSwitch(expr, __mygo_match___mygo_expr_5.F0, __mygo_match___mygo_expr_5.F1, __mygo_match___mygo_expr_5.F2)
- /*line zz_lower.gen.go:175:1*/		} else {
- /*line lower.mygo:264:3*/			if _, ok := __mygo_expr_0.(ast2.ExprKind__StringExpr); ok {
+ /*line zz_lower.gen.go:178:1*/		} else {
+ /*line lower.mygo:268:3*/			if _, ok := __mygo_expr_0.(ast2.ExprKind__StringExpr); ok {
 				__mygo_expr_1 = lowerLiteralExpr(expr, Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("String")))
- /*line zz_lower.gen.go:178:1*/			} else {
- /*line lower.mygo:264:3*/				if _, ok := __mygo_expr_0.(ast2.ExprKind__RuneExpr); ok {
+ /*line zz_lower.gen.go:181:1*/			} else {
+ /*line lower.mygo:268:3*/				if _, ok := __mygo_expr_0.(ast2.ExprKind__RuneExpr); ok {
 					__mygo_expr_1 = lowerLiteralExpr(expr, Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("Rune")))
- /*line zz_lower.gen.go:181:1*/				} else {
- /*line lower.mygo:264:3*/					if _, ok := __mygo_expr_0.(ast2.ExprKind__BoolExpr); ok {
+ /*line zz_lower.gen.go:184:1*/				} else {
+ /*line lower.mygo:268:3*/					if _, ok := __mygo_expr_0.(ast2.ExprKind__BoolExpr); ok {
 						__mygo_expr_1 = lowerLiteralExpr(expr, Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("Bool")))
- /*line zz_lower.gen.go:184:1*/					} else {
- /*line lower.mygo:264:3*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(ast2.ExprKind__GenericStructLitExpr); ok {
+ /*line zz_lower.gen.go:187:1*/					} else {
+ /*line lower.mygo:268:3*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(ast2.ExprKind__GenericStructLitExpr); ok {
 							__mygo_expr_1 = lowerGenericStructLit(expr, __mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F1, __mygo_match___mygo_expr_4.F2)
- /*line zz_lower.gen.go:187:1*/						} else {
- /*line lower.mygo:264:3*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
+ /*line zz_lower.gen.go:190:1*/						} else {
+ /*line lower.mygo:268:3*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
 								__mygo_expr_1 = lowerFieldAccess(expr, __mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_3.F1)
- /*line zz_lower.gen.go:190:1*/							} else {
- /*line lower.mygo:264:3*/								if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__FuncLitExpr); ok {
+ /*line zz_lower.gen.go:193:1*/							} else {
+ /*line lower.mygo:268:3*/								if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__FuncLitExpr); ok {
 									__mygo_expr_1 = lowerFunctionLiteral(expr, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2)
 								} else {
 									__mygo_expr_1 = makeExpr(expr, lowerExprKind(expr))
- /*line zz_lower.gen.go:195:1*/								}
+ /*line zz_lower.gen.go:198:1*/								}
 							}
 						}
 					}
@@ -200,10 +203,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line lower.mygo:264:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:204:1*/}
- /*line lower.mygo:287:1*/func lowerLiteralExpr(expr ast2.Expr, intrinsicType Option[ast2.MonoType]) Expr {
- /*line lower.mygo:288:13*/	__mygo_expr_0 := expr.Type
+ /*line lower.mygo:268:3*/	return __mygo_expr_1
+ /*line zz_lower.gen.go:207:1*/}
+ /*line lower.mygo:291:1*/func lowerLiteralExpr(expr ast2.Expr, intrinsicType Option[ast2.MonoType]) Expr {
+ /*line lower.mygo:292:13*/	__mygo_expr_0 := expr.Type
 	var __mygo_expr_1 Option[ast2.MonoType]
 	if _, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 		__mygo_expr_1 = expr.Type
@@ -211,37 +214,37 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
 			__mygo_expr_1 = intrinsicType
 		} else {
- /*line zz_lower.gen.go:214:1*/		}
+ /*line zz_lower.gen.go:217:1*/		}
 	}
- /*line lower.mygo:287:1*/	typ := __mygo_expr_1
- /*line lower.mygo:292:3*/	return Expr{Kind: lowerExprKind(expr), Type: typ, Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
- /*line zz_lower.gen.go:218:1*/}
- /*line lower.mygo:304:1*/func lowerFunctionLiteral(expr ast2.Expr, params []ast2.Param, ret Option[ast2.TypeExpr], body ast2.Expr) Expr {
+ /*line lower.mygo:291:1*/	typ := __mygo_expr_1
+ /*line lower.mygo:296:3*/	return Expr{Kind: lowerExprKind(expr), Type: typ, Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
+ /*line zz_lower.gen.go:221:1*/}
+ /*line lower.mygo:308:1*/func lowerFunctionLiteral(expr ast2.Expr, params []ast2.Param, ret Option[ast2.TypeExpr], body ast2.Expr) Expr {
 	loweredParams := lowerParams(params, 0, []Param{})
- /*line lower.mygo:311:3*/	var __mygo_expr_0 Expr
+ /*line lower.mygo:315:3*/	var __mygo_expr_0 Expr
 	if _, ok := ret.(Option__None[ast2.TypeExpr]); ok {
 		__mygo_expr_0 = makeExpr(expr, ExprKind__FunctionExpr__Ctor(loweredParams, &[]Expr{lowerExpr(body)}[0]))
- /*line zz_lower.gen.go:224:1*/	} else {
- /*line lower.mygo:311:3*/		if __mygo_match___mygo_expr_1, ok := ret.(Option__Some[ast2.TypeExpr]); ok {
- /*line lower.mygo:314:7*/			result := lowerTypeExpr(__mygo_match___mygo_expr_1.F0)
+ /*line zz_lower.gen.go:227:1*/	} else {
+ /*line lower.mygo:315:3*/		if __mygo_match___mygo_expr_1, ok := ret.(Option__Some[ast2.TypeExpr]); ok {
+ /*line lower.mygo:318:7*/			result := lowerTypeExpr(__mygo_match___mygo_expr_1.F0)
 			lowered := lowerExpr(body)
 			typedBody := Expr{Kind: lowered.Kind, Type: Some[ast2.MonoType](result), Repr: lowered.Repr, Pos: lowered.Pos, Span: lowered.Span}
- /*line lower.mygo:311:3*/			__mygo_expr_0 = Expr{Kind: ExprKind__FunctionExpr__Ctor(loweredParams, &typedBody), Type: Some[ast2.MonoType](ast2.MonoType__TFunc__Ctor(lowerParamTypes(loweredParams, 0, []ast2.MonoType{}), &result)), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
+ /*line lower.mygo:315:3*/			__mygo_expr_0 = Expr{Kind: ExprKind__FunctionExpr__Ctor(loweredParams, &typedBody), Type: Some[ast2.MonoType](ast2.MonoType__TFunc__Ctor(lowerParamTypes(loweredParams, 0, []ast2.MonoType{}), &result)), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
 		} else {
- /*line zz_lower.gen.go:231:1*/		}
+ /*line zz_lower.gen.go:234:1*/		}
 	}
- /*line lower.mygo:311:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:234:1*/}
- /*line lower.mygo:334:1*/func lowerParamTypes(params []Param, index int, out []ast2.MonoType) []ast2.MonoType {
-	return __mygo_mt_ir3_lowerParamTypes(params, index, out, 0)
+ /*line lower.mygo:315:3*/	return __mygo_expr_0
  /*line zz_lower.gen.go:237:1*/}
- /*line lower.mygo:350:1*/func lowerFieldAccess(expr ast2.Expr, receiver ast2.Expr, field string) Expr {
+ /*line lower.mygo:338:1*/func lowerParamTypes(params []Param, index int, out []ast2.MonoType) []ast2.MonoType {
+	return __mygo_mt_ir3_lowerParamTypes(params, index, out, 0)
+ /*line zz_lower.gen.go:240:1*/}
+ /*line lower.mygo:354:1*/func lowerFieldAccess(expr ast2.Expr, receiver ast2.Expr, field string) Expr {
 	kind := ExprKind__FieldNamedExpr__Ctor(&[]Expr{lowerExpr(receiver)}[0], field)
- /*line lower.mygo:352:3*/	__mygo_expr_0 := receiver.Type
+ /*line lower.mygo:356:3*/	__mygo_expr_0 := receiver.Type
 	var __mygo_expr_1 Expr
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 		if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(ast2.MonoType__TTuple); ok {
- /*line lower.mygo:354:7*/			__mygo_expr_4 := tupleFieldIndex(__mygo_match___mygo_expr_3.F0, field, 0)
+ /*line lower.mygo:358:7*/			__mygo_expr_4 := tupleFieldIndex(__mygo_match___mygo_expr_3.F0, field, 0)
 			var __mygo_expr_5 Expr
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[int]); ok {
 				__mygo_expr_5 = Expr{Kind: kind, Type: Some[ast2.MonoType](tupleElementType(receiver.Type, __mygo_match___mygo_expr_6.F0)), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
@@ -249,155 +252,155 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_4.(Option__None[int]); ok {
 					__mygo_expr_5 = makeExpr(expr, kind)
 				} else {
- /*line zz_lower.gen.go:252:1*/				}
+ /*line zz_lower.gen.go:255:1*/				}
 			}
- /*line lower.mygo:352:3*/			__mygo_expr_1 = __mygo_expr_5
+ /*line lower.mygo:356:3*/			__mygo_expr_1 = __mygo_expr_5
 		} else {
 			__mygo_expr_1 = makeExpr(expr, kind)
- /*line zz_lower.gen.go:257:1*/		}
- /*line lower.mygo:352:3*/	} else {
+ /*line zz_lower.gen.go:260:1*/		}
+ /*line lower.mygo:356:3*/	} else {
 		__mygo_expr_1 = makeExpr(expr, kind)
- /*line zz_lower.gen.go:260:1*/	}
- /*line lower.mygo:352:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:262:1*/}
- /*line lower.mygo:373:1*/func tupleFieldIndex(items []ast2.MonoType, field string, index int) Option[int] {
-	return __mygo_mt_ir3_tupleFieldIndex(items, field, index, 0)
+ /*line zz_lower.gen.go:263:1*/	}
+ /*line lower.mygo:356:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:265:1*/}
- /*line lower.mygo:388:1*/func lowerGenericStructLit(expr ast2.Expr, name string, typeArgs []ast2.TypeExpr, fields []ast2.StructLitField) Expr {
+ /*line lower.mygo:377:1*/func tupleFieldIndex(items []ast2.MonoType, field string, index int) Option[int] {
+	return __mygo_mt_ir3_tupleFieldIndex(items, field, index, 0)
+ /*line zz_lower.gen.go:268:1*/}
+ /*line lower.mygo:392:1*/func lowerGenericStructLit(expr ast2.Expr, name string, typeArgs []ast2.TypeExpr, fields []ast2.StructLitField) Expr {
 	kind := ExprKind__AllocExpr__Ctor(structAllocKind(name, fields), lowerFieldValues(fields, 0, []Expr{}))
- /*line lower.mygo:395:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeArgs) == 0 {
- /*line lower.mygo:396:5*/		return makeExpr(expr, kind)
- /*line zz_lower.gen.go:270:1*/	} else {
- /*line lower.mygo:398:5*/		return Expr{Kind: kind, Type: Some[ast2.MonoType](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor(name)}[0], lowerTypeExprs(typeArgs, 0, []ast2.MonoType{}))), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
- /*line zz_lower.gen.go:272:1*/	}
+ /*line lower.mygo:399:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeArgs) == 0 {
+ /*line lower.mygo:400:5*/		return makeExpr(expr, kind)
+ /*line zz_lower.gen.go:273:1*/	} else {
+ /*line lower.mygo:402:5*/		return Expr{Kind: kind, Type: Some[ast2.MonoType](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor(name)}[0], lowerTypeExprs(typeArgs, 0, []ast2.MonoType{}))), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
+ /*line zz_lower.gen.go:275:1*/	}
 }
- /*line lower.mygo:411:1*/func makeExpr(expr ast2.Expr, kind ExprKind) Expr {
- /*line lower.mygo:412:3*/	return Expr{Kind: kind, Type: expr.Type, Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
- /*line zz_lower.gen.go:276:1*/}
- /*line lower.mygo:421:1*/func lowerExprKind(expr ast2.Expr) ExprKind {
- /*line lower.mygo:422:3*/	__mygo_expr_0 := expr.Kind
+ /*line lower.mygo:415:1*/func makeExpr(expr ast2.Expr, kind ExprKind) Expr {
+ /*line lower.mygo:416:3*/	return Expr{Kind: kind, Type: expr.Type, Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
+ /*line zz_lower.gen.go:279:1*/}
+ /*line lower.mygo:425:1*/func lowerExprKind(expr ast2.Expr) ExprKind {
+ /*line lower.mygo:426:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 ExprKind
 	if __mygo_match___mygo_expr_32, ok := __mygo_expr_0.(ast2.ExprKind__IdentExpr); ok {
 		__mygo_expr_1 = ExprKind__VarExpr__Ctor(__mygo_match___mygo_expr_32.F0)
- /*line zz_lower.gen.go:282:1*/	} else {
- /*line lower.mygo:422:3*/		if __mygo_match___mygo_expr_31, ok := __mygo_expr_0.(ast2.ExprKind__NumberExpr); ok {
+ /*line zz_lower.gen.go:285:1*/	} else {
+ /*line lower.mygo:426:3*/		if __mygo_match___mygo_expr_31, ok := __mygo_expr_0.(ast2.ExprKind__NumberExpr); ok {
 			__mygo_expr_1 = ExprKind__ConstExpr__Ctor(__mygo_match___mygo_expr_31.F0)
- /*line zz_lower.gen.go:285:1*/		} else {
- /*line lower.mygo:422:3*/			if __mygo_match___mygo_expr_30, ok := __mygo_expr_0.(ast2.ExprKind__StringExpr); ok {
+ /*line zz_lower.gen.go:288:1*/		} else {
+ /*line lower.mygo:426:3*/			if __mygo_match___mygo_expr_30, ok := __mygo_expr_0.(ast2.ExprKind__StringExpr); ok {
 				__mygo_expr_1 = ExprKind__ConstExpr__Ctor(__mygo_match___mygo_expr_30.F0)
- /*line zz_lower.gen.go:288:1*/			} else {
- /*line lower.mygo:422:3*/				if __mygo_match___mygo_expr_29, ok := __mygo_expr_0.(ast2.ExprKind__RuneExpr); ok {
+ /*line zz_lower.gen.go:291:1*/			} else {
+ /*line lower.mygo:426:3*/				if __mygo_match___mygo_expr_29, ok := __mygo_expr_0.(ast2.ExprKind__RuneExpr); ok {
 					__mygo_expr_1 = ExprKind__ConstExpr__Ctor(__mygo_match___mygo_expr_29.F0)
- /*line zz_lower.gen.go:291:1*/				} else {
- /*line lower.mygo:422:3*/					if __mygo_match___mygo_expr_27, ok := __mygo_expr_0.(ast2.ExprKind__BoolExpr); ok {
- /*line lower.mygo:428:26*/						var __mygo_expr_28 string
+ /*line zz_lower.gen.go:294:1*/				} else {
+ /*line lower.mygo:426:3*/					if __mygo_match___mygo_expr_27, ok := __mygo_expr_0.(ast2.ExprKind__BoolExpr); ok {
+ /*line lower.mygo:432:26*/						var __mygo_expr_28 string
 						if __mygo_match___mygo_expr_27.F0 {
 							__mygo_expr_28 = "true"
 						} else {
 							__mygo_expr_28 = "false"
- /*line zz_lower.gen.go:298:1*/						}
- /*line lower.mygo:422:3*/						__mygo_expr_1 = ExprKind__ConstExpr__Ctor(__mygo_expr_28)
- /*line zz_lower.gen.go:300:1*/					} else {
- /*line lower.mygo:422:3*/						if _, ok := __mygo_expr_0.(ast2.ExprKind__UnitExpr); ok {
+ /*line zz_lower.gen.go:301:1*/						}
+ /*line lower.mygo:426:3*/						__mygo_expr_1 = ExprKind__ConstExpr__Ctor(__mygo_expr_28)
+ /*line zz_lower.gen.go:303:1*/					} else {
+ /*line lower.mygo:426:3*/						if _, ok := __mygo_expr_0.(ast2.ExprKind__UnitExpr); ok {
 							__mygo_expr_1 = ExprKind__ConstExpr__Ctor("()")
- /*line zz_lower.gen.go:303:1*/						} else {
- /*line lower.mygo:422:3*/							if __mygo_match___mygo_expr_26, ok := __mygo_expr_0.(ast2.ExprKind__TupleExpr); ok {
+ /*line zz_lower.gen.go:306:1*/						} else {
+ /*line lower.mygo:426:3*/							if __mygo_match___mygo_expr_26, ok := __mygo_expr_0.(ast2.ExprKind__TupleExpr); ok {
 								__mygo_expr_1 = ExprKind__AllocExpr__Ctor("Tuple", lowerExprs(__mygo_match___mygo_expr_26.F0, 0, []Expr{}))
- /*line zz_lower.gen.go:306:1*/							} else {
- /*line lower.mygo:422:3*/								if __mygo_match___mygo_expr_24, ok := __mygo_expr_0.(ast2.ExprKind__CallExpr); ok {
- /*line lower.mygo:433:7*/									var __mygo_expr_25 ExprKind
- /*line lower.mygo:433:10*/									if lowerArgsHavePlaceholder(__mygo_match___mygo_expr_24.F2, 0) {
- /*line lower.mygo:433:7*/										__mygo_expr_25 = lowerPlaceholderCallKind(expr, __mygo_match___mygo_expr_24.F0, __mygo_match___mygo_expr_24.F1, __mygo_match___mygo_expr_24.F2)
- /*line zz_lower.gen.go:311:1*/									} else {
- /*line lower.mygo:433:7*/										__mygo_expr_25 = ExprKind__ApplyExpr__Ctor(&[]Expr{lowerCallCallee(__mygo_match___mygo_expr_24.F0, __mygo_match___mygo_expr_24.F1)}[0], lowerExprs(__mygo_match___mygo_expr_24.F2, 0, []Expr{}), callKindOf(__mygo_match___mygo_expr_24.F0), false, Effect__Foreign__Ctor())
- /*line zz_lower.gen.go:313:1*/									}
- /*line lower.mygo:422:3*/									__mygo_expr_1 = __mygo_expr_25
- /*line zz_lower.gen.go:315:1*/								} else {
- /*line lower.mygo:422:3*/									if __mygo_match___mygo_expr_23, ok := __mygo_expr_0.(ast2.ExprKind__DictionaryCallExpr); ok {
+ /*line zz_lower.gen.go:309:1*/							} else {
+ /*line lower.mygo:426:3*/								if __mygo_match___mygo_expr_24, ok := __mygo_expr_0.(ast2.ExprKind__CallExpr); ok {
+ /*line lower.mygo:437:7*/									var __mygo_expr_25 ExprKind
+ /*line lower.mygo:437:10*/									if lowerArgsHavePlaceholder(__mygo_match___mygo_expr_24.F2, 0) {
+ /*line lower.mygo:437:7*/										__mygo_expr_25 = lowerPlaceholderCallKind(expr, __mygo_match___mygo_expr_24.F0, __mygo_match___mygo_expr_24.F1, __mygo_match___mygo_expr_24.F2)
+ /*line zz_lower.gen.go:314:1*/									} else {
+ /*line lower.mygo:437:7*/										__mygo_expr_25 = ExprKind__ApplyExpr__Ctor(&[]Expr{lowerCallCallee(__mygo_match___mygo_expr_24.F0, __mygo_match___mygo_expr_24.F1)}[0], lowerExprs(__mygo_match___mygo_expr_24.F2, 0, []Expr{}), callKindOf(__mygo_match___mygo_expr_24.F0), false, Effect__Foreign__Ctor())
+ /*line zz_lower.gen.go:316:1*/									}
+ /*line lower.mygo:426:3*/									__mygo_expr_1 = __mygo_expr_25
+ /*line zz_lower.gen.go:318:1*/								} else {
+ /*line lower.mygo:426:3*/									if __mygo_match___mygo_expr_23, ok := __mygo_expr_0.(ast2.ExprKind__DictionaryCallExpr); ok {
 										__mygo_expr_1 = ExprKind__ApplyExpr__Ctor(&[]Expr{makeExprAt(ExprKind__VarExpr__Ctor(__mygo_match___mygo_expr_23.F0), expr.Pos)}[0], MygoIN5SliceM7Prepend(lowerExprs(__mygo_match___mygo_expr_23.F2, 0, []Expr{}), lowerExpr(__mygo_match___mygo_expr_23.F1)), CallKind__Dictionary__Ctor(), false, Effect__Foreign__Ctor())
- /*line zz_lower.gen.go:318:1*/									} else {
- /*line lower.mygo:422:3*/										if __mygo_match___mygo_expr_22, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
+ /*line zz_lower.gen.go:321:1*/									} else {
+ /*line lower.mygo:426:3*/										if __mygo_match___mygo_expr_22, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
 											__mygo_expr_1 = ExprKind__FieldNamedExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_22.F0)}[0], __mygo_match___mygo_expr_22.F1)
- /*line zz_lower.gen.go:321:1*/										} else {
- /*line lower.mygo:422:3*/											if __mygo_match___mygo_expr_17, ok := __mygo_expr_0.(ast2.ExprKind__UnaryExpr); ok {
- /*line lower.mygo:465:7*/												__mygo_expr_18 := __mygo_match___mygo_expr_17.F1.Kind
+ /*line zz_lower.gen.go:324:1*/										} else {
+ /*line lower.mygo:426:3*/											if __mygo_match___mygo_expr_17, ok := __mygo_expr_0.(ast2.ExprKind__UnaryExpr); ok {
+ /*line lower.mygo:469:7*/												__mygo_expr_18 := __mygo_match___mygo_expr_17.F1.Kind
 												var __mygo_expr_19 ExprKind
 												if __mygo_match___mygo_expr_20, ok := __mygo_expr_18.(ast2.ExprKind__NumberExpr); ok {
- /*line lower.mygo:467:11*/													var __mygo_expr_21 ExprKind
- /*line lower.mygo:467:26*/													if __mygo_match___mygo_expr_17.F0 == "-" {
- /*line lower.mygo:467:11*/														__mygo_expr_21 = ExprKind__ConstExpr__Ctor("-" + __mygo_match___mygo_expr_20.F0)
- /*line zz_lower.gen.go:329:1*/													} else {
- /*line lower.mygo:467:11*/														__mygo_expr_21 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_17.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_17.F1)}, Effect__Pure__Ctor())
- /*line zz_lower.gen.go:331:1*/													}
- /*line lower.mygo:465:7*/													__mygo_expr_19 = __mygo_expr_21
- /*line zz_lower.gen.go:333:1*/												} else {
- /*line lower.mygo:465:7*/													__mygo_expr_19 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_17.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_17.F1)}, Effect__Pure__Ctor())
- /*line zz_lower.gen.go:335:1*/												}
- /*line lower.mygo:422:3*/												__mygo_expr_1 = __mygo_expr_19
- /*line zz_lower.gen.go:337:1*/											} else {
- /*line lower.mygo:422:3*/												if __mygo_match___mygo_expr_14, ok := __mygo_expr_0.(ast2.ExprKind__BinaryExpr); ok {
- /*line lower.mygo:479:7*/													var __mygo_expr_16 ExprKind
- /*line lower.mygo:479:22*/													if __mygo_match___mygo_expr_14.F0 == "|>" {
- /*line lower.mygo:482:9*/														name := "__mygo_pipe_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(expr.ID) + "_arg"
+ /*line lower.mygo:471:11*/													var __mygo_expr_21 ExprKind
+ /*line lower.mygo:471:26*/													if __mygo_match___mygo_expr_17.F0 == "-" {
+ /*line lower.mygo:471:11*/														__mygo_expr_21 = ExprKind__ConstExpr__Ctor("-" + __mygo_match___mygo_expr_20.F0)
+ /*line zz_lower.gen.go:332:1*/													} else {
+ /*line lower.mygo:471:11*/														__mygo_expr_21 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_17.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_17.F1)}, Effect__Pure__Ctor())
+ /*line zz_lower.gen.go:334:1*/													}
+ /*line lower.mygo:469:7*/													__mygo_expr_19 = __mygo_expr_21
+ /*line zz_lower.gen.go:336:1*/												} else {
+ /*line lower.mygo:469:7*/													__mygo_expr_19 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_17.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_17.F1)}, Effect__Pure__Ctor())
+ /*line zz_lower.gen.go:338:1*/												}
+ /*line lower.mygo:426:3*/												__mygo_expr_1 = __mygo_expr_19
+ /*line zz_lower.gen.go:340:1*/											} else {
+ /*line lower.mygo:426:3*/												if __mygo_match___mygo_expr_14, ok := __mygo_expr_0.(ast2.ExprKind__BinaryExpr); ok {
+ /*line lower.mygo:483:7*/													var __mygo_expr_16 ExprKind
+ /*line lower.mygo:483:22*/													if __mygo_match___mygo_expr_14.F0 == "|>" {
+ /*line lower.mygo:486:9*/														name := "__mygo_pipe_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(expr.ID) + "_arg"
 														argument := Expr{Kind: ExprKind__VarExpr__Ctor(name), Type: __mygo_match___mygo_expr_14.F1.Type, Repr: None[Repr](), Pos: __mygo_match___mygo_expr_14.F1.Pos, Span: __mygo_match___mygo_expr_14.F1.Span}
 														call := Expr{Kind: ExprKind__ApplyExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_14.F2)}[0], []Expr{argument}, CallKind__Closure__Ctor(), false, Effect__Foreign__Ctor()), Type: expr.Type, Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
- /*line lower.mygo:479:7*/														__mygo_expr_16 = ExprKind__LetExpr__Ctor(name, &[]Expr{lowerExpr(__mygo_match___mygo_expr_14.F1)}[0], &call)
- /*line zz_lower.gen.go:345:1*/													} else {
- /*line lower.mygo:504:13*/														var __mygo_expr_15 ExprKind
- /*line lower.mygo:504:25*/														if __mygo_match___mygo_expr_14.F0 == "<|" {
- /*line lower.mygo:504:13*/															__mygo_expr_15 = ExprKind__ApplyExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_14.F1)}[0], []Expr{lowerExpr(__mygo_match___mygo_expr_14.F2)}, CallKind__Closure__Ctor(), false, Effect__Foreign__Ctor())
- /*line zz_lower.gen.go:349:1*/														} else {
- /*line lower.mygo:504:13*/															__mygo_expr_15 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_14.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_14.F1), lowerExpr(__mygo_match___mygo_expr_14.F2)}, Effect__Pure__Ctor())
- /*line zz_lower.gen.go:351:1*/														}
- /*line lower.mygo:479:7*/														__mygo_expr_16 = __mygo_expr_15
- /*line zz_lower.gen.go:353:1*/													}
- /*line lower.mygo:422:3*/													__mygo_expr_1 = __mygo_expr_16
- /*line zz_lower.gen.go:355:1*/												} else {
- /*line lower.mygo:422:3*/													if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(ast2.ExprKind__IfExpr); ok {
+ /*line lower.mygo:483:7*/														__mygo_expr_16 = ExprKind__LetExpr__Ctor(name, &[]Expr{lowerExpr(__mygo_match___mygo_expr_14.F1)}[0], &call)
+ /*line zz_lower.gen.go:348:1*/													} else {
+ /*line lower.mygo:508:13*/														var __mygo_expr_15 ExprKind
+ /*line lower.mygo:508:25*/														if __mygo_match___mygo_expr_14.F0 == "<|" {
+ /*line lower.mygo:508:13*/															__mygo_expr_15 = ExprKind__ApplyExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_14.F1)}[0], []Expr{lowerExpr(__mygo_match___mygo_expr_14.F2)}, CallKind__Closure__Ctor(), false, Effect__Foreign__Ctor())
+ /*line zz_lower.gen.go:352:1*/														} else {
+ /*line lower.mygo:508:13*/															__mygo_expr_15 = ExprKind__PrimExpr__Ctor(__mygo_match___mygo_expr_14.F0, []Expr{lowerExpr(__mygo_match___mygo_expr_14.F1), lowerExpr(__mygo_match___mygo_expr_14.F2)}, Effect__Pure__Ctor())
+ /*line zz_lower.gen.go:354:1*/														}
+ /*line lower.mygo:483:7*/														__mygo_expr_16 = __mygo_expr_15
+ /*line zz_lower.gen.go:356:1*/													}
+ /*line lower.mygo:426:3*/													__mygo_expr_1 = __mygo_expr_16
+ /*line zz_lower.gen.go:358:1*/												} else {
+ /*line lower.mygo:426:3*/													if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(ast2.ExprKind__IfExpr); ok {
 														__mygo_expr_1 = ExprKind__IfExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_13.F0)}[0], &[]Expr{lowerExpr(__mygo_match___mygo_expr_13.F1)}[0], &[]Expr{lowerExpr(__mygo_match___mygo_expr_13.F2)}[0])
- /*line zz_lower.gen.go:358:1*/													} else {
- /*line lower.mygo:422:3*/														if _, ok := __mygo_expr_0.(ast2.ExprKind__BlockExpr); ok {
+ /*line zz_lower.gen.go:361:1*/													} else {
+ /*line lower.mygo:426:3*/														if _, ok := __mygo_expr_0.(ast2.ExprKind__BlockExpr); ok {
 															__mygo_expr_1 = ExprKind__UnsupportedExpr__Ctor("nested block")
- /*line zz_lower.gen.go:361:1*/														} else {
- /*line lower.mygo:422:3*/															if __mygo_match___mygo_expr_12, ok := __mygo_expr_0.(ast2.ExprKind__FuncLitExpr); ok {
+ /*line zz_lower.gen.go:364:1*/														} else {
+ /*line lower.mygo:426:3*/															if __mygo_match___mygo_expr_12, ok := __mygo_expr_0.(ast2.ExprKind__FuncLitExpr); ok {
 																__mygo_expr_1 = ExprKind__FunctionExpr__Ctor(lowerParams(__mygo_match___mygo_expr_12.F0, 0, []Param{}), &[]Expr{lowerExpr(__mygo_match___mygo_expr_12.F2)}[0])
- /*line zz_lower.gen.go:364:1*/															} else {
- /*line lower.mygo:422:3*/																if __mygo_match___mygo_expr_11, ok := __mygo_expr_0.(ast2.ExprKind__SliceLitExpr); ok {
+ /*line zz_lower.gen.go:367:1*/															} else {
+ /*line lower.mygo:426:3*/																if __mygo_match___mygo_expr_11, ok := __mygo_expr_0.(ast2.ExprKind__SliceLitExpr); ok {
 																	__mygo_expr_1 = ExprKind__AllocExpr__Ctor("Slice", lowerExprs(__mygo_match___mygo_expr_11.F0, 0, []Expr{}))
- /*line zz_lower.gen.go:367:1*/																} else {
- /*line lower.mygo:422:3*/																	if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(ast2.ExprKind__TypeAsExpr); ok {
+ /*line zz_lower.gen.go:370:1*/																} else {
+ /*line lower.mygo:426:3*/																	if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(ast2.ExprKind__TypeAsExpr); ok {
 																		__mygo_expr_1 = ExprKind__CastExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_10.F0)}[0], lowerTypeExpr(__mygo_match___mygo_expr_10.F1))
- /*line zz_lower.gen.go:370:1*/																	} else {
- /*line lower.mygo:422:3*/																		if __mygo_match___mygo_expr_9, ok := __mygo_expr_0.(ast2.ExprKind__DynamicBoxExpr); ok {
+ /*line zz_lower.gen.go:373:1*/																	} else {
+ /*line lower.mygo:426:3*/																		if __mygo_match___mygo_expr_9, ok := __mygo_expr_0.(ast2.ExprKind__DynamicBoxExpr); ok {
 																			__mygo_expr_1 = ExprKind__DynamicBoxExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_9.F0)}[0], __mygo_match___mygo_expr_9.F1, __mygo_match___mygo_expr_9.F2, __mygo_match___mygo_expr_9.F3, __mygo_match___mygo_expr_9.F4)
- /*line zz_lower.gen.go:373:1*/																		} else {
- /*line lower.mygo:422:3*/																			if __mygo_match___mygo_expr_8, ok := __mygo_expr_0.(ast2.ExprKind__StructLitExpr); ok {
+ /*line zz_lower.gen.go:376:1*/																		} else {
+ /*line lower.mygo:426:3*/																			if __mygo_match___mygo_expr_8, ok := __mygo_expr_0.(ast2.ExprKind__StructLitExpr); ok {
 																				__mygo_expr_1 = ExprKind__AllocExpr__Ctor(structAllocKind(__mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_8.F1), lowerFieldValues(__mygo_match___mygo_expr_8.F1, 0, []Expr{}))
- /*line zz_lower.gen.go:376:1*/																			} else {
- /*line lower.mygo:422:3*/																				if __mygo_match___mygo_expr_7, ok := __mygo_expr_0.(ast2.ExprKind__GenericStructLitExpr); ok {
+ /*line zz_lower.gen.go:379:1*/																			} else {
+ /*line lower.mygo:426:3*/																				if __mygo_match___mygo_expr_7, ok := __mygo_expr_0.(ast2.ExprKind__GenericStructLitExpr); ok {
 																					__mygo_expr_1 = ExprKind__AllocExpr__Ctor(structAllocKind(__mygo_match___mygo_expr_7.F0, __mygo_match___mygo_expr_7.F2), lowerFieldValues(__mygo_match___mygo_expr_7.F2, 0, []Expr{}))
- /*line zz_lower.gen.go:379:1*/																				} else {
- /*line lower.mygo:422:3*/																					if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(ast2.ExprKind__InlineGoExpr); ok {
- /*line lower.mygo:545:7*/																						loweredTypes := lowerTypeOperands(__mygo_match___mygo_expr_4.F3, 0, []ForeignTypeOperand{})
- /*line lower.mygo:546:26*/																						var __mygo_expr_5 []ForeignTypeOperand
+ /*line zz_lower.gen.go:382:1*/																				} else {
+ /*line lower.mygo:426:3*/																					if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(ast2.ExprKind__InlineGoExpr); ok {
+ /*line lower.mygo:549:7*/																						loweredTypes := lowerTypeOperands(__mygo_match___mygo_expr_4.F3, 0, []ForeignTypeOperand{})
+ /*line lower.mygo:550:26*/																						var __mygo_expr_5 []ForeignTypeOperand
 																						if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_4.F4.(Option__Some[ast2.TypeExpr]); ok {
 																							__mygo_expr_5 = MygoIN5SliceM6Append(loweredTypes, ForeignTypeOperand{Name: "__mygo_inline_raw", Type: lowerTypeExpr(__mygo_match___mygo_expr_6.F0)})
- /*line zz_lower.gen.go:385:1*/																						} else {
- /*line lower.mygo:546:26*/																							if _, ok := __mygo_match___mygo_expr_4.F4.(Option__None[ast2.TypeExpr]); ok {
+ /*line zz_lower.gen.go:388:1*/																						} else {
+ /*line lower.mygo:550:26*/																							if _, ok := __mygo_match___mygo_expr_4.F4.(Option__None[ast2.TypeExpr]); ok {
 																								__mygo_expr_5 = loweredTypes
 																							} else {
- /*line zz_lower.gen.go:389:1*/																							}
+ /*line zz_lower.gen.go:392:1*/																							}
 																						}
- /*line lower.mygo:545:7*/																						typesWithRaw := __mygo_expr_5
- /*line lower.mygo:422:3*/																						__mygo_expr_1 = ExprKind__ForeignExpr__Ctor(__mygo_match___mygo_expr_4.F1, typesWithRaw, lowerGoOperands(__mygo_match___mygo_expr_4.F2, 0, []ForeignOperand{}), Effect__Foreign__Ctor())
- /*line zz_lower.gen.go:393:1*/																					} else {
- /*line lower.mygo:422:3*/																						if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ast2.ExprKind__MapLitExpr); ok {
+ /*line lower.mygo:549:7*/																						typesWithRaw := __mygo_expr_5
+ /*line lower.mygo:426:3*/																						__mygo_expr_1 = ExprKind__ForeignExpr__Ctor(__mygo_match___mygo_expr_4.F1, typesWithRaw, lowerGoOperands(__mygo_match___mygo_expr_4.F2, 0, []ForeignOperand{}), Effect__Foreign__Ctor())
+ /*line zz_lower.gen.go:396:1*/																					} else {
+ /*line lower.mygo:426:3*/																						if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ast2.ExprKind__MapLitExpr); ok {
 																							__mygo_expr_1 = ExprKind__AllocExpr__Ctor("Map", lowerMapPairs(__mygo_match___mygo_expr_3.F0, 0, []Expr{}))
- /*line zz_lower.gen.go:396:1*/																						} else {
- /*line lower.mygo:422:3*/																							if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__SetLitExpr); ok {
+ /*line zz_lower.gen.go:399:1*/																						} else {
+ /*line lower.mygo:426:3*/																							if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__SetLitExpr); ok {
 																								__mygo_expr_1 = ExprKind__AllocExpr__Ctor("Set", lowerExprs(__mygo_match___mygo_expr_2.F0, 0, []Expr{}))
 																							} else {
- /*line zz_lower.gen.go:400:1*/																							}
+ /*line zz_lower.gen.go:403:1*/																							}
 																						}
 																					}
 																				}
@@ -420,21 +423,21 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line lower.mygo:422:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:424:1*/}
- /*line lower.mygo:564:1*/func lowerCallCallee(callee ast2.Expr, typeArgs []ast2.TypeExpr) Expr {
- /*line lower.mygo:565:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeArgs) == 0 {
- /*line lower.mygo:566:5*/		return lowerExpr(callee)
- /*line lower.mygo:565:3*/	} else {
- /*line lower.mygo:568:5*/		return makeExprAt(ExprKind__TypeApplyExpr__Ctor(&[]Expr{lowerExpr(callee)}[0], lowerTypeExprs(typeArgs, 0, []ast2.MonoType{})), callee.Pos)
- /*line zz_lower.gen.go:430:1*/	}
+ /*line lower.mygo:426:3*/	return __mygo_expr_1
+ /*line zz_lower.gen.go:427:1*/}
+ /*line lower.mygo:568:1*/func lowerCallCallee(callee ast2.Expr, typeArgs []ast2.TypeExpr) Expr {
+ /*line lower.mygo:569:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeArgs) == 0 {
+ /*line lower.mygo:570:5*/		return lowerExpr(callee)
+ /*line lower.mygo:569:3*/	} else {
+ /*line lower.mygo:572:5*/		return makeExprAt(ExprKind__TypeApplyExpr__Ctor(&[]Expr{lowerExpr(callee)}[0], lowerTypeExprs(typeArgs, 0, []ast2.MonoType{})), callee.Pos)
+ /*line zz_lower.gen.go:433:1*/	}
 }
- /*line lower.mygo:578:1*/func lowerArgsHavePlaceholder(args []ast2.Expr, index int) bool {
- /*line zz_lower.gen.go:433:1*/	for {
- /*line lower.mygo:579:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) {
- /*line lower.mygo:580:5*/			return false
- /*line zz_lower.gen.go:436:1*/		} else {
- /*line lower.mygo:582:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index)
+ /*line lower.mygo:582:1*/func lowerArgsHavePlaceholder(args []ast2.Expr, index int) bool {
+ /*line zz_lower.gen.go:436:1*/	for {
+ /*line lower.mygo:583:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) {
+ /*line lower.mygo:584:5*/			return false
+ /*line zz_lower.gen.go:439:1*/		} else {
+ /*line lower.mygo:586:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index)
 			var __mygo_expr_1 bool
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
 				__mygo_expr_1 = lowerPlaceholderArg(__mygo_match___mygo_expr_2.F0) || lowerArgsHavePlaceholder(args, index+1)
@@ -442,70 +445,70 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Expr]); ok {
 					__mygo_expr_1 = lowerArgsHavePlaceholder(args, index+1)
 				} else {
- /*line zz_lower.gen.go:445:1*/				}
+ /*line zz_lower.gen.go:448:1*/				}
 			}
- /*line lower.mygo:582:5*/			return __mygo_expr_1
- /*line zz_lower.gen.go:448:1*/		}
+ /*line lower.mygo:586:5*/			return __mygo_expr_1
+ /*line zz_lower.gen.go:451:1*/		}
 	}
 }
- /*line lower.mygo:589:1*/func lowerPlaceholderArg(expr ast2.Expr) bool {
- /*line lower.mygo:590:3*/	__mygo_expr_0 := expr.Kind
+ /*line lower.mygo:593:1*/func lowerPlaceholderArg(expr ast2.Expr) bool {
+ /*line lower.mygo:594:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__IdentExpr); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0 == "_"
 	} else {
 		__mygo_expr_1 = false
- /*line zz_lower.gen.go:458:1*/	}
- /*line lower.mygo:590:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:460:1*/}
- /*line lower.mygo:596:1*/func lowerPlaceholderCount(args []ast2.Expr, index int, count int) int {
-	return __mygo_mt_ir3_lowerPlaceholderCount(args, index, count, 0)
+ /*line zz_lower.gen.go:461:1*/	}
+ /*line lower.mygo:594:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:463:1*/}
- /*line lower.mygo:613:1*/func lowerPlaceholderCallKind(expr ast2.Expr, callee ast2.Expr, typeArgs []ast2.TypeExpr, args []ast2.Expr) ExprKind {
- /*line lower.mygo:619:3*/	__mygo_expr_0 := expr.Type
+ /*line lower.mygo:600:1*/func lowerPlaceholderCount(args []ast2.Expr, index int, count int) int {
+	return __mygo_mt_ir3_lowerPlaceholderCount(args, index, count, 0)
+ /*line zz_lower.gen.go:466:1*/}
+ /*line lower.mygo:617:1*/func lowerPlaceholderCallKind(expr ast2.Expr, callee ast2.Expr, typeArgs []ast2.TypeExpr, args []ast2.Expr) ExprKind {
+ /*line lower.mygo:623:3*/	__mygo_expr_0 := expr.Type
 	var __mygo_expr_1 ExprKind
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 		if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(ast2.MonoType__TFunc); ok {
- /*line lower.mygo:621:7*/			var __mygo_expr_5 ExprKind
- /*line lower.mygo:621:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) != lowerPlaceholderCount(args, 0, 0) {
- /*line lower.mygo:621:7*/				__mygo_expr_5 = ExprKind__UnsupportedExpr__Ctor("placeholder call has an inconsistent residual function type at " + ast2.RenderSourcePos(expr.Pos))
- /*line zz_lower.gen.go:472:1*/			} else {
- /*line lower.mygo:625:13*/				var __mygo_expr_4 ExprKind
- /*line lower.mygo:625:13*/				if lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_3.F0, 0) {
- /*line lower.mygo:625:13*/					__mygo_expr_4 = ExprKind__UnsupportedExpr__Ctor("placeholder type is not concrete at " + ast2.RenderSourcePos(expr.Pos) + "; add a type annotation or apply the result immediately")
- /*line zz_lower.gen.go:476:1*/				} else {
- /*line lower.mygo:631:9*/					names := lowerPlaceholderNames(expr.ID, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0), 0, []string{})
+ /*line lower.mygo:625:7*/			var __mygo_expr_5 ExprKind
+ /*line lower.mygo:625:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) != lowerPlaceholderCount(args, 0, 0) {
+ /*line lower.mygo:625:7*/				__mygo_expr_5 = ExprKind__UnsupportedExpr__Ctor("placeholder call has an inconsistent residual function type at " + ast2.RenderSourcePos(expr.Pos))
+ /*line zz_lower.gen.go:475:1*/			} else {
+ /*line lower.mygo:629:13*/				var __mygo_expr_4 ExprKind
+ /*line lower.mygo:629:13*/				if lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_3.F0, 0) {
+ /*line lower.mygo:629:13*/					__mygo_expr_4 = ExprKind__UnsupportedExpr__Ctor("placeholder type is not concrete at " + ast2.RenderSourcePos(expr.Pos) + "; add a type annotation or apply the result immediately")
+ /*line zz_lower.gen.go:479:1*/				} else {
+ /*line lower.mygo:635:9*/					names := lowerPlaceholderNames(expr.ID, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0), 0, []string{})
 					loweredParams := lowerPlaceholderParams(__mygo_match___mygo_expr_3.F0, names, 0, []Param{})
 					loweredArgs := lowerPlaceholderArgs(args, __mygo_match___mygo_expr_3.F0, names, 0, 0, []Expr{})
 					body := Expr{Kind: ExprKind__ApplyExpr__Ctor(&[]Expr{lowerCallCallee(callee, typeArgs)}[0], loweredArgs, callKindOf(callee), false, Effect__Foreign__Ctor()), Type: Some[ast2.MonoType](*__mygo_match___mygo_expr_3.F1), Repr: None[Repr](), Pos: expr.Pos, Span: expr.Span}
- /*line lower.mygo:625:13*/					__mygo_expr_4 = ExprKind__FunctionExpr__Ctor(loweredParams, &body)
- /*line zz_lower.gen.go:482:1*/				}
- /*line lower.mygo:621:7*/				__mygo_expr_5 = __mygo_expr_4
- /*line zz_lower.gen.go:484:1*/			}
- /*line lower.mygo:619:3*/			__mygo_expr_1 = __mygo_expr_5
+ /*line lower.mygo:629:13*/					__mygo_expr_4 = ExprKind__FunctionExpr__Ctor(loweredParams, &body)
+ /*line zz_lower.gen.go:485:1*/				}
+ /*line lower.mygo:625:7*/				__mygo_expr_5 = __mygo_expr_4
+ /*line zz_lower.gen.go:487:1*/			}
+ /*line lower.mygo:623:3*/			__mygo_expr_1 = __mygo_expr_5
 		} else {
 			__mygo_expr_1 = ExprKind__UnsupportedExpr__Ctor("placeholder call requires a concrete residual function type at " + ast2.RenderSourcePos(expr.Pos))
- /*line zz_lower.gen.go:488:1*/		}
- /*line lower.mygo:619:3*/	} else {
+ /*line zz_lower.gen.go:491:1*/		}
+ /*line lower.mygo:623:3*/	} else {
 		__mygo_expr_1 = ExprKind__UnsupportedExpr__Ctor("placeholder call requires a concrete residual function type at " + ast2.RenderSourcePos(expr.Pos))
- /*line zz_lower.gen.go:491:1*/	}
- /*line lower.mygo:619:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:493:1*/}
- /*line lower.mygo:655:1*/func lowerPlaceholderNames(exprID int, count int, index int, out []string) []string {
-	return __mygo_mt_ir3_lowerPlaceholderNames(exprID, count, index, out, 0)
+ /*line zz_lower.gen.go:494:1*/	}
+ /*line lower.mygo:623:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:496:1*/}
- /*line lower.mygo:673:1*/func lowerPlaceholderParams(types []ast2.MonoType, names []string, index int, out []Param) []Param {
-	return __mygo_mt_ir3_lowerPlaceholderParams(types, names, index, out, 0)
+ /*line lower.mygo:659:1*/func lowerPlaceholderNames(exprID int, count int, index int, out []string) []string {
+	return __mygo_mt_ir3_lowerPlaceholderNames(exprID, count, index, out, 0)
  /*line zz_lower.gen.go:499:1*/}
- /*line lower.mygo:696:1*/func lowerPlaceholderArgs(args []ast2.Expr, types []ast2.MonoType, names []string, argIndex int, placeholderIndex int, out []Expr) []Expr {
-	return __mygo_mt_ir3_lowerPlaceholderArgs(args, types, names, argIndex, placeholderIndex, out, 0)
+ /*line lower.mygo:677:1*/func lowerPlaceholderParams(types []ast2.MonoType, names []string, index int, out []Param) []Param {
+	return __mygo_mt_ir3_lowerPlaceholderParams(types, names, index, out, 0)
  /*line zz_lower.gen.go:502:1*/}
- /*line lower.mygo:739:1*/func lowerTypesHaveUnboundVar(types []ast2.MonoType, index int) bool {
- /*line zz_lower.gen.go:504:1*/	for {
- /*line lower.mygo:740:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(types) {
- /*line lower.mygo:741:5*/			return false
- /*line zz_lower.gen.go:507:1*/		} else {
- /*line lower.mygo:743:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(types, index)
+ /*line lower.mygo:700:1*/func lowerPlaceholderArgs(args []ast2.Expr, types []ast2.MonoType, names []string, argIndex int, placeholderIndex int, out []Expr) []Expr {
+	return __mygo_mt_ir3_lowerPlaceholderArgs(args, types, names, argIndex, placeholderIndex, out, 0)
+ /*line zz_lower.gen.go:505:1*/}
+ /*line lower.mygo:743:1*/func lowerTypesHaveUnboundVar(types []ast2.MonoType, index int) bool {
+ /*line zz_lower.gen.go:507:1*/	for {
+ /*line lower.mygo:744:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(types) {
+ /*line lower.mygo:745:5*/			return false
+ /*line zz_lower.gen.go:510:1*/		} else {
+ /*line lower.mygo:747:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(types, index)
 			var __mygo_expr_1 bool
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_1 = lowerTypeHasUnboundVar(__mygo_match___mygo_expr_2.F0) || lowerTypesHaveUnboundVar(types, index+1)
@@ -513,41 +516,41 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_1 = lowerTypesHaveUnboundVar(types, index+1)
 				} else {
- /*line zz_lower.gen.go:516:1*/				}
+ /*line zz_lower.gen.go:519:1*/				}
 			}
- /*line lower.mygo:743:5*/			return __mygo_expr_1
- /*line zz_lower.gen.go:519:1*/		}
+ /*line lower.mygo:747:5*/			return __mygo_expr_1
+ /*line zz_lower.gen.go:522:1*/		}
 	}
 }
- /*line lower.mygo:750:1*/func lowerTypeHasUnboundVar(typ ast2.MonoType) bool {
- /*line zz_lower.gen.go:523:1*/	for {
- /*line lower.mygo:751:3*/		var __mygo_expr_0 bool
+ /*line lower.mygo:754:1*/func lowerTypeHasUnboundVar(typ ast2.MonoType) bool {
+ /*line zz_lower.gen.go:526:1*/	for {
+ /*line lower.mygo:755:3*/		var __mygo_expr_0 bool
 		if _, ok := typ.(ast2.MonoType__TVar); ok {
 			__mygo_expr_0 = true
- /*line zz_lower.gen.go:527:1*/		} else {
- /*line lower.mygo:751:3*/			if _, ok := typ.(ast2.MonoType__TKVar); ok {
+ /*line zz_lower.gen.go:530:1*/		} else {
+ /*line lower.mygo:755:3*/			if _, ok := typ.(ast2.MonoType__TKVar); ok {
 				__mygo_expr_0 = true
- /*line zz_lower.gen.go:530:1*/			} else {
- /*line lower.mygo:751:3*/				if __mygo_match___mygo_expr_6, ok := typ.(ast2.MonoType__TApp); ok {
+ /*line zz_lower.gen.go:533:1*/			} else {
+ /*line lower.mygo:755:3*/				if __mygo_match___mygo_expr_6, ok := typ.(ast2.MonoType__TApp); ok {
 					__mygo_expr_0 = lowerTypeHasUnboundVar(*__mygo_match___mygo_expr_6.F0) || lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_6.F1, 0)
- /*line zz_lower.gen.go:533:1*/				} else {
- /*line lower.mygo:751:3*/					if __mygo_match___mygo_expr_5, ok := typ.(ast2.MonoType__TFunc); ok {
+ /*line zz_lower.gen.go:536:1*/				} else {
+ /*line lower.mygo:755:3*/					if __mygo_match___mygo_expr_5, ok := typ.(ast2.MonoType__TFunc); ok {
 						__mygo_expr_0 = lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_5.F0, 0) || lowerTypeHasUnboundVar(*__mygo_match___mygo_expr_5.F1)
- /*line zz_lower.gen.go:536:1*/					} else {
- /*line lower.mygo:751:3*/						if __mygo_match___mygo_expr_4, ok := typ.(ast2.MonoType__TVariadic); ok {
+ /*line zz_lower.gen.go:539:1*/					} else {
+ /*line lower.mygo:755:3*/						if __mygo_match___mygo_expr_4, ok := typ.(ast2.MonoType__TVariadic); ok {
 							__mygo_expr_0 = lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_4.F0, 0) || lowerTypeHasUnboundVar(*__mygo_match___mygo_expr_4.F1)
- /*line zz_lower.gen.go:539:1*/						} else {
- /*line lower.mygo:751:3*/							if __mygo_match___mygo_expr_3, ok := typ.(ast2.MonoType__TTuple); ok {
+ /*line zz_lower.gen.go:542:1*/						} else {
+ /*line lower.mygo:755:3*/							if __mygo_match___mygo_expr_3, ok := typ.(ast2.MonoType__TTuple); ok {
 								__mygo_expr_0 = lowerTypesHaveUnboundVar(__mygo_match___mygo_expr_3.F0, 0)
- /*line zz_lower.gen.go:542:1*/							} else {
- /*line lower.mygo:751:3*/								if __mygo_match___mygo_expr_2, ok := typ.(ast2.MonoType__TArray); ok {
+ /*line zz_lower.gen.go:545:1*/							} else {
+ /*line lower.mygo:755:3*/								if __mygo_match___mygo_expr_2, ok := typ.(ast2.MonoType__TArray); ok {
 									__mygo_expr_0 = lowerTypeHasUnboundVar(*__mygo_match___mygo_expr_2.F0)
- /*line zz_lower.gen.go:545:1*/								} else {
- /*line lower.mygo:751:3*/									if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TQualifiedName); ok {
+ /*line zz_lower.gen.go:548:1*/								} else {
+ /*line lower.mygo:755:3*/									if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TQualifiedName); ok {
 										__mygo_expr_0 = lowerTypeHasUnboundVar(*__mygo_match___mygo_expr_1.F1)
 									} else {
 										__mygo_expr_0 = false
- /*line zz_lower.gen.go:550:1*/									}
+ /*line zz_lower.gen.go:553:1*/									}
 								}
 							}
 						}
@@ -555,11 +558,11 @@ import . "github.com/mygo-lang/mygo/prelude"
 				}
 			}
 		}
- /*line lower.mygo:751:3*/		return __mygo_expr_0
- /*line zz_lower.gen.go:559:1*/	}
+ /*line lower.mygo:755:3*/		return __mygo_expr_0
+ /*line zz_lower.gen.go:562:1*/	}
 }
- /*line lower.mygo:764:1*/func callKindOf(callee ast2.Expr) CallKind {
- /*line lower.mygo:765:3*/	__mygo_expr_0 := callee.Kind
+ /*line lower.mygo:768:1*/func callKindOf(callee ast2.Expr) CallKind {
+ /*line lower.mygo:769:3*/	__mygo_expr_0 := callee.Kind
 	var __mygo_expr_1 CallKind
 	if _, ok := __mygo_expr_0.(ast2.ExprKind__IdentExpr); ok {
 		__mygo_expr_1 = CallKind__Direct__Ctor()
@@ -568,47 +571,47 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_1 = CallKind__Method__Ctor()
 		} else {
 			__mygo_expr_1 = CallKind__Closure__Ctor()
- /*line zz_lower.gen.go:571:1*/		}
+ /*line zz_lower.gen.go:574:1*/		}
 	}
- /*line lower.mygo:765:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:574:1*/}
- /*line lower.mygo:772:1*/func allImportAliases(decls []ast2.Decl, index int, out map[string]struct{}) map[string]struct{} {
-	return __mygo_mt_ir3_allImportAliases(decls, index, out, 0)
+ /*line lower.mygo:769:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:577:1*/}
- /*line lower.mygo:794:1*/func lowerExprs(exprs []ast2.Expr, index int, out []Expr) []Expr {
-	return __mygo_mt_ir3_lowerExprs(exprs, index, out, 0)
+ /*line lower.mygo:776:1*/func allImportAliases(decls []ast2.Decl, index int, out map[string]struct{}) map[string]struct{} {
+	return __mygo_mt_ir3_allImportAliases(decls, index, out, 0)
  /*line zz_lower.gen.go:580:1*/}
- /*line lower.mygo:808:1*/func structAllocKind(name string, fields []ast2.StructLitField) string {
- /*line lower.mygo:809:3*/	return "Struct:" + name + "|" + structFieldNameList(fields, 0, "")
+ /*line lower.mygo:798:1*/func lowerExprs(exprs []ast2.Expr, index int, out []Expr) []Expr {
+	return __mygo_mt_ir3_lowerExprs(exprs, index, out, 0)
  /*line zz_lower.gen.go:583:1*/}
- /*line lower.mygo:812:1*/func structFieldNameList(fields []ast2.StructLitField, index int, out string) string {
-	return __mygo_mt_ir3_structFieldNameList(fields, index, out, 0)
+ /*line lower.mygo:812:1*/func structAllocKind(name string, fields []ast2.StructLitField) string {
+ /*line lower.mygo:813:3*/	return "Struct:" + name + "|" + structFieldNameList(fields, 0, "")
  /*line zz_lower.gen.go:586:1*/}
- /*line lower.mygo:830:1*/func lowerMapPairs(pairs []struct {
+ /*line lower.mygo:816:1*/func structFieldNameList(fields []ast2.StructLitField, index int, out string) string {
+	return __mygo_mt_ir3_structFieldNameList(fields, index, out, 0)
+ /*line zz_lower.gen.go:589:1*/}
+ /*line lower.mygo:834:1*/func lowerMapPairs(pairs []struct {
 	F0 ast2.Expr
 	F1 ast2.Expr
 }, index int, out []Expr) []Expr {
 	return __mygo_mt_ir3_lowerMapPairs(pairs, index, out, 0)
- /*line zz_lower.gen.go:592:1*/}
- /*line lower.mygo:851:1*/func lowerFieldValues(fields []ast2.StructLitField, index int, out []Expr) []Expr {
-	return __mygo_mt_ir3_lowerFieldValues(fields, index, out, 0)
  /*line zz_lower.gen.go:595:1*/}
- /*line lower.mygo:866:1*/func lowerGoOperands(operands []ast2.GoOperand, index int, out []ForeignOperand) []ForeignOperand {
-	return __mygo_mt_ir3_lowerGoOperands(operands, index, out, 0)
+ /*line lower.mygo:855:1*/func lowerFieldValues(fields []ast2.StructLitField, index int, out []Expr) []Expr {
+	return __mygo_mt_ir3_lowerFieldValues(fields, index, out, 0)
  /*line zz_lower.gen.go:598:1*/}
- /*line lower.mygo:890:1*/func lowerTypeOperands(operands []ast2.GoTypeOperand, index int, out []ForeignTypeOperand) []ForeignTypeOperand {
-	return __mygo_mt_ir3_lowerTypeOperands(operands, index, out, 0)
+ /*line lower.mygo:870:1*/func lowerGoOperands(operands []ast2.GoOperand, index int, out []ForeignOperand) []ForeignOperand {
+	return __mygo_mt_ir3_lowerGoOperands(operands, index, out, 0)
  /*line zz_lower.gen.go:601:1*/}
- /*line lower.mygo:914:1*/func lowerBlock(expr ast2.Expr, stmts []ast2.Stmt) Expr {
+ /*line lower.mygo:894:1*/func lowerTypeOperands(operands []ast2.GoTypeOperand, index int, out []ForeignTypeOperand) []ForeignTypeOperand {
+	return __mygo_mt_ir3_lowerTypeOperands(operands, index, out, 0)
+ /*line zz_lower.gen.go:604:1*/}
+ /*line lower.mygo:918:1*/func lowerBlock(expr ast2.Expr, stmts []ast2.Stmt) Expr {
 	body := lowerStmts(stmts, 0, expr.Pos)
- /*line lower.mygo:916:3*/	return Expr{Kind: body.Kind, Type: expr.Type, Repr: body.Repr, Pos: expr.Pos, Span: expr.Span}
- /*line zz_lower.gen.go:605:1*/}
- /*line lower.mygo:925:1*/func lowerStmts(stmts []ast2.Stmt, index int, pos ast2.SourcePos) Expr {
- /*line lower.mygo:926:6*/	if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(stmts) {
- /*line lower.mygo:927:5*/		return unitExpr(pos)
- /*line zz_lower.gen.go:609:1*/	} else {
- /*line lower.mygo:926:3*/		rest := lowerStmts(stmts, index+1, pos)
- /*line lower.mygo:930:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(stmts, index)
+ /*line lower.mygo:920:3*/	return Expr{Kind: body.Kind, Type: expr.Type, Repr: body.Repr, Pos: expr.Pos, Span: expr.Span}
+ /*line zz_lower.gen.go:608:1*/}
+ /*line lower.mygo:929:1*/func lowerStmts(stmts []ast2.Stmt, index int, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:930:6*/	if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(stmts) {
+ /*line lower.mygo:931:5*/		return unitExpr(pos)
+ /*line zz_lower.gen.go:612:1*/	} else {
+ /*line lower.mygo:930:3*/		rest := lowerStmts(stmts, index+1, pos)
+ /*line lower.mygo:934:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(stmts, index)
 		var __mygo_expr_1 Expr
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Stmt]); ok {
 			__mygo_expr_1 = lowerStmt(__mygo_match___mygo_expr_2.F0, rest, index == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(stmts)-1, pos)
@@ -616,67 +619,67 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[ast2.Stmt]); ok {
 				__mygo_expr_1 = rest
 			} else {
- /*line zz_lower.gen.go:619:1*/			}
+ /*line zz_lower.gen.go:622:1*/			}
 		}
- /*line lower.mygo:930:5*/		return __mygo_expr_1
- /*line zz_lower.gen.go:622:1*/	}
+ /*line lower.mygo:934:5*/		return __mygo_expr_1
+ /*line zz_lower.gen.go:625:1*/	}
 }
- /*line lower.mygo:937:1*/func lowerStmt(stmt ast2.Stmt, rest Expr, isLast bool, pos ast2.SourcePos) Expr {
- /*line lower.mygo:938:3*/	var __mygo_expr_0 Expr
+ /*line lower.mygo:941:1*/func lowerStmt(stmt ast2.Stmt, rest Expr, isLast bool, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:942:3*/	var __mygo_expr_0 Expr
 	if __mygo_match___mygo_expr_12, ok := stmt.(ast2.Stmt__ExprStmt); ok {
- /*line lower.mygo:940:7*/		var __mygo_expr_13 Expr
- /*line lower.mygo:940:10*/		if isLast {
- /*line lower.mygo:940:7*/			__mygo_expr_13 = lowerExpr(__mygo_match___mygo_expr_12.F0)
- /*line zz_lower.gen.go:630:1*/		} else {
- /*line lower.mygo:940:7*/			__mygo_expr_13 = seqExpr(lowerExpr(__mygo_match___mygo_expr_12.F0), rest, pos)
- /*line zz_lower.gen.go:632:1*/		}
- /*line lower.mygo:938:3*/		__mygo_expr_0 = __mygo_expr_13
- /*line zz_lower.gen.go:634:1*/	} else {
- /*line lower.mygo:938:3*/		if __mygo_match___mygo_expr_11, ok := stmt.(ast2.Stmt__LetStmt); ok {
+ /*line lower.mygo:944:7*/		var __mygo_expr_13 Expr
+ /*line lower.mygo:944:10*/		if isLast {
+ /*line lower.mygo:944:7*/			__mygo_expr_13 = lowerExpr(__mygo_match___mygo_expr_12.F0)
+ /*line zz_lower.gen.go:633:1*/		} else {
+ /*line lower.mygo:944:7*/			__mygo_expr_13 = seqExpr(lowerExpr(__mygo_match___mygo_expr_12.F0), rest, pos)
+ /*line zz_lower.gen.go:635:1*/		}
+ /*line lower.mygo:942:3*/		__mygo_expr_0 = __mygo_expr_13
+ /*line zz_lower.gen.go:637:1*/	} else {
+ /*line lower.mygo:942:3*/		if __mygo_match___mygo_expr_11, ok := stmt.(ast2.Stmt__LetStmt); ok {
 			__mygo_expr_0 = letExpr(__mygo_match___mygo_expr_11.F0.Name, lowerExpr(__mygo_match___mygo_expr_11.F0.Value), rest, pos)
- /*line zz_lower.gen.go:637:1*/		} else {
- /*line lower.mygo:938:3*/			if __mygo_match___mygo_expr_10, ok := stmt.(ast2.Stmt__VarStmt); ok {
+ /*line zz_lower.gen.go:640:1*/		} else {
+ /*line lower.mygo:942:3*/			if __mygo_match___mygo_expr_10, ok := stmt.(ast2.Stmt__VarStmt); ok {
 				__mygo_expr_0 = letExpr(__mygo_match___mygo_expr_10.F0.Name, lowerExpr(__mygo_match___mygo_expr_10.F0.Value), rest, pos)
- /*line zz_lower.gen.go:640:1*/			} else {
- /*line lower.mygo:938:3*/				if __mygo_match___mygo_expr_9, ok := stmt.(ast2.Stmt__LetRecStmt); ok {
+ /*line zz_lower.gen.go:643:1*/			} else {
+ /*line lower.mygo:942:3*/				if __mygo_match___mygo_expr_9, ok := stmt.(ast2.Stmt__LetRecStmt); ok {
 					__mygo_expr_0 = makeExprAt(ExprKind__LetRecExpr__Ctor(lowerLetRecBindings(__mygo_match___mygo_expr_9.F0, 0, []LetRecBind{}), &rest), pos)
- /*line zz_lower.gen.go:643:1*/				} else {
- /*line lower.mygo:938:3*/					if __mygo_match___mygo_expr_8, ok := stmt.(ast2.Stmt__TupleLetStmt); ok {
+ /*line zz_lower.gen.go:646:1*/				} else {
+ /*line lower.mygo:942:3*/					if __mygo_match___mygo_expr_8, ok := stmt.(ast2.Stmt__TupleLetStmt); ok {
 						__mygo_expr_0 = lowerTupleLet(__mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_8.F1, rest, pos)
- /*line zz_lower.gen.go:646:1*/					} else {
- /*line lower.mygo:938:3*/						if __mygo_match___mygo_expr_6, ok := stmt.(ast2.Stmt__WhileStmt); ok {
- /*line lower.mygo:955:7*/							loop := makeExprAt(ExprKind__WhileExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_6.F0)}[0], &[]Expr{lowerExpr(__mygo_match___mygo_expr_6.F1)}[0]), pos)
- /*line lower.mygo:959:7*/							var __mygo_expr_7 Expr
+ /*line zz_lower.gen.go:649:1*/					} else {
+ /*line lower.mygo:942:3*/						if __mygo_match___mygo_expr_6, ok := stmt.(ast2.Stmt__WhileStmt); ok {
+ /*line lower.mygo:959:7*/							loop := makeExprAt(ExprKind__WhileExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_6.F0)}[0], &[]Expr{lowerExpr(__mygo_match___mygo_expr_6.F1)}[0]), pos)
+ /*line lower.mygo:963:7*/							var __mygo_expr_7 Expr
 							if isLast {
 								__mygo_expr_7 = loop
 							} else {
 								__mygo_expr_7 = seqExpr(loop, rest, pos)
- /*line zz_lower.gen.go:654:1*/							}
- /*line lower.mygo:938:3*/							__mygo_expr_0 = __mygo_expr_7
- /*line zz_lower.gen.go:656:1*/						} else {
- /*line lower.mygo:938:3*/							if __mygo_match___mygo_expr_4, ok := stmt.(ast2.Stmt__AssignStmt); ok {
- /*line lower.mygo:962:7*/								assignment := lowerAssignment(__mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F1, pos)
- /*line lower.mygo:963:7*/								var __mygo_expr_5 Expr
+ /*line zz_lower.gen.go:657:1*/							}
+ /*line lower.mygo:942:3*/							__mygo_expr_0 = __mygo_expr_7
+ /*line zz_lower.gen.go:659:1*/						} else {
+ /*line lower.mygo:942:3*/							if __mygo_match___mygo_expr_4, ok := stmt.(ast2.Stmt__AssignStmt); ok {
+ /*line lower.mygo:966:7*/								assignment := lowerAssignment(__mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F1, pos)
+ /*line lower.mygo:967:7*/								var __mygo_expr_5 Expr
 								if isLast {
 									__mygo_expr_5 = assignment
 								} else {
 									__mygo_expr_5 = seqExpr(assignment, rest, pos)
- /*line zz_lower.gen.go:664:1*/								}
- /*line lower.mygo:938:3*/								__mygo_expr_0 = __mygo_expr_5
- /*line zz_lower.gen.go:666:1*/							} else {
- /*line lower.mygo:938:3*/								if _, ok := stmt.(ast2.Stmt__ReturnStmt); ok {
+ /*line zz_lower.gen.go:667:1*/								}
+ /*line lower.mygo:942:3*/								__mygo_expr_0 = __mygo_expr_5
+ /*line zz_lower.gen.go:669:1*/							} else {
+ /*line lower.mygo:942:3*/								if _, ok := stmt.(ast2.Stmt__ReturnStmt); ok {
 									__mygo_expr_0 = makeExprAt(ExprKind__ReturnExpr__Ctor(None[*Expr]()), pos)
- /*line zz_lower.gen.go:669:1*/								} else {
- /*line lower.mygo:938:3*/									if __mygo_match___mygo_expr_3, ok := stmt.(ast2.Stmt__ReturnWithStmt); ok {
+ /*line zz_lower.gen.go:672:1*/								} else {
+ /*line lower.mygo:942:3*/									if __mygo_match___mygo_expr_3, ok := stmt.(ast2.Stmt__ReturnWithStmt); ok {
 										__mygo_expr_0 = makeExprAt(ExprKind__ReturnExpr__Ctor(Some[*Expr](&[]Expr{lowerExpr(__mygo_match___mygo_expr_3.F0)}[0])), pos)
- /*line zz_lower.gen.go:672:1*/									} else {
- /*line lower.mygo:938:3*/										if __mygo_match___mygo_expr_2, ok := stmt.(ast2.Stmt__BreakStmt); ok {
+ /*line zz_lower.gen.go:675:1*/									} else {
+ /*line lower.mygo:942:3*/										if __mygo_match___mygo_expr_2, ok := stmt.(ast2.Stmt__BreakStmt); ok {
 											__mygo_expr_0 = makeExprAt(ExprKind__BreakExpr__Ctor(), __mygo_match___mygo_expr_2.F0)
- /*line zz_lower.gen.go:675:1*/										} else {
- /*line lower.mygo:938:3*/											if __mygo_match___mygo_expr_1, ok := stmt.(ast2.Stmt__ContinueStmt); ok {
+ /*line zz_lower.gen.go:678:1*/										} else {
+ /*line lower.mygo:942:3*/											if __mygo_match___mygo_expr_1, ok := stmt.(ast2.Stmt__ContinueStmt); ok {
 												__mygo_expr_0 = makeExprAt(ExprKind__ContinueExpr__Ctor(), __mygo_match___mygo_expr_1.F0)
 											} else {
- /*line zz_lower.gen.go:679:1*/											}
+ /*line zz_lower.gen.go:682:1*/											}
 										}
 									}
 								}
@@ -687,64 +690,64 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line lower.mygo:938:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:691:1*/}
- /*line lower.mygo:987:1*/func lowerTupleLet(pattern ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:988:3*/	var __mygo_expr_0 Expr
+ /*line lower.mygo:942:3*/	return __mygo_expr_0
+ /*line zz_lower.gen.go:694:1*/}
+ /*line lower.mygo:991:1*/func lowerTupleLet(pattern ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:992:3*/	var __mygo_expr_0 Expr
 	if __mygo_match___mygo_expr_2, ok := pattern.(ast2.Pattern__TuplePattern); ok {
- /*line lower.mygo:990:7*/		__mygo_expr_3 := inlineGoTupleArity(value)
+ /*line lower.mygo:994:7*/		__mygo_expr_3 := inlineGoTupleArity(value)
 		var __mygo_expr_4 Expr
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[int]); ok {
- /*line lower.mygo:992:11*/			var __mygo_expr_6 Expr
- /*line lower.mygo:992:23*/			if __mygo_match___mygo_expr_5.F0 == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0) {
- /*line lower.mygo:992:11*/				__mygo_expr_6 = multiValueTupleLet(__mygo_match___mygo_expr_2.F0, value, rest, pos)
- /*line zz_lower.gen.go:701:1*/			} else {
- /*line lower.mygo:992:11*/				__mygo_expr_6 = tupleValueLet(__mygo_match___mygo_expr_2.F0, value, rest, pos)
- /*line zz_lower.gen.go:703:1*/			}
- /*line lower.mygo:990:7*/			__mygo_expr_4 = __mygo_expr_6
- /*line zz_lower.gen.go:705:1*/		} else {
- /*line lower.mygo:990:7*/			if _, ok := __mygo_expr_3.(Option__None[int]); ok {
+ /*line lower.mygo:996:11*/			var __mygo_expr_6 Expr
+ /*line lower.mygo:996:23*/			if __mygo_match___mygo_expr_5.F0 == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0) {
+ /*line lower.mygo:996:11*/				__mygo_expr_6 = multiValueTupleLet(__mygo_match___mygo_expr_2.F0, value, rest, pos)
+ /*line zz_lower.gen.go:704:1*/			} else {
+ /*line lower.mygo:996:11*/				__mygo_expr_6 = tupleValueLet(__mygo_match___mygo_expr_2.F0, value, rest, pos)
+ /*line zz_lower.gen.go:706:1*/			}
+ /*line lower.mygo:994:7*/			__mygo_expr_4 = __mygo_expr_6
+ /*line zz_lower.gen.go:708:1*/		} else {
+ /*line lower.mygo:994:7*/			if _, ok := __mygo_expr_3.(Option__None[int]); ok {
 				__mygo_expr_4 = tupleValueLet(__mygo_match___mygo_expr_2.F0, value, rest, pos)
 			} else {
- /*line zz_lower.gen.go:709:1*/			}
+ /*line zz_lower.gen.go:712:1*/			}
 		}
- /*line lower.mygo:988:3*/		__mygo_expr_0 = __mygo_expr_4
- /*line zz_lower.gen.go:712:1*/	} else {
- /*line lower.mygo:988:3*/		if __mygo_match___mygo_expr_1, ok := pattern.(ast2.Pattern__BindPattern); ok {
+ /*line lower.mygo:992:3*/		__mygo_expr_0 = __mygo_expr_4
+ /*line zz_lower.gen.go:715:1*/	} else {
+ /*line lower.mygo:992:3*/		if __mygo_match___mygo_expr_1, ok := pattern.(ast2.Pattern__BindPattern); ok {
 			__mygo_expr_0 = letExpr(__mygo_match___mygo_expr_1.F0, lowerExpr(value), rest, pos)
 		} else {
 			if _, ok := pattern.(ast2.Pattern__WildcardPattern); ok {
 				__mygo_expr_0 = seqExpr(lowerExpr(value), rest, pos)
 			} else {
 				__mygo_expr_0 = makeExprAt(ExprKind__UnsupportedExpr__Ctor("tuple let pattern is not supported"), pos)
- /*line zz_lower.gen.go:720:1*/			}
+ /*line zz_lower.gen.go:723:1*/			}
 		}
 	}
- /*line lower.mygo:988:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:724:1*/}
- /*line lower.mygo:1007:1*/func tupleValueLet(items []ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:992:3*/	return __mygo_expr_0
+ /*line zz_lower.gen.go:727:1*/}
+ /*line lower.mygo:1011:1*/func tupleValueLet(items []ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
 	temp := "__mygo_tuple_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(value.ID)
- /*line lower.mygo:1014:3*/	return letExpr(temp, lowerExpr(value), tuplePatternLets(items, value.Type, temp, 0, rest, pos), pos)
- /*line zz_lower.gen.go:728:1*/}
- /*line lower.mygo:1022:1*/func inlineGoTupleArity(value ast2.Expr) Option[int] {
- /*line lower.mygo:1023:3*/	__mygo_expr_0 := value.Kind
+ /*line lower.mygo:1018:3*/	return letExpr(temp, lowerExpr(value), tuplePatternLets(items, value.Type, temp, 0, rest, pos), pos)
+ /*line zz_lower.gen.go:731:1*/}
+ /*line lower.mygo:1026:1*/func inlineGoTupleArity(value ast2.Expr) Option[int] {
+ /*line lower.mygo:1027:3*/	__mygo_expr_0 := value.Kind
 	var __mygo_expr_1 Option[int]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__InlineGoExpr); ok {
- /*line lower.mygo:1025:7*/		__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+ /*line lower.mygo:1029:7*/		__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
 		var __mygo_expr_4 Option[int]
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.TypeExpr__TupleType); ok {
 			__mygo_expr_4 = Some[int](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F0))
 		} else {
 			__mygo_expr_4 = None[int]()
- /*line zz_lower.gen.go:739:1*/		}
- /*line lower.mygo:1023:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line zz_lower.gen.go:742:1*/		}
+ /*line lower.mygo:1027:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		__mygo_expr_1 = None[int]()
- /*line zz_lower.gen.go:743:1*/	}
- /*line lower.mygo:1023:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:745:1*/}
- /*line lower.mygo:1034:1*/func multiValueTupleLet(items []ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1040:3*/	__mygo_expr_0 := tupleBindParams(items, value.Type, 0, []Param{})
+ /*line zz_lower.gen.go:746:1*/	}
+ /*line lower.mygo:1027:3*/	return __mygo_expr_1
+ /*line zz_lower.gen.go:748:1*/}
+ /*line lower.mygo:1038:1*/func multiValueTupleLet(items []ast2.Pattern, value ast2.Expr, rest Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1044:3*/	__mygo_expr_0 := tupleBindParams(items, value.Type, 0, []Param{})
 	var __mygo_expr_1 Expr
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Param]); ok {
 		__mygo_expr_1 = makeExprAt(ExprKind__MultiLetExpr__Ctor(__mygo_match___mygo_expr_2.F0, &[]Expr{lowerExpr(value)}[0], &rest), pos)
@@ -752,19 +755,19 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[[]Param]); ok {
 			__mygo_expr_1 = makeExprAt(ExprKind__UnsupportedExpr__Ctor("multi-value tuple binding needs plain names"), pos)
 		} else {
- /*line zz_lower.gen.go:755:1*/		}
+ /*line zz_lower.gen.go:758:1*/		}
 	}
- /*line lower.mygo:1040:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:758:1*/}
- /*line lower.mygo:1053:1*/func tupleBindParams(items []ast2.Pattern, tupleType Option[ast2.MonoType], index int, out []Param) Option[[]Param] {
-	return __mygo_mt_ir3_tupleBindParams(items, tupleType, index, out, 0)
+ /*line lower.mygo:1044:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:761:1*/}
- /*line lower.mygo:1097:1*/func tuplePatternLets(items []ast2.Pattern, tupleType Option[ast2.MonoType], temp string, index int, rest Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1105:6*/	if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) {
- /*line lower.mygo:1106:5*/		return rest
- /*line zz_lower.gen.go:765:1*/	} else {
- /*line lower.mygo:1105:3*/		inner := tuplePatternLets(items, tupleType, temp, index+1, rest, pos)
- /*line lower.mygo:1109:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, index)
+ /*line lower.mygo:1057:1*/func tupleBindParams(items []ast2.Pattern, tupleType Option[ast2.MonoType], index int, out []Param) Option[[]Param] {
+	return __mygo_mt_ir3_tupleBindParams(items, tupleType, index, out, 0)
+ /*line zz_lower.gen.go:764:1*/}
+ /*line lower.mygo:1101:1*/func tuplePatternLets(items []ast2.Pattern, tupleType Option[ast2.MonoType], temp string, index int, rest Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1109:6*/	if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) {
+ /*line lower.mygo:1110:5*/		return rest
+ /*line zz_lower.gen.go:768:1*/	} else {
+ /*line lower.mygo:1109:3*/		inner := tuplePatternLets(items, tupleType, temp, index+1, rest, pos)
+ /*line lower.mygo:1113:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, index)
 		var __mygo_expr_1 Expr
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Pattern]); ok {
 			__mygo_expr_1 = tuplePatternElement(__mygo_match___mygo_expr_2.F0, tupleElementType(tupleType, index), temp, index, inner, pos)
@@ -772,160 +775,160 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[ast2.Pattern]); ok {
 				__mygo_expr_1 = inner
 			} else {
- /*line zz_lower.gen.go:775:1*/			}
+ /*line zz_lower.gen.go:778:1*/			}
 		}
- /*line lower.mygo:1109:5*/		return __mygo_expr_1
- /*line zz_lower.gen.go:778:1*/	}
+ /*line lower.mygo:1113:5*/		return __mygo_expr_1
+ /*line zz_lower.gen.go:781:1*/	}
 }
- /*line lower.mygo:1121:1*/func tupleElementType(tupleType Option[ast2.MonoType], index int) ast2.MonoType {
- /*line lower.mygo:1122:3*/	var __mygo_expr_0 ast2.MonoType
+ /*line lower.mygo:1125:1*/func tupleElementType(tupleType Option[ast2.MonoType], index int) ast2.MonoType {
+ /*line lower.mygo:1126:3*/	var __mygo_expr_0 ast2.MonoType
 	if __mygo_match___mygo_expr_1, ok := tupleType.(Option__Some[ast2.MonoType]); ok {
 		if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TTuple); ok {
- /*line lower.mygo:1124:7*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F0, index)
+ /*line lower.mygo:1128:7*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F0, index)
 			var __mygo_expr_4 ast2.MonoType
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_4 = __mygo_match___mygo_expr_5.F0
- /*line zz_lower.gen.go:788:1*/			} else {
- /*line lower.mygo:1124:7*/				if _, ok := __mygo_expr_3.(Option__None[ast2.MonoType]); ok {
+ /*line zz_lower.gen.go:791:1*/			} else {
+ /*line lower.mygo:1128:7*/				if _, ok := __mygo_expr_3.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_4 = ast2.MonoType__TCon__Ctor("Any")
 				} else {
- /*line zz_lower.gen.go:792:1*/				}
+ /*line zz_lower.gen.go:795:1*/				}
 			}
- /*line lower.mygo:1122:3*/			__mygo_expr_0 = __mygo_expr_4
- /*line zz_lower.gen.go:795:1*/		} else {
- /*line lower.mygo:1122:3*/			__mygo_expr_0 = ast2.MonoType__TCon__Ctor("Any")
- /*line zz_lower.gen.go:797:1*/		}
+ /*line lower.mygo:1126:3*/			__mygo_expr_0 = __mygo_expr_4
+ /*line zz_lower.gen.go:798:1*/		} else {
+ /*line lower.mygo:1126:3*/			__mygo_expr_0 = ast2.MonoType__TCon__Ctor("Any")
+ /*line zz_lower.gen.go:800:1*/		}
 	} else {
- /*line lower.mygo:1122:3*/		__mygo_expr_0 = ast2.MonoType__TCon__Ctor("Any")
- /*line zz_lower.gen.go:800:1*/	}
- /*line lower.mygo:1122:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:802:1*/}
- /*line lower.mygo:1133:1*/func tuplePatternElement(pattern ast2.Pattern, elementType ast2.MonoType, temp string, index int, rest Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1126:3*/		__mygo_expr_0 = ast2.MonoType__TCon__Ctor("Any")
+ /*line zz_lower.gen.go:803:1*/	}
+ /*line lower.mygo:1126:3*/	return __mygo_expr_0
+ /*line zz_lower.gen.go:805:1*/}
+ /*line lower.mygo:1137:1*/func tuplePatternElement(pattern ast2.Pattern, elementType ast2.MonoType, temp string, index int, rest Expr, pos ast2.SourcePos) Expr {
 	projected := makeExprAtTyped(ExprKind__FieldExpr__Ctor(&[]Expr{makeExprAt(ExprKind__VarExpr__Ctor(temp), pos)}[0], index), elementType, pos)
- /*line lower.mygo:1146:3*/	var __mygo_expr_0 Expr
+ /*line lower.mygo:1150:3*/	var __mygo_expr_0 Expr
 	if __mygo_match___mygo_expr_2, ok := pattern.(ast2.Pattern__BindPattern); ok {
 		__mygo_expr_0 = letExpr(__mygo_match___mygo_expr_2.F0, projected, rest, pos)
- /*line zz_lower.gen.go:808:1*/	} else {
- /*line lower.mygo:1146:3*/		if _, ok := pattern.(ast2.Pattern__WildcardPattern); ok {
+ /*line zz_lower.gen.go:811:1*/	} else {
+ /*line lower.mygo:1150:3*/		if _, ok := pattern.(ast2.Pattern__WildcardPattern); ok {
 			__mygo_expr_0 = rest
- /*line zz_lower.gen.go:811:1*/		} else {
- /*line lower.mygo:1146:3*/			if __mygo_match___mygo_expr_1, ok := pattern.(ast2.Pattern__TuplePattern); ok {
- /*line lower.mygo:1150:7*/				nestedTemp := temp + "_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index)
- /*line lower.mygo:1146:3*/				__mygo_expr_0 = letExpr(nestedTemp, projected, tuplePatternLets(__mygo_match___mygo_expr_1.F0, Some[ast2.MonoType](elementType), nestedTemp, 0, rest, pos), pos)
+ /*line zz_lower.gen.go:814:1*/		} else {
+ /*line lower.mygo:1150:3*/			if __mygo_match___mygo_expr_1, ok := pattern.(ast2.Pattern__TuplePattern); ok {
+ /*line lower.mygo:1154:7*/				nestedTemp := temp + "_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index)
+ /*line lower.mygo:1150:3*/				__mygo_expr_0 = letExpr(nestedTemp, projected, tuplePatternLets(__mygo_match___mygo_expr_1.F0, Some[ast2.MonoType](elementType), nestedTemp, 0, rest, pos), pos)
 			} else {
 				__mygo_expr_0 = makeExprAt(ExprKind__UnsupportedExpr__Ctor("nested tuple pattern is not supported"), pos)
- /*line zz_lower.gen.go:817:1*/			}
+ /*line zz_lower.gen.go:820:1*/			}
 		}
 	}
- /*line lower.mygo:1146:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:821:1*/}
- /*line lower.mygo:1162:1*/func makeExprAtTyped(kind ExprKind, typ ast2.MonoType, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1163:3*/	return Expr{Kind: kind, Type: Some[ast2.MonoType](typ), Repr: None[Repr](), Pos: pos, Span: ast2.SourceSpan{Start: pos, End: pos}}
+ /*line lower.mygo:1150:3*/	return __mygo_expr_0
  /*line zz_lower.gen.go:824:1*/}
- /*line lower.mygo:1172:1*/func lowerAssignment(target ast2.Expr, value ast2.Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1173:3*/	__mygo_expr_0 := target.Kind
+ /*line lower.mygo:1166:1*/func makeExprAtTyped(kind ExprKind, typ ast2.MonoType, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1167:3*/	return Expr{Kind: kind, Type: Some[ast2.MonoType](typ), Repr: None[Repr](), Pos: pos, Span: ast2.SourceSpan{Start: pos, End: pos}}
+ /*line zz_lower.gen.go:827:1*/}
+ /*line lower.mygo:1176:1*/func lowerAssignment(target ast2.Expr, value ast2.Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1177:3*/	__mygo_expr_0 := target.Kind
 	var __mygo_expr_1 Expr
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ast2.ExprKind__IdentExpr); ok {
 		__mygo_expr_1 = makeExprAt(ExprKind__AssignExpr__Ctor(__mygo_match___mygo_expr_3.F0, &[]Expr{lowerExpr(value)}[0]), pos)
- /*line zz_lower.gen.go:830:1*/	} else {
- /*line lower.mygo:1173:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
+ /*line zz_lower.gen.go:833:1*/	} else {
+ /*line lower.mygo:1177:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__FieldExpr); ok {
 			__mygo_expr_1 = makeExprAt(ExprKind__SetFieldNamedExpr__Ctor(&[]Expr{lowerExpr(__mygo_match___mygo_expr_2.F0)}[0], __mygo_match___mygo_expr_2.F1, &[]Expr{lowerExpr(value)}[0]), pos)
 		} else {
 			__mygo_expr_1 = makeExprAt(ExprKind__UnsupportedExpr__Ctor("assignment target is not yet supported"), pos)
- /*line zz_lower.gen.go:835:1*/		}
+ /*line zz_lower.gen.go:838:1*/		}
 	}
- /*line lower.mygo:1173:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:838:1*/}
- /*line lower.mygo:1185:1*/func lowerLetRecBindings(bindings []ast2.LetRecBind, index int, out []LetRecBind) []LetRecBind {
-	return __mygo_mt_ir3_lowerLetRecBindings(bindings, index, out, 0)
+ /*line lower.mygo:1177:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:841:1*/}
- /*line lower.mygo:1202:1*/func lowerLetRecBinding(binding ast2.LetRecBind) LetRecBind {
- /*line lower.mygo:1203:3*/	__mygo_expr_0 := binding.Value.Kind
+ /*line lower.mygo:1189:1*/func lowerLetRecBindings(bindings []ast2.LetRecBind, index int, out []LetRecBind) []LetRecBind {
+	return __mygo_mt_ir3_lowerLetRecBindings(bindings, index, out, 0)
+ /*line zz_lower.gen.go:844:1*/}
+ /*line lower.mygo:1206:1*/func lowerLetRecBinding(binding ast2.LetRecBind) LetRecBind {
+ /*line lower.mygo:1207:3*/	__mygo_expr_0 := binding.Value.Kind
 	var __mygo_expr_1 LetRecBind
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__FuncLitExpr); ok {
 		__mygo_expr_1 = LetRecBind{Name: binding.Name, Type: lowerTypeExpr(binding.Type), IsFunction: true, Params: lowerParams(__mygo_match___mygo_expr_2.F0, 0, []Param{}), Results: lowerResults(__mygo_match___mygo_expr_2.F1), Body: &[]Expr{lowerExpr(__mygo_match___mygo_expr_2.F2)}[0]}
 	} else {
 		__mygo_expr_1 = LetRecBind{Name: binding.Name, Type: lowerTypeExpr(binding.Type), IsFunction: false, Params: []Param{}, Results: []ast2.MonoType{}, Body: &[]Expr{lowerExpr(binding.Value)}[0]}
- /*line zz_lower.gen.go:849:1*/	}
- /*line lower.mygo:1203:3*/	return __mygo_expr_1
- /*line zz_lower.gen.go:851:1*/}
- /*line lower.mygo:1227:1*/func letExpr(name string, value Expr, body Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1228:3*/	return makeExprAt(ExprKind__LetExpr__Ctor(name, &value, &body), pos)
+ /*line zz_lower.gen.go:852:1*/	}
+ /*line lower.mygo:1207:3*/	return __mygo_expr_1
  /*line zz_lower.gen.go:854:1*/}
- /*line lower.mygo:1231:1*/func seqExpr(first Expr, second Expr, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1232:3*/	return makeExprAt(ExprKind__SeqExpr__Ctor(&first, &second), pos)
+ /*line lower.mygo:1231:1*/func letExpr(name string, value Expr, body Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1232:3*/	return makeExprAt(ExprKind__LetExpr__Ctor(name, &value, &body), pos)
  /*line zz_lower.gen.go:857:1*/}
- /*line lower.mygo:1235:1*/func unitExpr(pos ast2.SourcePos) Expr {
- /*line lower.mygo:1236:3*/	return makeExprAtTyped(ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor(), pos)
+ /*line lower.mygo:1235:1*/func seqExpr(first Expr, second Expr, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1236:3*/	return makeExprAt(ExprKind__SeqExpr__Ctor(&first, &second), pos)
  /*line zz_lower.gen.go:860:1*/}
- /*line lower.mygo:1239:1*/func makeExprAt(kind ExprKind, pos ast2.SourcePos) Expr {
- /*line lower.mygo:1240:3*/	return Expr{Kind: kind, Type: None[ast2.MonoType](), Repr: None[Repr](), Pos: pos, Span: ast2.SourceSpan{Start: pos, End: pos}}
+ /*line lower.mygo:1239:1*/func unitExpr(pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1240:3*/	return makeExprAtTyped(ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor(), pos)
  /*line zz_lower.gen.go:863:1*/}
- /*line lower.mygo:1249:1*/func implReceiverName(target ast2.TypeExpr) string {
- /*line lower.mygo:1250:3*/	var __mygo_expr_0 string
+ /*line lower.mygo:1243:1*/func makeExprAt(kind ExprKind, pos ast2.SourcePos) Expr {
+ /*line lower.mygo:1244:3*/	return Expr{Kind: kind, Type: None[ast2.MonoType](), Repr: None[Repr](), Pos: pos, Span: ast2.SourceSpan{Start: pos, End: pos}}
+ /*line zz_lower.gen.go:866:1*/}
+ /*line lower.mygo:1253:1*/func implReceiverName(target ast2.TypeExpr) string {
+ /*line lower.mygo:1254:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_1, ok := target.(ast2.TypeExpr__NamedType); ok {
 		__mygo_expr_0 = __mygo_match___mygo_expr_1.F0
 	} else {
 		__mygo_expr_0 = "impl"
- /*line zz_lower.gen.go:870:1*/	}
- /*line lower.mygo:1250:3*/	return __mygo_expr_0
- /*line zz_lower.gen.go:872:1*/}
- /*line lower.mygo:1260:1*/func appendUsingParams(params []Param, constraints []ast2.Constraint, index int, out []Param) []Param {
-	return __mygo_mt_ir3_appendUsingParams(params, constraints, index, out, 0)
+ /*line zz_lower.gen.go:873:1*/	}
+ /*line lower.mygo:1254:3*/	return __mygo_expr_0
  /*line zz_lower.gen.go:875:1*/}
- /*line lower.mygo:1286:1*/func appendParamSlice(target []Param, items []Param) []Param {
- /*line lower.mygo:1287:3*/	return appendParamSliceAt(target, items, 0)
+ /*line lower.mygo:1264:1*/func appendUsingParams(params []Param, constraints []ast2.Constraint, index int, out []Param) []Param {
+	return __mygo_mt_ir3_appendUsingParams(params, constraints, index, out, 0)
  /*line zz_lower.gen.go:878:1*/}
- /*line lower.mygo:1290:1*/func appendParamSliceAt(target []Param, items []Param, index int) []Param {
-	return __mygo_mt_ir3_appendParamSliceAt(target, items, index, 0)
+ /*line lower.mygo:1290:1*/func appendParamSlice(target []Param, items []Param) []Param {
+ /*line lower.mygo:1291:3*/	return appendParamSliceAt(target, items, 0)
  /*line zz_lower.gen.go:881:1*/}
- /*line lower.mygo:1301:1*/func lowerImplMethods(methods []ast2.ImplMethod, implTypeParams []string, index int, out []ImplMethod) []ImplMethod {
-	return __mygo_mt_ir3_lowerImplMethods(methods, implTypeParams, index, out, 0)
+ /*line lower.mygo:1294:1*/func appendParamSliceAt(target []Param, items []Param, index int) []Param {
+	return __mygo_mt_ir3_appendParamSliceAt(target, items, index, 0)
  /*line zz_lower.gen.go:884:1*/}
+ /*line lower.mygo:1305:1*/func lowerImplMethods(methods []ast2.ImplMethod, implTypeParams []string, index int, out []ImplMethod) []ImplMethod {
+	return __mygo_mt_ir3_lowerImplMethods(methods, implTypeParams, index, out, 0)
+ /*line zz_lower.gen.go:887:1*/}
 func __mygo_mt_ir3_allImportAliases(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 int, __mygo_mt_p2 map[string]struct{}, __mygo_state int) map[string]struct{} {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:773:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:774:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:891:1*/			} else {
- /*line lower.mygo:776:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:777:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:778:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:894:1*/			} else {
+ /*line lower.mygo:780:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line lower.mygo:778:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line lower.mygo:780:25*/						if __mygo_match___mygo_expr_2.F0 == "" || __mygo_match___mygo_expr_2.F0 == "." || __mygo_match___mygo_expr_2.F0 == "_" || MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0, MygoIT2EqFN6StringGN6StringEM6Equals) {
- /*line lower.mygo:781:15*/							__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:782:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line lower.mygo:784:25*/						if __mygo_match___mygo_expr_2.F0 == "" || __mygo_match___mygo_expr_2.F0 == "." || __mygo_match___mygo_expr_2.F0 == "_" || MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0, MygoIT2EqFN6StringGN6StringEM6Equals) {
+ /*line lower.mygo:785:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_lower.gen.go:902:1*/						} else {
- /*line lower.mygo:783:15*/							__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:905:1*/						} else {
+ /*line lower.mygo:787:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := MygoIN3SetM3Add(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_lower.gen.go:909:1*/						}
- /*line lower.mygo:778:9*/					} else {
- /*line lower.mygo:786:21*/						__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:912:1*/						}
+ /*line lower.mygo:782:9*/					} else {
+ /*line lower.mygo:790:21*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_lower.gen.go:917:1*/					}
- /*line lower.mygo:776:5*/				} else {
+ /*line zz_lower.gen.go:920:1*/					}
+ /*line lower.mygo:780:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line lower.mygo:789:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:793:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:776:5*/					} else {
+ /*line lower.mygo:780:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:928:1*/					}
+ /*line zz_lower.gen.go:931:1*/					}
 				}
 			}
 		default:
@@ -937,28 +940,28 @@ func __mygo_mt_ir3_appendParamSliceAt(__mygo_mt_p0 []Param, __mygo_mt_p1 []Param
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:1291:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line lower.mygo:1292:5*/				return __mygo_mt_p0
- /*line zz_lower.gen.go:942:1*/			} else {
- /*line lower.mygo:1294:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line lower.mygo:1295:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line lower.mygo:1296:5*/				return __mygo_mt_p0
+ /*line zz_lower.gen.go:945:1*/			} else {
+ /*line lower.mygo:1298:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Param]); ok {
- /*line lower.mygo:1295:27*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line lower.mygo:1299:27*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:1294:5*/				} else {
+ /*line lower.mygo:1298:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Param]); ok {
- /*line lower.mygo:1296:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1300:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:1294:5*/					} else {
+ /*line lower.mygo:1298:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:961:1*/					}
+ /*line zz_lower.gen.go:964:1*/					}
 				}
 			}
 		default:
@@ -970,31 +973,31 @@ func __mygo_mt_ir3_appendUsingParams(__mygo_mt_p0 []Param, __mygo_mt_p1 []ast2.C
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:1266:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line lower.mygo:1267:5*/				return appendParamSlice(__mygo_mt_p0, __mygo_mt_p3)
- /*line zz_lower.gen.go:975:1*/			} else {
- /*line lower.mygo:1269:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line lower.mygo:1270:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line lower.mygo:1271:5*/				return appendParamSlice(__mygo_mt_p0, __mygo_mt_p3)
+ /*line zz_lower.gen.go:978:1*/			} else {
+ /*line lower.mygo:1273:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Constraint]); ok {
- /*line lower.mygo:1270:20*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1274:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_lower.gen.go:985:1*/				} else {
- /*line lower.mygo:1269:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Constraint]); ok {
- /*line lower.mygo:1272:9*/						placeholder := Param{Name: "__using_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2), Type: ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("__using:" + __mygo_match___mygo_expr_1.F0.Name)}[0], lowerTypeExprs(__mygo_match___mygo_expr_1.F0.Args, 0, []ast2.MonoType{})), Repr: None[Repr]()}
- /*line lower.mygo:1280:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:988:1*/				} else {
+ /*line lower.mygo:1273:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Constraint]); ok {
+ /*line lower.mygo:1276:9*/						placeholder := Param{Name: "__using_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2), Type: ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("__using:" + __mygo_match___mygo_expr_1.F0.Name)}[0], lowerTypeExprs(__mygo_match___mygo_expr_1.F0.Args, 0, []ast2.MonoType{})), Repr: None[Repr]()}
+ /*line lower.mygo:1284:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, placeholder)
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line lower.mygo:1269:5*/					} else {
+ /*line lower.mygo:1273:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:997:1*/					}
+ /*line zz_lower.gen.go:1000:1*/					}
 				}
 			}
 		default:
@@ -1008,7 +1011,7 @@ func __mygo_mt_ir3_lowerDecls(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.Sour
 		case 0:
  /*line lower.mygo:89:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line lower.mygo:90:5*/				return __mygo_mt_p4
- /*line zz_lower.gen.go:1011:1*/			} else {
+ /*line zz_lower.gen.go:1014:1*/			} else {
  /*line lower.mygo:92:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
  /*line lower.mygo:94:9*/					pos := declarationPosition(__mygo_mt_p1, __mygo_mt_p3, __mygo_mt_p2)
@@ -1034,7 +1037,7 @@ func __mygo_mt_ir3_lowerDecls(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.Sour
 							continue
  /*line lower.mygo:95:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1037:1*/						}
+ /*line zz_lower.gen.go:1040:1*/						}
 					}
  /*line lower.mygo:92:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
@@ -1048,7 +1051,7 @@ func __mygo_mt_ir3_lowerDecls(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.Sour
 						continue
  /*line lower.mygo:92:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1051:1*/					}
+ /*line zz_lower.gen.go:1054:1*/					}
 				}
 			}
 		default:
@@ -1060,28 +1063,28 @@ func __mygo_mt_ir3_lowerExprs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 int, __mygo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:795:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:796:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1065:1*/			} else {
- /*line lower.mygo:798:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:799:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:800:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1068:1*/			} else {
+ /*line lower.mygo:802:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
- /*line lower.mygo:799:26*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:803:26*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, lowerExpr(__mygo_match___mygo_expr_1.F0))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:798:5*/				} else {
+ /*line lower.mygo:802:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Expr]); ok {
- /*line lower.mygo:800:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:804:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:798:5*/					} else {
+ /*line lower.mygo:802:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1084:1*/					}
+ /*line zz_lower.gen.go:1087:1*/					}
 				}
 			}
 		default:
@@ -1093,28 +1096,28 @@ func __mygo_mt_ir3_lowerFieldValues(__mygo_mt_p0 []ast2.StructLitField, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:856:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:857:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1098:1*/			} else {
- /*line lower.mygo:859:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:860:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:861:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1101:1*/			} else {
+ /*line lower.mygo:863:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.StructLitField]); ok {
- /*line lower.mygo:860:27*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:864:27*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, lowerExpr(__mygo_match___mygo_expr_1.F0.Value))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:859:5*/				} else {
+ /*line lower.mygo:863:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.StructLitField]); ok {
- /*line lower.mygo:861:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:865:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:859:5*/					} else {
+ /*line lower.mygo:863:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1117:1*/					}
+ /*line zz_lower.gen.go:1120:1*/					}
 				}
 			}
 		default:
@@ -1126,28 +1129,28 @@ func __mygo_mt_ir3_lowerGoOperands(__mygo_mt_p0 []ast2.GoOperand, __mygo_mt_p1 i
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:871:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:872:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1131:1*/			} else {
- /*line lower.mygo:874:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:875:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:876:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1134:1*/			} else {
+ /*line lower.mygo:878:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.GoOperand]); ok {
- /*line lower.mygo:876:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:880:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, ForeignOperand{Name: __mygo_match___mygo_expr_1.F0.Name, Value: lowerExpr(__mygo_match___mygo_expr_1.F0.Value)})
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:874:5*/				} else {
+ /*line lower.mygo:878:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.GoOperand]); ok {
- /*line lower.mygo:885:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:889:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:874:5*/					} else {
+ /*line lower.mygo:878:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1150:1*/					}
+ /*line zz_lower.gen.go:1153:1*/					}
 				}
 			}
 		default:
@@ -1159,30 +1162,30 @@ func __mygo_mt_ir3_lowerImplMethods(__mygo_mt_p0 []ast2.ImplMethod, __mygo_mt_p1
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:1307:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:1308:5*/				return __mygo_mt_p3
- /*line zz_lower.gen.go:1164:1*/			} else {
- /*line lower.mygo:1310:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line lower.mygo:1311:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:1312:5*/				return __mygo_mt_p3
+ /*line zz_lower.gen.go:1167:1*/			} else {
+ /*line lower.mygo:1314:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
- /*line lower.mygo:1312:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1316:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, ImplMethod{Name: __mygo_match___mygo_expr_1.F0.Sig.Name, TypeParams: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Sig.TypeParams), Params: appendUsingParams(lowerParams(__mygo_match___mygo_expr_1.F0.Sig.Params, 0, []Param{}), __mygo_match___mygo_expr_1.F0.Sig.Using, 0, []Param{}), Results: lowerResults(__mygo_match___mygo_expr_1.F0.Sig.Ret), Body: lowerExpr(__mygo_match___mygo_expr_1.F0.Body), Pos: __mygo_match___mygo_expr_1.F0.Pos})
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line lower.mygo:1310:5*/				} else {
+ /*line lower.mygo:1314:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.ImplMethod]); ok {
- /*line lower.mygo:1331:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1335:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line lower.mygo:1310:5*/					} else {
+ /*line lower.mygo:1314:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1185:1*/					}
+ /*line zz_lower.gen.go:1188:1*/					}
 				}
 			}
 		default:
@@ -1196,7 +1199,7 @@ func __mygo_mt_ir3_lowerImports(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 string, _
 		case 0:
  /*line lower.mygo:56:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line lower.mygo:57:5*/				return __mygo_mt_p3
- /*line zz_lower.gen.go:1199:1*/			} else {
+ /*line zz_lower.gen.go:1202:1*/			} else {
  /*line lower.mygo:59:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
  /*line lower.mygo:61:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
@@ -1215,7 +1218,7 @@ func __mygo_mt_ir3_lowerImports(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 string, _
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_lower.gen.go:1218:1*/					}
+ /*line zz_lower.gen.go:1221:1*/					}
  /*line lower.mygo:59:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
  /*line lower.mygo:77:20*/						__tail_0 := __mygo_mt_p0
@@ -1227,7 +1230,7 @@ func __mygo_mt_ir3_lowerImports(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 string, _
 						continue
  /*line lower.mygo:59:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1230:1*/					}
+ /*line zz_lower.gen.go:1233:1*/					}
 				}
 			}
 		default:
@@ -1241,7 +1244,7 @@ func __mygo_mt_ir3_lowerInterfaceTypes(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 in
 		case 0:
  /*line lower.mygo:33:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line lower.mygo:34:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1244:1*/			} else {
+ /*line zz_lower.gen.go:1247:1*/			} else {
  /*line lower.mygo:36:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
  /*line lower.mygo:38:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
@@ -1258,7 +1261,7 @@ func __mygo_mt_ir3_lowerInterfaceTypes(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 in
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_lower.gen.go:1261:1*/					}
+ /*line zz_lower.gen.go:1264:1*/					}
  /*line lower.mygo:36:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
  /*line lower.mygo:45:20*/						__tail_0 := __mygo_mt_p0
@@ -1269,7 +1272,7 @@ func __mygo_mt_ir3_lowerInterfaceTypes(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 in
 						continue
  /*line lower.mygo:36:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1272:1*/					}
+ /*line zz_lower.gen.go:1275:1*/					}
 				}
 			}
 		default:
@@ -1281,28 +1284,28 @@ func __mygo_mt_ir3_lowerLetRecBindings(__mygo_mt_p0 []ast2.LetRecBind, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:1190:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:1191:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1286:1*/			} else {
- /*line lower.mygo:1193:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:1194:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:1195:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1289:1*/			} else {
+ /*line lower.mygo:1197:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.LetRecBind]); ok {
- /*line lower.mygo:1195:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1199:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, lowerLetRecBinding(__mygo_match___mygo_expr_1.F0))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:1193:5*/				} else {
+ /*line lower.mygo:1197:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.LetRecBind]); ok {
- /*line lower.mygo:1197:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1201:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:1193:5*/					} else {
+ /*line lower.mygo:1197:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1305:1*/					}
+ /*line zz_lower.gen.go:1308:1*/					}
 				}
 			}
 		default:
@@ -1317,34 +1320,34 @@ func __mygo_mt_ir3_lowerMapPairs(__mygo_mt_p0 []struct {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:835:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:836:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1322:1*/			} else {
- /*line lower.mygo:838:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:839:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:840:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1325:1*/			} else {
+ /*line lower.mygo:842:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
 					F0 ast2.Expr
 					F1 ast2.Expr
 				}]); ok {
- /*line lower.mygo:840:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:844:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(MygoIN5SliceM6Append(__mygo_mt_p2, lowerExpr(__mygo_match___mygo_expr_1.F0.F0)), lowerExpr(__mygo_match___mygo_expr_1.F0.F1))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:838:5*/				} else {
+ /*line lower.mygo:842:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[struct {
 						F0 ast2.Expr
 						F1 ast2.Expr
 					}]); ok {
- /*line lower.mygo:846:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:850:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:838:5*/					} else {
+ /*line lower.mygo:842:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1347:1*/					}
+ /*line zz_lower.gen.go:1350:1*/					}
 				}
 			}
 		default:
@@ -1356,28 +1359,28 @@ func __mygo_mt_ir3_lowerParamTypes(__mygo_mt_p0 []Param, __mygo_mt_p1 int, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:335:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:336:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1361:1*/			} else {
- /*line lower.mygo:338:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:339:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:340:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1364:1*/			} else {
+ /*line lower.mygo:342:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Param]); ok {
- /*line lower.mygo:339:27*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:343:27*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0.Type)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:338:5*/				} else {
+ /*line lower.mygo:342:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Param]); ok {
- /*line lower.mygo:340:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:344:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:338:5*/					} else {
+ /*line lower.mygo:342:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1380:1*/					}
+ /*line zz_lower.gen.go:1383:1*/					}
 				}
 			}
 		default:
@@ -1391,7 +1394,7 @@ func __mygo_mt_ir3_lowerParams(__mygo_mt_p0 []ast2.Param, __mygo_mt_p1 int, __my
 		case 0:
  /*line lower.mygo:209:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line lower.mygo:210:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1394:1*/			} else {
+ /*line zz_lower.gen.go:1397:1*/			} else {
  /*line lower.mygo:212:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Param]); ok {
  /*line lower.mygo:214:9*/					mono := lowerTypeExpr(__mygo_match___mygo_expr_1.F0.Type)
@@ -1412,7 +1415,7 @@ func __mygo_mt_ir3_lowerParams(__mygo_mt_p0 []ast2.Param, __mygo_mt_p1 int, __my
 						continue
  /*line lower.mygo:212:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1415:1*/					}
+ /*line zz_lower.gen.go:1418:1*/					}
 				}
 			}
 		default:
@@ -1424,12 +1427,12 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:704:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:705:5*/				return __mygo_mt_p5
- /*line zz_lower.gen.go:1429:1*/			} else {
- /*line lower.mygo:707:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line lower.mygo:708:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:709:5*/				return __mygo_mt_p5
+ /*line zz_lower.gen.go:1432:1*/			} else {
+ /*line lower.mygo:711:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Expr]); ok {
- /*line lower.mygo:708:20*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:712:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -1438,17 +1441,17 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 					__mygo_state = 0
 					continue
- /*line zz_lower.gen.go:1441:1*/				} else {
- /*line lower.mygo:707:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
- /*line lower.mygo:710:12*/						if lowerPlaceholderArg(__mygo_match___mygo_expr_1.F0) {
- /*line lower.mygo:711:11*/							__mygo_expr_2 := struct {
- /*line lower.mygo:711:18*/								F0 Option[string]
+ /*line zz_lower.gen.go:1444:1*/				} else {
+ /*line lower.mygo:711:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
+ /*line lower.mygo:714:12*/						if lowerPlaceholderArg(__mygo_match___mygo_expr_1.F0) {
+ /*line lower.mygo:715:11*/							__mygo_expr_2 := struct {
+ /*line lower.mygo:715:18*/								F0 Option[string]
 								F1 Option[ast2.MonoType]
 							}{F0: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p4), F1: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p4)}
- /*line lower.mygo:711:11*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
+ /*line lower.mygo:715:11*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
 								if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.F1.(Option__Some[ast2.MonoType]); ok {
- /*line lower.mygo:713:15*/									param := Expr{Kind: ExprKind__VarExpr__Ctor(__mygo_match___mygo_expr_3.F0), Type: Some[ast2.MonoType](__mygo_match___mygo_expr_4.F0), Repr: None[Repr](), Pos: __mygo_match___mygo_expr_1.F0.Pos, Span: __mygo_match___mygo_expr_1.F0.Span}
- /*line lower.mygo:720:15*/									__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:717:15*/									param := Expr{Kind: ExprKind__VarExpr__Ctor(__mygo_match___mygo_expr_3.F0), Type: Some[ast2.MonoType](__mygo_match___mygo_expr_4.F0), Repr: None[Repr](), Pos: __mygo_match___mygo_expr_1.F0.Pos, Span: __mygo_match___mygo_expr_1.F0.Span}
+ /*line lower.mygo:724:15*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := __mygo_mt_p2
 									__tail_3 := __mygo_mt_p3 + 1
@@ -1457,8 +1460,8 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 									__mygo_state = 0
 									continue
- /*line lower.mygo:711:11*/								} else {
- /*line lower.mygo:722:23*/									__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:715:11*/								} else {
+ /*line lower.mygo:726:23*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := __mygo_mt_p2
 									__tail_3 := __mygo_mt_p3 + 1
@@ -1467,9 +1470,9 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 									__mygo_state = 0
 									continue
- /*line zz_lower.gen.go:1470:1*/								}
- /*line lower.mygo:711:11*/							} else {
- /*line lower.mygo:722:23*/								__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:1473:1*/								}
+ /*line lower.mygo:715:11*/							} else {
+ /*line lower.mygo:726:23*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3 + 1
@@ -1478,9 +1481,9 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 								__mygo_state = 0
 								continue
- /*line zz_lower.gen.go:1481:1*/							}
+ /*line zz_lower.gen.go:1484:1*/							}
 						} else {
- /*line lower.mygo:725:11*/							__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:729:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
@@ -1489,10 +1492,10 @@ func __mygo_mt_ir3_lowerPlaceholderArgs(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 [
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 							__mygo_state = 0
 							continue
- /*line zz_lower.gen.go:1492:1*/						}
- /*line lower.mygo:707:5*/					} else {
+ /*line zz_lower.gen.go:1495:1*/						}
+ /*line lower.mygo:711:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1495:1*/					}
+ /*line zz_lower.gen.go:1498:1*/					}
 				}
 			}
 		default:
@@ -1504,35 +1507,35 @@ func __mygo_mt_ir3_lowerPlaceholderCount(__mygo_mt_p0 []ast2.Expr, __mygo_mt_p1 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:597:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:598:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1509:1*/			} else {
- /*line lower.mygo:600:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:601:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:602:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1512:1*/			} else {
+ /*line lower.mygo:604:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
- /*line lower.mygo:602:9*/					var __mygo_expr_2 int
- /*line lower.mygo:602:23*/					if lowerPlaceholderArg(__mygo_match___mygo_expr_1.F0) {
- /*line lower.mygo:602:9*/						__mygo_expr_2 = __mygo_mt_p2 + 1
+ /*line lower.mygo:606:9*/					var __mygo_expr_2 int
+ /*line lower.mygo:606:23*/					if lowerPlaceholderArg(__mygo_match___mygo_expr_1.F0) {
+ /*line lower.mygo:606:9*/						__mygo_expr_2 = __mygo_mt_p2 + 1
 					} else {
 						__mygo_expr_2 = __mygo_mt_p2
- /*line zz_lower.gen.go:1517:1*/					}
- /*line lower.mygo:602:9*/					next := __mygo_expr_2
- /*line lower.mygo:603:9*/					__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:1520:1*/					}
+ /*line lower.mygo:606:9*/					next := __mygo_expr_2
+ /*line lower.mygo:607:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := next
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:600:5*/				} else {
+ /*line lower.mygo:604:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Expr]); ok {
- /*line lower.mygo:605:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:609:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:600:5*/					} else {
+ /*line lower.mygo:604:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1535:1*/					}
+ /*line zz_lower.gen.go:1538:1*/					}
 				}
 			}
 		default:
@@ -1544,17 +1547,17 @@ func __mygo_mt_ir3_lowerPlaceholderNames(__mygo_mt_p0 int, __mygo_mt_p1 int, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:661:3*/			if __mygo_mt_p2 >= __mygo_mt_p1 {
- /*line lower.mygo:662:5*/				return __mygo_mt_p3
- /*line lower.mygo:661:3*/			} else {
- /*line lower.mygo:664:5*/				__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:665:3*/			if __mygo_mt_p2 >= __mygo_mt_p1 {
+ /*line lower.mygo:666:5*/				return __mygo_mt_p3
+ /*line lower.mygo:665:3*/			} else {
+ /*line lower.mygo:668:5*/				__tail_0 := __mygo_mt_p0
 				__tail_1 := __mygo_mt_p1
 				__tail_2 := __mygo_mt_p2 + 1
 				__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, "__mygo_placeholder_"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p0)+"_"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2))
 				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 				__mygo_state = 0
 				continue
- /*line zz_lower.gen.go:1557:1*/			}
+ /*line zz_lower.gen.go:1560:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -1564,40 +1567,40 @@ func __mygo_mt_ir3_lowerPlaceholderParams(__mygo_mt_p0 []ast2.MonoType, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:679:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:680:5*/				return __mygo_mt_p3
- /*line zz_lower.gen.go:1569:1*/			} else {
- /*line lower.mygo:682:5*/				__mygo_expr_0 := struct {
- /*line lower.mygo:682:12*/					F0 Option[ast2.MonoType]
+ /*line lower.mygo:683:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:684:5*/				return __mygo_mt_p3
+ /*line zz_lower.gen.go:1572:1*/			} else {
+ /*line lower.mygo:686:5*/				__mygo_expr_0 := struct {
+ /*line lower.mygo:686:12*/					F0 Option[ast2.MonoType]
 					F1 Option[string]
 				}{F0: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2), F1: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)}
- /*line lower.mygo:682:5*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.F0.(Option__Some[ast2.MonoType]); ok {
+ /*line lower.mygo:686:5*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.F0.(Option__Some[ast2.MonoType]); ok {
 					if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.F1.(Option__Some[string]); ok {
- /*line lower.mygo:684:9*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:688:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, Param{Name: __mygo_match___mygo_expr_2.F0, Type: __mygo_match___mygo_expr_1.F0, Repr: None[Repr]()})
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line lower.mygo:682:5*/					} else {
- /*line lower.mygo:691:17*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:686:5*/					} else {
+ /*line lower.mygo:695:17*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_lower.gen.go:1591:1*/					}
- /*line lower.mygo:682:5*/				} else {
- /*line lower.mygo:691:17*/					__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:1594:1*/					}
+ /*line lower.mygo:686:5*/				} else {
+ /*line lower.mygo:695:17*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_lower.gen.go:1600:1*/				}
+ /*line zz_lower.gen.go:1603:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -1610,7 +1613,7 @@ func __mygo_mt_ir3_lowerTypeExprs(__mygo_mt_p0 []ast2.TypeExpr, __mygo_mt_p1 int
 		case 0:
  /*line lower.mygo:232:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line lower.mygo:233:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1613:1*/			} else {
+ /*line zz_lower.gen.go:1616:1*/			} else {
  /*line lower.mygo:235:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.TypeExpr]); ok {
  /*line lower.mygo:236:26*/					__tail_0 := __mygo_mt_p0
@@ -1629,7 +1632,7 @@ func __mygo_mt_ir3_lowerTypeExprs(__mygo_mt_p0 []ast2.TypeExpr, __mygo_mt_p1 int
 						continue
  /*line lower.mygo:235:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1632:1*/					}
+ /*line zz_lower.gen.go:1635:1*/					}
 				}
 			}
 		default:
@@ -1641,28 +1644,28 @@ func __mygo_mt_ir3_lowerTypeOperands(__mygo_mt_p0 []ast2.GoTypeOperand, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:895:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:896:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1646:1*/			} else {
- /*line lower.mygo:898:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:899:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:900:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1649:1*/			} else {
+ /*line lower.mygo:902:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.GoTypeOperand]); ok {
- /*line lower.mygo:900:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:904:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, ForeignTypeOperand{Name: __mygo_match___mygo_expr_1.F0.Name, Type: lowerTypeExpr(__mygo_match___mygo_expr_1.F0.Type)})
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:898:5*/				} else {
+ /*line lower.mygo:902:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.GoTypeOperand]); ok {
- /*line lower.mygo:909:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:913:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:898:5*/					} else {
+ /*line lower.mygo:902:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1665:1*/					}
+ /*line zz_lower.gen.go:1668:1*/					}
 				}
 			}
 		default:
@@ -1674,35 +1677,35 @@ func __mygo_mt_ir3_structFieldNameList(__mygo_mt_p0 []ast2.StructLitField, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:813:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:814:5*/				return __mygo_mt_p2
- /*line zz_lower.gen.go:1679:1*/			} else {
- /*line lower.mygo:816:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line lower.mygo:817:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:818:5*/				return __mygo_mt_p2
+ /*line zz_lower.gen.go:1682:1*/			} else {
+ /*line lower.mygo:820:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.StructLitField]); ok {
- /*line lower.mygo:818:9*/					var __mygo_expr_2 string
- /*line lower.mygo:818:23*/					if __mygo_mt_p1 == 0 {
- /*line lower.mygo:818:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0.Name
- /*line zz_lower.gen.go:1685:1*/					} else {
- /*line lower.mygo:818:9*/						__mygo_expr_2 = __mygo_mt_p2 + "," + __mygo_match___mygo_expr_1.F0.Name
- /*line zz_lower.gen.go:1687:1*/					}
- /*line lower.mygo:818:9*/					next := __mygo_expr_2
- /*line lower.mygo:823:9*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:822:9*/					var __mygo_expr_2 string
+ /*line lower.mygo:822:23*/					if __mygo_mt_p1 == 0 {
+ /*line lower.mygo:822:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0.Name
+ /*line zz_lower.gen.go:1688:1*/					} else {
+ /*line lower.mygo:822:9*/						__mygo_expr_2 = __mygo_mt_p2 + "," + __mygo_match___mygo_expr_1.F0.Name
+ /*line zz_lower.gen.go:1690:1*/					}
+ /*line lower.mygo:822:9*/					next := __mygo_expr_2
+ /*line lower.mygo:827:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := next
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line lower.mygo:816:5*/				} else {
+ /*line lower.mygo:820:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.StructLitField]); ok {
- /*line lower.mygo:825:20*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:829:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line lower.mygo:816:5*/					} else {
+ /*line lower.mygo:820:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1705:1*/					}
+ /*line zz_lower.gen.go:1708:1*/					}
 				}
 			}
 		default:
@@ -1714,38 +1717,38 @@ func __mygo_mt_ir3_tupleBindParams(__mygo_mt_p0 []ast2.Pattern, __mygo_mt_p1 Opt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:1059:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:1060:5*/				return Some[[]Param](__mygo_mt_p3)
- /*line zz_lower.gen.go:1719:1*/			} else {
- /*line lower.mygo:1062:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line lower.mygo:1063:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:1064:5*/				return Some[[]Param](__mygo_mt_p3)
+ /*line zz_lower.gen.go:1722:1*/			} else {
+ /*line lower.mygo:1066:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Pattern]); ok {
- /*line lower.mygo:1064:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Pattern__BindPattern); ok {
- /*line lower.mygo:1066:13*/						__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:1068:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Pattern__BindPattern); ok {
+ /*line lower.mygo:1070:13*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, Param{Name: __mygo_match___mygo_expr_2.F0, Type: tupleElementType(__mygo_mt_p1, __mygo_mt_p2), Repr: None[Repr]()})
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_lower.gen.go:1730:1*/					} else {
- /*line lower.mygo:1064:9*/						if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.Pattern__WildcardPattern); ok {
- /*line lower.mygo:1078:13*/							__tail_0 := __mygo_mt_p0
+ /*line zz_lower.gen.go:1733:1*/					} else {
+ /*line lower.mygo:1068:9*/						if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.Pattern__WildcardPattern); ok {
+ /*line lower.mygo:1082:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, Param{Name: "_", Type: tupleElementType(__mygo_mt_p1, __mygo_mt_p2), Repr: None[Repr]()})
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line lower.mygo:1064:9*/						} else {
- /*line lower.mygo:1089:21*/							return None[[]Param]()
- /*line zz_lower.gen.go:1741:1*/						}
+ /*line lower.mygo:1068:9*/						} else {
+ /*line lower.mygo:1093:21*/							return None[[]Param]()
+ /*line zz_lower.gen.go:1744:1*/						}
 					}
- /*line lower.mygo:1062:5*/				} else {
+ /*line lower.mygo:1066:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Pattern]); ok {
- /*line lower.mygo:1092:20*/						return None[[]Param]()
- /*line lower.mygo:1062:5*/					} else {
+ /*line lower.mygo:1096:20*/						return None[[]Param]()
+ /*line lower.mygo:1066:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_lower.gen.go:1748:1*/					}
+ /*line zz_lower.gen.go:1751:1*/					}
 				}
 			}
 		default:
@@ -1757,19 +1760,19 @@ func __mygo_mt_ir3_tupleFieldIndex(__mygo_mt_p0 []ast2.MonoType, __mygo_mt_p1 st
 	for {
 		switch __mygo_state {
 		case 0:
- /*line lower.mygo:374:3*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line lower.mygo:375:5*/				return None[int]()
- /*line lower.mygo:374:3*/			} else {
- /*line lower.mygo:377:5*/				if __mygo_mt_p1 == "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2) {
- /*line lower.mygo:378:7*/					return Some[int](__mygo_mt_p2)
- /*line lower.mygo:377:5*/				} else {
- /*line lower.mygo:380:7*/					__tail_0 := __mygo_mt_p0
+ /*line lower.mygo:378:3*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line lower.mygo:379:5*/				return None[int]()
+ /*line lower.mygo:378:3*/			} else {
+ /*line lower.mygo:381:5*/				if __mygo_mt_p1 == "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2) {
+ /*line lower.mygo:382:7*/					return Some[int](__mygo_mt_p2)
+ /*line lower.mygo:381:5*/				} else {
+ /*line lower.mygo:384:7*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_lower.gen.go:1772:1*/				}
+ /*line zz_lower.gen.go:1775:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")

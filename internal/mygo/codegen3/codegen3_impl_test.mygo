@@ -212,7 +212,7 @@ func TestCodegen3DynamicBoxing(t: Ref[testing.T]) -> ()
   let pkg = ir3.Package {
     Name: "sample",
     ImportPath: "example.com/sample",
-    Decls: [iface, boxDecl],
+    Decls: [iface, boxDecl, cg3ShowIntStub()],
     Imports: [],
     TypeShapes: shapes,
     EnumTags: {},
@@ -229,7 +229,7 @@ func TestCodegen3DynamicBoxing(t: Ref[testing.T]) -> ()
       if !strings.Contains(source, "type Show = MygoDynamicShow") then
         t.Fatal("interface alias is missing from generated Go:\n" + source)
       end
-      if !strings.Contains(source, "NewMygoDynamicShow(x, \"show-int\")") then
+      if !strings.Contains(source, "ShowInt(x)") then
         t.Fatal("dynamic boxing call is missing:\n" + source)
       end
       let failure = goast.TypeCheckSource(source)
@@ -296,7 +296,7 @@ func TestCodegen3DynamicRoundTrip(t: Ref[testing.T]) -> ()
   let pkg = ir3.Package {
     Name: "sample",
     ImportPath: "example.com/sample",
-    Decls: [iface, boxDecl, payloadDecl],
+    Decls: [iface, boxDecl, payloadDecl, cg3ShowIntStub()],
     Imports: [],
     TypeShapes: shapes,
     EnumTags: {},
@@ -307,7 +307,7 @@ func TestCodegen3DynamicRoundTrip(t: Ref[testing.T]) -> ()
   switch GenerateFiles(pkg)
     case Ok(files) then
       let source = cg3Source(t, files, "zz_sample.gen.go")
-      if !strings.Contains(source, "NewMygoDynamicShow(ref, \"show-int\")") then
+      if !strings.Contains(source, "ShowInt(ref)") then
         t.Fatal("dynamic boxing lost the canonical Option[Ref] payload:\n" + source)
       end
       if !strings.Contains(source, "return boxed.payload") then
@@ -319,6 +319,70 @@ func TestCodegen3DynamicRoundTrip(t: Ref[testing.T]) -> ()
       let failure = goast.TypeCheckSource(source)
       if failure != "" then
         t.Fatal("dynamic round-trip output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
+  end
+end
+
+func cg3ShowIntStub() -> ir3.Decl
+  let anyType = ast2.MonoType.TCon("Any")
+  let result = ast2.MonoType.TCon("MygoDynamicShow")
+  let body = cg3TypedExpr(
+    ir3.ExprKind.AllocExpr(
+      "Struct:MygoDynamicShow|payload,implementation",
+      [
+        cg3TypedExpr(ir3.ExprKind.VarExpr("x"), anyType),
+        cg3TypedExpr(ir3.ExprKind.ConstExpr("show-int"), ast2.MonoType.TCon("String")),
+      ]
+    ),
+    result
+  )
+  cg3Function(
+    "ShowInt",
+    [ir3.Param { Name: "x", Type: anyType, Repr: None }],
+    [result],
+    body,
+    "sample.mygo"
+  )
+end
+
+func TestCodegen3DynamicBoxingUsesQualifiedFallback(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let boxType = ast2.MonoType.TCon("MygoDynamicShow")
+  let boxed = cg3TypedExpr(
+    ir3.ExprKind.DynamicBoxExpr(
+      Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("x"))),
+      "example.com/contracts",
+      "Show",
+      "show-int",
+      ""
+    ),
+    boxType
+  )
+  let boxDecl = cg3Function(
+    "box",
+    [cg3Param("x", "Int")],
+    [boxType],
+    boxed,
+    "sample.mygo"
+  )
+  let pkg = ir3.Package {
+    Name: "sample",
+    ImportPath: "example.com/sample",
+    Decls: [boxDecl],
+    Imports: [ir3.ImportSpec { Alias: "contracts", Path: "example.com/contracts", File: "sample.mygo" }],
+    TypeShapes: {},
+    EnumTags: {},
+    InterfaceTypes: [],
+    CanonicalPackages: [],
+    CompactEnums: [],
+  }
+  switch GenerateFiles(pkg)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "contracts.NewMygoDynamicShow(x, \"show-int\")") then
+        t.Fatal("qualified dynamic boxing fallback is missing:\n" + source)
       end
     end
     case Err(message) => t.Fatal("GenerateFiles() failed: " + message)

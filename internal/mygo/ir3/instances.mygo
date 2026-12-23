@@ -386,6 +386,20 @@ func rewriteInstanceExpr(expr: Expr, methods: Slice[InstanceMethod]) -> Expr
         end
       elsif kind == CallKind.Direct then
         withExprKind(expr, ExprKind.ApplyExpr(Ref.new(instanceDirectCallee(base)), rewrittenArgs, kind, tail, effect))
+      elsif kind == CallKind.Foreign then
+        switch staticInstanceCallFromCallee(
+          expr,
+          callee.value(),
+          rewrittenArgs,
+          tail,
+          effect,
+          methods
+        )
+          case Some(rewritten) => rewritten
+          case None then
+            withExprKind(expr, ExprKind.ApplyExpr(Ref.new(base), rewrittenArgs, kind, tail, effect))
+          end
+        end
       else
         withExprKind(expr, ExprKind.ApplyExpr(Ref.new(base), rewrittenArgs, kind, tail, effect))
       end
@@ -801,34 +815,17 @@ func instanceCallRewriteTyped(
   switch callee.Kind
     case FieldNamedExpr(receiver, method) then
       let receiverExpr = receiver.value()
-      let static = switch receiverExpr.Kind
-        case VarExpr(className) => findStaticInstanceMethod(methods, className, method, 0)
-        case _ => None
-      end
-      switch static
-        case Some(entry) then
-          # A static helper has no receiver argument to infer its type
-          # parameters from. Prefer the call's explicit type arguments; fall
-          # back to the result type's arguments.
-          let typeArgs = if explicit.Len() > 0 then
-            explicit
-          else
-            switch expr.Type
-              case Some(mono) => resultTypeArgsOf(mono)
-              case None => []
-            end
-          end
-          Some(withExprKind(
-            expr,
-            ExprKind.ApplyExpr(
-              Ref.new(instanceCalleeSignature(appliedCallee(entry.Symbol, typeArgs, expr.Pos), entry)),
-              args,
-              CallKind.Direct,
-              tail,
-              effect
-            )
-          ))
-        end
+      switch staticInstanceCallRewrite(
+        expr,
+        receiverExpr,
+        method,
+        explicit,
+        args,
+        tail,
+        effect,
+        methods
+      )
+        case Some(rewritten) => Some(rewritten)
         case None then
           instanceCallRewriteFor(
             expr,
@@ -844,6 +841,98 @@ func instanceCallRewriteTyped(
       end
     end
     case _ => None
+  end
+end
+
+func staticInstanceCallFromCallee(
+  expr: Expr,
+  callee: Expr,
+  args: Slice[Expr],
+  tail: Bool,
+  effect: Effect,
+  methods: Slice[InstanceMethod]
+) -> Option[Expr]
+  switch callee.Kind
+    case TypeApplyExpr(base, typeArgs) then
+      switch base.value().Kind
+        case FieldNamedExpr(receiver, method) then
+          staticInstanceCallRewrite(
+            expr,
+            receiver.value(),
+            method,
+            typeArgs,
+            args,
+            tail,
+            effect,
+            methods
+          )
+        end
+        case _ => None
+      end
+    end
+    case FieldNamedExpr(receiver, method) then
+      staticInstanceCallRewrite(
+        expr,
+        receiver.value(),
+        method,
+        [] as Slice[ast2.MonoType],
+        args,
+        tail,
+        effect,
+        methods
+      )
+    end
+    case _ => None
+  end
+end
+
+func staticInstanceCallRewrite(
+  expr: Expr,
+  receiverExpr: Expr,
+  method: String,
+  explicit: Slice[ast2.MonoType],
+  args: Slice[Expr],
+  tail: Bool,
+  effect: Effect,
+  methods: Slice[InstanceMethod]
+) -> Option[Expr]
+  let static = switch receiverExpr.Kind
+    case VarExpr(className) => findStaticInstanceMethod(methods, className, method, 0)
+    case FieldNamedExpr(parent, member) then
+      switch parent.value().Kind
+        case VarExpr(alias) then
+          findStaticInstanceMethod(methods, alias + "." + member, method, 0)
+        end
+        case _ => None
+      end
+    end
+    case _ => None
+  end
+  switch static
+    case Some(entry) then
+      # A static helper has no receiver argument to infer its type parameters
+      # from. Prefer the call's explicit type arguments; fall back to the
+      # result type's arguments.
+      let typeArgs = if explicit.Len() > 0 then
+        explicit
+      else
+        switch expr.Type
+          case Some(mono) => resultTypeArgsOf(mono)
+          case None => []
+        end
+      end
+      Some(withExprKind(
+        expr,
+        ExprKind.ApplyExpr(
+          Ref.new(instanceCalleeSignature(appliedCallee(entry.Symbol, typeArgs, expr.Pos), entry)),
+          args,
+          CallKind.Direct,
+          tail,
+          effect
+        )
+      ))
+    end
+    case None => None
   end
 end
 

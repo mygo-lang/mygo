@@ -1,5 +1,22 @@
 ## Recent Work
 
+- **Go FFI receiver impls and codegen3 dynamic dispatch**: MyGO `impl` blocks on
+  Go FFI receiver types now lower static calls such as `http.Client.New(...)`
+  to their generated helpers in codegen2 and codegen3. Imported enum
+  constructor rewrites require verified MyGO enum ownership, so Go FFI static
+  methods are no longer emitted as `http.Client__New__Ctor`. Go FFI struct
+  literal fields adapt `Result[(), Error]` callbacks to raw `func(...) error`
+  and `func(...) (struct{}, error)` fields, preserve `Zero()` as `nil`, and pass
+  native Go callbacks through unchanged. Codegen3 now emits producer dynamic
+  adapters, derives the erased payload from the interface's first type
+  argument, reuses the codegen2 consumer dynamic API generator (including
+  generic dispatch functions), and routes `DynamicBoxExpr` through the
+  generated constructor wrapper with a qualified fallback. The generated
+  dynamic API participates in codegen3 cache entries, manifests, and overlays.
+  Regression tests cover both backends, runtime callback success/error paths,
+  generic dispatch, unsupported-method diagnostics, cold/warm cache parity,
+  and dependency-metadata invalidation.
+
 - **Bootstrap dependency metadata and cross-package impl resolution**: A clean
   multi-package `sync`/`build` now generates imported workspace MyGO packages
   before inferring their importers, so dynamic boxing no longer depends on
@@ -14,8 +31,7 @@
   missing or ambiguous implementations. Regression tests cover importer-first
   directory order, subdirectory sync/build, metadata-only dependencies, cold
   and warm codegen3 runs, and stale metadata rejection. codegen3 Go emission
-  for cross-package dynamic boxing and dispatch remains a separate pre-existing
-  gap.
+  for cross-package dynamic boxing and dispatch is covered by the entry above.
 
 - **codegen3: large-payload representations and performance**: Codegen3 now
   stores non-recursive enum variant payloads indirectly when a variant directly

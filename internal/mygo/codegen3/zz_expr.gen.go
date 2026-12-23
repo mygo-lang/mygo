@@ -11,224 +11,224 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line zz_expr.gen.go:11:1*/	for {
  /*line expr.mygo:9:3*/		__mygo_expr_0 := expr.Kind
 		var __mygo_expr_1 Result[goast.Expr, string]
-		if __mygo_match___mygo_expr_69, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
- /*line expr.mygo:11:7*/			var __mygo_expr_74 Result[goast.Expr, string]
- /*line expr.mygo:65:7*/			if __mygo_match___mygo_expr_69.F0 == "None" && isOptionRefType(expr.Type) {
- /*line expr.mygo:12:9*/				__mygo_expr_70 := expr.Type
-				var __mygo_expr_71 Result[goast.Expr, string]
-				if __mygo_match___mygo_expr_72, ok := __mygo_expr_70.(Option__Some[ast2.MonoType]); ok {
-					__mygo_expr_71 = Ok[goast.Expr, string](goast.MustExpr("(" + ir3.GoTypeString(__mygo_match___mygo_expr_72.F0, []string{}) + ")(nil)"))
+		if __mygo_match___mygo_expr_71, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
+ /*line expr.mygo:11:7*/			var __mygo_expr_76 Result[goast.Expr, string]
+ /*line expr.mygo:65:7*/			if __mygo_match___mygo_expr_71.F0 == "None" && isOptionRefType(expr.Type) {
+ /*line expr.mygo:12:9*/				__mygo_expr_72 := expr.Type
+				var __mygo_expr_73 Result[goast.Expr, string]
+				if __mygo_match___mygo_expr_74, ok := __mygo_expr_72.(Option__Some[ast2.MonoType]); ok {
+					__mygo_expr_73 = Ok[goast.Expr, string](goast.MustExpr("(" + ir3.GoTypeString(__mygo_match___mygo_expr_74.F0, []string{}) + ")(nil)"))
 				} else {
-					if _, ok := __mygo_expr_70.(Option__None[ast2.MonoType]); ok {
-						__mygo_expr_71 = Err[goast.Expr, string]("codegen3 requires a type for None")
+					if _, ok := __mygo_expr_72.(Option__None[ast2.MonoType]); ok {
+						__mygo_expr_73 = Err[goast.Expr, string]("codegen3 requires a type for None")
 					} else {
  /*line zz_expr.gen.go:25:1*/					}
 				}
- /*line expr.mygo:11:7*/				__mygo_expr_74 = __mygo_expr_71
+ /*line expr.mygo:11:7*/				__mygo_expr_76 = __mygo_expr_73
  /*line zz_expr.gen.go:28:1*/			} else {
- /*line expr.mygo:16:13*/				var __mygo_expr_73 Result[goast.Expr, string]
- /*line expr.mygo:65:7*/				if __mygo_match___mygo_expr_69.F0 == "None" && isOptionType(expr.Type) {
- /*line expr.mygo:16:13*/					__mygo_expr_73 = Ok[goast.Expr, string](goast.Call(goast.MustExpr(preludeCtorName("Option", "None")+optionTypeArgText(expr.Type)), []goast.Expr{}))
+ /*line expr.mygo:16:13*/				var __mygo_expr_75 Result[goast.Expr, string]
+ /*line expr.mygo:65:7*/				if __mygo_match___mygo_expr_71.F0 == "None" && isOptionType(expr.Type) {
+ /*line expr.mygo:16:13*/					__mygo_expr_75 = Ok[goast.Expr, string](goast.Call(goast.MustExpr(preludeCtorName("Option", "None")+optionTypeArgText(expr.Type)), []goast.Expr{}))
  /*line zz_expr.gen.go:32:1*/				} else {
- /*line expr.mygo:16:13*/					__mygo_expr_73 = Ok[goast.Expr, string](goast.Ident(localGoName(__mygo_match___mygo_expr_69.F0)))
+ /*line expr.mygo:16:13*/					__mygo_expr_75 = Ok[goast.Expr, string](goast.Ident(localGoName(__mygo_match___mygo_expr_71.F0)))
  /*line zz_expr.gen.go:34:1*/				}
- /*line expr.mygo:11:7*/				__mygo_expr_74 = __mygo_expr_73
+ /*line expr.mygo:11:7*/				__mygo_expr_76 = __mygo_expr_75
  /*line zz_expr.gen.go:36:1*/			}
- /*line expr.mygo:9:3*/			__mygo_expr_1 = __mygo_expr_74
+ /*line expr.mygo:9:3*/			__mygo_expr_1 = __mygo_expr_76
  /*line zz_expr.gen.go:38:1*/		} else {
- /*line expr.mygo:9:3*/			if __mygo_match___mygo_expr_68, ok := __mygo_expr_0.(ir3.ExprKind__ConstExpr); ok {
-				__mygo_expr_1 = Ok[goast.Expr, string](constantExpr(__mygo_match___mygo_expr_68.F0, expr.Type))
+ /*line expr.mygo:9:3*/			if __mygo_match___mygo_expr_70, ok := __mygo_expr_0.(ir3.ExprKind__ConstExpr); ok {
+				__mygo_expr_1 = Ok[goast.Expr, string](constantExpr(__mygo_match___mygo_expr_70.F0, expr.Type))
  /*line zz_expr.gen.go:41:1*/			} else {
- /*line expr.mygo:9:3*/				if __mygo_match___mygo_expr_44, ok := __mygo_expr_0.(ir3.ExprKind__PrimExpr); ok {
- /*line expr.mygo:25:7*/					var __mygo_expr_67 Result[goast.Expr, string]
- /*line expr.mygo:25:10*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_44.F1) == 1 {
- /*line expr.mygo:26:9*/						__mygo_expr_45 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_44.F1, 0)
-						var __mygo_expr_46 Result[goast.Expr, string]
-						if __mygo_match___mygo_expr_47, ok := __mygo_expr_45.(Option__Some[ir3.Expr]); ok {
- /*line expr.mygo:28:13*/							__mygo_expr_48 := goExpr(__mygo_match___mygo_expr_47.F0)
-							var __mygo_expr_49 Result[goast.Expr, string]
-							if __mygo_match___mygo_expr_51, ok := __mygo_expr_48.(Result__Ok[goast.Expr, string]); ok {
-								__mygo_expr_49 = Ok[goast.Expr, string](goast.Unary(__mygo_match___mygo_expr_44.F0, __mygo_match___mygo_expr_51.F0))
+ /*line expr.mygo:9:3*/				if __mygo_match___mygo_expr_46, ok := __mygo_expr_0.(ir3.ExprKind__PrimExpr); ok {
+ /*line expr.mygo:25:7*/					var __mygo_expr_69 Result[goast.Expr, string]
+ /*line expr.mygo:25:10*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_46.F1) == 1 {
+ /*line expr.mygo:26:9*/						__mygo_expr_47 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_46.F1, 0)
+						var __mygo_expr_48 Result[goast.Expr, string]
+						if __mygo_match___mygo_expr_49, ok := __mygo_expr_47.(Option__Some[ir3.Expr]); ok {
+ /*line expr.mygo:28:13*/							__mygo_expr_50 := goExpr(__mygo_match___mygo_expr_49.F0)
+							var __mygo_expr_51 Result[goast.Expr, string]
+							if __mygo_match___mygo_expr_53, ok := __mygo_expr_50.(Result__Ok[goast.Expr, string]); ok {
+								__mygo_expr_51 = Ok[goast.Expr, string](goast.Unary(__mygo_match___mygo_expr_46.F0, __mygo_match___mygo_expr_53.F0))
  /*line zz_expr.gen.go:52:1*/							} else {
- /*line expr.mygo:28:13*/								if __mygo_match___mygo_expr_50, ok := __mygo_expr_48.(Result__Err[goast.Expr, string]); ok {
-									__mygo_expr_49 = Err[goast.Expr, string](__mygo_match___mygo_expr_50.F0)
+ /*line expr.mygo:28:13*/								if __mygo_match___mygo_expr_52, ok := __mygo_expr_50.(Result__Err[goast.Expr, string]); ok {
+									__mygo_expr_51 = Err[goast.Expr, string](__mygo_match___mygo_expr_52.F0)
 								} else {
  /*line zz_expr.gen.go:56:1*/								}
 							}
- /*line expr.mygo:26:9*/							__mygo_expr_46 = __mygo_expr_49
+ /*line expr.mygo:26:9*/							__mygo_expr_48 = __mygo_expr_51
 						} else {
-							if _, ok := __mygo_expr_45.(Option__None[ir3.Expr]); ok {
-								__mygo_expr_46 = Err[goast.Expr, string]("codegen3 primitive argument is missing")
+							if _, ok := __mygo_expr_47.(Option__None[ir3.Expr]); ok {
+								__mygo_expr_48 = Err[goast.Expr, string]("codegen3 primitive argument is missing")
 							} else {
  /*line zz_expr.gen.go:63:1*/							}
 						}
- /*line expr.mygo:25:7*/						__mygo_expr_67 = __mygo_expr_46
+ /*line expr.mygo:25:7*/						__mygo_expr_69 = __mygo_expr_48
  /*line zz_expr.gen.go:66:1*/					} else {
- /*line expr.mygo:36:9*/						var __mygo_expr_66 Result[goast.Expr, string]
- /*line expr.mygo:36:12*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_44.F1) == 2 {
- /*line expr.mygo:37:11*/							__mygo_expr_52 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_44.F1, 0)
-							var __mygo_expr_53 Result[goast.Expr, string]
-							if __mygo_match___mygo_expr_54, ok := __mygo_expr_52.(Option__Some[ir3.Expr]); ok {
- /*line expr.mygo:39:15*/								__mygo_expr_55 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_44.F1, 1)
-								var __mygo_expr_56 Result[goast.Expr, string]
-								if __mygo_match___mygo_expr_57, ok := __mygo_expr_55.(Option__Some[ir3.Expr]); ok {
- /*line expr.mygo:41:19*/									__mygo_expr_58 := goExpr(__mygo_match___mygo_expr_54.F0)
-									var __mygo_expr_59 Result[goast.Expr, string]
-									if __mygo_match___mygo_expr_61, ok := __mygo_expr_58.(Result__Ok[goast.Expr, string]); ok {
- /*line expr.mygo:43:23*/										__mygo_expr_62 := goExpr(__mygo_match___mygo_expr_57.F0)
-										var __mygo_expr_63 Result[goast.Expr, string]
-										if __mygo_match___mygo_expr_65, ok := __mygo_expr_62.(Result__Ok[goast.Expr, string]); ok {
-											__mygo_expr_63 = Ok[goast.Expr, string](goast.Binary(__mygo_match___mygo_expr_61.F0, __mygo_match___mygo_expr_44.F0, __mygo_match___mygo_expr_65.F0))
+ /*line expr.mygo:36:9*/						var __mygo_expr_68 Result[goast.Expr, string]
+ /*line expr.mygo:36:12*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_46.F1) == 2 {
+ /*line expr.mygo:37:11*/							__mygo_expr_54 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_46.F1, 0)
+							var __mygo_expr_55 Result[goast.Expr, string]
+							if __mygo_match___mygo_expr_56, ok := __mygo_expr_54.(Option__Some[ir3.Expr]); ok {
+ /*line expr.mygo:39:15*/								__mygo_expr_57 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_46.F1, 1)
+								var __mygo_expr_58 Result[goast.Expr, string]
+								if __mygo_match___mygo_expr_59, ok := __mygo_expr_57.(Option__Some[ir3.Expr]); ok {
+ /*line expr.mygo:41:19*/									__mygo_expr_60 := goExpr(__mygo_match___mygo_expr_56.F0)
+									var __mygo_expr_61 Result[goast.Expr, string]
+									if __mygo_match___mygo_expr_63, ok := __mygo_expr_60.(Result__Ok[goast.Expr, string]); ok {
+ /*line expr.mygo:43:23*/										__mygo_expr_64 := goExpr(__mygo_match___mygo_expr_59.F0)
+										var __mygo_expr_65 Result[goast.Expr, string]
+										if __mygo_match___mygo_expr_67, ok := __mygo_expr_64.(Result__Ok[goast.Expr, string]); ok {
+											__mygo_expr_65 = Ok[goast.Expr, string](goast.Binary(__mygo_match___mygo_expr_63.F0, __mygo_match___mygo_expr_46.F0, __mygo_match___mygo_expr_67.F0))
  /*line zz_expr.gen.go:82:1*/										} else {
- /*line expr.mygo:43:23*/											if __mygo_match___mygo_expr_64, ok := __mygo_expr_62.(Result__Err[goast.Expr, string]); ok {
-												__mygo_expr_63 = Err[goast.Expr, string](__mygo_match___mygo_expr_64.F0)
+ /*line expr.mygo:43:23*/											if __mygo_match___mygo_expr_66, ok := __mygo_expr_64.(Result__Err[goast.Expr, string]); ok {
+												__mygo_expr_65 = Err[goast.Expr, string](__mygo_match___mygo_expr_66.F0)
 											} else {
  /*line zz_expr.gen.go:86:1*/											}
 										}
- /*line expr.mygo:41:19*/										__mygo_expr_59 = __mygo_expr_63
+ /*line expr.mygo:41:19*/										__mygo_expr_61 = __mygo_expr_65
  /*line zz_expr.gen.go:89:1*/									} else {
- /*line expr.mygo:41:19*/										if __mygo_match___mygo_expr_60, ok := __mygo_expr_58.(Result__Err[goast.Expr, string]); ok {
-											__mygo_expr_59 = Err[goast.Expr, string](__mygo_match___mygo_expr_60.F0)
+ /*line expr.mygo:41:19*/										if __mygo_match___mygo_expr_62, ok := __mygo_expr_60.(Result__Err[goast.Expr, string]); ok {
+											__mygo_expr_61 = Err[goast.Expr, string](__mygo_match___mygo_expr_62.F0)
 										} else {
  /*line zz_expr.gen.go:93:1*/										}
 									}
- /*line expr.mygo:39:15*/									__mygo_expr_56 = __mygo_expr_59
+ /*line expr.mygo:39:15*/									__mygo_expr_58 = __mygo_expr_61
 								} else {
-									if _, ok := __mygo_expr_55.(Option__None[ir3.Expr]); ok {
-										__mygo_expr_56 = Err[goast.Expr, string]("codegen3 primitive right operand is missing")
+									if _, ok := __mygo_expr_57.(Option__None[ir3.Expr]); ok {
+										__mygo_expr_58 = Err[goast.Expr, string]("codegen3 primitive right operand is missing")
 									} else {
  /*line zz_expr.gen.go:100:1*/									}
 								}
- /*line expr.mygo:37:11*/								__mygo_expr_53 = __mygo_expr_56
+ /*line expr.mygo:37:11*/								__mygo_expr_55 = __mygo_expr_58
 							} else {
-								if _, ok := __mygo_expr_52.(Option__None[ir3.Expr]); ok {
-									__mygo_expr_53 = Err[goast.Expr, string]("codegen3 primitive left operand is missing")
+								if _, ok := __mygo_expr_54.(Option__None[ir3.Expr]); ok {
+									__mygo_expr_55 = Err[goast.Expr, string]("codegen3 primitive left operand is missing")
 								} else {
  /*line zz_expr.gen.go:107:1*/								}
 							}
- /*line expr.mygo:36:9*/							__mygo_expr_66 = __mygo_expr_53
+ /*line expr.mygo:36:9*/							__mygo_expr_68 = __mygo_expr_55
 						} else {
-							__mygo_expr_66 = Err[goast.Expr, string]("codegen3 supports only unary and binary primitives for now")
+							__mygo_expr_68 = Err[goast.Expr, string]("codegen3 supports only unary and binary primitives for now")
  /*line zz_expr.gen.go:112:1*/						}
- /*line expr.mygo:25:7*/						__mygo_expr_67 = __mygo_expr_66
+ /*line expr.mygo:25:7*/						__mygo_expr_69 = __mygo_expr_68
  /*line zz_expr.gen.go:114:1*/					}
- /*line expr.mygo:9:3*/					__mygo_expr_1 = __mygo_expr_67
+ /*line expr.mygo:9:3*/					__mygo_expr_1 = __mygo_expr_69
  /*line zz_expr.gen.go:116:1*/				} else {
- /*line expr.mygo:9:3*/					if __mygo_match___mygo_expr_43, ok := __mygo_expr_0.(ir3.ExprKind__ApplyExpr); ok {
-						__mygo_expr_1 = applyExprDispatch(expr, *__mygo_match___mygo_expr_43.F0, __mygo_match___mygo_expr_43.F1, __mygo_match___mygo_expr_43.F2)
+ /*line expr.mygo:9:3*/					if __mygo_match___mygo_expr_45, ok := __mygo_expr_0.(ir3.ExprKind__ApplyExpr); ok {
+						__mygo_expr_1 = applyExprDispatch(expr, *__mygo_match___mygo_expr_45.F0, __mygo_match___mygo_expr_45.F1, __mygo_match___mygo_expr_45.F2)
  /*line zz_expr.gen.go:119:1*/					} else {
- /*line expr.mygo:9:3*/						if __mygo_match___mygo_expr_32, ok := __mygo_expr_0.(ir3.ExprKind__FieldNamedExpr); ok {
- /*line expr.mygo:65:7*/							__mygo_expr_33 := enumCtorValue(expr, *__mygo_match___mygo_expr_32.F0, __mygo_match___mygo_expr_32.F1)
-							var __mygo_expr_34 Result[goast.Expr, string]
-							if __mygo_match___mygo_expr_42, ok := __mygo_expr_33.(Result__Err[Option[goast.Expr], string]); ok {
-								__mygo_expr_34 = Err[goast.Expr, string](__mygo_match___mygo_expr_42.F0)
+ /*line expr.mygo:9:3*/						if __mygo_match___mygo_expr_34, ok := __mygo_expr_0.(ir3.ExprKind__FieldNamedExpr); ok {
+ /*line expr.mygo:65:7*/							__mygo_expr_35 := enumCtorValue(expr, *__mygo_match___mygo_expr_34.F0, __mygo_match___mygo_expr_34.F1)
+							var __mygo_expr_36 Result[goast.Expr, string]
+							if __mygo_match___mygo_expr_44, ok := __mygo_expr_35.(Result__Err[Option[goast.Expr], string]); ok {
+								__mygo_expr_36 = Err[goast.Expr, string](__mygo_match___mygo_expr_44.F0)
  /*line zz_expr.gen.go:125:1*/							} else {
- /*line expr.mygo:65:7*/								if __mygo_match___mygo_expr_40, ok := __mygo_expr_33.(Result__Ok[Option[goast.Expr], string]); ok {
-									if __mygo_match___mygo_expr_41, ok := __mygo_match___mygo_expr_40.F0.(Option__Some[goast.Expr]); ok {
-										__mygo_expr_34 = Ok[goast.Expr, string](__mygo_match___mygo_expr_41.F0)
+ /*line expr.mygo:65:7*/								if __mygo_match___mygo_expr_42, ok := __mygo_expr_35.(Result__Ok[Option[goast.Expr], string]); ok {
+									if __mygo_match___mygo_expr_43, ok := __mygo_match___mygo_expr_42.F0.(Option__Some[goast.Expr]); ok {
+										__mygo_expr_36 = Ok[goast.Expr, string](__mygo_match___mygo_expr_43.F0)
  /*line zz_expr.gen.go:129:1*/									} else {
- /*line expr.mygo:65:7*/										if __mygo_match___mygo_expr_35, ok := __mygo_expr_33.(Result__Ok[Option[goast.Expr], string]); ok {
-											if _, ok := __mygo_match___mygo_expr_35.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:69:11*/												__mygo_expr_36 := goExpr(*__mygo_match___mygo_expr_32.F0)
-												var __mygo_expr_37 Result[goast.Expr, string]
-												if __mygo_match___mygo_expr_39, ok := __mygo_expr_36.(Result__Ok[goast.Expr, string]); ok {
-													__mygo_expr_37 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_39.F0, __mygo_match___mygo_expr_32.F1))
+ /*line expr.mygo:65:7*/										if __mygo_match___mygo_expr_37, ok := __mygo_expr_35.(Result__Ok[Option[goast.Expr], string]); ok {
+											if _, ok := __mygo_match___mygo_expr_37.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:69:11*/												__mygo_expr_38 := goExpr(*__mygo_match___mygo_expr_34.F0)
+												var __mygo_expr_39 Result[goast.Expr, string]
+												if __mygo_match___mygo_expr_41, ok := __mygo_expr_38.(Result__Ok[goast.Expr, string]); ok {
+													__mygo_expr_39 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_41.F0, __mygo_match___mygo_expr_34.F1))
  /*line zz_expr.gen.go:136:1*/												} else {
- /*line expr.mygo:69:11*/													if __mygo_match___mygo_expr_38, ok := __mygo_expr_36.(Result__Err[goast.Expr, string]); ok {
-														__mygo_expr_37 = Err[goast.Expr, string](__mygo_match___mygo_expr_38.F0)
+ /*line expr.mygo:69:11*/													if __mygo_match___mygo_expr_40, ok := __mygo_expr_38.(Result__Err[goast.Expr, string]); ok {
+														__mygo_expr_39 = Err[goast.Expr, string](__mygo_match___mygo_expr_40.F0)
 													} else {
  /*line zz_expr.gen.go:140:1*/													}
 												}
- /*line expr.mygo:65:7*/												__mygo_expr_34 = __mygo_expr_37
+ /*line expr.mygo:65:7*/												__mygo_expr_36 = __mygo_expr_39
 											} else {
  /*line zz_expr.gen.go:144:1*/											}
  /*line expr.mygo:65:7*/										} else {
  /*line zz_expr.gen.go:146:1*/										}
 									}
 								} else {
- /*line expr.mygo:65:7*/									if __mygo_match___mygo_expr_35, ok := __mygo_expr_33.(Result__Ok[Option[goast.Expr], string]); ok {
-										if _, ok := __mygo_match___mygo_expr_35.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:69:11*/											__mygo_expr_36 := goExpr(*__mygo_match___mygo_expr_32.F0)
-											var __mygo_expr_37 Result[goast.Expr, string]
-											if __mygo_match___mygo_expr_39, ok := __mygo_expr_36.(Result__Ok[goast.Expr, string]); ok {
-												__mygo_expr_37 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_39.F0, __mygo_match___mygo_expr_32.F1))
+ /*line expr.mygo:65:7*/									if __mygo_match___mygo_expr_37, ok := __mygo_expr_35.(Result__Ok[Option[goast.Expr], string]); ok {
+										if _, ok := __mygo_match___mygo_expr_37.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:69:11*/											__mygo_expr_38 := goExpr(*__mygo_match___mygo_expr_34.F0)
+											var __mygo_expr_39 Result[goast.Expr, string]
+											if __mygo_match___mygo_expr_41, ok := __mygo_expr_38.(Result__Ok[goast.Expr, string]); ok {
+												__mygo_expr_39 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_41.F0, __mygo_match___mygo_expr_34.F1))
  /*line zz_expr.gen.go:155:1*/											} else {
- /*line expr.mygo:69:11*/												if __mygo_match___mygo_expr_38, ok := __mygo_expr_36.(Result__Err[goast.Expr, string]); ok {
-													__mygo_expr_37 = Err[goast.Expr, string](__mygo_match___mygo_expr_38.F0)
+ /*line expr.mygo:69:11*/												if __mygo_match___mygo_expr_40, ok := __mygo_expr_38.(Result__Err[goast.Expr, string]); ok {
+													__mygo_expr_39 = Err[goast.Expr, string](__mygo_match___mygo_expr_40.F0)
 												} else {
  /*line zz_expr.gen.go:159:1*/												}
 											}
- /*line expr.mygo:65:7*/											__mygo_expr_34 = __mygo_expr_37
+ /*line expr.mygo:65:7*/											__mygo_expr_36 = __mygo_expr_39
 										} else {
  /*line zz_expr.gen.go:163:1*/										}
  /*line expr.mygo:65:7*/									} else {
  /*line zz_expr.gen.go:165:1*/									}
 								}
 							}
- /*line expr.mygo:9:3*/							__mygo_expr_1 = __mygo_expr_34
+ /*line expr.mygo:9:3*/							__mygo_expr_1 = __mygo_expr_36
  /*line zz_expr.gen.go:169:1*/						} else {
- /*line expr.mygo:9:3*/							if __mygo_match___mygo_expr_25, ok := __mygo_expr_0.(ir3.ExprKind__FieldExpr); ok {
- /*line expr.mygo:77:7*/								__mygo_expr_26 := goExpr(*__mygo_match___mygo_expr_25.F0)
-								var __mygo_expr_27 Result[goast.Expr, string]
-								if __mygo_match___mygo_expr_29, ok := __mygo_expr_26.(Result__Ok[goast.Expr, string]); ok {
- /*line expr.mygo:81:11*/									var __mygo_expr_31 Result[goast.Expr, string]
- /*line expr.mygo:81:14*/									if activeTaggedSubject != "" && activeTaggedVariant != "" && irVarName(*__mygo_match___mygo_expr_25.F0) == activeTaggedSubject {
- /*line expr.mygo:84:13*/										var __mygo_expr_30 Result[goast.Expr, string]
+ /*line expr.mygo:9:3*/							if __mygo_match___mygo_expr_27, ok := __mygo_expr_0.(ir3.ExprKind__FieldExpr); ok {
+ /*line expr.mygo:77:7*/								__mygo_expr_28 := goExpr(*__mygo_match___mygo_expr_27.F0)
+								var __mygo_expr_29 Result[goast.Expr, string]
+								if __mygo_match___mygo_expr_31, ok := __mygo_expr_28.(Result__Ok[goast.Expr, string]); ok {
+ /*line expr.mygo:81:11*/									var __mygo_expr_33 Result[goast.Expr, string]
+ /*line expr.mygo:81:14*/									if activeTaggedSubject != "" && activeTaggedVariant != "" && irVarName(*__mygo_match___mygo_expr_27.F0) == activeTaggedSubject {
+ /*line expr.mygo:84:13*/										var __mygo_expr_32 Result[goast.Expr, string]
  /*line expr.mygo:84:16*/										if activeTaggedPayloadType != "" {
- /*line expr.mygo:84:13*/											__mygo_expr_30 = Ok[goast.Expr, string](goast.MustExpr(goast.IdentName(__mygo_match___mygo_expr_29.F0) + ".Data.(" + activeTaggedPayloadType + ").F" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_25.F1)))
+ /*line expr.mygo:84:13*/											__mygo_expr_32 = Ok[goast.Expr, string](goast.MustExpr(goast.IdentName(__mygo_match___mygo_expr_31.F0) + ".Data.(" + activeTaggedPayloadType + ").F" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_27.F1)))
  /*line zz_expr.gen.go:179:1*/										} else {
- /*line expr.mygo:84:13*/											__mygo_expr_30 = Ok[goast.Expr, string](goast.Selector(goast.Selector(__mygo_match___mygo_expr_29.F0, activeTaggedVariant), "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_25.F1)))
+ /*line expr.mygo:84:13*/											__mygo_expr_32 = Ok[goast.Expr, string](goast.Selector(goast.Selector(__mygo_match___mygo_expr_31.F0, activeTaggedVariant), "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_27.F1)))
  /*line zz_expr.gen.go:181:1*/										}
- /*line expr.mygo:81:11*/										__mygo_expr_31 = __mygo_expr_30
+ /*line expr.mygo:81:11*/										__mygo_expr_33 = __mygo_expr_32
  /*line zz_expr.gen.go:183:1*/									} else {
- /*line expr.mygo:81:11*/										__mygo_expr_31 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_29.F0, "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_25.F1)))
+ /*line expr.mygo:81:11*/										__mygo_expr_33 = Ok[goast.Expr, string](goast.Selector(__mygo_match___mygo_expr_31.F0, "F"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_27.F1)))
  /*line zz_expr.gen.go:185:1*/									}
- /*line expr.mygo:77:7*/									__mygo_expr_27 = __mygo_expr_31
+ /*line expr.mygo:77:7*/									__mygo_expr_29 = __mygo_expr_33
  /*line zz_expr.gen.go:187:1*/								} else {
- /*line expr.mygo:77:7*/									if __mygo_match___mygo_expr_28, ok := __mygo_expr_26.(Result__Err[goast.Expr, string]); ok {
-										__mygo_expr_27 = Err[goast.Expr, string](__mygo_match___mygo_expr_28.F0)
+ /*line expr.mygo:77:7*/									if __mygo_match___mygo_expr_30, ok := __mygo_expr_28.(Result__Err[goast.Expr, string]); ok {
+										__mygo_expr_29 = Err[goast.Expr, string](__mygo_match___mygo_expr_30.F0)
 									} else {
  /*line zz_expr.gen.go:191:1*/									}
 								}
- /*line expr.mygo:9:3*/								__mygo_expr_1 = __mygo_expr_27
+ /*line expr.mygo:9:3*/								__mygo_expr_1 = __mygo_expr_29
  /*line zz_expr.gen.go:194:1*/							} else {
- /*line expr.mygo:9:3*/								if __mygo_match___mygo_expr_19, ok := __mygo_expr_0.(ir3.ExprKind__CastExpr); ok {
- /*line expr.mygo:103:7*/									var __mygo_expr_24 Result[goast.Expr, string]
- /*line expr.mygo:103:10*/									if isEmptyCollectionAlloc(*__mygo_match___mygo_expr_19.F0) {
- /*line expr.mygo:103:7*/										__mygo_expr_24 = Ok[goast.Expr, string](goast.Composite(goast.MustTypeExpr(ir3.GoTypeString(__mygo_match___mygo_expr_19.F1, []string{})), []goast.Expr{}))
+ /*line expr.mygo:9:3*/								if __mygo_match___mygo_expr_21, ok := __mygo_expr_0.(ir3.ExprKind__CastExpr); ok {
+ /*line expr.mygo:103:7*/									var __mygo_expr_26 Result[goast.Expr, string]
+ /*line expr.mygo:103:10*/									if isEmptyCollectionAlloc(*__mygo_match___mygo_expr_21.F0) {
+ /*line expr.mygo:103:7*/										__mygo_expr_26 = Ok[goast.Expr, string](goast.Composite(goast.MustTypeExpr(ir3.GoTypeString(__mygo_match___mygo_expr_21.F1, []string{})), []goast.Expr{}))
  /*line zz_expr.gen.go:199:1*/									} else {
- /*line expr.mygo:106:9*/										__mygo_expr_20 := goExpr(*__mygo_match___mygo_expr_19.F0)
-										var __mygo_expr_21 Result[goast.Expr, string]
-										if __mygo_match___mygo_expr_23, ok := __mygo_expr_20.(Result__Ok[goast.Expr, string]); ok {
-											__mygo_expr_21 = Ok[goast.Expr, string](goast.Call(goast.MustTypeExpr(ir3.GoTypeString(__mygo_match___mygo_expr_19.F1, []string{})), []goast.Expr{__mygo_match___mygo_expr_23.F0}))
+ /*line expr.mygo:106:9*/										__mygo_expr_22 := goExpr(*__mygo_match___mygo_expr_21.F0)
+										var __mygo_expr_23 Result[goast.Expr, string]
+										if __mygo_match___mygo_expr_25, ok := __mygo_expr_22.(Result__Ok[goast.Expr, string]); ok {
+											__mygo_expr_23 = Ok[goast.Expr, string](goast.Call(goast.MustTypeExpr(ir3.GoTypeString(__mygo_match___mygo_expr_21.F1, []string{})), []goast.Expr{__mygo_match___mygo_expr_25.F0}))
  /*line zz_expr.gen.go:204:1*/										} else {
- /*line expr.mygo:106:9*/											if __mygo_match___mygo_expr_22, ok := __mygo_expr_20.(Result__Err[goast.Expr, string]); ok {
-												__mygo_expr_21 = Err[goast.Expr, string](__mygo_match___mygo_expr_22.F0)
+ /*line expr.mygo:106:9*/											if __mygo_match___mygo_expr_24, ok := __mygo_expr_22.(Result__Err[goast.Expr, string]); ok {
+												__mygo_expr_23 = Err[goast.Expr, string](__mygo_match___mygo_expr_24.F0)
 											} else {
  /*line zz_expr.gen.go:208:1*/											}
 										}
- /*line expr.mygo:103:7*/										__mygo_expr_24 = __mygo_expr_21
+ /*line expr.mygo:103:7*/										__mygo_expr_26 = __mygo_expr_23
  /*line zz_expr.gen.go:211:1*/									}
- /*line expr.mygo:9:3*/									__mygo_expr_1 = __mygo_expr_24
+ /*line expr.mygo:9:3*/									__mygo_expr_1 = __mygo_expr_26
  /*line zz_expr.gen.go:213:1*/								} else {
- /*line expr.mygo:9:3*/									if __mygo_match___mygo_expr_14, ok := __mygo_expr_0.(ir3.ExprKind__TypeApplyExpr); ok {
- /*line expr.mygo:115:7*/										__mygo_expr_15 := goExpr(*__mygo_match___mygo_expr_14.F0)
-										var __mygo_expr_16 Result[goast.Expr, string]
-										if __mygo_match___mygo_expr_18, ok := __mygo_expr_15.(Result__Ok[goast.Expr, string]); ok {
-											__mygo_expr_16 = Ok[goast.Expr, string](goast.TypeApply(__mygo_match___mygo_expr_18.F0, goTypeArgs(__mygo_match___mygo_expr_14.F1, 0, []goast.Expr{})))
+ /*line expr.mygo:9:3*/									if __mygo_match___mygo_expr_16, ok := __mygo_expr_0.(ir3.ExprKind__TypeApplyExpr); ok {
+ /*line expr.mygo:115:7*/										__mygo_expr_17 := goExpr(*__mygo_match___mygo_expr_16.F0)
+										var __mygo_expr_18 Result[goast.Expr, string]
+										if __mygo_match___mygo_expr_20, ok := __mygo_expr_17.(Result__Ok[goast.Expr, string]); ok {
+											__mygo_expr_18 = Ok[goast.Expr, string](goast.TypeApply(__mygo_match___mygo_expr_20.F0, goTypeArgs(__mygo_match___mygo_expr_16.F1, 0, []goast.Expr{})))
  /*line zz_expr.gen.go:219:1*/										} else {
- /*line expr.mygo:115:7*/											if __mygo_match___mygo_expr_17, ok := __mygo_expr_15.(Result__Err[goast.Expr, string]); ok {
-												__mygo_expr_16 = Err[goast.Expr, string](__mygo_match___mygo_expr_17.F0)
+ /*line expr.mygo:115:7*/											if __mygo_match___mygo_expr_19, ok := __mygo_expr_17.(Result__Err[goast.Expr, string]); ok {
+												__mygo_expr_18 = Err[goast.Expr, string](__mygo_match___mygo_expr_19.F0)
 											} else {
  /*line zz_expr.gen.go:223:1*/											}
 										}
- /*line expr.mygo:9:3*/										__mygo_expr_1 = __mygo_expr_16
+ /*line expr.mygo:9:3*/										__mygo_expr_1 = __mygo_expr_18
  /*line zz_expr.gen.go:226:1*/									} else {
- /*line expr.mygo:9:3*/										if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(ir3.ExprKind__FunctionExpr); ok {
-											__mygo_expr_1 = functionLiteralExpr(__mygo_match___mygo_expr_13.F0, *__mygo_match___mygo_expr_13.F1, expr.Type)
+ /*line expr.mygo:9:3*/										if __mygo_match___mygo_expr_15, ok := __mygo_expr_0.(ir3.ExprKind__FunctionExpr); ok {
+											__mygo_expr_1 = functionLiteralExpr(__mygo_match___mygo_expr_15.F0, *__mygo_match___mygo_expr_15.F1, expr.Type)
  /*line zz_expr.gen.go:229:1*/										} else {
- /*line expr.mygo:9:3*/											if __mygo_match___mygo_expr_12, ok := __mygo_expr_0.(ir3.ExprKind__AllocExpr); ok {
-												__mygo_expr_1 = allocExprGo(expr, __mygo_match___mygo_expr_12.F0, __mygo_match___mygo_expr_12.F1)
+ /*line expr.mygo:9:3*/											if __mygo_match___mygo_expr_14, ok := __mygo_expr_0.(ir3.ExprKind__AllocExpr); ok {
+												__mygo_expr_1 = allocExprGo(expr, __mygo_match___mygo_expr_14.F0, __mygo_match___mygo_expr_14.F1)
  /*line zz_expr.gen.go:232:1*/											} else {
  /*line expr.mygo:9:3*/												if _, ok := __mygo_expr_0.(ir3.ExprKind__IfExpr); ok {
 													__mygo_expr_1 = iifeExpr(expr)
@@ -260,11 +260,11 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line expr.mygo:9:3*/																					if _, ok := __mygo_expr_0.(ir3.ExprKind__SetFieldExpr); ok {
 																						__mygo_expr_1 = iifeExpr(expr)
  /*line zz_expr.gen.go:262:1*/																					} else {
- /*line expr.mygo:9:3*/																						if __mygo_match___mygo_expr_11, ok := __mygo_expr_0.(ir3.ExprKind__JumpExpr); ok {
-																							__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a jump as a value: " + __mygo_match___mygo_expr_11.F0)
+ /*line expr.mygo:9:3*/																						if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(ir3.ExprKind__JumpExpr); ok {
+																							__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a jump as a value: " + __mygo_match___mygo_expr_13.F0)
  /*line zz_expr.gen.go:265:1*/																						} else {
- /*line expr.mygo:9:3*/																							if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(ir3.ExprKind__RaiseExpr); ok {
-																								__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a raise as a value: " + __mygo_match___mygo_expr_10.F0)
+ /*line expr.mygo:9:3*/																							if __mygo_match___mygo_expr_12, ok := __mygo_expr_0.(ir3.ExprKind__RaiseExpr); ok {
+																								__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a raise as a value: " + __mygo_match___mygo_expr_12.F0)
  /*line zz_expr.gen.go:268:1*/																							} else {
  /*line expr.mygo:9:3*/																								if _, ok := __mygo_expr_0.(ir3.ExprKind__ReturnExpr); ok {
 																									__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a return as a value")
@@ -281,30 +281,43 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line expr.mygo:9:3*/																												if _, ok := __mygo_expr_0.(ir3.ExprKind__MultiReturnExpr); ok {
 																													__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot use a multi-return as a value")
  /*line zz_expr.gen.go:283:1*/																												} else {
- /*line expr.mygo:9:3*/																													if __mygo_match___mygo_expr_9, ok := __mygo_expr_0.(ir3.ExprKind__UnsupportedExpr); ok {
-																														__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot emit unsupported IR: " + __mygo_match___mygo_expr_9.F0)
+ /*line expr.mygo:9:3*/																													if __mygo_match___mygo_expr_11, ok := __mygo_expr_0.(ir3.ExprKind__UnsupportedExpr); ok {
+																														__mygo_expr_1 = Err[goast.Expr, string]("codegen3 cannot emit unsupported IR: " + __mygo_match___mygo_expr_11.F0)
  /*line zz_expr.gen.go:286:1*/																													} else {
- /*line expr.mygo:9:3*/																														if __mygo_match___mygo_expr_8, ok := __mygo_expr_0.(ir3.ExprKind__ForeignExpr); ok {
-																															__mygo_expr_1 = foreignExprGo(expr, __mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_8.F1, __mygo_match___mygo_expr_8.F2)
+ /*line expr.mygo:9:3*/																														if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(ir3.ExprKind__ForeignExpr); ok {
+																															__mygo_expr_1 = foreignExprGo(expr, __mygo_match___mygo_expr_10.F0, __mygo_match___mygo_expr_10.F1, __mygo_match___mygo_expr_10.F2)
  /*line zz_expr.gen.go:289:1*/																														} else {
  /*line expr.mygo:9:3*/																															if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ir3.ExprKind__DynamicBoxExpr); ok {
  /*line expr.mygo:149:7*/																																__mygo_expr_4 := goExpr(*__mygo_match___mygo_expr_3.F0)
 																																var __mygo_expr_5 Result[goast.Expr, string]
 																																if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Ok[goast.Expr, string]); ok {
-																																	__mygo_expr_5 = Ok[goast.Expr, string](goast.Call(goast.Ident("NewMygoDynamic"+__mygo_match___mygo_expr_3.F2), []goast.Expr{__mygo_match___mygo_expr_7.F0, goast.MustExpr("\"" + __mygo_match___mygo_expr_3.F3 + "\"")}))
- /*line zz_expr.gen.go:295:1*/																																} else {
+ /*line expr.mygo:151:11*/																																	var __mygo_expr_9 Result[goast.Expr, string]
+ /*line expr.mygo:368:3*/																																	if __mygo_match___mygo_expr_3.F4 != "" {
+ /*line expr.mygo:151:11*/																																		__mygo_expr_9 = Ok[goast.Expr, string](goast.Call(goast.Ident(__mygo_match___mygo_expr_3.F4), []goast.Expr{__mygo_match___mygo_expr_7.F0}))
+ /*line zz_expr.gen.go:297:1*/																																	} else {
+ /*line expr.mygo:154:13*/																																		constructor := dynamicBoxName(__mygo_match___mygo_expr_3.F1, __mygo_match___mygo_expr_3.F2)
+ /*line expr.mygo:155:13*/																																		var __mygo_expr_8 Result[goast.Expr, string]
+ /*line expr.mygo:155:16*/																																		if constructor == "" {
+ /*line expr.mygo:155:13*/																																			__mygo_expr_8 = Err[goast.Expr, string]("codegen3 dynamic boxing decision is missing its constructor for " + __mygo_match___mygo_expr_3.F1 + "." + __mygo_match___mygo_expr_3.F2 + " (implementation " + __mygo_match___mygo_expr_3.F3 + ")")
+ /*line zz_expr.gen.go:302:1*/																																		} else {
+ /*line expr.mygo:155:13*/																																			__mygo_expr_8 = Ok[goast.Expr, string](goast.Call(goast.MustExpr(constructor), []goast.Expr{__mygo_match___mygo_expr_7.F0, goast.MustExpr("\"" + __mygo_match___mygo_expr_3.F3 + "\"")}))
+ /*line zz_expr.gen.go:304:1*/																																		}
+ /*line expr.mygo:151:11*/																																		__mygo_expr_9 = __mygo_expr_8
+ /*line zz_expr.gen.go:306:1*/																																	}
+ /*line expr.mygo:149:7*/																																	__mygo_expr_5 = __mygo_expr_9
+ /*line zz_expr.gen.go:308:1*/																																} else {
  /*line expr.mygo:149:7*/																																	if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[goast.Expr, string]); ok {
 																																		__mygo_expr_5 = Err[goast.Expr, string](__mygo_match___mygo_expr_6.F0)
 																																	} else {
- /*line zz_expr.gen.go:299:1*/																																	}
+ /*line zz_expr.gen.go:312:1*/																																	}
 																																}
  /*line expr.mygo:9:3*/																																__mygo_expr_1 = __mygo_expr_5
- /*line zz_expr.gen.go:302:1*/																															} else {
+ /*line zz_expr.gen.go:315:1*/																															} else {
  /*line expr.mygo:9:3*/																																if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__ZeroExpr); ok {
 																																	__mygo_expr_1 = Ok[goast.Expr, string](goast.Unary("*", goast.Call(goast.Ident("new"), []goast.Expr{goast.TypeName(ir3.GoTypeString(__mygo_match___mygo_expr_2.F0, []string{}))})))
 																																} else {
 																																	__mygo_expr_1 = Err[goast.Expr, string]("codegen3 expression lowering is pending for this IR node")
- /*line zz_expr.gen.go:307:1*/																																}
+ /*line zz_expr.gen.go:320:1*/																																}
 																															}
 																														}
 																													}
@@ -336,87 +349,98 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
  /*line expr.mygo:9:3*/		return __mygo_expr_1
- /*line zz_expr.gen.go:339:1*/	}
+ /*line zz_expr.gen.go:352:1*/	}
 }
- /*line expr.mygo:172:1*/func isEmptyCollectionAlloc(expr ir3.Expr) bool {
- /*line expr.mygo:173:3*/	__mygo_expr_0 := expr.Kind
+ /*line expr.mygo:184:1*/func dynamicBoxName(interfacePackage string, interfaceName string) string {
+ /*line expr.mygo:185:3*/	if interfaceName == "" {
+ /*line expr.mygo:186:5*/		return ""
+ /*line expr.mygo:185:3*/	} else {
+ /*line expr.mygo:187:9*/		if interfacePackage == "" || interfacePackage == activePackageImportPath {
+ /*line expr.mygo:188:5*/			return "NewMygoDynamic" + interfaceName
+ /*line expr.mygo:187:9*/		} else {
+ /*line expr.mygo:190:5*/			return activeAliasForPath(interfacePackage) + ".NewMygoDynamic" + interfaceName
+ /*line zz_expr.gen.go:362:1*/		}
+	}
+}
+ /*line expr.mygo:197:1*/func isEmptyCollectionAlloc(expr ir3.Expr) bool {
+ /*line expr.mygo:198:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__AllocExpr); ok {
 		__mygo_expr_1 = (__mygo_match___mygo_expr_2.F0 == "Slice" || __mygo_match___mygo_expr_2.F0 == "Map" || __mygo_match___mygo_expr_2.F0 == "Set") && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F1) == 0
 	} else {
 		__mygo_expr_1 = false
- /*line zz_expr.gen.go:348:1*/	}
- /*line expr.mygo:173:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:350:1*/}
- /*line expr.mygo:182:1*/func iifeExpr(expr ir3.Expr) Result[goast.Expr, string] {
- /*line expr.mygo:183:3*/	__mygo_expr_0 := expr.Type
+ /*line zz_expr.gen.go:372:1*/	}
+ /*line expr.mygo:198:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:374:1*/}
+ /*line expr.mygo:207:1*/func iifeExpr(expr ir3.Expr) Result[goast.Expr, string] {
+ /*line expr.mygo:208:3*/	__mygo_expr_0 := expr.Type
 	var __mygo_expr_1 Result[goast.Expr, string]
 	if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
 		__mygo_expr_1 = Err[goast.Expr, string]("codegen3 needs a type for a statement expression")
- /*line zz_expr.gen.go:356:1*/	} else {
- /*line expr.mygo:183:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line expr.mygo:188:7*/			__mygo_expr_3 := functionBodyStmtsCore(expr, []string{}, "")
+ /*line zz_expr.gen.go:380:1*/	} else {
+ /*line expr.mygo:208:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
+ /*line expr.mygo:213:7*/			__mygo_expr_3 := functionBodyStmtsCore(expr, []string{}, "")
 			var __mygo_expr_4 Result[goast.Expr, string]
 			if __mygo_match___mygo_expr_7, ok := __mygo_expr_3.(Result__Err[[]goast.Stmt, string]); ok {
 				__mygo_expr_4 = Err[goast.Expr, string](__mygo_match___mygo_expr_7.F0)
- /*line zz_expr.gen.go:362:1*/			} else {
- /*line expr.mygo:188:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]goast.Stmt, string]); ok {
- /*line expr.mygo:191:11*/					var __mygo_expr_6 []string
- /*line expr.mygo:191:28*/					if isUnitMono(__mygo_match___mygo_expr_2.F0) {
- /*line expr.mygo:191:11*/						__mygo_expr_6 = []string{}
- /*line zz_expr.gen.go:367:1*/					} else {
- /*line expr.mygo:191:11*/						__mygo_expr_6 = []string{ir3.GoTypeString(__mygo_match___mygo_expr_2.F0, []string{})}
- /*line zz_expr.gen.go:369:1*/					}
- /*line expr.mygo:191:11*/					results := __mygo_expr_6
- /*line expr.mygo:188:7*/					__mygo_expr_4 = Ok[goast.Expr, string](goast.Call(goast.FuncLitFromStmts([]string{}, []string{}, results, __mygo_match___mygo_expr_5.F0), []goast.Expr{}))
+ /*line zz_expr.gen.go:386:1*/			} else {
+ /*line expr.mygo:213:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]goast.Stmt, string]); ok {
+ /*line expr.mygo:216:11*/					var __mygo_expr_6 []string
+ /*line expr.mygo:216:28*/					if isUnitMono(__mygo_match___mygo_expr_2.F0) {
+ /*line expr.mygo:216:11*/						__mygo_expr_6 = []string{}
+ /*line zz_expr.gen.go:391:1*/					} else {
+ /*line expr.mygo:216:11*/						__mygo_expr_6 = []string{ir3.GoTypeString(__mygo_match___mygo_expr_2.F0, []string{})}
+ /*line zz_expr.gen.go:393:1*/					}
+ /*line expr.mygo:216:11*/					results := __mygo_expr_6
+ /*line expr.mygo:213:7*/					__mygo_expr_4 = Ok[goast.Expr, string](goast.Call(goast.FuncLitFromStmts([]string{}, []string{}, results, __mygo_match___mygo_expr_5.F0), []goast.Expr{}))
 				} else {
- /*line zz_expr.gen.go:373:1*/				}
+ /*line zz_expr.gen.go:397:1*/				}
 			}
- /*line expr.mygo:183:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line expr.mygo:208:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_expr.gen.go:377:1*/		}
+ /*line zz_expr.gen.go:401:1*/		}
 	}
- /*line expr.mygo:183:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:380:1*/}
- /*line expr.mygo:213:1*/func irVarName(expr ir3.Expr) string {
- /*line expr.mygo:214:3*/	__mygo_expr_0 := expr.Kind
+ /*line expr.mygo:208:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:404:1*/}
+ /*line expr.mygo:238:1*/func irVarName(expr ir3.Expr) string {
+ /*line expr.mygo:239:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
 	} else {
 		__mygo_expr_1 = ""
- /*line zz_expr.gen.go:388:1*/	}
- /*line expr.mygo:214:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:390:1*/}
- /*line expr.mygo:220:1*/func typeApplyBase(callee ir3.Expr) ir3.Expr {
- /*line expr.mygo:221:3*/	__mygo_expr_0 := callee.Kind
+ /*line zz_expr.gen.go:412:1*/	}
+ /*line expr.mygo:239:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:414:1*/}
+ /*line expr.mygo:245:1*/func typeApplyBase(callee ir3.Expr) ir3.Expr {
+ /*line expr.mygo:246:3*/	__mygo_expr_0 := callee.Kind
 	var __mygo_expr_1 ir3.Expr
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__TypeApplyExpr); ok {
 		__mygo_expr_1 = *__mygo_match___mygo_expr_2.F0
 	} else {
 		__mygo_expr_1 = callee
- /*line zz_expr.gen.go:398:1*/	}
- /*line expr.mygo:221:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:400:1*/}
- /*line expr.mygo:227:1*/func applyExprDispatch(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr, kind ir3.CallKind) Result[goast.Expr, string] {
+ /*line zz_expr.gen.go:422:1*/	}
+ /*line expr.mygo:246:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:424:1*/}
+ /*line expr.mygo:252:1*/func applyExprDispatch(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr, kind ir3.CallKind) Result[goast.Expr, string] {
 	base := typeApplyBase(callee)
- /*line expr.mygo:234:3*/	__mygo_expr_0 := refIntrinsicApply(expr, base, args)
+ /*line expr.mygo:259:3*/	__mygo_expr_0 := refIntrinsicApply(expr, base, args)
 	var __mygo_expr_1 Result[goast.Expr, string]
 	if __mygo_match___mygo_expr_11, ok := __mygo_expr_0.(Result__Err[Option[goast.Expr], string]); ok {
 		__mygo_expr_1 = Err[goast.Expr, string](__mygo_match___mygo_expr_11.F0)
- /*line zz_expr.gen.go:407:1*/	} else {
- /*line expr.mygo:234:3*/		if __mygo_match___mygo_expr_9, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:431:1*/	} else {
+ /*line expr.mygo:259:3*/		if __mygo_match___mygo_expr_9, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 			if __mygo_match___mygo_expr_10, ok := __mygo_match___mygo_expr_9.F0.(Option__Some[goast.Expr]); ok {
 				__mygo_expr_1 = Ok[goast.Expr, string](__mygo_match___mygo_expr_10.F0)
- /*line zz_expr.gen.go:411:1*/			} else {
- /*line expr.mygo:234:3*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:435:1*/			} else {
+ /*line expr.mygo:259:3*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 					if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:238:7*/						__mygo_expr_3 := resultCtorApply(expr, base, args)
+ /*line expr.mygo:263:7*/						__mygo_expr_3 := resultCtorApply(expr, base, args)
 						var __mygo_expr_4 Result[goast.Expr, string]
 						if __mygo_match___mygo_expr_8, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
 							__mygo_expr_4 = Err[goast.Expr, string](__mygo_match___mygo_expr_8.F0)
- /*line zz_expr.gen.go:418:1*/						} else {
- /*line expr.mygo:238:7*/							if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:442:1*/						} else {
+ /*line expr.mygo:263:7*/							if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
 								if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_6.F0.(Option__Some[goast.Expr]); ok {
 									__mygo_expr_4 = Ok[goast.Expr, string](__mygo_match___mygo_expr_7.F0)
 								} else {
@@ -424,35 +448,35 @@ import . "github.com/mygo-lang/mygo/prelude"
 										if _, ok := __mygo_match___mygo_expr_5.F0.(Option__None[goast.Expr]); ok {
 											__mygo_expr_4 = applyDispatchAfterCtors(expr, callee, args, kind)
 										} else {
- /*line zz_expr.gen.go:427:1*/										}
- /*line expr.mygo:238:7*/									} else {
- /*line zz_expr.gen.go:429:1*/									}
+ /*line zz_expr.gen.go:451:1*/										}
+ /*line expr.mygo:263:7*/									} else {
+ /*line zz_expr.gen.go:453:1*/									}
 								}
- /*line expr.mygo:238:7*/							} else {
+ /*line expr.mygo:263:7*/							} else {
 								if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
 									if _, ok := __mygo_match___mygo_expr_5.F0.(Option__None[goast.Expr]); ok {
 										__mygo_expr_4 = applyDispatchAfterCtors(expr, callee, args, kind)
 									} else {
- /*line zz_expr.gen.go:436:1*/									}
- /*line expr.mygo:238:7*/								} else {
- /*line zz_expr.gen.go:438:1*/								}
+ /*line zz_expr.gen.go:460:1*/									}
+ /*line expr.mygo:263:7*/								} else {
+ /*line zz_expr.gen.go:462:1*/								}
 							}
 						}
- /*line expr.mygo:234:3*/						__mygo_expr_1 = __mygo_expr_4
+ /*line expr.mygo:259:3*/						__mygo_expr_1 = __mygo_expr_4
 					} else {
- /*line zz_expr.gen.go:443:1*/					}
- /*line expr.mygo:234:3*/				} else {
- /*line zz_expr.gen.go:445:1*/				}
+ /*line zz_expr.gen.go:467:1*/					}
+ /*line expr.mygo:259:3*/				} else {
+ /*line zz_expr.gen.go:469:1*/				}
 			}
 		} else {
- /*line expr.mygo:234:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:259:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 				if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:238:7*/					__mygo_expr_3 := resultCtorApply(expr, base, args)
+ /*line expr.mygo:263:7*/					__mygo_expr_3 := resultCtorApply(expr, base, args)
 					var __mygo_expr_4 Result[goast.Expr, string]
 					if __mygo_match___mygo_expr_8, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
 						__mygo_expr_4 = Err[goast.Expr, string](__mygo_match___mygo_expr_8.F0)
- /*line zz_expr.gen.go:454:1*/					} else {
- /*line expr.mygo:238:7*/						if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:478:1*/					} else {
+ /*line expr.mygo:263:7*/						if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
 							if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_6.F0.(Option__Some[goast.Expr]); ok {
 								__mygo_expr_4 = Ok[goast.Expr, string](__mygo_match___mygo_expr_7.F0)
 							} else {
@@ -460,170 +484,170 @@ import . "github.com/mygo-lang/mygo/prelude"
 									if _, ok := __mygo_match___mygo_expr_5.F0.(Option__None[goast.Expr]); ok {
 										__mygo_expr_4 = applyDispatchAfterCtors(expr, callee, args, kind)
 									} else {
- /*line zz_expr.gen.go:463:1*/									}
- /*line expr.mygo:238:7*/								} else {
- /*line zz_expr.gen.go:465:1*/								}
+ /*line zz_expr.gen.go:487:1*/									}
+ /*line expr.mygo:263:7*/								} else {
+ /*line zz_expr.gen.go:489:1*/								}
 							}
- /*line expr.mygo:238:7*/						} else {
+ /*line expr.mygo:263:7*/						} else {
 							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
 								if _, ok := __mygo_match___mygo_expr_5.F0.(Option__None[goast.Expr]); ok {
 									__mygo_expr_4 = applyDispatchAfterCtors(expr, callee, args, kind)
 								} else {
- /*line zz_expr.gen.go:472:1*/								}
- /*line expr.mygo:238:7*/							} else {
- /*line zz_expr.gen.go:474:1*/							}
+ /*line zz_expr.gen.go:496:1*/								}
+ /*line expr.mygo:263:7*/							} else {
+ /*line zz_expr.gen.go:498:1*/							}
 						}
 					}
- /*line expr.mygo:234:3*/					__mygo_expr_1 = __mygo_expr_4
+ /*line expr.mygo:259:3*/					__mygo_expr_1 = __mygo_expr_4
 				} else {
- /*line zz_expr.gen.go:479:1*/				}
- /*line expr.mygo:234:3*/			} else {
- /*line zz_expr.gen.go:481:1*/			}
+ /*line zz_expr.gen.go:503:1*/				}
+ /*line expr.mygo:259:3*/			} else {
+ /*line zz_expr.gen.go:505:1*/			}
 		}
 	}
- /*line expr.mygo:234:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:485:1*/}
- /*line expr.mygo:247:1*/func applyDispatchAfterCtors(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr, kind ir3.CallKind) Result[goast.Expr, string] {
+ /*line expr.mygo:259:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:509:1*/}
+ /*line expr.mygo:272:1*/func applyDispatchAfterCtors(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr, kind ir3.CallKind) Result[goast.Expr, string] {
 	base := typeApplyBase(callee)
- /*line expr.mygo:254:3*/	__mygo_expr_0 := enumCtorApply(expr, base, args)
+ /*line expr.mygo:279:3*/	__mygo_expr_0 := enumCtorApply(expr, base, args)
 	var __mygo_expr_1 Result[goast.Expr, string]
 	if __mygo_match___mygo_expr_17, ok := __mygo_expr_0.(Result__Err[Option[goast.Expr], string]); ok {
 		__mygo_expr_1 = Err[goast.Expr, string](__mygo_match___mygo_expr_17.F0)
- /*line zz_expr.gen.go:492:1*/	} else {
- /*line expr.mygo:254:3*/		if __mygo_match___mygo_expr_15, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:516:1*/	} else {
+ /*line expr.mygo:279:3*/		if __mygo_match___mygo_expr_15, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 			if __mygo_match___mygo_expr_16, ok := __mygo_match___mygo_expr_15.F0.(Option__Some[goast.Expr]); ok {
 				__mygo_expr_1 = Ok[goast.Expr, string](__mygo_match___mygo_expr_16.F0)
- /*line zz_expr.gen.go:496:1*/			} else {
- /*line expr.mygo:254:3*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line zz_expr.gen.go:520:1*/			} else {
+ /*line expr.mygo:279:3*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 					if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:258:7*/						__mygo_expr_3 := ffiResultApply(expr, base, args, kind)
+ /*line expr.mygo:283:7*/						__mygo_expr_3 := ffiResultApply(expr, base, args, kind)
 						var __mygo_expr_4 Result[goast.Expr, string]
 						if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
- /*line expr.mygo:260:11*/							var __mygo_expr_7 Result[goast.Expr, string]
+ /*line expr.mygo:285:11*/							var __mygo_expr_7 Result[goast.Expr, string]
 							if __mygo_match___mygo_expr_14, ok := __mygo_match___mygo_expr_6.F0.(Option__Some[goast.Expr]); ok {
 								__mygo_expr_7 = Ok[goast.Expr, string](__mygo_match___mygo_expr_14.F0)
- /*line zz_expr.gen.go:505:1*/							} else {
- /*line expr.mygo:260:11*/								if _, ok := __mygo_match___mygo_expr_6.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:263:15*/									__mygo_expr_8 := implMethodApply(base, args)
+ /*line zz_expr.gen.go:529:1*/							} else {
+ /*line expr.mygo:285:11*/								if _, ok := __mygo_match___mygo_expr_6.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:288:15*/									__mygo_expr_8 := implMethodApply(base, args)
 									var __mygo_expr_9 Result[goast.Expr, string]
 									if __mygo_match___mygo_expr_11, ok := __mygo_expr_8.(Result__Ok[Option[goast.Expr], string]); ok {
- /*line expr.mygo:265:19*/										var __mygo_expr_12 Result[goast.Expr, string]
- /*line expr.mygo:345:7*/										if __mygo_match___mygo_expr_13, ok := __mygo_match___mygo_expr_11.F0.(Option__Some[goast.Expr]); ok {
- /*line expr.mygo:265:19*/											__mygo_expr_12 = Ok[goast.Expr, string](__mygo_match___mygo_expr_13.F0)
- /*line zz_expr.gen.go:513:1*/										} else {
- /*line expr.mygo:265:19*/											if _, ok := __mygo_match___mygo_expr_11.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:290:19*/										var __mygo_expr_12 Result[goast.Expr, string]
+										if __mygo_match___mygo_expr_13, ok := __mygo_match___mygo_expr_11.F0.(Option__Some[goast.Expr]); ok {
+											__mygo_expr_12 = Ok[goast.Expr, string](__mygo_match___mygo_expr_13.F0)
+ /*line zz_expr.gen.go:537:1*/										} else {
+ /*line expr.mygo:290:19*/											if _, ok := __mygo_match___mygo_expr_11.F0.(Option__None[goast.Expr]); ok {
 												__mygo_expr_12 = applyExprOrDictionary(expr, callee, args, kind)
 											} else {
- /*line zz_expr.gen.go:517:1*/											}
+ /*line zz_expr.gen.go:541:1*/											}
 										}
- /*line expr.mygo:263:15*/										__mygo_expr_9 = __mygo_expr_12
- /*line zz_expr.gen.go:520:1*/									} else {
- /*line expr.mygo:263:15*/										if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:288:15*/										__mygo_expr_9 = __mygo_expr_12
+ /*line zz_expr.gen.go:544:1*/									} else {
+ /*line expr.mygo:288:15*/										if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[Option[goast.Expr], string]); ok {
 											__mygo_expr_9 = Err[goast.Expr, string](__mygo_match___mygo_expr_10.F0)
 										} else {
- /*line zz_expr.gen.go:524:1*/										}
+ /*line zz_expr.gen.go:548:1*/										}
 									}
- /*line expr.mygo:260:11*/									__mygo_expr_7 = __mygo_expr_9
+ /*line expr.mygo:285:11*/									__mygo_expr_7 = __mygo_expr_9
 								} else {
- /*line zz_expr.gen.go:528:1*/								}
+ /*line zz_expr.gen.go:552:1*/								}
 							}
- /*line expr.mygo:258:7*/							__mygo_expr_4 = __mygo_expr_7
- /*line zz_expr.gen.go:531:1*/						} else {
- /*line expr.mygo:258:7*/							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:283:7*/							__mygo_expr_4 = __mygo_expr_7
+ /*line zz_expr.gen.go:555:1*/						} else {
+ /*line expr.mygo:283:7*/							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
 								__mygo_expr_4 = Err[goast.Expr, string](__mygo_match___mygo_expr_5.F0)
 							} else {
- /*line zz_expr.gen.go:535:1*/							}
+ /*line zz_expr.gen.go:559:1*/							}
 						}
- /*line expr.mygo:254:3*/						__mygo_expr_1 = __mygo_expr_4
+ /*line expr.mygo:279:3*/						__mygo_expr_1 = __mygo_expr_4
 					} else {
- /*line zz_expr.gen.go:539:1*/					}
- /*line expr.mygo:254:3*/				} else {
- /*line zz_expr.gen.go:541:1*/				}
+ /*line zz_expr.gen.go:563:1*/					}
+ /*line expr.mygo:279:3*/				} else {
+ /*line zz_expr.gen.go:565:1*/				}
 			}
 		} else {
- /*line expr.mygo:254:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:279:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
 				if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:258:7*/					__mygo_expr_3 := ffiResultApply(expr, base, args, kind)
+ /*line expr.mygo:283:7*/					__mygo_expr_3 := ffiResultApply(expr, base, args, kind)
 					var __mygo_expr_4 Result[goast.Expr, string]
 					if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[Option[goast.Expr], string]); ok {
- /*line expr.mygo:260:11*/						var __mygo_expr_7 Result[goast.Expr, string]
+ /*line expr.mygo:285:11*/						var __mygo_expr_7 Result[goast.Expr, string]
 						if __mygo_match___mygo_expr_14, ok := __mygo_match___mygo_expr_6.F0.(Option__Some[goast.Expr]); ok {
 							__mygo_expr_7 = Ok[goast.Expr, string](__mygo_match___mygo_expr_14.F0)
- /*line zz_expr.gen.go:552:1*/						} else {
- /*line expr.mygo:260:11*/							if _, ok := __mygo_match___mygo_expr_6.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:263:15*/								__mygo_expr_8 := implMethodApply(base, args)
+ /*line zz_expr.gen.go:576:1*/						} else {
+ /*line expr.mygo:285:11*/							if _, ok := __mygo_match___mygo_expr_6.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:288:15*/								__mygo_expr_8 := implMethodApply(base, args)
 								var __mygo_expr_9 Result[goast.Expr, string]
 								if __mygo_match___mygo_expr_11, ok := __mygo_expr_8.(Result__Ok[Option[goast.Expr], string]); ok {
- /*line expr.mygo:265:19*/									var __mygo_expr_12 Result[goast.Expr, string]
+ /*line expr.mygo:290:19*/									var __mygo_expr_12 Result[goast.Expr, string]
 									if __mygo_match___mygo_expr_13, ok := __mygo_match___mygo_expr_11.F0.(Option__Some[goast.Expr]); ok {
 										__mygo_expr_12 = Ok[goast.Expr, string](__mygo_match___mygo_expr_13.F0)
- /*line zz_expr.gen.go:560:1*/									} else {
- /*line expr.mygo:265:19*/										if _, ok := __mygo_match___mygo_expr_11.F0.(Option__None[goast.Expr]); ok {
+ /*line zz_expr.gen.go:584:1*/									} else {
+ /*line expr.mygo:290:19*/										if _, ok := __mygo_match___mygo_expr_11.F0.(Option__None[goast.Expr]); ok {
 											__mygo_expr_12 = applyExprOrDictionary(expr, callee, args, kind)
 										} else {
- /*line zz_expr.gen.go:564:1*/										}
+ /*line zz_expr.gen.go:588:1*/										}
 									}
- /*line expr.mygo:263:15*/									__mygo_expr_9 = __mygo_expr_12
- /*line zz_expr.gen.go:567:1*/								} else {
- /*line expr.mygo:263:15*/									if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:288:15*/									__mygo_expr_9 = __mygo_expr_12
+ /*line zz_expr.gen.go:591:1*/								} else {
+ /*line expr.mygo:288:15*/									if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[Option[goast.Expr], string]); ok {
 										__mygo_expr_9 = Err[goast.Expr, string](__mygo_match___mygo_expr_10.F0)
 									} else {
- /*line zz_expr.gen.go:571:1*/									}
+ /*line zz_expr.gen.go:595:1*/									}
 								}
- /*line expr.mygo:260:11*/								__mygo_expr_7 = __mygo_expr_9
+ /*line expr.mygo:285:11*/								__mygo_expr_7 = __mygo_expr_9
 							} else {
- /*line zz_expr.gen.go:575:1*/							}
+ /*line zz_expr.gen.go:599:1*/							}
 						}
- /*line expr.mygo:258:7*/						__mygo_expr_4 = __mygo_expr_7
- /*line zz_expr.gen.go:578:1*/					} else {
- /*line expr.mygo:258:7*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:283:7*/						__mygo_expr_4 = __mygo_expr_7
+ /*line zz_expr.gen.go:602:1*/					} else {
+ /*line expr.mygo:283:7*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[Option[goast.Expr], string]); ok {
 							__mygo_expr_4 = Err[goast.Expr, string](__mygo_match___mygo_expr_5.F0)
 						} else {
- /*line zz_expr.gen.go:582:1*/						}
+ /*line zz_expr.gen.go:606:1*/						}
 					}
- /*line expr.mygo:254:3*/					__mygo_expr_1 = __mygo_expr_4
+ /*line expr.mygo:279:3*/					__mygo_expr_1 = __mygo_expr_4
 				} else {
- /*line zz_expr.gen.go:586:1*/				}
- /*line expr.mygo:254:3*/			} else {
- /*line zz_expr.gen.go:588:1*/			}
+ /*line zz_expr.gen.go:610:1*/				}
+ /*line expr.mygo:279:3*/			} else {
+ /*line zz_expr.gen.go:612:1*/			}
 		}
 	}
- /*line expr.mygo:254:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:592:1*/}
- /*line expr.mygo:281:1*/func refreshGenericReturnFunctions(decls []ir3.Decl) {
+ /*line expr.mygo:279:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:616:1*/}
+ /*line expr.mygo:306:1*/func refreshGenericReturnFunctions(decls []ir3.Decl) {
 	genericReturnFunctions = MygoIN3SetM3New[string]()
- /*line expr.mygo:283:3*/	setGenericReturnFunctions(decls, 0)
+ /*line expr.mygo:308:3*/	setGenericReturnFunctions(decls, 0)
 	return
- /*line zz_expr.gen.go:597:1*/}
- /*line expr.mygo:286:1*/func setGenericReturnFunctions(decls []ir3.Decl, index int) {
+ /*line zz_expr.gen.go:621:1*/}
+ /*line expr.mygo:311:1*/func setGenericReturnFunctions(decls []ir3.Decl, index int) {
 	__mygo_mt_codegen3_setGenericReturnFunctions(decls, index, 0)
 	return
- /*line zz_expr.gen.go:601:1*/}
- /*line expr.mygo:309:1*/func isGenericReturnSignature(typeParams []string, results []ast2.MonoType) bool {
- /*line expr.mygo:310:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeParams) != 1 {
- /*line expr.mygo:311:5*/		return false
- /*line zz_expr.gen.go:605:1*/	} else {
- /*line expr.mygo:313:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
+ /*line zz_expr.gen.go:625:1*/}
+ /*line expr.mygo:334:1*/func isGenericReturnSignature(typeParams []string, results []ast2.MonoType) bool {
+ /*line expr.mygo:335:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeParams) != 1 {
+ /*line expr.mygo:336:5*/		return false
+ /*line zz_expr.gen.go:629:1*/	} else {
+ /*line expr.mygo:338:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 			if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(ast2.MonoType__TCon); ok {
 				__mygo_expr_1 = __mygo_match___mygo_expr_3.F0 == MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(typeParams, 0), "")
 			} else {
 				__mygo_expr_1 = false
- /*line zz_expr.gen.go:613:1*/			}
- /*line expr.mygo:313:5*/		} else {
+ /*line zz_expr.gen.go:637:1*/			}
+ /*line expr.mygo:338:5*/		} else {
 			__mygo_expr_1 = false
- /*line zz_expr.gen.go:616:1*/		}
- /*line expr.mygo:313:5*/		return __mygo_expr_1
- /*line zz_expr.gen.go:618:1*/	}
+ /*line zz_expr.gen.go:640:1*/		}
+ /*line expr.mygo:338:5*/		return __mygo_expr_1
+ /*line zz_expr.gen.go:642:1*/	}
 }
- /*line expr.mygo:320:1*/func genericReturnCallee(expr ir3.Expr, callee ir3.Expr, goCallee goast.Expr) goast.Expr {
- /*line expr.mygo:321:3*/	__mygo_expr_0 := callee.Kind
+ /*line expr.mygo:345:1*/func genericReturnCallee(expr ir3.Expr, callee ir3.Expr, goCallee goast.Expr) goast.Expr {
+ /*line expr.mygo:346:3*/	__mygo_expr_0 := callee.Kind
 	var __mygo_expr_1 goast.Expr
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
- /*line expr.mygo:325:7*/		var __mygo_expr_6 goast.Expr
- /*line expr.mygo:325:10*/		if MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(genericReturnFunctions, __mygo_match___mygo_expr_2.F0, MygoIT2EqFN6StringGN6StringEM6Equals) || __mygo_match___mygo_expr_2.F0 == "Zero" {
- /*line expr.mygo:326:9*/			__mygo_expr_3 := expr.Type
+ /*line expr.mygo:350:7*/		var __mygo_expr_6 goast.Expr
+ /*line expr.mygo:350:10*/		if MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(genericReturnFunctions, __mygo_match___mygo_expr_2.F0, MygoIT2EqFN6StringGN6StringEM6Equals) || __mygo_match___mygo_expr_2.F0 == "Zero" {
+ /*line expr.mygo:351:9*/			__mygo_expr_3 := expr.Type
 			var __mygo_expr_4 goast.Expr
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_4 = goast.TypeApply(goCallee, []goast.Expr{goast.MustExpr(ir3.GoTypeString(__mygo_match___mygo_expr_5.F0, []string{}))})
@@ -631,139 +655,139 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_3.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_4 = goCallee
 				} else {
- /*line zz_expr.gen.go:634:1*/				}
+ /*line zz_expr.gen.go:658:1*/				}
 			}
- /*line expr.mygo:325:7*/			__mygo_expr_6 = __mygo_expr_4
+ /*line expr.mygo:350:7*/			__mygo_expr_6 = __mygo_expr_4
 		} else {
 			__mygo_expr_6 = goCallee
- /*line zz_expr.gen.go:639:1*/		}
- /*line expr.mygo:321:3*/		__mygo_expr_1 = __mygo_expr_6
+ /*line zz_expr.gen.go:663:1*/		}
+ /*line expr.mygo:346:3*/		__mygo_expr_1 = __mygo_expr_6
 	} else {
 		__mygo_expr_1 = goCallee
- /*line zz_expr.gen.go:643:1*/	}
- /*line expr.mygo:321:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:645:1*/}
- /*line expr.mygo:338:1*/func applyExprGo(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr) Result[goast.Expr, string] {
- /*line expr.mygo:343:3*/	__mygo_expr_0 := optionRefApply(expr, callee, args)
+ /*line zz_expr.gen.go:667:1*/	}
+ /*line expr.mygo:346:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:669:1*/}
+ /*line expr.mygo:363:1*/func applyExprGo(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr) Result[goast.Expr, string] {
+ /*line expr.mygo:368:3*/	__mygo_expr_0 := optionRefApply(expr, callee, args)
 	var __mygo_expr_1 Result[goast.Expr, string]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[Option[goast.Expr], string]); ok {
- /*line expr.mygo:345:7*/		var __mygo_expr_4 Result[goast.Expr, string]
+ /*line expr.mygo:370:7*/		var __mygo_expr_4 Result[goast.Expr, string]
 		if __mygo_match___mygo_expr_13, ok := __mygo_match___mygo_expr_3.F0.(Option__Some[goast.Expr]); ok {
 			__mygo_expr_4 = Ok[goast.Expr, string](__mygo_match___mygo_expr_13.F0)
- /*line zz_expr.gen.go:653:1*/		} else {
- /*line expr.mygo:345:7*/			if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[goast.Expr]); ok {
- /*line expr.mygo:348:11*/				__mygo_expr_5 := goExpr(callee)
+ /*line zz_expr.gen.go:677:1*/		} else {
+ /*line expr.mygo:370:7*/			if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[goast.Expr]); ok {
+ /*line expr.mygo:373:11*/				__mygo_expr_5 := goExpr(callee)
 				var __mygo_expr_6 Result[goast.Expr, string]
 				if __mygo_match___mygo_expr_8, ok := __mygo_expr_5.(Result__Ok[goast.Expr, string]); ok {
- /*line expr.mygo:350:15*/					__mygo_expr_9 := goGenericBoundaryArgs(args, callee.Type, 0, []goast.Expr{})
+ /*line expr.mygo:375:15*/					__mygo_expr_9 := goGenericBoundaryArgs(args, callee.Type, 0, []goast.Expr{})
 					var __mygo_expr_10 Result[goast.Expr, string]
 					if __mygo_match___mygo_expr_12, ok := __mygo_expr_9.(Result__Ok[[]goast.Expr, string]); ok {
- /*line expr.mygo:352:19*/						call := goast.Call(genericReturnCallee(expr, callee, __mygo_match___mygo_expr_8.F0), __mygo_match___mygo_expr_12.F0)
- /*line expr.mygo:350:15*/						__mygo_expr_10 = goGenericBoundaryResult(call, expr.Type, callee.Type)
- /*line zz_expr.gen.go:663:1*/					} else {
- /*line expr.mygo:350:15*/						if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Err[[]goast.Expr, string]); ok {
+ /*line expr.mygo:377:19*/						call := goast.Call(genericReturnCallee(expr, callee, __mygo_match___mygo_expr_8.F0), __mygo_match___mygo_expr_12.F0)
+ /*line expr.mygo:375:15*/						__mygo_expr_10 = goGenericBoundaryResult(call, expr.Type, callee.Type)
+ /*line zz_expr.gen.go:687:1*/					} else {
+ /*line expr.mygo:375:15*/						if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Err[[]goast.Expr, string]); ok {
 							__mygo_expr_10 = Err[goast.Expr, string](__mygo_match___mygo_expr_11.F0)
 						} else {
- /*line zz_expr.gen.go:667:1*/						}
+ /*line zz_expr.gen.go:691:1*/						}
 					}
- /*line expr.mygo:348:11*/					__mygo_expr_6 = __mygo_expr_10
- /*line zz_expr.gen.go:670:1*/				} else {
- /*line expr.mygo:348:11*/					if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
+ /*line expr.mygo:373:11*/					__mygo_expr_6 = __mygo_expr_10
+ /*line zz_expr.gen.go:694:1*/				} else {
+ /*line expr.mygo:373:11*/					if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
 						__mygo_expr_6 = Err[goast.Expr, string](__mygo_match___mygo_expr_7.F0)
 					} else {
- /*line zz_expr.gen.go:674:1*/					}
+ /*line zz_expr.gen.go:698:1*/					}
 				}
- /*line expr.mygo:345:7*/				__mygo_expr_4 = __mygo_expr_6
+ /*line expr.mygo:370:7*/				__mygo_expr_4 = __mygo_expr_6
 			} else {
- /*line zz_expr.gen.go:678:1*/			}
+ /*line zz_expr.gen.go:702:1*/			}
 		}
- /*line expr.mygo:343:3*/		__mygo_expr_1 = __mygo_expr_4
- /*line zz_expr.gen.go:681:1*/	} else {
- /*line expr.mygo:343:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Option[goast.Expr], string]); ok {
+ /*line expr.mygo:368:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line zz_expr.gen.go:705:1*/	} else {
+ /*line expr.mygo:368:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Option[goast.Expr], string]); ok {
 			__mygo_expr_1 = Err[goast.Expr, string](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_expr.gen.go:685:1*/		}
+ /*line zz_expr.gen.go:709:1*/		}
 	}
- /*line expr.mygo:343:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:688:1*/}
- /*line expr.mygo:367:1*/func goCallArgs(args []ir3.Expr, index int, out []goast.Expr) Result[[]goast.Expr, string] {
+ /*line expr.mygo:368:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:712:1*/}
+ /*line expr.mygo:392:1*/func goCallArgs(args []ir3.Expr, index int, out []goast.Expr) Result[[]goast.Expr, string] {
 	return __mygo_mt_codegen3_goCallArgs(args, index, out, 0)
- /*line zz_expr.gen.go:691:1*/}
- /*line expr.mygo:387:1*/func functionLiteralExpr(params []ir3.Param, body ir3.Expr, typ Option[ast2.MonoType]) Result[goast.Expr, string] {
+ /*line zz_expr.gen.go:715:1*/}
+ /*line expr.mygo:412:1*/func functionLiteralExpr(params []ir3.Param, body ir3.Expr, typ Option[ast2.MonoType]) Result[goast.Expr, string] {
 	names := paramNames(params, 0, []string{})
 	types := paramTypes(params, 0, []string{})
 	returns := functionLiteralReturnTypes(typ)
- /*line expr.mygo:395:3*/	__mygo_expr_0 := functionBodyStmtsBound(body, names)
+ /*line expr.mygo:420:3*/	__mygo_expr_0 := functionBodyStmtsBound(body, names)
 	var __mygo_expr_1 Result[goast.Expr, string]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]goast.Stmt, string]); ok {
 		__mygo_expr_1 = Ok[goast.Expr, string](goast.FuncLitFromStmts(goParamNames(params, 0, []string{}), types, returns, __mygo_match___mygo_expr_3.F0))
- /*line zz_expr.gen.go:700:1*/	} else {
- /*line expr.mygo:395:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]goast.Stmt, string]); ok {
+ /*line zz_expr.gen.go:724:1*/	} else {
+ /*line expr.mygo:420:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]goast.Stmt, string]); ok {
 			__mygo_expr_1 = Err[goast.Expr, string](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_expr.gen.go:704:1*/		}
+ /*line zz_expr.gen.go:728:1*/		}
 	}
- /*line expr.mygo:395:3*/	return __mygo_expr_1
- /*line zz_expr.gen.go:707:1*/}
- /*line expr.mygo:401:1*/func functionLiteralReturnTypes(typ Option[ast2.MonoType]) []string {
- /*line expr.mygo:402:3*/	var __mygo_expr_0 []string
+ /*line expr.mygo:420:3*/	return __mygo_expr_1
+ /*line zz_expr.gen.go:731:1*/}
+ /*line expr.mygo:426:1*/func functionLiteralReturnTypes(typ Option[ast2.MonoType]) []string {
+ /*line expr.mygo:427:3*/	var __mygo_expr_0 []string
 	if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
- /*line expr.mygo:404:7*/		var __mygo_expr_2 []string
+ /*line expr.mygo:429:7*/		var __mygo_expr_2 []string
 		if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TFunc); ok {
- /*line expr.mygo:406:11*/			var __mygo_expr_4 []string
- /*line expr.mygo:406:14*/			if isUnitMono(*__mygo_match___mygo_expr_3.F1) {
- /*line expr.mygo:406:11*/				__mygo_expr_4 = []string{}
- /*line zz_expr.gen.go:716:1*/			} else {
- /*line expr.mygo:406:11*/				__mygo_expr_4 = []string{ir3.GoTypeString(*__mygo_match___mygo_expr_3.F1, []string{})}
- /*line zz_expr.gen.go:718:1*/			}
- /*line expr.mygo:404:7*/			__mygo_expr_2 = __mygo_expr_4
+ /*line expr.mygo:431:11*/			var __mygo_expr_4 []string
+ /*line expr.mygo:431:14*/			if isUnitMono(*__mygo_match___mygo_expr_3.F1) {
+ /*line expr.mygo:431:11*/				__mygo_expr_4 = []string{}
+ /*line zz_expr.gen.go:740:1*/			} else {
+ /*line expr.mygo:431:11*/				__mygo_expr_4 = []string{ir3.GoTypeString(*__mygo_match___mygo_expr_3.F1, []string{})}
+ /*line zz_expr.gen.go:742:1*/			}
+ /*line expr.mygo:429:7*/			__mygo_expr_2 = __mygo_expr_4
 		} else {
 			__mygo_expr_2 = []string{}
- /*line zz_expr.gen.go:722:1*/		}
- /*line expr.mygo:402:3*/		__mygo_expr_0 = __mygo_expr_2
+ /*line zz_expr.gen.go:746:1*/		}
+ /*line expr.mygo:427:3*/		__mygo_expr_0 = __mygo_expr_2
 	} else {
 		if _, ok := typ.(Option__None[ast2.MonoType]); ok {
 			__mygo_expr_0 = []string{}
 		} else {
- /*line zz_expr.gen.go:728:1*/		}
+ /*line zz_expr.gen.go:752:1*/		}
 	}
- /*line expr.mygo:402:3*/	return __mygo_expr_0
- /*line zz_expr.gen.go:731:1*/}
+ /*line expr.mygo:427:3*/	return __mygo_expr_0
+ /*line zz_expr.gen.go:755:1*/}
 func __mygo_mt_codegen3_goCallArgs(__mygo_mt_p0 []ir3.Expr, __mygo_mt_p1 int, __mygo_mt_p2 []goast.Expr, __mygo_state int) Result[[]goast.Expr, string] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line expr.mygo:372:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line expr.mygo:373:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p2)
- /*line zz_expr.gen.go:738:1*/			} else {
- /*line expr.mygo:375:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line expr.mygo:397:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line expr.mygo:398:5*/				return Ok[[]goast.Expr, string](__mygo_mt_p2)
+ /*line zz_expr.gen.go:762:1*/			} else {
+ /*line expr.mygo:400:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Expr]); ok {
- /*line expr.mygo:377:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
+ /*line expr.mygo:402:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[goast.Expr, string]); ok {
- /*line expr.mygo:378:29*/						__tail_0 := __mygo_mt_p0
+ /*line expr.mygo:403:29*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_4.F0)
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_expr.gen.go:749:1*/					} else {
- /*line expr.mygo:377:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
- /*line expr.mygo:379:32*/							return Err[[]goast.Expr, string](__mygo_match___mygo_expr_3.F0)
- /*line expr.mygo:377:9*/						} else {
+ /*line zz_expr.gen.go:773:1*/					} else {
+ /*line expr.mygo:402:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
+ /*line expr.mygo:404:32*/							return Err[[]goast.Expr, string](__mygo_match___mygo_expr_3.F0)
+ /*line expr.mygo:402:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_expr.gen.go:754:1*/						}
+ /*line zz_expr.gen.go:778:1*/						}
 					}
- /*line expr.mygo:375:5*/				} else {
+ /*line expr.mygo:400:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Expr]); ok {
- /*line expr.mygo:382:20*/						__tail_0 := __mygo_mt_p0
+ /*line expr.mygo:407:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line expr.mygo:375:5*/					} else {
+ /*line expr.mygo:400:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_expr.gen.go:766:1*/					}
+ /*line zz_expr.gen.go:790:1*/					}
 				}
 			}
 		default:
@@ -775,28 +799,28 @@ func __mygo_mt_codegen3_setGenericReturnFunctions(__mygo_mt_p0 []ir3.Decl, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line expr.mygo:287:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line expr.mygo:288:5*/				return
- /*line zz_expr.gen.go:780:1*/			} else {
- /*line expr.mygo:290:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line expr.mygo:312:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line expr.mygo:313:5*/				return
+ /*line zz_expr.gen.go:804:1*/			} else {
+ /*line expr.mygo:315:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Decl]); ok {
- /*line expr.mygo:292:9*/					__mygo_expr_2 := __mygo_match___mygo_expr_1.F0.Kind
+ /*line expr.mygo:317:9*/					__mygo_expr_2 := __mygo_match___mygo_expr_1.F0.Kind
 					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(ir3.DeclKind__FunctionDecl); ok {
- /*line expr.mygo:294:16*/						if isGenericReturnSignature(__mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_3.F2) {
- /*line expr.mygo:297:15*/							genericReturnFunctions = MygoIN3SetM3Add(genericReturnFunctions, __mygo_match___mygo_expr_1.F0.Name)
- /*line expr.mygo:292:9*/						} else {
- /*line zz_expr.gen.go:788:1*/						}
- /*line expr.mygo:292:9*/					} else {
- /*line zz_expr.gen.go:790:1*/					}
- /*line expr.mygo:290:5*/					setGenericReturnFunctions(__mygo_mt_p0, __mygo_mt_p1+1)
+ /*line expr.mygo:319:16*/						if isGenericReturnSignature(__mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_3.F2) {
+ /*line expr.mygo:322:15*/							genericReturnFunctions = MygoIN3SetM3Add(genericReturnFunctions, __mygo_match___mygo_expr_1.F0.Name)
+ /*line expr.mygo:317:9*/						} else {
+ /*line zz_expr.gen.go:812:1*/						}
+ /*line expr.mygo:317:9*/					} else {
+ /*line zz_expr.gen.go:814:1*/					}
+ /*line expr.mygo:315:5*/					setGenericReturnFunctions(__mygo_mt_p0, __mygo_mt_p1+1)
 				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Decl]); ok {
 						setGenericReturnFunctions(__mygo_mt_p0, __mygo_mt_p1+1)
 					} else {
- /*line zz_expr.gen.go:796:1*/					}
+ /*line zz_expr.gen.go:820:1*/					}
 				}
- /*line expr.mygo:290:5*/				return
- /*line zz_expr.gen.go:799:1*/			}
+ /*line expr.mygo:315:5*/				return
+ /*line zz_expr.gen.go:823:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}

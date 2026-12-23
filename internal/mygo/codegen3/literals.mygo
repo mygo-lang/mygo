@@ -183,7 +183,7 @@ func structLiteralGo(
       switch expr.Type
         case None => Err("codegen3 struct literal is missing its type")
         case Some(mono) then
-          switch literalStructEntries(strings.Split(names, ","), args, 0, [])
+          switch literalStructEntries(Some(mono), strings.Split(names, ","), args, 0, [])
             case Err(message) => Err(message)
             case Ok(entries) then
               Ok(goast.Composite(goast.MustExpr(ir3.GoTypeString(mono, [])), entries))
@@ -196,6 +196,7 @@ func structLiteralGo(
 end
 
 func literalStructEntries(
+  owner: Option[ast2.MonoType],
   names: Slice[String],
   args: Slice[ir3.Expr],
   index: Int,
@@ -207,15 +208,16 @@ func literalStructEntries(
     switch names.Get(index)
       case Some(name) then
         if name == "" then
-          literalStructEntries(names, args, index + 1, out)
+          literalStructEntries(owner, names, args, index + 1, out)
         else
           switch args.Get(index)
             case None => Err("codegen3 struct literal is missing field " + name)
             case Some(argument) then
-              switch goExpr(argument)
+              switch structLiteralFieldValue(owner, name, argument)
                 case Err(message) => Err(message)
                 case Ok(value) then
                   literalStructEntries(
+                    owner,
                     names,
                     args,
                     index + 1,
@@ -227,8 +229,233 @@ func literalStructEntries(
           end
         end
       end
-      case None => literalStructEntries(names, args, index + 1, out)
+      case None => literalStructEntries(owner, names, args, index + 1, out)
     end
+  end
+end
+
+func structLiteralFieldValue(
+  owner: Option[ast2.MonoType],
+  fieldName: String,
+  argument: ir3.Expr
+) -> Result[goast.Expr, String]
+  let arity = goCallbackFieldArity(owner, fieldName)
+  if arity == 0 then
+    goExpr(argument)
+  elsif isZeroIRExpr(argument) then
+    Ok(goast.Ident("nil"))
+  elsif isNativeGoCallbackIR(argument) then
+    goExpr(argument)
+  else
+    switch goExpr(argument)
+      case Err(message) => Err(message)
+      case Ok(value) then
+        switch callbackAdapterExpression(argument.Type, arity)
+          case Some((_, adapter)) then
+            Ok(goast.Call(goast.MustExpr(adapter), [value]))
+          end
+          case None => Ok(value)
+        end
+      end
+    end
+  end
+end
+
+func goCallbackFieldArity(owner: Option[ast2.MonoType], fieldName: String) -> Int
+  switch owner
+    case Some(typ) then
+      switch goCallbackOwnerIdentity(typ)
+        case Some(pair) then
+          let (path, member) = pair
+          activeGoCallbackFields.Get(path + "::" + member + "::" + fieldName).UnwrapOr(0)
+        end
+        case None => 0
+      end
+    end
+    case None => 0
+  end
+end
+
+func goCallbackOwnerIdentity(typ: ast2.MonoType) -> Option[(String, String)]
+  switch typ
+    case TQualifiedName(path, inner) then
+      let member = goCallbackTypeMember(inner.value())
+      if member == "" then None else Some((path, member)) end
+    end
+    case TApp(ctor, _) => goCallbackOwnerIdentity(ctor.value())
+    case TCon(name) then
+      let dot = strings.LastIndex(name, ".")
+      if dot < 0 then
+        None
+      else
+        let alias = switch name.Slice(0, dot)
+          case Some(value) => value
+          case None => ""
+        end
+        let member = switch name.Slice(dot + 1, name.Len())
+          case Some(value) => value
+          case None => ""
+        end
+        if alias == "" || member == "" then
+          None
+        else
+          Some((activeImportAliasPaths.Get(alias).UnwrapOr(alias), member))
+        end
+      end
+    end
+    case _ => None
+  end
+end
+
+func goCallbackTypeMember(typ: ast2.MonoType) -> String
+  switch typ
+    case TCon(name) then
+      let dot = strings.LastIndex(name, ".")
+      if dot < 0 then
+        name
+      else
+        switch name.Slice(dot + 1, name.Len())
+          case Some(value) => value
+          case None => name
+        end
+      end
+    end
+    case TApp(ctor, _) => goCallbackTypeMember(ctor.value())
+    case TQualifiedName(_, inner) => goCallbackTypeMember(inner.value())
+    case _ => ""
+  end
+end
+
+func isZeroIRExpr(expr: ir3.Expr) -> Bool
+  switch expr.Kind
+    case ApplyExpr(callee, args, _, _, _) then
+      args.Len() == 0 && zeroIRCallee(callee.value())
+    end
+    case _ => false
+  end
+end
+
+func zeroIRCallee(callee: ir3.Expr) -> Bool
+  switch callee.Kind
+    case VarExpr(name) => name == "Zero"
+    case TypeApplyExpr(base, _) => zeroIRCallee(base.value())
+    case _ => false
+  end
+end
+
+func isNativeGoCallbackIR(expr: ir3.Expr) -> Bool
+  switch expr.Kind
+    case ApplyExpr(_, _, kind, _, _) => kind == ir3.CallKind.Foreign
+    case _ => false
+  end
+end
+
+func callbackAdapterExpression(
+  typ: Option[ast2.MonoType],
+  arity: Int
+) -> Option[(String, String)]
+  switch typ
+    case Some(TFunc(params, result)) then
+      if isResultUnitErrorType(result.value()) then
+        callbackAdapterFor(params, typ, arity)
+      else
+        None
+      end
+    end
+    case _ => None
+  end
+end
+
+func callbackAdapterFor(
+  params: Slice[ast2.MonoType],
+  fullType: Option[ast2.MonoType],
+  arity: Int
+) -> Option[(String, String)]
+  let callbackType = switch fullType
+    case Some(mono) => ir3.GoTypeString(mono, [])
+    case None => ""
+  end
+  let paramTypes = params.Map(func(param: ast2.MonoType) -> String
+    ir3.GoTypeString(param, [])
+  end)
+  let paramNames = callbackParamNames(params.Len(), 0, [])
+  let paramDecls = callbackParamDecls(paramNames, paramTypes, 0, [])
+  let callArgs = strings.Join(paramNames, ", ")
+  let targetReturn = if arity == 1 then "error" else "(struct{}, error)" end
+  let outerReturn = "func(" + strings.Join(paramTypes, ", ") + ") " + targetReturn
+  let successReturn = if arity == 1 then "nil" else "struct{}{}, nil" end
+  let errorReturn = if arity == 1 then
+    "__mygo_callback_result.Err.F0"
+  else
+    "struct{}{}, __mygo_callback_result.Err.F0"
+  end
+  let adapter = "func(__mygo_callback " + callbackType + ") " + outerReturn + " {\n" +
+    "return func(" + strings.Join(paramDecls, ", ") + ") " + targetReturn + " {\n" +
+    "__mygo_callback_result := __mygo_callback(" + callArgs + ")\n" +
+    "if __mygo_callback_result.Tag == 1 {\nreturn " + successReturn + "\n}\n" +
+    "return " + errorReturn + "\n" +
+    "}\n" +
+    "}"
+  Some((callbackType, adapter))
+end
+
+func callbackParamNames(count: Int, index: Int, out: Slice[String]) -> Slice[String]
+  if index >= count then
+    out
+  else
+    callbackParamNames(count, index + 1, out.Append("__mygo_callback_arg" + index.ToString()))
+  end
+end
+
+func callbackParamDecls(
+  names: Slice[String],
+  types: Slice[String],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= names.Len() || index >= types.Len() then
+    out
+  else
+    switch (names.Get(index), types.Get(index))
+      case (Some(name), Some(typ)) then
+        callbackParamDecls(names, types, index + 1, out.Append(name + " " + typ))
+      end
+      case _ => callbackParamDecls(names, types, index + 1, out)
+    end
+  end
+end
+
+func isResultUnitErrorType(typ: ast2.MonoType) -> Bool
+  switch typ
+    case TApp(ctor, args) then
+      if args.Len() != 2 then
+        false
+      else
+        switch ctor.value()
+          case TCon(name) then
+            if name != "Result" then
+              false
+            else
+              switch args.Get(0)
+                case Some(payload) then
+                  isUnitMono(payload) && errorLikeType(args.Get(1))
+                end
+                case None => false
+              end
+            end
+          end
+          case _ => false
+        end
+      end
+    end
+    case _ => false
+  end
+end
+
+func errorLikeType(typ: Option[ast2.MonoType]) -> Bool
+  switch typ
+    case Some(TCon(name)) => name == "Error" || name == "error"
+    case _ => false
   end
 end
 

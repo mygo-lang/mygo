@@ -260,6 +260,10 @@ func lowerTypeExpr(typ: ast2.TypeExpr) -> ast2.MonoType
   end
 end
 
+func LowerTypeExpr(typ: ast2.TypeExpr) -> ast2.MonoType
+  lowerTypeExpr(typ)
+end
+
 func lowerExpr(expr: ast2.Expr) -> Expr
   switch expr.Kind
     case BlockExpr(stmts) => lowerBlock(expr, stmts)

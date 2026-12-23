@@ -332,9 +332,11 @@ func qualifiedVariant(callee: ir3.Expr, typ: Option[ast2.MonoType]) -> Option[St
         # and compiles to the established backend's `<pkg>.<Enum>__<Variant>__Ctor`.
         case FieldNamedExpr(enumBase, enumName) then
           # Only treat `pkg.Enum.Variant` as a constructor when the expression's
-          # type really is that enum; a struct field named like an enum must
-          # stay a selector.
-          if qualifiedEnumMatches(typ, enumName) then
+          # type is that enum and the aliased MyGO package actually declares
+          # the enum.  A Go-FFI static impl method must not be mistaken for an
+          # enum constructor merely because its result type matches.
+          if importedEnumOwned(qualifiedVariantAlias(enumBase), enumName) &&
+            qualifiedEnumMatches(typ, enumName) then
             switch enumBase.value().Kind
               case VarExpr(alias) then
                 if isCanonicalAlias(alias) then
@@ -353,6 +355,30 @@ func qualifiedVariant(callee: ir3.Expr, typ: Option[ast2.MonoType]) -> Option[St
       end
     end
     case _ => None
+  end
+end
+
+func qualifiedVariantAlias(enumBase: Ref[ir3.Expr]) -> String
+  switch enumBase.value().Kind
+    case VarExpr(alias) => alias
+    case _ => ""
+  end
+end
+
+func importedEnumOwned(alias: String, enumName: String) -> Bool
+  if alias == "" then
+    false
+  else
+    switch activeImportAliasPaths.Get(alias)
+      case Some(path) then
+        if strings.HasPrefix(path, "go:") then
+          false
+        else
+          activeEnumTagLayouts.ContainsKey(ir3.EnumTagLayoutKey(path, enumName))
+        end
+      end
+      case None => false
+    end
   end
 end
 
@@ -476,7 +502,8 @@ func enumCtorValue(
     end
     # Nullary variant of an imported enum: `pkg.Enum.Variant`.
     case FieldNamedExpr(enumBase, enumName) then
-      if qualifiedEnumMatches(expr.Type, enumName) then
+      if importedEnumOwned(qualifiedVariantAlias(enumBase), enumName) &&
+        qualifiedEnumMatches(expr.Type, enumName) then
         switch enumBase.value().Kind
           case VarExpr(alias) then
             if isCanonicalAlias(alias) then

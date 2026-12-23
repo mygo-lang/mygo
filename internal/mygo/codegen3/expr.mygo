@@ -148,10 +148,25 @@ func goExpr(expr: ir3.Expr) -> Result[goast.Expr, String]
     case DynamicBoxExpr(value, interfacePackage, interfaceName, implementationID, constructorName) then
       switch goExpr(value.value())
         case Ok(payload) then
-          Ok(goast.Call(
-            goast.Ident("NewMygoDynamic" + interfaceName),
-            [payload, goast.MustExpr("\"" + implementationID + "\"")]
-          ))
+          if constructorName != "" then
+            Ok(goast.Call(goast.Ident(constructorName), [payload]))
+          else
+            let constructor = dynamicBoxName(interfacePackage, interfaceName)
+            if constructor == "" then
+              Err("codegen3 dynamic boxing decision is missing its constructor for " +
+                interfacePackage +
+                "." +
+                interfaceName +
+                " (implementation " +
+                implementationID +
+                ")")
+            else
+              Ok(goast.Call(
+                goast.MustExpr(constructor),
+                [payload, goast.MustExpr("\"" + implementationID + "\"")]
+              ))
+            end
+          end
         end
         case Err(message) => Err(message)
       end
@@ -163,6 +178,16 @@ func goExpr(expr: ir3.Expr) -> Result[goast.Expr, String]
       ))
     end
     case _ => Err("codegen3 expression lowering is pending for this IR node")
+  end
+end
+
+func dynamicBoxName(interfacePackage: String, interfaceName: String) -> String
+  if interfaceName == "" then
+    ""
+  elsif interfacePackage == "" || interfacePackage == activePackageImportPath then
+    "NewMygoDynamic" + interfaceName
+  else
+    activeAliasForPath(interfacePackage) + ".NewMygoDynamic" + interfaceName
   end
 end
 

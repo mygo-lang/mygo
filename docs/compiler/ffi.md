@@ -75,6 +75,29 @@ method is resolved from the Go method-set table collected for that package.
   discarded) the call is emitted as the raw Go call instead of an unused
   `Result`.
 
+### Static impl methods on Go FFI receiver types
+
+- A package may declare an inherent `impl` whose receiver is an imported Go
+  type, for example `impl http.Client` with `func New(timeout: time.Duration) -> http.Client`.
+  Calls written `http.Client.New(...)` lower to the generated mangled helper
+  (`MygoIN11http_ClientM3New(...)`) in both codegen2 and codegen3.
+- Imported enum constructor lowering is gated on verified MyGO enum ownership.
+  A matching result type or an environment entry for a static impl method no
+  longer causes `http.Client.New(...)` to be rewritten as
+  `http.Client__New__Ctor(...)`. Real imported enum constructors and ordinary
+  Go FFI selectors keep their existing lowering.
+
+### Callback fields in Go FFI struct literals
+
+- A Go FFI struct field whose raw Go type is a callback returning a trailing
+  `error` is visible in MyGO as `func(...) -> Result[(), Error]`. Both backends
+  adapt non-zero MyGO callbacks at the struct-field boundary to the raw Go
+  callback ABI: `func(...) error` or `func(...) (struct{}, error)`.
+- `Ok(())` maps to `nil` (or `struct{}{}, nil`) and `Err(e)` maps to `e` (or
+  `struct{}{}, e`). A `Zero()` callback field emits the raw Go zero value
+  (`nil`), and a native Go callback returned by a Go FFI call passes through
+  without an extra wrapper.
+
 ### `Option[A]` methods (`impl[A] Option[A]`)
 
 Predicates: `IsSome`, `IsNone`.

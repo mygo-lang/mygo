@@ -132,7 +132,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_impl_test.mygo:184:1*/	iface := ir3.Decl{Name: "Show", Exported: true, Kind: ir3.DeclKind__TypeDecl__Ctor([]string{}, Some[ir3.Repr](ir3.Repr__InterfaceRepr__Ctor("Show"))), Path: "sample.mygo", Pos: cg3Pos()}
 	boxed := cg3TypedExpr(ir3.ExprKind__DynamicBoxExpr__Ctor(&[]ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("x"))}[0], "", "Show", "show-int", "ShowInt"), ast2.MonoType__TCon__Ctor("MygoDynamicShow"))
 	boxDecl := cg3Function("box", []ir3.Param{cg3Param("x", "Int")}, []ast2.MonoType{ast2.MonoType__TCon__Ctor("MygoDynamicShow")}, boxed, "sample.mygo")
-	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{iface, boxDecl}, Imports: []ir3.ImportSpec{}, TypeShapes: shapes, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{"Show"}, CanonicalPackages: []string{}, CompactEnums: []string{}}
+	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{iface, boxDecl, cg3ShowIntStub()}, Imports: []ir3.ImportSpec{}, TypeShapes: shapes, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{"Show"}, CanonicalPackages: []string{}, CompactEnums: []string{}}
  /*line codegen3_impl_test.mygo:223:3*/	__mygo_expr_0 := GenerateFiles(pkg)
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
@@ -144,7 +144,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_impl_test.mygo:230:9*/			t.Fatal("interface alias is missing from generated Go:\n" + source)
  /*line codegen3_impl_test.mygo:229:7*/		} else {
  /*line zz_codegen3_impl.gen_test.go:146:1*/		}
- /*line codegen3_impl_test.mygo:232:7*/		if !strings.Contains(source, "NewMygoDynamicShow(x, \"show-int\")") {
+ /*line codegen3_impl_test.mygo:232:7*/		if !strings.Contains(source, "ShowInt(x)") {
  /*line codegen3_impl_test.mygo:233:9*/			t.Fatal("dynamic boxing call is missing:\n" + source)
  /*line codegen3_impl_test.mygo:232:7*/		} else {
  /*line zz_codegen3_impl.gen_test.go:150:1*/		}
@@ -174,11 +174,11 @@ import . "github.com/mygo-lang/mygo/prelude"
 	var shapes map[string]ir3.TypeShape = map[string]ir3.TypeShape{}
  /*line codegen3_impl_test.mygo:288:3*/	MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(shapes, "Show", ir3.TypeShape__InterfaceShape__Ctor())
  /*line codegen3_impl_test.mygo:244:1*/	iface := ir3.Decl{Name: "Show", Exported: true, Kind: ir3.DeclKind__TypeDecl__Ctor([]string{}, Some[ir3.Repr](ir3.Repr__InterfaceRepr__Ctor("Show"))), Path: "sample.mygo", Pos: cg3Pos()}
-	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{iface, boxDecl, payloadDecl}, Imports: []ir3.ImportSpec{}, TypeShapes: shapes, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{"Show"}, CanonicalPackages: []string{preludeImportPath()}, CompactEnums: []string{}}
+	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{iface, boxDecl, payloadDecl, cg3ShowIntStub()}, Imports: []ir3.ImportSpec{}, TypeShapes: shapes, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{"Show"}, CanonicalPackages: []string{preludeImportPath()}, CompactEnums: []string{}}
  /*line codegen3_impl_test.mygo:307:3*/	__mygo_expr_0 := GenerateFiles(pkg)
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
- /*line codegen3_impl_test.mygo:310:7*/		if !strings.Contains(source, "NewMygoDynamicShow(ref, \"show-int\")") {
+ /*line codegen3_impl_test.mygo:310:7*/		if !strings.Contains(source, "ShowInt(ref)") {
  /*line codegen3_impl_test.mygo:311:9*/			t.Fatal("dynamic boxing lost the canonical Option[Ref] payload:\n" + source)
  /*line codegen3_impl_test.mygo:310:7*/		} else {
  /*line zz_codegen3_impl.gen_test.go:184:1*/		}
@@ -203,3 +203,30 @@ import . "github.com/mygo-lang/mygo/prelude"
 	}
  /*line codegen3_impl_test.mygo:307:3*/	return
  /*line zz_codegen3_impl.gen_test.go:205:1*/}
+ /*line codegen3_impl_test.mygo:328:1*/func cg3ShowIntStub() ir3.Decl {
+	anyType := ast2.MonoType__TCon__Ctor("Any")
+	result := ast2.MonoType__TCon__Ctor("MygoDynamicShow")
+	body := cg3TypedExpr(ir3.ExprKind__AllocExpr__Ctor("Struct:MygoDynamicShow|payload,implementation", []ir3.Expr{cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor("x"), anyType), cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("show-int"), ast2.MonoType__TCon__Ctor("String"))}), result)
+ /*line codegen3_impl_test.mygo:341:3*/	return cg3Function("ShowInt", []ir3.Param{ir3.Param{Name: "x", Type: anyType, Repr: None[ir3.Repr]()}}, []ast2.MonoType{result}, body, "sample.mygo")
+ /*line zz_codegen3_impl.gen_test.go:211:1*/}
+ /*line codegen3_impl_test.mygo:350:1*/func TestCodegen3DynamicBoxingUsesQualifiedFallback(t *testing.T) {
+ /*line codegen3_impl_test.mygo:351:3*/	t.Helper()
+ /*line codegen3_impl_test.mygo:350:1*/	boxType := ast2.MonoType__TCon__Ctor("MygoDynamicShow")
+	boxed := cg3TypedExpr(ir3.ExprKind__DynamicBoxExpr__Ctor(&[]ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("x"))}[0], "example.com/contracts", "Show", "show-int", ""), boxType)
+	boxDecl := cg3Function("box", []ir3.Param{cg3Param("x", "Int")}, []ast2.MonoType{boxType}, boxed, "sample.mygo")
+	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{boxDecl}, Imports: []ir3.ImportSpec{ir3.ImportSpec{Alias: "contracts", Path: "example.com/contracts", File: "sample.mygo"}}, TypeShapes: map[string]ir3.TypeShape{}, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{}, CanonicalPackages: []string{}, CompactEnums: []string{}}
+ /*line codegen3_impl_test.mygo:381:3*/	__mygo_expr_0 := GenerateFiles(pkg)
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
+		if !strings.Contains(source, "contracts.NewMygoDynamicShow(x, \"show-int\")") {
+ /*line codegen3_impl_test.mygo:385:9*/			t.Fatal("qualified dynamic boxing fallback is missing:\n" + source)
+ /*line codegen3_impl_test.mygo:381:3*/		} else {
+ /*line zz_codegen3_impl.gen_test.go:224:1*/		}
+	} else {
+ /*line codegen3_impl_test.mygo:381:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_impl_test.mygo:388:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_impl_test.mygo:381:3*/		} else {
+ /*line zz_codegen3_impl.gen_test.go:229:1*/		}
+	}
+ /*line codegen3_impl_test.mygo:381:3*/	return
+ /*line zz_codegen3_impl.gen_test.go:232:1*/}
