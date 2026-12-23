@@ -1,0 +1,86 @@
+package codegen2
+
+import testing "go:testing"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import typeinference2 "github.com/mygo-lang/mygo/internal/mygo/typeinference2"
+
+func implNamesTestSendMethod() -> ast2.ImplMethod
+  let pos = ast2.SourcePos { SourceName: "backends.mygo", Line: 1, Column: 1 }
+  let span = ast2.SourceSpan { Start: pos, End: pos }
+  ast2.ImplMethod {
+    Pos: pos,
+    Sig: ast2.FuncSig {
+      Pos: pos,
+      Name: "Send",
+      TypeParams: [],
+      Params: [ast2.Param {
+        Name: "self",
+        Type: ast2.TypeExpr.NamedType("DispatchBackend", []),
+        TypeSpan: span,
+        Span: span,
+      }],
+      Ret: Some(ast2.TypeExpr.UnitType),
+      RetSpan: span,
+      Using: [],
+    },
+    Body: ast2.Expr {
+      ID: 0,
+      Pos: pos,
+      Span: span,
+      Kind: ast2.ExprKind.UnitExpr,
+      Type: None,
+    },
+  }
+end
+
+func implNamesDispatchImpl() -> ast2.Decl
+  ast2.Decl.ImplDecl(
+    [],
+    ast2.TypeExpr.NamedType("Backend", [ast2.TypeExpr.NamedType("DispatchBackend", [])]),
+    None,
+    [implNamesTestSendMethod()]
+  )
+end
+
+func assertDispatchSendEntry(t: Ref[testing.T], entries: Slice[InstanceMethodEntry]) -> ()
+  t.Helper()
+  if entries.Len() != 1 then
+    t.Fatalf("entry count = %d, want 1", entries.Len())
+  end
+  switch entries.Get(0)
+    case Some(entry) =>
+      if entry.Receiver != "DispatchBackend" then
+        t.Fatalf("receiver = %s, want DispatchBackend", entry.Receiver)
+      end
+      if entry.Method != "Send" then
+        t.Fatalf("method = %s, want Send", entry.Method)
+      end
+      if entry.Symbol != "MygoIT7BackendFN15DispatchBackendGN15DispatchBackendEM4Send" then
+        t.Fatalf("symbol = %s", entry.Symbol)
+      end
+    case None => t.Fatal("instance method entry is missing")
+  end
+end
+
+func TestBuildInstanceMethodTableNormalizesAnonymousImpl(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let decls: Slice[ast2.Decl] = [
+    ast2.Decl.InterfaceDecl("Backend", ["A"], []),
+    implNamesDispatchImpl(),
+  ]
+  assertDispatchSendEntry(t, BuildInstanceMethodTableAt(decls, "example.com/backends", []))
+end
+
+func TestBuildInstanceMethodTableNormalizesAnonymousImplFromImportedInterface(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let decls: Slice[ast2.Decl] = [implNamesDispatchImpl()]
+  let packages = [typeinference2.MyGoPackageInfo {
+    Alias: "contracts",
+    Path: "example.com/contracts",
+    Decls: [ast2.Decl.InterfaceDecl("Backend", ["A"], [])],
+    DynamicMetadataJSON: "",
+    EnumIndex: None,
+    ValueIndex: None,
+  }]
+  assertDispatchSendEntry(t, BuildInstanceMethodTableAt(decls, "example.com/backends", packages))
+end

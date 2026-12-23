@@ -1,0 +1,85 @@
+package common2
+
+import testing "go:testing"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+
+func common2NamedType(name: String, args: Slice[ast2.TypeExpr]) -> ast2.TypeExpr
+  ast2.TypeExpr.NamedType(name, args)
+end
+
+func TestGenericInterfaceNamesCollectsGenericInterfaces(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let decls: Slice[ast2.Decl] = [
+    ast2.Decl.InterfaceDecl("Backend", ["A"], []),
+    ast2.Decl.InterfaceDecl("Flag", [], []),
+  ]
+  let names = GenericInterfaceNames(decls)
+  if names.Len() != 1 || !ContainsString(names, "Backend") || ContainsString(names, "Flag") then
+    t.Fatal("GenericInterfaceNames returned unexpected names")
+  end
+end
+
+func TestNormalizeAnonymousImplRewritesTargetAndInterface(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let concrete = common2NamedType("DispatchBackend", [])
+  let anonymousTarget = common2NamedType("Backend", [concrete])
+  let normalized = NormalizeAnonymousImpl(anonymousTarget, None, ["Backend"])
+  if ast2.TypeNamedName(normalized.Target) != "DispatchBackend" then
+    t.Fatal("anonymous impl target was not replaced by the concrete argument")
+  end
+  switch normalized.Interface
+    case Some(interfaceType) then
+      if ast2.TypeNamedName(interfaceType) != "Backend" then
+        t.Fatal("anonymous impl interface kept the wrong name")
+      end
+      if ast2.TypeNamedArgs(interfaceType).Len() != 1 then
+        t.Fatal("anonymous impl interface lost its type argument")
+      end
+    end
+    case None => t.Fatal("anonymous impl did not record an interface clause")
+  end
+end
+
+func TestNormalizeAnonymousImplLeavesNamedImplUnchanged(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let target = common2NamedType("SMTPBackend", [])
+  let iface = Some(common2NamedType("Backend", [common2NamedType("SMTPBackend", [])]))
+  let normalized = NormalizeAnonymousImpl(target, iface, ["Backend"])
+  if ast2.TypeNamedName(normalized.Target) != "SMTPBackend" then
+    t.Fatal("named impl target changed")
+  end
+  switch normalized.Interface
+    case Some(interfaceType) then
+      if ast2.TypeNamedName(interfaceType) != "Backend" then
+        t.Fatal("named impl interface changed")
+      end
+    end
+    case None => t.Fatal("named impl lost its interface clause")
+  end
+end
+
+func TestNormalizeAnonymousImplLeavesInherentGenericImplUnchanged(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let boxTarget = common2NamedType("Box", [common2NamedType("A", [])])
+  let normalized = NormalizeAnonymousImpl(boxTarget, None, ["Backend"])
+  if ast2.TypeNamedName(normalized.Target) != "Box" then
+    t.Fatal("inherent generic impl target changed")
+  end
+  switch normalized.Interface
+    case Some(_) => t.Fatal("inherent generic impl gained an interface clause")
+    case None => ()
+  end
+end
+
+func TestNormalizeAnonymousImplRequiresDeclaredGenericInterface(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let target = common2NamedType("Backend", [common2NamedType("DispatchBackend", [])])
+  let normalized = NormalizeAnonymousImpl(target, None, [])
+  if ast2.TypeNamedName(normalized.Target) != "Backend" then
+    t.Fatal("impl without a declared generic interface was normalized")
+  end
+  switch normalized.Interface
+    case Some(_) => t.Fatal("impl without a declared generic interface gained an interface clause")
+    case None => ()
+  end
+end

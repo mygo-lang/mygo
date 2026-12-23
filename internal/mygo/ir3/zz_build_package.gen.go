@@ -22,31 +22,41 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line build_package.mygo:56:3*/	return BuildPackageWithInterfacesAndRequirements(name, importPath, sources, external, externalInstances, []FunctionRequirements{})
  /*line zz_build_package.gen.go:23:1*/}
  /*line build_package.mygo:70:1*/func BuildPackageWithInterfacesAndRequirements(name string, importPath string, sources []PackageSource, external []PackageInterface, externalInstances []PackageInstance, externalRequirements []FunctionRequirements) Result[Package, string] {
- /*line build_package.mygo:78:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(sources) == 0 {
+ /*line build_package.mygo:78:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(sources) == 0 {
  /*line build_package.mygo:79:5*/		return Err[Package, string]("ir3: package " + name + " has no typed source declarations")
- /*line build_package.mygo:78:3*/	} else {
-		allDecls := flattenPackageDecls(sources, 0, []ast2.Decl{})
+ /*line zz_build_package.gen.go:27:1*/	} else {
+ /*line build_package.mygo:78:3*/		allDecls := flattenPackageDecls(sources, 0, []ast2.Decl{})
 		pkg := Package{Name: name, ImportPath: packageImportPath(importPath, sources), Decls: mergePackageDecls(sources, 0, []Decl{}), Imports: mergePackageImports(sources, 0, []ImportSpec{}), TypeShapes: lowerTypeShapes(allDecls, 0, map[string]TypeShape{}), EnumTags: EnumTagLayoutsFromDecls(packageImportPath(importPath, sources), allDecls), InterfaceTypes: lowerInterfaceTypes(allDecls, 0, []string{}), CanonicalPackages: []string{}, CompactEnums: CompactEnumLayouts(packageImportPath(importPath, sources), allDecls)}
 		reprs := RepresentTypes(sourceAstDecls(sources, 0, []ast2.Decl{}))
- /*line build_package.mygo:97:5*/		return ResolveDictionaryCalls(RepresentPackage(pkg, reprs), sources, external, externalInstances, externalRequirements)
- /*line zz_build_package.gen.go:32:1*/	}
+ /*line build_package.mygo:97:5*/		__mygo_expr_0 := ResolveDictionaryCalls(RepresentPackage(pkg, reprs), sources, external, externalInstances, externalRequirements)
+		var __mygo_expr_1 Result[Package, string]
+		if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[Package, string]); ok {
+			__mygo_expr_1 = Ok[Package, string](normalizeAnonymousImplsInPackage(__mygo_match___mygo_expr_3.F0, allDecls, external))
+ /*line zz_build_package.gen.go:35:1*/		} else {
+ /*line build_package.mygo:97:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Package, string]); ok {
+				__mygo_expr_1 = Err[Package, string](__mygo_match___mygo_expr_2.F0)
+			} else {
+ /*line zz_build_package.gen.go:39:1*/			}
+		}
+ /*line build_package.mygo:97:5*/		return __mygo_expr_1
+ /*line zz_build_package.gen.go:42:1*/	}
 }
- /*line build_package.mygo:107:1*/func packageImportPath(importPath string, sources []PackageSource) string {
- /*line build_package.mygo:108:3*/	if importPath != "" {
- /*line build_package.mygo:109:5*/		return importPath
- /*line build_package.mygo:108:3*/	} else {
- /*line build_package.mygo:111:5*/		return firstSourceImportPath(sources, 0, "")
- /*line zz_build_package.gen.go:39:1*/	}
+ /*line build_package.mygo:110:1*/func packageImportPath(importPath string, sources []PackageSource) string {
+ /*line build_package.mygo:111:3*/	if importPath != "" {
+ /*line build_package.mygo:112:5*/		return importPath
+ /*line build_package.mygo:111:3*/	} else {
+ /*line build_package.mygo:114:5*/		return firstSourceImportPath(sources, 0, "")
+ /*line zz_build_package.gen.go:49:1*/	}
 }
- /*line build_package.mygo:115:1*/func firstSourceImportPath(sources []PackageSource, index int, fallback string) string {
+ /*line build_package.mygo:118:1*/func firstSourceImportPath(sources []PackageSource, index int, fallback string) string {
 	return __mygo_mt_ir3_firstSourceImportPath(sources, index, fallback, 0)
- /*line zz_build_package.gen.go:43:1*/}
- /*line build_package.mygo:132:1*/func sourcePackage(source PackageSource) Package {
+ /*line zz_build_package.gen.go:53:1*/}
+ /*line build_package.mygo:135:1*/func sourcePackage(source PackageSource) Package {
 	pos := packageSourcePos(source)
- /*line build_package.mygo:134:3*/	return LowerFile(ast2.File{PackageName: "package", Decls: source.Decls, SourceName: source.Path, Line: pos.Line, Column: pos.Column, DeclPositions: source.Positions, Span: ast2.SourceSpan{Start: pos, End: pos}}, source.ImportPath)
- /*line zz_build_package.gen.go:47:1*/}
- /*line build_package.mygo:148:1*/func packageSourcePos(source PackageSource) ast2.SourcePos {
- /*line build_package.mygo:149:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(source.Positions, 0)
+ /*line build_package.mygo:137:3*/	return LowerFile(ast2.File{PackageName: "package", Decls: source.Decls, SourceName: source.Path, Line: pos.Line, Column: pos.Column, DeclPositions: source.Positions, Span: ast2.SourceSpan{Start: pos, End: pos}}, source.ImportPath)
+ /*line zz_build_package.gen.go:57:1*/}
+ /*line build_package.mygo:151:1*/func packageSourcePos(source PackageSource) ast2.SourcePos {
+ /*line build_package.mygo:152:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(source.Positions, 0)
 	var __mygo_expr_1 ast2.SourcePos
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.SourcePos]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -54,54 +64,54 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[ast2.SourcePos]); ok {
 			__mygo_expr_1 = ast2.SourcePos{SourceName: source.Path, Line: 1, Column: 1}
 		} else {
- /*line zz_build_package.gen.go:57:1*/		}
+ /*line zz_build_package.gen.go:67:1*/		}
 	}
- /*line build_package.mygo:149:3*/	return __mygo_expr_1
- /*line zz_build_package.gen.go:60:1*/}
- /*line build_package.mygo:155:1*/func mergePackageDecls(sources []PackageSource, index int, out []Decl) []Decl {
+ /*line build_package.mygo:152:3*/	return __mygo_expr_1
+ /*line zz_build_package.gen.go:70:1*/}
+ /*line build_package.mygo:158:1*/func mergePackageDecls(sources []PackageSource, index int, out []Decl) []Decl {
 	return __mygo_mt_ir3_mergePackageDecls(sources, index, out, 0)
- /*line zz_build_package.gen.go:63:1*/}
- /*line build_package.mygo:172:1*/func appendPackageDecls(target []Decl, items []Decl, index int) []Decl {
+ /*line zz_build_package.gen.go:73:1*/}
+ /*line build_package.mygo:175:1*/func appendPackageDecls(target []Decl, items []Decl, index int) []Decl {
 	return __mygo_mt_ir3_appendPackageDecls(target, items, index, 0)
- /*line zz_build_package.gen.go:66:1*/}
- /*line build_package.mygo:183:1*/func mergePackageImports(sources []PackageSource, index int, out []ImportSpec) []ImportSpec {
+ /*line zz_build_package.gen.go:76:1*/}
+ /*line build_package.mygo:186:1*/func mergePackageImports(sources []PackageSource, index int, out []ImportSpec) []ImportSpec {
 	return __mygo_mt_ir3_mergePackageImports(sources, index, out, 0)
- /*line zz_build_package.gen.go:69:1*/}
- /*line build_package.mygo:204:1*/func appendPackageImports(target []ImportSpec, items []ImportSpec, index int) []ImportSpec {
+ /*line zz_build_package.gen.go:79:1*/}
+ /*line build_package.mygo:207:1*/func appendPackageImports(target []ImportSpec, items []ImportSpec, index int) []ImportSpec {
 	return __mygo_mt_ir3_appendPackageImports(target, items, index, 0)
- /*line zz_build_package.gen.go:72:1*/}
- /*line build_package.mygo:219:1*/func flattenPackageDecls(sources []PackageSource, index int, out []ast2.Decl) []ast2.Decl {
+ /*line zz_build_package.gen.go:82:1*/}
+ /*line build_package.mygo:222:1*/func flattenPackageDecls(sources []PackageSource, index int, out []ast2.Decl) []ast2.Decl {
 	return __mygo_mt_ir3_flattenPackageDecls(sources, index, out, 0)
- /*line zz_build_package.gen.go:75:1*/}
- /*line build_package.mygo:240:1*/func appendSourceDecls(target []ast2.Decl, items []ast2.Decl, index int) []ast2.Decl {
+ /*line zz_build_package.gen.go:85:1*/}
+ /*line build_package.mygo:243:1*/func appendSourceDecls(target []ast2.Decl, items []ast2.Decl, index int) []ast2.Decl {
 	return __mygo_mt_ir3_appendSourceDecls(target, items, index, 0)
- /*line zz_build_package.gen.go:78:1*/}
+ /*line zz_build_package.gen.go:88:1*/}
 func __mygo_mt_ir3_appendPackageDecls(__mygo_mt_p0 []Decl, __mygo_mt_p1 []Decl, __mygo_mt_p2 int, __mygo_state int) []Decl {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:173:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line build_package.mygo:174:5*/				return __mygo_mt_p0
- /*line zz_build_package.gen.go:85:1*/			} else {
- /*line build_package.mygo:176:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line build_package.mygo:176:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line build_package.mygo:177:5*/				return __mygo_mt_p0
+ /*line zz_build_package.gen.go:95:1*/			} else {
+ /*line build_package.mygo:179:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Decl]); ok {
- /*line build_package.mygo:177:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line build_package.mygo:180:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:176:5*/				} else {
+ /*line build_package.mygo:179:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Decl]); ok {
- /*line build_package.mygo:178:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:181:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:176:5*/					} else {
+ /*line build_package.mygo:179:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:104:1*/					}
+ /*line zz_build_package.gen.go:114:1*/					}
 				}
 			}
 		default:
@@ -113,28 +123,28 @@ func __mygo_mt_ir3_appendPackageImports(__mygo_mt_p0 []ImportSpec, __mygo_mt_p1 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:209:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line build_package.mygo:210:5*/				return __mygo_mt_p0
- /*line zz_build_package.gen.go:118:1*/			} else {
- /*line build_package.mygo:212:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line build_package.mygo:212:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line build_package.mygo:213:5*/				return __mygo_mt_p0
+ /*line zz_build_package.gen.go:128:1*/			} else {
+ /*line build_package.mygo:215:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ImportSpec]); ok {
- /*line build_package.mygo:213:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line build_package.mygo:216:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:212:5*/				} else {
+ /*line build_package.mygo:215:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ImportSpec]); ok {
- /*line build_package.mygo:214:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:217:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:212:5*/					} else {
+ /*line build_package.mygo:215:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:137:1*/					}
+ /*line zz_build_package.gen.go:147:1*/					}
 				}
 			}
 		default:
@@ -146,28 +156,28 @@ func __mygo_mt_ir3_appendSourceDecls(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []as
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:245:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line build_package.mygo:246:5*/				return __mygo_mt_p0
- /*line zz_build_package.gen.go:151:1*/			} else {
- /*line build_package.mygo:248:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line build_package.mygo:248:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line build_package.mygo:249:5*/				return __mygo_mt_p0
+ /*line zz_build_package.gen.go:161:1*/			} else {
+ /*line build_package.mygo:251:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line build_package.mygo:249:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line build_package.mygo:252:26*/					__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:248:5*/				} else {
+ /*line build_package.mygo:251:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line build_package.mygo:250:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:253:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:248:5*/					} else {
+ /*line build_package.mygo:251:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:170:1*/					}
+ /*line zz_build_package.gen.go:180:1*/					}
 				}
 			}
 		default:
@@ -179,32 +189,32 @@ func __mygo_mt_ir3_firstSourceImportPath(__mygo_mt_p0 []PackageSource, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:116:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line build_package.mygo:117:5*/				return __mygo_mt_p2
- /*line zz_build_package.gen.go:184:1*/			} else {
- /*line build_package.mygo:119:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line build_package.mygo:119:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line build_package.mygo:120:5*/				return __mygo_mt_p2
+ /*line zz_build_package.gen.go:194:1*/			} else {
+ /*line build_package.mygo:122:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PackageSource]); ok {
  /*line build_package.mygo:30:5*/					if __mygo_match___mygo_expr_1.F0.ImportPath != "" {
- /*line build_package.mygo:122:11*/						return __mygo_match___mygo_expr_1.F0.ImportPath
- /*line build_package.mygo:121:9*/					} else {
- /*line build_package.mygo:124:11*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:125:11*/						return __mygo_match___mygo_expr_1.F0.ImportPath
+ /*line build_package.mygo:124:9*/					} else {
+ /*line build_package.mygo:127:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_build_package.gen.go:196:1*/					}
- /*line build_package.mygo:119:5*/				} else {
+ /*line zz_build_package.gen.go:206:1*/					}
+ /*line build_package.mygo:122:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[PackageSource]); ok {
- /*line build_package.mygo:127:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:130:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:119:5*/					} else {
+ /*line build_package.mygo:122:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:207:1*/					}
+ /*line zz_build_package.gen.go:217:1*/					}
 				}
 			}
 		default:
@@ -216,28 +226,28 @@ func __mygo_mt_ir3_flattenPackageDecls(__mygo_mt_p0 []PackageSource, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:224:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line build_package.mygo:225:5*/				return __mygo_mt_p2
- /*line zz_build_package.gen.go:221:1*/			} else {
- /*line build_package.mygo:227:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line build_package.mygo:227:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line build_package.mygo:228:5*/				return __mygo_mt_p2
+ /*line zz_build_package.gen.go:231:1*/			} else {
+ /*line build_package.mygo:230:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PackageSource]); ok {
- /*line build_package.mygo:229:9*/					__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:232:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := appendSourceDecls(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0.Decls, 0)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:227:5*/				} else {
+ /*line build_package.mygo:230:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[PackageSource]); ok {
- /*line build_package.mygo:235:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:238:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:227:5*/					} else {
+ /*line build_package.mygo:230:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:240:1*/					}
+ /*line zz_build_package.gen.go:250:1*/					}
 				}
 			}
 		default:
@@ -249,28 +259,28 @@ func __mygo_mt_ir3_mergePackageDecls(__mygo_mt_p0 []PackageSource, __mygo_mt_p1 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:156:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line build_package.mygo:157:5*/				return __mygo_mt_p2
- /*line zz_build_package.gen.go:254:1*/			} else {
- /*line build_package.mygo:159:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line build_package.mygo:159:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line build_package.mygo:160:5*/				return __mygo_mt_p2
+ /*line zz_build_package.gen.go:264:1*/			} else {
+ /*line build_package.mygo:162:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PackageSource]); ok {
- /*line build_package.mygo:161:9*/					__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:164:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := appendPackageDecls(__mygo_mt_p2, sourcePackage(__mygo_match___mygo_expr_1.F0).Decls, 0)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:159:5*/				} else {
+ /*line build_package.mygo:162:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[PackageSource]); ok {
- /*line build_package.mygo:167:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:170:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:159:5*/					} else {
+ /*line build_package.mygo:162:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:273:1*/					}
+ /*line zz_build_package.gen.go:283:1*/					}
 				}
 			}
 		default:
@@ -282,28 +292,28 @@ func __mygo_mt_ir3_mergePackageImports(__mygo_mt_p0 []PackageSource, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line build_package.mygo:188:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line build_package.mygo:189:5*/				return __mygo_mt_p2
- /*line zz_build_package.gen.go:287:1*/			} else {
- /*line build_package.mygo:191:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line build_package.mygo:191:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line build_package.mygo:192:5*/				return __mygo_mt_p2
+ /*line zz_build_package.gen.go:297:1*/			} else {
+ /*line build_package.mygo:194:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PackageSource]); ok {
- /*line build_package.mygo:193:9*/					__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:196:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := appendPackageImports(__mygo_mt_p2, sourcePackage(__mygo_match___mygo_expr_1.F0).Imports, 0)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line build_package.mygo:191:5*/				} else {
+ /*line build_package.mygo:194:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[PackageSource]); ok {
- /*line build_package.mygo:199:20*/						__tail_0 := __mygo_mt_p0
+ /*line build_package.mygo:202:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line build_package.mygo:191:5*/					} else {
+ /*line build_package.mygo:194:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:306:1*/					}
+ /*line zz_build_package.gen.go:316:1*/					}
 				}
 			}
 		default:
@@ -317,7 +327,7 @@ func __mygo_mt_ir3_sourceAstDecls(__mygo_mt_p0 []PackageSource, __mygo_mt_p1 int
 		case 0:
  /*line build_package.mygo:27:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line build_package.mygo:28:5*/				return __mygo_mt_p2
- /*line zz_build_package.gen.go:320:1*/			} else {
+ /*line zz_build_package.gen.go:330:1*/			} else {
  /*line build_package.mygo:30:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PackageSource]); ok {
  /*line build_package.mygo:31:28*/					__tail_0 := __mygo_mt_p0
@@ -336,7 +346,7 @@ func __mygo_mt_ir3_sourceAstDecls(__mygo_mt_p0 []PackageSource, __mygo_mt_p1 int
 						continue
  /*line build_package.mygo:30:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_build_package.gen.go:339:1*/					}
+ /*line zz_build_package.gen.go:349:1*/					}
 				}
 			}
 		default:

@@ -64,3 +64,70 @@ end
 func WithExpressionSourceName(msg: String, source: String) -> String
   if source == "" then msg else strings.ReplaceAll(msg, "<input>:", source + ":") end
 end
+
+# Collect the names of declared interfaces that take at least one type
+# parameter. An anonymous default impl `impl Interface[Concrete]` is only
+# recognized when its target names one of these interfaces, matching
+# codegen2's dynamicNormalizeImpl check.
+func GenericInterfaceNames(decls: Slice[ast2.Decl]) -> Slice[String]
+  collectGenericInterfaceNames(decls, 0, [])
+end
+
+func collectGenericInterfaceNames(
+  decls: Slice[ast2.Decl],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= decls.Len() then
+    out
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch decl
+          case InterfaceDecl(name, typeParams, _) then
+            if typeParams.Len() > 0 then
+              collectGenericInterfaceNames(decls, index + 1, out.Append(name))
+            else
+              collectGenericInterfaceNames(decls, index + 1, out)
+            end
+          end
+          case _ => collectGenericInterfaceNames(decls, index + 1, out)
+        end
+      end
+      case None => collectGenericInterfaceNames(decls, index + 1, out)
+    end
+  end
+end
+
+# Normalize the anonymous default impl form `impl Interface[Concrete]` into
+# the equivalent named form. The interface clause keeps the original
+# application and the target becomes the first type argument.
+struct NormalizedImpl
+  Target: ast2.TypeExpr
+  Interface: Option[ast2.TypeExpr]
+end
+
+func NormalizeAnonymousImpl(
+  target: ast2.TypeExpr,
+  iface: Option[ast2.TypeExpr],
+  genericInterfaces: Slice[String]
+) -> NormalizedImpl
+  switch iface
+    case Some(_) => NormalizedImpl { Target: target, Interface: iface }
+    case None then
+      switch target
+        case NamedType(name, args) then
+          if args.Len() == 0 || !ContainsString(genericInterfaces, name) then
+            NormalizedImpl { Target: target, Interface: iface }
+          else
+            switch args.Get(0)
+              case Some(concrete) => NormalizedImpl { Target: concrete, Interface: Some(target) }
+              case None => NormalizedImpl { Target: target, Interface: iface }
+            end
+          end
+        end
+        case _ => NormalizedImpl { Target: target, Interface: iface }
+      end
+    end
+  end
+end

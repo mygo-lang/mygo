@@ -67,13 +67,110 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line common2.mygo:65:33*/		return strings.ReplaceAll(msg, "<input>:", source+":")
  /*line zz_common2.gen.go:68:1*/	}
 }
+ /*line common2.mygo:72:1*/func GenericInterfaceNames(decls []ast2.Decl) []string {
+ /*line common2.mygo:73:3*/	return collectGenericInterfaceNames(decls, 0, []string{})
+ /*line zz_common2.gen.go:72:1*/}
+ /*line common2.mygo:76:1*/func collectGenericInterfaceNames(decls []ast2.Decl, index int, out []string) []string {
+	return __mygo_mt_common2_collectGenericInterfaceNames(decls, index, out, 0)
+ /*line zz_common2.gen.go:75:1*/}
+
+ /*line common2.mygo:105:1*/type NormalizedImpl struct {
+	Target    ast2.TypeExpr
+	Interface Option[ast2.TypeExpr]
+ /*line zz_common2.gen.go:80:1*/}
+
+ /*line common2.mygo:110:1*/func NormalizeAnonymousImpl(target ast2.TypeExpr, iface Option[ast2.TypeExpr], genericInterfaces []string) NormalizedImpl {
+ /*line common2.mygo:115:3*/	var __mygo_expr_0 NormalizedImpl
+	if _, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
+		__mygo_expr_0 = NormalizedImpl{Target: target, Interface: iface}
+ /*line zz_common2.gen.go:86:1*/	} else {
+ /*line common2.mygo:115:3*/		if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
+ /*line common2.mygo:118:7*/			var __mygo_expr_1 NormalizedImpl
+			if __mygo_match___mygo_expr_2, ok := target.(ast2.TypeExpr__NamedType); ok {
+ /*line common2.mygo:120:11*/				var __mygo_expr_6 NormalizedImpl
+ /*line common2.mygo:120:14*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F1) == 0 || !ContainsString(genericInterfaces, __mygo_match___mygo_expr_2.F0) {
+ /*line common2.mygo:120:11*/					__mygo_expr_6 = NormalizedImpl{Target: target, Interface: iface}
+ /*line zz_common2.gen.go:93:1*/				} else {
+ /*line common2.mygo:123:13*/					__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F1, 0)
+					var __mygo_expr_4 NormalizedImpl
+					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.TypeExpr]); ok {
+						__mygo_expr_4 = NormalizedImpl{Target: __mygo_match___mygo_expr_5.F0, Interface: Some[ast2.TypeExpr](target)}
+					} else {
+						if _, ok := __mygo_expr_3.(Option__None[ast2.TypeExpr]); ok {
+							__mygo_expr_4 = NormalizedImpl{Target: target, Interface: iface}
+						} else {
+ /*line zz_common2.gen.go:102:1*/						}
+					}
+ /*line common2.mygo:120:11*/					__mygo_expr_6 = __mygo_expr_4
+ /*line zz_common2.gen.go:105:1*/				}
+ /*line common2.mygo:118:7*/				__mygo_expr_1 = __mygo_expr_6
+			} else {
+				__mygo_expr_1 = NormalizedImpl{Target: target, Interface: iface}
+ /*line zz_common2.gen.go:109:1*/			}
+ /*line common2.mygo:115:3*/			__mygo_expr_0 = __mygo_expr_1
+		} else {
+ /*line zz_common2.gen.go:112:1*/		}
+	}
+ /*line common2.mygo:115:3*/	return __mygo_expr_0
+ /*line zz_common2.gen.go:115:1*/}
+func __mygo_mt_common2_collectGenericInterfaceNames(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 int, __mygo_mt_p2 []string, __mygo_state int) []string {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line common2.mygo:81:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line common2.mygo:82:5*/				return __mygo_mt_p2
+ /*line zz_common2.gen.go:122:1*/			} else {
+ /*line common2.mygo:84:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line common2.mygo:86:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
+ /*line common2.mygo:88:16*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F1) > 0 {
+ /*line common2.mygo:89:15*/							__tail_0 := __mygo_mt_p0
+							__tail_1 := __mygo_mt_p1 + 1
+							__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0)
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+							__mygo_state = 0
+							continue
+ /*line common2.mygo:88:13*/						} else {
+ /*line common2.mygo:91:15*/							__tail_0 := __mygo_mt_p0
+							__tail_1 := __mygo_mt_p1 + 1
+							__tail_2 := __mygo_mt_p2
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+							__mygo_state = 0
+							continue
+ /*line zz_common2.gen.go:140:1*/						}
+ /*line common2.mygo:86:9*/					} else {
+ /*line common2.mygo:94:21*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1 + 1
+						__tail_2 := __mygo_mt_p2
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+						__mygo_state = 0
+						continue
+ /*line zz_common2.gen.go:148:1*/					}
+ /*line common2.mygo:84:5*/				} else {
+					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
+ /*line common2.mygo:97:20*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1 + 1
+						__tail_2 := __mygo_mt_p2
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+						__mygo_state = 0
+						continue
+ /*line common2.mygo:84:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_common2.gen.go:159:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
 func __mygo_mt_common2_containsStringAt(__mygo_mt_p0 []string, __mygo_mt_p1 string, __mygo_state int) Option[bool] {
 	for {
 		switch __mygo_state {
 		case 0:
  /*line common2.mygo:41:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
  /*line common2.mygo:41:28*/				return Some[bool](false)
- /*line zz_common2.gen.go:76:1*/			} else {
+ /*line zz_common2.gen.go:173:1*/			} else {
  /*line common2.mygo:42:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
  /*line common2.mygo:44:20*/					if __mygo_match___mygo_expr_1.F0 == __mygo_mt_p1 {
@@ -84,13 +181,13 @@ func __mygo_mt_common2_containsStringAt(__mygo_mt_p0 []string, __mygo_mt_p1 stri
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line zz_common2.gen.go:87:1*/					}
+ /*line zz_common2.gen.go:184:1*/					}
  /*line common2.mygo:42:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
  /*line common2.mygo:45:20*/						return None[bool]()
  /*line common2.mygo:42:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_common2.gen.go:93:1*/					}
+ /*line zz_common2.gen.go:190:1*/					}
 				}
 			}
 		default:

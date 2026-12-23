@@ -4,6 +4,7 @@ package codegen2
 # reuses this backend's mangling instead of re-implementing it.
 
 import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import common2 "github.com/mygo-lang/mygo/internal/mygo/common2"
 import strings "go:strings"
 import typeinference2 "github.com/mygo-lang/mygo/internal/mygo/typeinference2"
 
@@ -62,8 +63,11 @@ func BuildInstanceMethodTableAt(
   ownerPath: String,
   packages: Slice[typeinference2.MyGoPackageInfo]
 ) -> Slice[InstanceMethodEntry]
-  collectInstanceEntries(decls, true, ownerPath, packages, 0, []).Concat(
-    collectInstanceEntries(decls, false, ownerPath, packages, 0, [])
+  let genericInterfaces = common2.GenericInterfaceNames(decls).Concat(
+    importedGenericInterfaceNames(packages, 0, [])
+  )
+  collectInstanceEntries(decls, true, ownerPath, packages, genericInterfaces, 0, []).Concat(
+    collectInstanceEntries(decls, false, ownerPath, packages, genericInterfaces, 0, [])
   )
 end
 
@@ -72,6 +76,7 @@ func collectInstanceEntries(
   inherentOnly: Bool,
   ownerPath: String,
   packages: Slice[typeinference2.MyGoPackageInfo],
+  genericInterfaces: Slice[String],
   index: Int,
   out: Slice[InstanceMethodEntry]
 ) -> Slice[InstanceMethodEntry]
@@ -82,26 +87,73 @@ func collectInstanceEntries(
       case Some(decl) then
         switch decl
           case ImplDecl(typeParams, target, iface, methods) then
-            if instanceImplIsInherent(iface) == inherentOnly then
-              let stem = instanceImplStem(target, iface)
-              let receiver = instanceReceiverHead(target, iface)
+            let normalized = common2.NormalizeAnonymousImpl(target, iface, genericInterfaces)
+            let normalizedTarget = normalized.Target
+            let normalizedIface = normalized.Interface
+            if instanceImplIsInherent(normalizedIface) == inherentOnly then
+              let stem = instanceImplStem(normalizedTarget, normalizedIface)
+              let receiver = instanceReceiverHead(normalizedTarget, normalizedIface)
               let receiverPath = receiverPathForName(receiver, ownerPath, packages, 0)
               collectInstanceEntries(
                 decls,
                 inherentOnly,
                 ownerPath,
                 packages,
+                genericInterfaces,
                 index + 1,
                 appendInstanceEntries(decls, methods, typeParams, receiver, receiverPath, stem, 0, out)
               )
             else
-              collectInstanceEntries(decls, inherentOnly, ownerPath, packages, index + 1, out)
+              collectInstanceEntries(
+                decls,
+                inherentOnly,
+                ownerPath,
+                packages,
+                genericInterfaces,
+                index + 1,
+                out
+              )
             end
           end
-          case _ => collectInstanceEntries(decls, inherentOnly, ownerPath, packages, index + 1, out)
+          case _ => collectInstanceEntries(
+            decls,
+            inherentOnly,
+            ownerPath,
+            packages,
+            genericInterfaces,
+            index + 1,
+            out
+          )
         end
       end
-      case None => collectInstanceEntries(decls, inherentOnly, ownerPath, packages, index + 1, out)
+      case None => collectInstanceEntries(
+        decls,
+        inherentOnly,
+        ownerPath,
+        packages,
+        genericInterfaces,
+        index + 1,
+        out
+      )
+    end
+  end
+end
+
+func importedGenericInterfaceNames(
+  packages: Slice[typeinference2.MyGoPackageInfo],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= packages.Len() then
+    out
+  else
+    switch packages.Get(index)
+      case Some(pkg) => importedGenericInterfaceNames(
+        packages,
+        index + 1,
+        out.Concat(common2.GenericInterfaceNames(pkg.Decls))
+      )
+      case None => importedGenericInterfaceNames(packages, index + 1, out)
     end
   end
 end

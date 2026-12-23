@@ -3,26 +3,27 @@
 package codegen2
 
 import "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import "github.com/mygo-lang/mygo/internal/mygo/common2"
 import "strings"
 import "github.com/mygo-lang/mygo/internal/mygo/typeinference2"
 import . "github.com/mygo-lang/mygo/prelude"
 
- /*line impl_names.mygo:10:1*/func InherentImplSymbol(receiverName string) string {
- /*line impl_names.mygo:11:3*/	return mangleInherentImplSymbol(receiverName)
- /*line zz_impl_names.gen.go:12:1*/}
- /*line impl_names.mygo:14:1*/func InterfaceImplSymbol(ifaceName string, implType ast2.TypeExpr, args []ast2.TypeExpr) string {
- /*line impl_names.mygo:19:3*/	return mangleInterfaceImplSymbol(ifaceName, implType, args)
- /*line zz_impl_names.gen.go:15:1*/}
- /*line impl_names.mygo:22:1*/func ImplMethodSymbol(implSymbol string, methodName string) string {
- /*line impl_names.mygo:23:3*/	return implMethodSymbol(implSymbol, methodName)
- /*line zz_impl_names.gen.go:18:1*/}
+ /*line impl_names.mygo:11:1*/func InherentImplSymbol(receiverName string) string {
+ /*line impl_names.mygo:12:3*/	return mangleInherentImplSymbol(receiverName)
+ /*line zz_impl_names.gen.go:13:1*/}
+ /*line impl_names.mygo:15:1*/func InterfaceImplSymbol(ifaceName string, implType ast2.TypeExpr, args []ast2.TypeExpr) string {
+ /*line impl_names.mygo:20:3*/	return mangleInterfaceImplSymbol(ifaceName, implType, args)
+ /*line zz_impl_names.gen.go:16:1*/}
+ /*line impl_names.mygo:23:1*/func ImplMethodSymbol(implSymbol string, methodName string) string {
+ /*line impl_names.mygo:24:3*/	return implMethodSymbol(implSymbol, methodName)
+ /*line zz_impl_names.gen.go:19:1*/}
 
- /*line impl_names.mygo:30:1*/type InstanceRequirement struct {
+ /*line impl_names.mygo:31:1*/type InstanceRequirement struct {
 	Class  string
 	Method string
 	Head   string
- /*line zz_impl_names.gen.go:24:1*/}
- /*line impl_names.mygo:39:1*/type InstanceMethodEntry struct {
+ /*line zz_impl_names.gen.go:25:1*/}
+ /*line impl_names.mygo:40:1*/type InstanceMethodEntry struct {
 	Receiver     string
 	ReceiverPath string
 	Method       string
@@ -32,24 +33,28 @@ import . "github.com/mygo-lang/mygo/prelude"
 	Requirements []InstanceRequirement
 	Params       []ast2.Param
 	Ret          Option[ast2.TypeExpr]
- /*line zz_impl_names.gen.go:35:1*/}
+ /*line zz_impl_names.gen.go:36:1*/}
 
- /*line impl_names.mygo:56:1*/func BuildInstanceMethodTable(decls []ast2.Decl) []InstanceMethodEntry {
- /*line impl_names.mygo:57:3*/	return BuildInstanceMethodTableAt(decls, "", []typeinference2.MyGoPackageInfo{})
- /*line zz_impl_names.gen.go:39:1*/}
- /*line impl_names.mygo:60:1*/func BuildInstanceMethodTableAt(decls []ast2.Decl, ownerPath string, packages []typeinference2.MyGoPackageInfo) []InstanceMethodEntry {
- /*line impl_names.mygo:65:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(collectInstanceEntries(decls, true, ownerPath, packages, 0, []InstanceMethodEntry{}), collectInstanceEntries(decls, false, ownerPath, packages, 0, []InstanceMethodEntry{}))
- /*line zz_impl_names.gen.go:42:1*/}
- /*line impl_names.mygo:70:1*/func collectInstanceEntries(decls []ast2.Decl, inherentOnly bool, ownerPath string, packages []typeinference2.MyGoPackageInfo, index int, out []InstanceMethodEntry) []InstanceMethodEntry {
-	return __mygo_mt_codegen2_collectInstanceEntries(decls, inherentOnly, ownerPath, packages, index, out, 0)
- /*line zz_impl_names.gen.go:45:1*/}
- /*line impl_names.mygo:109:1*/func appendInstanceEntries(decls []ast2.Decl, methods []ast2.ImplMethod, typeParams []string, receiver string, receiverPath string, stem string, index int, out []InstanceMethodEntry) []InstanceMethodEntry {
+ /*line impl_names.mygo:57:1*/func BuildInstanceMethodTable(decls []ast2.Decl) []InstanceMethodEntry {
+ /*line impl_names.mygo:58:3*/	return BuildInstanceMethodTableAt(decls, "", []typeinference2.MyGoPackageInfo{})
+ /*line zz_impl_names.gen.go:40:1*/}
+ /*line impl_names.mygo:61:1*/func BuildInstanceMethodTableAt(decls []ast2.Decl, ownerPath string, packages []typeinference2.MyGoPackageInfo) []InstanceMethodEntry {
+	genericInterfaces := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(common2.GenericInterfaceNames(decls), importedGenericInterfaceNames(packages, 0, []string{}))
+ /*line impl_names.mygo:69:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(collectInstanceEntries(decls, true, ownerPath, packages, genericInterfaces, 0, []InstanceMethodEntry{}), collectInstanceEntries(decls, false, ownerPath, packages, genericInterfaces, 0, []InstanceMethodEntry{}))
+ /*line zz_impl_names.gen.go:44:1*/}
+ /*line impl_names.mygo:74:1*/func collectInstanceEntries(decls []ast2.Decl, inherentOnly bool, ownerPath string, packages []typeinference2.MyGoPackageInfo, genericInterfaces []string, index int, out []InstanceMethodEntry) []InstanceMethodEntry {
+	return __mygo_mt_codegen2_collectInstanceEntries(decls, inherentOnly, ownerPath, packages, genericInterfaces, index, out, 0)
+ /*line zz_impl_names.gen.go:47:1*/}
+ /*line impl_names.mygo:142:1*/func importedGenericInterfaceNames(packages []typeinference2.MyGoPackageInfo, index int, out []string) []string {
+	return __mygo_mt_codegen2_importedGenericInterfaceNames(packages, index, out, 0)
+ /*line zz_impl_names.gen.go:50:1*/}
+ /*line impl_names.mygo:161:1*/func appendInstanceEntries(decls []ast2.Decl, methods []ast2.ImplMethod, typeParams []string, receiver string, receiverPath string, stem string, index int, out []InstanceMethodEntry) []InstanceMethodEntry {
 	return __mygo_mt_codegen2_appendInstanceEntries(decls, methods, typeParams, receiver, receiverPath, stem, index, out, 0)
- /*line zz_impl_names.gen.go:48:1*/}
- /*line impl_names.mygo:152:1*/func receiverMemberName(receiver string) string {
+ /*line zz_impl_names.gen.go:53:1*/}
+ /*line impl_names.mygo:204:1*/func receiverMemberName(receiver string) string {
 	index := strings.LastIndex(receiver, ".")
- /*line impl_names.mygo:154:6*/	if index >= 0 {
- /*line impl_names.mygo:155:5*/		__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(receiver, index+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(receiver))
+ /*line impl_names.mygo:206:6*/	if index >= 0 {
+ /*line impl_names.mygo:207:5*/		__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(receiver, index+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(receiver))
 		var __mygo_expr_1 string
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -57,156 +62,156 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				__mygo_expr_1 = receiver
 			} else {
- /*line zz_impl_names.gen.go:60:1*/			}
+ /*line zz_impl_names.gen.go:65:1*/			}
 		}
- /*line impl_names.mygo:155:5*/		return __mygo_expr_1
- /*line impl_names.mygo:154:3*/	} else {
- /*line impl_names.mygo:160:5*/		return receiver
- /*line zz_impl_names.gen.go:65:1*/	}
+ /*line impl_names.mygo:207:5*/		return __mygo_expr_1
+ /*line impl_names.mygo:206:3*/	} else {
+ /*line impl_names.mygo:212:5*/		return receiver
+ /*line zz_impl_names.gen.go:70:1*/	}
 }
- /*line impl_names.mygo:164:1*/func receiverPathForName(receiver string, ownerPath string, packages []typeinference2.MyGoPackageInfo, index int) string {
+ /*line impl_names.mygo:216:1*/func receiverPathForName(receiver string, ownerPath string, packages []typeinference2.MyGoPackageInfo, index int) string {
 	return __mygo_mt_codegen2_receiverPathForName(receiver, ownerPath, packages, index, 0)
- /*line zz_impl_names.gen.go:69:1*/}
- /*line impl_names.mygo:188:1*/func isBuiltinReceiverName(name string) bool {
- /*line impl_names.mygo:189:3*/	return name == "Chan" || name == "SendChan" || name == "RecvChan" || name == "Slice" || name == "Map" || name == "Set" || name == "Ref"
- /*line zz_impl_names.gen.go:72:1*/}
- /*line impl_names.mygo:201:1*/func instanceRequirements(decls []ast2.Decl, method ast2.ImplMethod, typeParams []string, index int, out []InstanceRequirement) []InstanceRequirement {
+ /*line zz_impl_names.gen.go:74:1*/}
+ /*line impl_names.mygo:240:1*/func isBuiltinReceiverName(name string) bool {
+ /*line impl_names.mygo:241:3*/	return name == "Chan" || name == "SendChan" || name == "RecvChan" || name == "Slice" || name == "Map" || name == "Set" || name == "Ref"
+ /*line zz_impl_names.gen.go:77:1*/}
+ /*line impl_names.mygo:253:1*/func instanceRequirements(decls []ast2.Decl, method ast2.ImplMethod, typeParams []string, index int, out []InstanceRequirement) []InstanceRequirement {
 	return __mygo_mt_codegen2_instanceRequirements(decls, method, typeParams, index, out, 0)
- /*line zz_impl_names.gen.go:75:1*/}
- /*line impl_names.mygo:231:1*/func interfaceMethodsNamed(decls []ast2.Decl, name string, index int) []ast2.FuncSig {
+ /*line zz_impl_names.gen.go:80:1*/}
+ /*line impl_names.mygo:283:1*/func interfaceMethodsNamed(decls []ast2.Decl, name string, index int) []ast2.FuncSig {
 	return __mygo_mt_codegen2_interfaceMethodsNamed(decls, name, index, 0)
- /*line zz_impl_names.gen.go:78:1*/}
- /*line impl_names.mygo:257:1*/func appendRequirementMethods(methods []ast2.FuncSig, constraint ast2.Constraint, typeParams []string, index int, out []InstanceRequirement) []InstanceRequirement {
+ /*line zz_impl_names.gen.go:83:1*/}
+ /*line impl_names.mygo:309:1*/func appendRequirementMethods(methods []ast2.FuncSig, constraint ast2.Constraint, typeParams []string, index int, out []InstanceRequirement) []InstanceRequirement {
 	return __mygo_mt_codegen2_appendRequirementMethods(methods, constraint, typeParams, index, out, 0)
- /*line zz_impl_names.gen.go:81:1*/}
- /*line impl_names.mygo:287:1*/func constraintHead(args []ast2.TypeExpr, typeParams []string, index int) string {
- /*line impl_names.mygo:288:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index)
+ /*line zz_impl_names.gen.go:86:1*/}
+ /*line impl_names.mygo:339:1*/func constraintHead(args []ast2.TypeExpr, typeParams []string, index int) string {
+ /*line impl_names.mygo:340:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index)
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.TypeExpr]); ok {
- /*line impl_names.mygo:290:7*/		var __mygo_expr_3 string
+ /*line impl_names.mygo:342:7*/		var __mygo_expr_3 string
 		if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.TypeExpr__NamedType); ok {
- /*line impl_names.mygo:292:11*/			__mygo_expr_5 := typeParamPosition(typeParams, __mygo_match___mygo_expr_4.F0, 0)
+ /*line impl_names.mygo:344:11*/			__mygo_expr_5 := typeParamPosition(typeParams, __mygo_match___mygo_expr_4.F0, 0)
 			var __mygo_expr_6 string
 			if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[int]); ok {
 				__mygo_expr_6 = "$" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_match___mygo_expr_7.F0)
- /*line zz_impl_names.gen.go:92:1*/			} else {
- /*line impl_names.mygo:292:11*/				if _, ok := __mygo_expr_5.(Option__None[int]); ok {
+ /*line zz_impl_names.gen.go:97:1*/			} else {
+ /*line impl_names.mygo:344:11*/				if _, ok := __mygo_expr_5.(Option__None[int]); ok {
 					__mygo_expr_6 = __mygo_match___mygo_expr_4.F0
 				} else {
- /*line zz_impl_names.gen.go:96:1*/				}
+ /*line zz_impl_names.gen.go:101:1*/				}
 			}
- /*line impl_names.mygo:290:7*/			__mygo_expr_3 = __mygo_expr_6
+ /*line impl_names.mygo:342:7*/			__mygo_expr_3 = __mygo_expr_6
 		} else {
 			__mygo_expr_3 = ""
- /*line zz_impl_names.gen.go:101:1*/		}
- /*line impl_names.mygo:288:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line zz_impl_names.gen.go:106:1*/		}
+ /*line impl_names.mygo:340:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[ast2.TypeExpr]); ok {
 			__mygo_expr_1 = ""
 		} else {
- /*line zz_impl_names.gen.go:107:1*/		}
+ /*line zz_impl_names.gen.go:112:1*/		}
 	}
- /*line impl_names.mygo:288:3*/	return __mygo_expr_1
- /*line zz_impl_names.gen.go:110:1*/}
- /*line impl_names.mygo:304:1*/func typeParamPosition(names []string, name string, index int) Option[int] {
+ /*line impl_names.mygo:340:3*/	return __mygo_expr_1
+ /*line zz_impl_names.gen.go:115:1*/}
+ /*line impl_names.mygo:356:1*/func typeParamPosition(names []string, name string, index int) Option[int] {
 	return __mygo_mt_codegen2_typeParamPosition(names, name, index, 0)
- /*line zz_impl_names.gen.go:113:1*/}
- /*line impl_names.mygo:318:1*/func instanceMethodIsStatic(method ast2.ImplMethod, receiver string) bool {
- /*line impl_names.mygo:319:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(method.Sig.Params, 0)
+ /*line zz_impl_names.gen.go:118:1*/}
+ /*line impl_names.mygo:370:1*/func instanceMethodIsStatic(method ast2.ImplMethod, receiver string) bool {
+ /*line impl_names.mygo:371:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(method.Sig.Params, 0)
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Param]); ok {
- /*line impl_names.mygo:321:7*/		__mygo_expr_3 := __mygo_match___mygo_expr_2.F0.Type
+ /*line impl_names.mygo:373:7*/		__mygo_expr_3 := __mygo_match___mygo_expr_2.F0.Type
 		var __mygo_expr_4 bool
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.TypeExpr__NamedType); ok {
 			__mygo_expr_4 = __mygo_match___mygo_expr_5.F0 != receiver
 		} else {
 			__mygo_expr_4 = true
- /*line zz_impl_names.gen.go:124:1*/		}
- /*line impl_names.mygo:319:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line zz_impl_names.gen.go:129:1*/		}
+ /*line impl_names.mygo:371:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[ast2.Param]); ok {
 			__mygo_expr_1 = true
 		} else {
- /*line zz_impl_names.gen.go:130:1*/		}
+ /*line zz_impl_names.gen.go:135:1*/		}
 	}
- /*line impl_names.mygo:319:3*/	return __mygo_expr_1
- /*line zz_impl_names.gen.go:133:1*/}
- /*line impl_names.mygo:330:1*/func instanceImplIsInherent(iface Option[ast2.TypeExpr]) bool {
- /*line impl_names.mygo:331:3*/	var __mygo_expr_0 bool
+ /*line impl_names.mygo:371:3*/	return __mygo_expr_1
+ /*line zz_impl_names.gen.go:138:1*/}
+ /*line impl_names.mygo:382:1*/func instanceImplIsInherent(iface Option[ast2.TypeExpr]) bool {
+ /*line impl_names.mygo:383:3*/	var __mygo_expr_0 bool
 	if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
 		__mygo_expr_0 = true
 	} else {
 		if _, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
 			__mygo_expr_0 = false
 		} else {
- /*line zz_impl_names.gen.go:142:1*/		}
+ /*line zz_impl_names.gen.go:147:1*/		}
 	}
- /*line impl_names.mygo:331:3*/	return __mygo_expr_0
- /*line zz_impl_names.gen.go:145:1*/}
- /*line impl_names.mygo:337:1*/func instanceImplStem(target ast2.TypeExpr, iface Option[ast2.TypeExpr]) string {
- /*line impl_names.mygo:338:3*/	var __mygo_expr_0 string
+ /*line impl_names.mygo:383:3*/	return __mygo_expr_0
+ /*line zz_impl_names.gen.go:150:1*/}
+ /*line impl_names.mygo:389:1*/func instanceImplStem(target ast2.TypeExpr, iface Option[ast2.TypeExpr]) string {
+ /*line impl_names.mygo:390:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_2, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
 		if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(ast2.TypeExpr__NamedType); ok {
 			__mygo_expr_0 = mangleInterfaceImplSymbol(__mygo_match___mygo_expr_3.F0, target, __mygo_match___mygo_expr_3.F1)
- /*line zz_impl_names.gen.go:151:1*/		} else {
- /*line impl_names.mygo:338:3*/			if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
+ /*line zz_impl_names.gen.go:156:1*/		} else {
+ /*line impl_names.mygo:390:3*/			if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
 				__mygo_expr_0 = mangleInterfaceImplSymbol(typeString(__mygo_match___mygo_expr_1.F0), target, []ast2.TypeExpr{})
 			} else {
 				if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
 					__mygo_expr_0 = mangleInherentImplSymbol(inherentReceiverName(target))
 				} else {
- /*line zz_impl_names.gen.go:158:1*/				}
+ /*line zz_impl_names.gen.go:163:1*/				}
 			}
 		}
 	} else {
- /*line impl_names.mygo:338:3*/		if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
+ /*line impl_names.mygo:390:3*/		if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
 			__mygo_expr_0 = mangleInterfaceImplSymbol(typeString(__mygo_match___mygo_expr_1.F0), target, []ast2.TypeExpr{})
 		} else {
 			if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
 				__mygo_expr_0 = mangleInherentImplSymbol(inherentReceiverName(target))
 			} else {
- /*line zz_impl_names.gen.go:168:1*/			}
+ /*line zz_impl_names.gen.go:173:1*/			}
 		}
 	}
- /*line impl_names.mygo:338:3*/	return __mygo_expr_0
- /*line zz_impl_names.gen.go:172:1*/}
- /*line impl_names.mygo:346:1*/func instanceReceiverHead(target ast2.TypeExpr, iface Option[ast2.TypeExpr]) string {
- /*line impl_names.mygo:347:3*/	var __mygo_expr_0 string
+ /*line impl_names.mygo:390:3*/	return __mygo_expr_0
+ /*line zz_impl_names.gen.go:177:1*/}
+ /*line impl_names.mygo:398:1*/func instanceReceiverHead(target ast2.TypeExpr, iface Option[ast2.TypeExpr]) string {
+ /*line impl_names.mygo:399:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
 		if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.TypeExpr__NamedType); ok {
- /*line impl_names.mygo:349:7*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F1, 0)
+ /*line impl_names.mygo:401:7*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F1, 0)
 			var __mygo_expr_4 string
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.TypeExpr]); ok {
 				if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_5.F0.(ast2.TypeExpr__NamedType); ok {
 					__mygo_expr_4 = __mygo_match___mygo_expr_6.F0
 				} else {
 					__mygo_expr_4 = ""
- /*line zz_impl_names.gen.go:184:1*/				}
- /*line impl_names.mygo:349:7*/			} else {
+ /*line zz_impl_names.gen.go:189:1*/				}
+ /*line impl_names.mygo:401:7*/			} else {
 				__mygo_expr_4 = ""
- /*line zz_impl_names.gen.go:187:1*/			}
- /*line impl_names.mygo:347:3*/			__mygo_expr_0 = __mygo_expr_4
+ /*line zz_impl_names.gen.go:192:1*/			}
+ /*line impl_names.mygo:399:3*/			__mygo_expr_0 = __mygo_expr_4
 		} else {
 			__mygo_expr_0 = inherentReceiverName(target)
- /*line zz_impl_names.gen.go:191:1*/		}
- /*line impl_names.mygo:347:3*/	} else {
+ /*line zz_impl_names.gen.go:196:1*/		}
+ /*line impl_names.mygo:399:3*/	} else {
 		__mygo_expr_0 = inherentReceiverName(target)
- /*line zz_impl_names.gen.go:194:1*/	}
- /*line impl_names.mygo:347:3*/	return __mygo_expr_0
- /*line zz_impl_names.gen.go:196:1*/}
- /*line impl_names.mygo:358:1*/func DynamicAdapterSymbol(implSymbol string, interfaceName string, methodName string) string {
- /*line impl_names.mygo:359:3*/	return dynamicAdapterSymbol(implSymbol, interfaceName, methodName)
- /*line zz_impl_names.gen.go:199:1*/}
+ /*line zz_impl_names.gen.go:199:1*/	}
+ /*line impl_names.mygo:399:3*/	return __mygo_expr_0
+ /*line zz_impl_names.gen.go:201:1*/}
+ /*line impl_names.mygo:410:1*/func DynamicAdapterSymbol(implSymbol string, interfaceName string, methodName string) string {
+ /*line impl_names.mygo:411:3*/	return dynamicAdapterSymbol(implSymbol, interfaceName, methodName)
+ /*line zz_impl_names.gen.go:204:1*/}
 func __mygo_mt_codegen2_appendInstanceEntries(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.ImplMethod, __mygo_mt_p2 []string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 string, __mygo_mt_p6 int, __mygo_mt_p7 []InstanceMethodEntry, __mygo_state int) []InstanceMethodEntry {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:119:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line impl_names.mygo:120:5*/				return __mygo_mt_p7
- /*line zz_impl_names.gen.go:206:1*/			} else {
- /*line impl_names.mygo:122:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p6)
+ /*line impl_names.mygo:171:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line impl_names.mygo:172:5*/				return __mygo_mt_p7
+ /*line zz_impl_names.gen.go:211:1*/			} else {
+ /*line impl_names.mygo:174:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p6)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
- /*line impl_names.mygo:124:9*/					__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:176:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
@@ -217,9 +222,9 @@ func __mygo_mt_codegen2_appendInstanceEntries(__mygo_mt_p0 []ast2.Decl, __mygo_m
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 					__mygo_state = 0
 					continue
- /*line impl_names.mygo:122:5*/				} else {
+ /*line impl_names.mygo:174:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.ImplMethod]); ok {
- /*line impl_names.mygo:144:20*/						__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:196:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -230,9 +235,9 @@ func __mygo_mt_codegen2_appendInstanceEntries(__mygo_mt_p0 []ast2.Decl, __mygo_m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:122:5*/					} else {
+ /*line impl_names.mygo:174:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:235:1*/					}
+ /*line zz_impl_names.gen.go:240:1*/					}
 				}
 			}
 		default:
@@ -244,12 +249,12 @@ func __mygo_mt_codegen2_appendRequirementMethods(__mygo_mt_p0 []ast2.FuncSig, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:264:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line impl_names.mygo:265:5*/				return __mygo_mt_p4
- /*line zz_impl_names.gen.go:249:1*/			} else {
- /*line impl_names.mygo:267:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line impl_names.mygo:316:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line impl_names.mygo:317:5*/				return __mygo_mt_p4
+ /*line zz_impl_names.gen.go:254:1*/			} else {
+ /*line impl_names.mygo:319:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.FuncSig]); ok {
- /*line impl_names.mygo:268:20*/					__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:320:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -257,9 +262,9 @@ func __mygo_mt_codegen2_appendRequirementMethods(__mygo_mt_p0 []ast2.FuncSig, __
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 					__mygo_state = 0
 					continue
- /*line zz_impl_names.gen.go:260:1*/				} else {
- /*line impl_names.mygo:267:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.FuncSig]); ok {
- /*line impl_names.mygo:270:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_impl_names.gen.go:265:1*/				} else {
+ /*line impl_names.mygo:319:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.FuncSig]); ok {
+ /*line impl_names.mygo:322:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
@@ -267,9 +272,9 @@ func __mygo_mt_codegen2_appendRequirementMethods(__mygo_mt_p0 []ast2.FuncSig, __
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:267:5*/					} else {
+ /*line impl_names.mygo:319:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:272:1*/					}
+ /*line zz_impl_names.gen.go:277:1*/					}
 				}
 			}
 		default:
@@ -277,65 +282,105 @@ func __mygo_mt_codegen2_appendRequirementMethods(__mygo_mt_p0 []ast2.FuncSig, __
 		}
 	}
 }
-func __mygo_mt_codegen2_collectInstanceEntries(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 bool, __mygo_mt_p2 string, __mygo_mt_p3 []typeinference2.MyGoPackageInfo, __mygo_mt_p4 int, __mygo_mt_p5 []InstanceMethodEntry, __mygo_state int) []InstanceMethodEntry {
+func __mygo_mt_codegen2_collectInstanceEntries(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 bool, __mygo_mt_p2 string, __mygo_mt_p3 []typeinference2.MyGoPackageInfo, __mygo_mt_p4 []string, __mygo_mt_p5 int, __mygo_mt_p6 []InstanceMethodEntry, __mygo_state int) []InstanceMethodEntry {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:78:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line impl_names.mygo:79:5*/				return __mygo_mt_p5
- /*line zz_impl_names.gen.go:286:1*/			} else {
- /*line impl_names.mygo:81:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p4)
+ /*line impl_names.mygo:83:6*/			if __mygo_mt_p5 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line impl_names.mygo:84:5*/				return __mygo_mt_p6
+ /*line zz_impl_names.gen.go:291:1*/			} else {
+ /*line impl_names.mygo:86:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p5)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line impl_names.mygo:83:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
- /*line impl_names.mygo:85:16*/						if instanceImplIsInherent(__mygo_match___mygo_expr_2.F2) == __mygo_mt_p1 {
- /*line impl_names.mygo:85:13*/							stem := instanceImplStem(__mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2)
-							receiver := instanceReceiverHead(__mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2)
+ /*line impl_names.mygo:88:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
+ /*line impl_names.mygo:90:13*/						normalized := common2.NormalizeAnonymousImpl(__mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, __mygo_mt_p4)
+						normalizedTarget := normalized.Target
+						normalizedIface := normalized.Interface
+ /*line impl_names.mygo:93:16*/						if instanceImplIsInherent(normalizedIface) == __mygo_mt_p1 {
+ /*line impl_names.mygo:93:13*/							stem := instanceImplStem(normalizedTarget, normalizedIface)
+							receiver := instanceReceiverHead(normalizedTarget, normalizedIface)
 							receiverPath := receiverPathForName(receiver, __mygo_mt_p2, __mygo_mt_p3, 0)
- /*line impl_names.mygo:89:15*/							__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:97:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
-							__tail_4 := __mygo_mt_p4 + 1
-							__tail_5 := appendInstanceEntries(__mygo_mt_p0, __mygo_match___mygo_expr_2.F3, __mygo_match___mygo_expr_2.F0, receiver, receiverPath, stem, 0, __mygo_mt_p5)
-							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
+							__tail_4 := __mygo_mt_p4
+							__tail_5 := __mygo_mt_p5 + 1
+							__tail_6 := appendInstanceEntries(__mygo_mt_p0, __mygo_match___mygo_expr_2.F3, __mygo_match___mygo_expr_2.F0, receiver, receiverPath, stem, 0, __mygo_mt_p6)
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 							__mygo_state = 0
 							continue
- /*line impl_names.mygo:85:13*/						} else {
- /*line impl_names.mygo:98:15*/							__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:93:13*/						} else {
+ /*line impl_names.mygo:107:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
-							__tail_4 := __mygo_mt_p4 + 1
-							__tail_5 := __mygo_mt_p5
-							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
+							__tail_4 := __mygo_mt_p4
+							__tail_5 := __mygo_mt_p5 + 1
+							__tail_6 := __mygo_mt_p6
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 							__mygo_state = 0
 							continue
- /*line zz_impl_names.gen.go:313:1*/						}
- /*line impl_names.mygo:83:9*/					} else {
- /*line impl_names.mygo:101:21*/						__tail_0 := __mygo_mt_p0
+ /*line zz_impl_names.gen.go:323:1*/						}
+ /*line impl_names.mygo:88:9*/					} else {
+ /*line impl_names.mygo:118:21*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
-						__tail_4 := __mygo_mt_p4 + 1
-						__tail_5 := __mygo_mt_p5
-						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
+						__tail_4 := __mygo_mt_p4
+						__tail_5 := __mygo_mt_p5 + 1
+						__tail_6 := __mygo_mt_p6
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line zz_impl_names.gen.go:324:1*/					}
- /*line impl_names.mygo:81:5*/				} else {
+ /*line zz_impl_names.gen.go:335:1*/					}
+ /*line impl_names.mygo:86:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line impl_names.mygo:104:20*/						__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:129:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
-						__tail_4 := __mygo_mt_p4 + 1
-						__tail_5 := __mygo_mt_p5
-						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
+						__tail_4 := __mygo_mt_p4
+						__tail_5 := __mygo_mt_p5 + 1
+						__tail_6 := __mygo_mt_p6
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:81:5*/					} else {
+ /*line impl_names.mygo:86:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:338:1*/					}
+ /*line zz_impl_names.gen.go:350:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen2_importedGenericInterfaceNames(__mygo_mt_p0 []typeinference2.MyGoPackageInfo, __mygo_mt_p1 int, __mygo_mt_p2 []string, __mygo_state int) []string {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line impl_names.mygo:147:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line impl_names.mygo:148:5*/				return __mygo_mt_p2
+ /*line zz_impl_names.gen.go:364:1*/			} else {
+ /*line impl_names.mygo:150:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
+ /*line impl_names.mygo:151:25*/					__tail_0 := __mygo_mt_p0
+					__tail_1 := __mygo_mt_p1 + 1
+					__tail_2 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p2, common2.GenericInterfaceNames(__mygo_match___mygo_expr_1.F0.Decls))
+					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+					__mygo_state = 0
+					continue
+ /*line impl_names.mygo:150:5*/				} else {
+					if _, ok := __mygo_expr_0.(Option__None[typeinference2.MyGoPackageInfo]); ok {
+ /*line impl_names.mygo:156:20*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1 + 1
+						__tail_2 := __mygo_mt_p2
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+						__mygo_state = 0
+						continue
+ /*line impl_names.mygo:150:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_impl_names.gen.go:383:1*/					}
 				}
 			}
 		default:
@@ -347,12 +392,12 @@ func __mygo_mt_codegen2_instanceRequirements(__mygo_mt_p0 []ast2.Decl, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:208:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1.Sig.Using) {
- /*line impl_names.mygo:209:5*/				return __mygo_mt_p4
- /*line zz_impl_names.gen.go:352:1*/			} else {
- /*line impl_names.mygo:211:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1.Sig.Using, __mygo_mt_p3)
+ /*line impl_names.mygo:260:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1.Sig.Using) {
+ /*line impl_names.mygo:261:5*/				return __mygo_mt_p4
+ /*line zz_impl_names.gen.go:397:1*/			} else {
+ /*line impl_names.mygo:263:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1.Sig.Using, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Constraint]); ok {
- /*line impl_names.mygo:212:20*/					__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:264:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -360,9 +405,9 @@ func __mygo_mt_codegen2_instanceRequirements(__mygo_mt_p0 []ast2.Decl, __mygo_mt
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 					__mygo_state = 0
 					continue
- /*line zz_impl_names.gen.go:363:1*/				} else {
- /*line impl_names.mygo:211:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Constraint]); ok {
- /*line impl_names.mygo:214:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_impl_names.gen.go:408:1*/				} else {
+ /*line impl_names.mygo:263:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Constraint]); ok {
+ /*line impl_names.mygo:266:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
@@ -370,9 +415,9 @@ func __mygo_mt_codegen2_instanceRequirements(__mygo_mt_p0 []ast2.Decl, __mygo_mt
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:211:5*/					} else {
+ /*line impl_names.mygo:263:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:375:1*/					}
+ /*line zz_impl_names.gen.go:420:1*/					}
 				}
 			}
 		default:
@@ -384,41 +429,41 @@ func __mygo_mt_codegen2_interfaceMethodsNamed(__mygo_mt_p0 []ast2.Decl, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:236:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line impl_names.mygo:237:5*/				return []ast2.FuncSig{}
- /*line zz_impl_names.gen.go:389:1*/			} else {
- /*line impl_names.mygo:239:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line impl_names.mygo:288:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line impl_names.mygo:289:5*/				return []ast2.FuncSig{}
+ /*line zz_impl_names.gen.go:434:1*/			} else {
+ /*line impl_names.mygo:291:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line impl_names.mygo:241:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
- /*line impl_names.mygo:243:26*/						if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 {
- /*line zz_impl_names.gen.go:394:1*/							return __mygo_match___mygo_expr_2.F2
- /*line impl_names.mygo:243:13*/						} else {
- /*line impl_names.mygo:246:15*/							__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:293:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
+ /*line impl_names.mygo:295:26*/						if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 {
+ /*line zz_impl_names.gen.go:439:1*/							return __mygo_match___mygo_expr_2.F2
+ /*line impl_names.mygo:295:13*/						} else {
+ /*line impl_names.mygo:298:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_impl_names.gen.go:402:1*/						}
- /*line impl_names.mygo:241:9*/					} else {
- /*line impl_names.mygo:249:21*/						__tail_0 := __mygo_mt_p0
+ /*line zz_impl_names.gen.go:447:1*/						}
+ /*line impl_names.mygo:293:9*/					} else {
+ /*line impl_names.mygo:301:21*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_impl_names.gen.go:410:1*/					}
- /*line impl_names.mygo:239:5*/				} else {
+ /*line zz_impl_names.gen.go:455:1*/					}
+ /*line impl_names.mygo:291:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line impl_names.mygo:252:20*/						__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:304:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:239:5*/					} else {
+ /*line impl_names.mygo:291:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:421:1*/					}
+ /*line zz_impl_names.gen.go:466:1*/					}
 				}
 			}
 		default:
@@ -430,37 +475,37 @@ func __mygo_mt_codegen2_receiverPathForName(__mygo_mt_p0 string, __mygo_mt_p1 st
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:170:6*/			if isBuiltinReceiverName(__mygo_mt_p0) {
- /*line impl_names.mygo:171:5*/				return ""
- /*line zz_impl_names.gen.go:435:1*/			} else {
- /*line impl_names.mygo:172:9*/				if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2) {
- /*line impl_names.mygo:173:5*/					return __mygo_mt_p1
- /*line zz_impl_names.gen.go:438:1*/				} else {
- /*line impl_names.mygo:175:5*/					__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p3)
+ /*line impl_names.mygo:222:6*/			if isBuiltinReceiverName(__mygo_mt_p0) {
+ /*line impl_names.mygo:223:5*/				return ""
+ /*line zz_impl_names.gen.go:480:1*/			} else {
+ /*line impl_names.mygo:224:9*/				if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2) {
+ /*line impl_names.mygo:225:5*/					return __mygo_mt_p1
+ /*line zz_impl_names.gen.go:483:1*/				} else {
+ /*line impl_names.mygo:227:5*/					__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p3)
 					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
- /*line impl_names.mygo:177:12*/						if strings.HasPrefix(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Alias+".") {
- /*line impl_names.mygo:178:11*/							return __mygo_match___mygo_expr_1.F0.Path
- /*line impl_names.mygo:177:9*/						} else {
- /*line impl_names.mygo:180:11*/							__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:229:12*/						if strings.HasPrefix(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Alias+".") {
+ /*line impl_names.mygo:230:11*/							return __mygo_match___mygo_expr_1.F0.Path
+ /*line impl_names.mygo:229:9*/						} else {
+ /*line impl_names.mygo:232:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_impl_names.gen.go:451:1*/						}
- /*line impl_names.mygo:175:5*/					} else {
+ /*line zz_impl_names.gen.go:496:1*/						}
+ /*line impl_names.mygo:227:5*/					} else {
 						if _, ok := __mygo_expr_0.(Option__None[typeinference2.MyGoPackageInfo]); ok {
- /*line impl_names.mygo:183:20*/							__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:235:20*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line impl_names.mygo:175:5*/						} else {
+ /*line impl_names.mygo:227:5*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:463:1*/						}
+ /*line zz_impl_names.gen.go:508:1*/						}
 					}
 				}
 			}
@@ -473,32 +518,32 @@ func __mygo_mt_codegen2_typeParamPosition(__mygo_mt_p0 []string, __mygo_mt_p1 st
 	for {
 		switch __mygo_state {
 		case 0:
- /*line impl_names.mygo:305:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line impl_names.mygo:306:5*/				return None[int]()
- /*line zz_impl_names.gen.go:478:1*/			} else {
- /*line impl_names.mygo:308:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line impl_names.mygo:357:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line impl_names.mygo:358:5*/				return None[int]()
+ /*line zz_impl_names.gen.go:523:1*/			} else {
+ /*line impl_names.mygo:360:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line impl_names.mygo:310:23*/					if __mygo_match___mygo_expr_1.F0 == __mygo_mt_p1 {
- /*line impl_names.mygo:310:33*/						return Some[int](__mygo_mt_p2)
- /*line impl_names.mygo:310:9*/					} else {
- /*line impl_names.mygo:310:50*/						__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:362:23*/					if __mygo_match___mygo_expr_1.F0 == __mygo_mt_p1 {
+ /*line impl_names.mygo:362:33*/						return Some[int](__mygo_mt_p2)
+ /*line impl_names.mygo:362:9*/					} else {
+ /*line impl_names.mygo:362:50*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_impl_names.gen.go:490:1*/					}
- /*line impl_names.mygo:308:5*/				} else {
+ /*line zz_impl_names.gen.go:535:1*/					}
+ /*line impl_names.mygo:360:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line impl_names.mygo:312:20*/						__tail_0 := __mygo_mt_p0
+ /*line impl_names.mygo:364:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line impl_names.mygo:308:5*/					} else {
+ /*line impl_names.mygo:360:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_impl_names.gen.go:501:1*/					}
+ /*line zz_impl_names.gen.go:546:1*/					}
 				}
 			}
 		default:

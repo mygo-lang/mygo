@@ -1,0 +1,104 @@
+package ir3
+
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import common2 "github.com/mygo-lang/mygo/internal/mygo/common2"
+
+# Normalize anonymous default impls after dictionary resolution so codegen3
+# symbol generation and dynamic adapter emission see the same named form that
+# codegen2 translates. Running this after ResolveDictionaryCalls keeps the
+# existing `using` constraint behavior unchanged.
+func normalizeAnonymousImplsInPackage(
+  pkg: Package,
+  allDecls: Slice[ast2.Decl],
+  external: Slice[PackageInterface]
+) -> Package
+  let genericInterfaces = common2.GenericInterfaceNames(allDecls).Concat(
+    externalGenericInterfaceNames(external, 0, [])
+  )
+  Package {
+    Name: pkg.Name,
+    ImportPath: pkg.ImportPath,
+    Decls: normalizeAnonymousImplDecls(pkg.Decls, genericInterfaces, 0, []),
+    Imports: pkg.Imports,
+    TypeShapes: pkg.TypeShapes,
+    EnumTags: pkg.EnumTags,
+    InterfaceTypes: pkg.InterfaceTypes,
+    CanonicalPackages: pkg.CanonicalPackages,
+    CompactEnums: pkg.CompactEnums,
+  }
+end
+
+func normalizeAnonymousImplDecls(
+  decls: Slice[Decl],
+  genericInterfaces: Slice[String],
+  index: Int,
+  out: Slice[Decl]
+) -> Slice[Decl]
+  if index >= decls.Len() then
+    out
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch decl.Kind
+          case ImplDecl(data) then
+            let normalized = common2.NormalizeAnonymousImpl(
+              data.Target,
+              data.Interface,
+              genericInterfaces
+            )
+            let normalizedTarget = normalized.Target
+            let normalizedIface = normalized.Interface
+            let receiverName = implReceiverName(normalizedTarget)
+            normalizeAnonymousImplDecls(
+              decls,
+              genericInterfaces,
+              index + 1,
+              out.Append(Decl {
+                Name: "impl:" + receiverName,
+                Exported: decl.Exported,
+                Kind: DeclKind.ImplDecl(ImplData {
+                  TypeParams: data.TypeParams,
+                  Target: normalizedTarget,
+                  TargetType: lowerTypeExpr(normalizedTarget),
+                  Interface: normalizedIface,
+                  ReceiverName: receiverName,
+                  Methods: data.Methods,
+                }),
+                Path: decl.Path,
+                Pos: decl.Pos,
+              })
+            )
+          end
+          case _ => normalizeAnonymousImplDecls(
+            decls,
+            genericInterfaces,
+            index + 1,
+            out.Append(decl)
+          )
+        end
+      end
+      case None => normalizeAnonymousImplDecls(decls, genericInterfaces, index + 1, out)
+    end
+  end
+end
+
+func externalGenericInterfaceNames(
+  interfaces: Slice[PackageInterface],
+  index: Int,
+  out: Slice[String]
+) -> Slice[String]
+  if index >= interfaces.Len() then
+    out
+  else
+    switch interfaces.Get(index)
+      case Some(iface) then
+        if iface.TypeParams.Len() > 0 then
+          externalGenericInterfaceNames(interfaces, index + 1, out.Append(iface.Name))
+        else
+          externalGenericInterfaceNames(interfaces, index + 1, out)
+        end
+      end
+      case None => externalGenericInterfaceNames(interfaces, index + 1, out)
+    end
+  end
+end

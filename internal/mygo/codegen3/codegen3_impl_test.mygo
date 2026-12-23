@@ -118,6 +118,74 @@ func TestCodegen3EmitsDynamicAdapter(t: Ref[testing.T]) -> ()
   end
 end
 
+func TestCodegen3EmitsDistinctTypeclassImplHelpersAndAdapters(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let intType = ast2.MonoType.TCon("Int")
+  let stringType = ast2.MonoType.TCon("String")
+  let intDecl = ir3.Decl {
+    Name: "impl:Int",
+    Exported: false,
+    Kind: ir3.DeclKind.ImplDecl(ir3.ImplData {
+      TypeParams: [],
+      Target: ast2.TypeExpr.NamedType("Int", []),
+      TargetType: intType,
+      Interface: Some(ast2.TypeExpr.NamedType("Backend", [ast2.TypeExpr.NamedType("Int", [])])),
+      ReceiverName: "Int",
+      Methods: [ir3.ImplMethod {
+        Name: "Send",
+        TypeParams: [],
+        Params: [ir3.Param { Name: "self", Type: intType, Repr: None }],
+        Results: [intType],
+        Body: cg3TypedExpr(ir3.ExprKind.VarExpr("self"), intType),
+        Pos: cg3Pos(),
+      }],
+    }),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  let stringDecl = ir3.Decl {
+    Name: "impl:String",
+    Exported: false,
+    Kind: ir3.DeclKind.ImplDecl(ir3.ImplData {
+      TypeParams: [],
+      Target: ast2.TypeExpr.NamedType("String", []),
+      TargetType: stringType,
+      Interface: Some(ast2.TypeExpr.NamedType("Backend", [ast2.TypeExpr.NamedType("String", [])])),
+      ReceiverName: "String",
+      Methods: [ir3.ImplMethod {
+        Name: "Send",
+        TypeParams: [],
+        Params: [ir3.Param { Name: "self", Type: stringType, Repr: None }],
+        Results: [stringType],
+        Body: cg3TypedExpr(ir3.ExprKind.VarExpr("self"), stringType),
+        Pos: cg3Pos(),
+      }],
+    }),
+    Path: "sample.mygo",
+    Pos: cg3Pos(),
+  }
+  switch GenerateFiles(cg3Package([intDecl, stringDecl]))
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      [
+        "func MygoIT7BackendFN3IntGN3IntEM4Send(self int) int",
+        "func MygoIT7BackendFN6StringGN6StringEM4Send(self string) string",
+        "func MygoDynamicAdapterMygoIT7BackendFN3IntGN3IntEIBackendMSend(payload any) int",
+        "func MygoDynamicAdapterMygoIT7BackendFN6StringGN6StringEIBackendMSend(payload any) string",
+      ].Each(func(expected: String) -> ()
+        if !strings.Contains(source, expected) then
+          t.Fatalf("generated source missing %s:\n%s", expected, source)
+        end
+      end)
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then
+        t.Fatal("distinct typeclass impl output does not type-check: " + failure + "\n" + source)
+      end
+    end
+    case Err(message) => t.Fatalf("GenerateFiles() failed: %s", message)
+  end
+end
+
 func TestCodegen3EmitsResolvedDictionaryCall(t: Ref[testing.T]) -> ()
   t.Helper()
   let stringType = ast2.MonoType.TCon("String")

@@ -33,14 +33,46 @@ struct MemoryBackend
   Label: String
 end
 
+struct SendPulseBackend
+  Label: String
+end
+
+struct DispatchBackend
+  Label: String
+end
+
 impl MemoryBackend
   func New(label: String) -> MemoryBackend
     MemoryBackend { Label: label }
   end
 end
 
+impl SendPulseBackend
+  func New(label: String) -> SendPulseBackend
+    SendPulseBackend { Label: label }
+  end
+end
+
+impl DispatchBackend
+  func New(label: String) -> DispatchBackend
+    DispatchBackend { Label: label }
+  end
+end
+
 impl Backend[MemoryBackend]
   func Send(self: MemoryBackend, from: String) -> String
+    self.Label + from
+  end
+end
+
+impl Backend[SendPulseBackend]
+  func Send(self: SendPulseBackend, from: String) -> String
+    self.Label + from
+  end
+end
+
+impl Backend[DispatchBackend]
+  func Send(self: DispatchBackend, from: String) -> String
     self.Label + from
   end
 end
@@ -50,13 +82,25 @@ end
 import backends "example.com/bootstrap-test/internal/backends"
 
 func Run() -> String
-  let sendPulseFwd = backends.MemoryBackend.New("a")
-  let forwarder = if false then
+  let memoryFwd = backends.MemoryBackend.New("a")
+  let sendPulseFwd = backends.SendPulseBackend.New("c")
+  let dispatchFwd = backends.DispatchBackend.New("e")
+  let memory = if false then
+    memoryFwd as backends.Backend
+  else
+    memoryFwd as backends.Backend
+  end
+  let sendPulse = if false then
     sendPulseFwd as backends.Backend
   else
     sendPulseFwd as backends.Backend
   end
-  forwarder.Send("b")
+  let dispatch = if false then
+    dispatchFwd as backends.Backend
+  else
+    dispatchFwd as backends.Backend
+  end
+  memory.Send("b") + "|" + sendPulse.Send("d") + "|" + dispatch.Send("f")
 end
 `)
 	writeDependencyTestFile(t, dir, "cmd/app/main.mygo", `package main
@@ -64,7 +108,7 @@ end
 import listener "example.com/bootstrap-test/internal/listener"
 
 func main() -> ()
-  if listener.Run() != "ab" then
+  if listener.Run() != "ab|cd|ef" then
     Panic("unexpected dynamic dispatch")
   end
 end
@@ -139,22 +183,54 @@ func TestSyncBootstrapCodegen3PackagesCrossPackageDynamicBoxing(t *testing.T) {
 	if err != nil {
 		t.Fatalf("codegen3 sync error = %v", err)
 	}
-	var listenerGo string
-	for _, path := range files {
-		if filepath.Base(path) == "zz_listener.gen.go" {
-			data, err := os.ReadFile(path)
-			if err != nil {
-				t.Fatal(err)
-			}
-			listenerGo = string(data)
+	listenerGo := readSyncedFile(t, files, "zz_listener.gen.go")
+	backendsGo := readSyncedFile(t, files, "zz_backends.gen.go")
+	synced := readSyncedFiles(t, files)
+	if listenerGo == "" || backendsGo == "" {
+		t.Fatal("codegen3 sync produced no listener or backends generated Go")
+	}
+	for _, want := range []string{
+		"MygoDynamicBackendFromBackendsMemoryBackend(",
+		"MygoDynamicBackendFromBackendsSendPulseBackend(",
+		"MygoDynamicBackendFromBackendsDispatchBackend(",
+		"MygoDynamicBackendCallSend(",
+	} {
+		if !strings.Contains(listenerGo, want) {
+			t.Fatalf("codegen3 listener output missing %q:\n%s", want, listenerGo)
 		}
 	}
-	if listenerGo == "" {
-		t.Fatal("codegen3 sync produced no listener generated Go")
+	for _, want := range []string{
+		"func MygoIT7BackendFN13MemoryBackendGN13MemoryBackendEM4Send(",
+		"func MygoIT7BackendFN16SendPulseBackendGN16SendPulseBackendEM4Send(",
+		"func MygoIT7BackendFN15DispatchBackendGN15DispatchBackendEM4Send(",
+		"func MygoDynamicAdapterMygoIT7BackendFN13MemoryBackendGN13MemoryBackendEIBackendMSend(",
+		"func MygoDynamicAdapterMygoIT7BackendFN16SendPulseBackendGN16SendPulseBackendEIBackendMSend(",
+		"func MygoDynamicAdapterMygoIT7BackendFN15DispatchBackendGN15DispatchBackendEIBackendMSend(",
+	} {
+		if !strings.Contains(backendsGo, want) {
+			t.Fatalf("codegen3 backends output missing %q:\n%s", want, backendsGo)
+		}
 	}
-	if !strings.Contains(listenerGo, "MygoDynamicBackendFromBackendsMemoryBackend(") ||
-		!strings.Contains(listenerGo, "MygoDynamicBackendCallSend(") {
-		t.Fatalf("codegen3 listener output lacks dynamic constructor or dispatch:\n%s", listenerGo)
+	for _, want := range []string{
+		"backends.MygoDynamicAdapterMygoIT7BackendFN13MemoryBackendGN13MemoryBackendEIBackendMSend",
+		"backends.MygoDynamicAdapterMygoIT7BackendFN16SendPulseBackendGN16SendPulseBackendEIBackendMSend",
+		"backends.MygoDynamicAdapterMygoIT7BackendFN15DispatchBackendGN15DispatchBackendEIBackendMSend",
+	} {
+		if !strings.Contains(synced, want) {
+			t.Fatalf("codegen3 consumer output does not reference producer adapter %q", want)
+		}
+	}
+	buildBin := filepath.Join(dir, "codegen3-app-bin")
+	if err := BuildCodegen3(
+		dir,
+		PipelineOptions{Codegen3: true, OptimizationLevel: 0},
+		false,
+		[]string{"-o", buildBin, "./cmd/app"},
+	); err != nil {
+		t.Fatalf("codegen3 go build error = %v", err)
+	}
+	if out, err := exec.Command(buildBin).CombinedOutput(); err != nil {
+		t.Fatalf("codegen3 generated app failed at runtime: %v\n%s", err, out)
 	}
 	// A changed importer re-infers against the cached provider package.
 	mainPath := filepath.Join(dir, "cmd", "app", "main.mygo")
@@ -168,6 +244,18 @@ func TestSyncBootstrapCodegen3PackagesCrossPackageDynamicBoxing(t *testing.T) {
 	if _, err := SyncBootstrapWithOptions(dir, PipelineOptions{Codegen3: true, OptimizationLevel: 0}); err != nil {
 		t.Fatalf("warm codegen3 sync error = %v", err)
 	}
+	warmBin := filepath.Join(dir, "codegen3-app-warm-bin")
+	if err := BuildCodegen3(
+		dir,
+		PipelineOptions{Codegen3: true, OptimizationLevel: 0},
+		false,
+		[]string{"-o", warmBin, "./cmd/app"},
+	); err != nil {
+		t.Fatalf("warm codegen3 go build error = %v", err)
+	}
+	if out, err := exec.Command(warmBin).CombinedOutput(); err != nil {
+		t.Fatalf("warm codegen3 generated app failed at runtime: %v\n%s", err, out)
+	}
 	if err := filepath.WalkDir(dir, func(path string, entry os.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -179,6 +267,34 @@ func TestSyncBootstrapCodegen3PackagesCrossPackageDynamicBoxing(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func readSyncedFile(t *testing.T, files []string, base string) string {
+	t.Helper()
+	for _, path := range files {
+		if filepath.Base(path) == base {
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return string(data)
+		}
+	}
+	return ""
+}
+
+func readSyncedFiles(t *testing.T, files []string) string {
+	t.Helper()
+	var builder strings.Builder
+	for _, path := range files {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		builder.Write(data)
+		builder.WriteString("\n")
+	}
+	return builder.String()
 }
 
 func TestSyncBootstrapMetadataOnlyDependencyKeepsImplMethods(t *testing.T) {

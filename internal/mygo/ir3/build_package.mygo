@@ -94,13 +94,16 @@ func BuildPackageWithInterfacesAndRequirements(
     # recursive when a *cycle* of references returns to it, which also covers
     # mutually recursive pairs such as Expr/ExprKind.
     let reprs = RepresentTypes(sourceAstDecls(sources, 0, []))
-    ResolveDictionaryCalls(
+    switch ResolveDictionaryCalls(
       RepresentPackage(pkg, reprs),
       sources,
       external,
       externalInstances,
       externalRequirements
     )
+      case Ok(resolved) => Ok(normalizeAnonymousImplsInPackage(resolved, allDecls, external))
+      case Err(message) => Err(message)
+    end
   end
 end
 

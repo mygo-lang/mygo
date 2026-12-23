@@ -1,0 +1,83 @@
+package ir3
+
+import testing "go:testing"
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+
+func anonymousImplDecl() -> ast2.Decl
+  ast2.Decl.ImplDecl(
+    [],
+    ast2.TypeExpr.NamedType("Backend", [ast2.TypeExpr.NamedType("DispatchBackend", [])]),
+    None,
+    []
+  )
+end
+
+func firstImplData(decls: Slice[Decl], index: Int) -> Option[ImplData]
+  if index >= decls.Len() then
+    None
+  else
+    switch decls.Get(index)
+      case Some(decl) then
+        switch decl.Kind
+          case ImplDecl(data) => Some(data)
+          case _ => firstImplData(decls, index + 1)
+        end
+      end
+      case None => firstImplData(decls, index + 1)
+    end
+  end
+end
+
+func assertNormalizedAnonymousImpl(t: Ref[testing.T], pkg: Package) -> ()
+  t.Helper()
+  switch firstImplData(pkg.Decls, 0)
+    case Some(data) =>
+      if data.ReceiverName != "DispatchBackend" then
+        t.Fatalf("receiver = %s, want DispatchBackend", data.ReceiverName)
+      end
+      if ast2.TypeNamedName(data.Target) != "DispatchBackend" then
+        t.Fatal("normalized target is not DispatchBackend")
+      end
+      switch data.Interface
+        case Some(iface) =>
+          if ast2.TypeNamedName(iface) != "Backend" then
+            t.Fatal("normalized interface name is not Backend")
+          end
+          if ast2.TypeNamedArgs(iface).Len() != 1 then
+            t.Fatal("normalized interface lost its type argument")
+          end
+        case None => t.Fatal("normalized impl is missing its interface clause")
+      end
+    case None => t.Fatal("normalized impl declaration is missing")
+  end
+end
+
+func TestIr3BuildPackageNormalizesAnonymousDefaultImpl(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let source = PackageSource {
+    Path: "backends.mygo",
+    ImportPath: "example.com/backends",
+    Decls: [
+      ast2.Decl.InterfaceDecl("Backend", ["A"], []),
+      anonymousImplDecl(),
+    ],
+    Positions: [lowerTestPos()],
+  }
+  let pkg = mustBuildPackage(t, [source]).Unwrap()
+  assertNormalizedAnonymousImpl(t, pkg)
+end
+
+func TestIr3BuildPackageNormalizesAnonymousImplAgainstExternalInterface(t: Ref[testing.T]) -> ()
+  t.Helper()
+  let source = PackageSource {
+    Path: "backends.mygo",
+    ImportPath: "example.com/backends",
+    Decls: [anonymousImplDecl()],
+    Positions: [lowerTestPos()],
+  }
+  let external = [PackageInterface { Name: "Backend", TypeParams: ["A"], Methods: [] }]
+  switch BuildPackageWithInterfaces("backends", "example.com/backends", [source], external, [])
+    case Ok(pkg) => assertNormalizedAnonymousImpl(t, pkg)
+    case Err(message) => t.Fatalf("BuildPackageWithInterfaces failed: %s", message)
+  end
+end
