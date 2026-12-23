@@ -3,10 +3,11 @@
 package typeinference2
 
 import "testing"
+import "strings"
 import "github.com/mygo-lang/mygo/internal/mygo/ast2"
 import . "github.com/mygo-lang/mygo/prelude"
 
- /*line infer_dynamic_test.mygo:6:1*/func TestDynamicBoxingResolutionRequiresUniqueImplementation(t *testing.T) {
+ /*line infer_dynamic_test.mygo:7:1*/func TestDynamicBoxingResolutionRequiresUniqueImplementation(t *testing.T) {
 	interfaceDecls := []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Show", []string{"A"}, []ast2.FuncSig{})}
 	state := NewInferState()
 	state.MyGoPackages = []MyGoPackageInfo{myGoPackageInfoForTest("contracts", "example.com/contracts", interfaceDecls, ""), myGoPackageInfoForTest("backends", "example.com/backend", []ast2.Decl{}, ""), myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), dynamicBoxingTestMetadata(t))}
@@ -16,70 +17,70 @@ import . "github.com/mygo-lang/mygo/prelude"
 	typ := ast2.MonoType__TCon__Ctor("MygoDynamicShow")
 	inner := ast2.MonoType__TCon__Ctor("Widget")
 	actual := ast2.MonoType__TQualifiedName__Ctor("example.com/backend", &inner)
- /*line infer_dynamic_test.mygo:26:3*/	__mygo_expr_0 := dynamicBoxExpression(value, actual, iface, typ, initialEnv(), state)
+ /*line infer_dynamic_test.mygo:27:3*/	__mygo_expr_0 := dynamicBoxExpression(value, actual, iface, typ, initialEnv(), state)
 	if _, ok := __mygo_expr_0.(Option__None[ast2.Expr]); ok {
 		t.Fatalf("%s", "dynamicBoxExpression returned None, want a unique boxing decision")
- /*line zz_infer_dynamic.gen_test.go:22:1*/	} else {
- /*line infer_dynamic_test.mygo:26:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
- /*line infer_dynamic_test.mygo:29:7*/			__mygo_expr_2 := __mygo_match___mygo_expr_1.F0.Kind
+ /*line zz_infer_dynamic.gen_test.go:23:1*/	} else {
+ /*line infer_dynamic_test.mygo:27:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Expr]); ok {
+ /*line infer_dynamic_test.mygo:30:7*/			__mygo_expr_2 := __mygo_match___mygo_expr_1.F0.Kind
 			if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(ast2.ExprKind__DynamicBoxExpr); ok {
- /*line infer_dynamic_test.mygo:110:3*/				if __mygo_match___mygo_expr_3.F1 != "example.com/contracts" || __mygo_match___mygo_expr_3.F2 != "Show" || __mygo_match___mygo_expr_3.F3 != "sha256:adapter-show-widget" || __mygo_match___mygo_expr_3.F4 != "MygoDynamicShowFromAdapterWidget" {
- /*line infer_dynamic_test.mygo:35:13*/					t.Fatalf("boxing evidence = (%q, %q, %q, %q)", __mygo_match___mygo_expr_3.F1, __mygo_match___mygo_expr_3.F2, __mygo_match___mygo_expr_3.F3, __mygo_match___mygo_expr_3.F4)
- /*line infer_dynamic_test.mygo:29:7*/				} else {
- /*line zz_infer_dynamic.gen_test.go:29:1*/				}
- /*line infer_dynamic_test.mygo:29:7*/			} else {
+ /*line infer_dynamic_test.mygo:111:3*/				if __mygo_match___mygo_expr_3.F1 != "example.com/contracts" || __mygo_match___mygo_expr_3.F2 != "Show" || __mygo_match___mygo_expr_3.F3 != "sha256:adapter-show-widget" || __mygo_match___mygo_expr_3.F4 != "MygoDynamicShowFromAdapterWidget" {
+ /*line infer_dynamic_test.mygo:36:13*/					t.Fatalf("boxing evidence = (%q, %q, %q, %q)", __mygo_match___mygo_expr_3.F1, __mygo_match___mygo_expr_3.F2, __mygo_match___mygo_expr_3.F3, __mygo_match___mygo_expr_3.F4)
+ /*line infer_dynamic_test.mygo:30:7*/				} else {
+ /*line zz_infer_dynamic.gen_test.go:30:1*/				}
+ /*line infer_dynamic_test.mygo:30:7*/			} else {
 				t.Fatalf("%s", "boxed expression kind is not DynamicBoxExpr")
- /*line zz_infer_dynamic.gen_test.go:32:1*/			}
- /*line infer_dynamic_test.mygo:48:3*/			if __mygo_match___mygo_expr_1.F0.ID != value.ID || __mygo_match___mygo_expr_1.F0.Pos.SourceName != value.Pos.SourceName || __mygo_match___mygo_expr_1.F0.Pos.Line != value.Pos.Line || __mygo_match___mygo_expr_1.F0.Pos.Column != value.Pos.Column {
- /*line infer_dynamic_test.mygo:44:9*/				t.Fatalf("boxing changed source location")
- /*line infer_dynamic_test.mygo:26:3*/			} else {
- /*line zz_infer_dynamic.gen_test.go:36:1*/			}
- /*line infer_dynamic_test.mygo:26:3*/		} else {
- /*line zz_infer_dynamic.gen_test.go:38:1*/		}
+ /*line zz_infer_dynamic.gen_test.go:33:1*/			}
+ /*line infer_dynamic_test.mygo:49:3*/			if __mygo_match___mygo_expr_1.F0.ID != value.ID || __mygo_match___mygo_expr_1.F0.Pos.SourceName != value.Pos.SourceName || __mygo_match___mygo_expr_1.F0.Pos.Line != value.Pos.Line || __mygo_match___mygo_expr_1.F0.Pos.Column != value.Pos.Column {
+ /*line infer_dynamic_test.mygo:45:9*/				t.Fatalf("boxing changed source location")
+ /*line infer_dynamic_test.mygo:27:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:37:1*/			}
+ /*line infer_dynamic_test.mygo:27:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:39:1*/		}
 	}
- /*line infer_dynamic_test.mygo:48:3*/	__mygo_expr_4 := resolveDynamicBoxingImpl("", "Show", "example.com/backend", "Widget", state)
+ /*line infer_dynamic_test.mygo:49:3*/	__mygo_expr_4 := resolveDynamicBoxingImpl("", "Show", "example.com/backend", "Widget", state)
 	if _, ok := __mygo_expr_4.(Option__None[struct {
 		F0 string
 		F1 string
 	}]); ok {
 		t.Fatalf("%s", "unqualified dynamic interface resolution returned None")
- /*line zz_infer_dynamic.gen_test.go:46:1*/	} else {
- /*line infer_dynamic_test.mygo:48:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[struct {
+ /*line zz_infer_dynamic.gen_test.go:47:1*/	} else {
+ /*line infer_dynamic_test.mygo:49:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[struct {
 			F0 string
 			F1 string
 		}]); ok {
- /*line infer_dynamic_test.mygo:99:3*/			if __mygo_match___mygo_expr_5.F0.F0 != "sha256:adapter-show-widget" {
- /*line infer_dynamic_test.mygo:52:9*/				t.Fatalf("unqualified dynamic interface resolution = %q, want selected metadata identity", __mygo_match___mygo_expr_5.F0.F0)
- /*line infer_dynamic_test.mygo:48:3*/			} else {
- /*line zz_infer_dynamic.gen_test.go:54:1*/			}
- /*line infer_dynamic_test.mygo:48:3*/		} else {
- /*line zz_infer_dynamic.gen_test.go:56:1*/		}
+ /*line infer_dynamic_test.mygo:191:3*/			if __mygo_match___mygo_expr_5.F0.F0 != "sha256:adapter-show-widget" {
+ /*line infer_dynamic_test.mygo:53:9*/				t.Fatalf("unqualified dynamic interface resolution = %q, want selected metadata identity", __mygo_match___mygo_expr_5.F0.F0)
+ /*line infer_dynamic_test.mygo:49:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:55:1*/			}
+ /*line infer_dynamic_test.mygo:49:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:57:1*/		}
 	}
- /*line infer_dynamic_test.mygo:6:1*/	state.PkgInfo = Some[PkgInfo](PkgInfo{Dir: "", Name: "", ImportPath: "example.com/sendpulse-api-gateway", Decls: dynamicBoxingTestLocalImplDecls(), EnumIndex: None[map[string]EnumDeclIndexEntry]()})
- /*line infer_dynamic_test.mygo:66:3*/	__mygo_expr_6 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "", "Widget", state)
+ /*line infer_dynamic_test.mygo:7:1*/	state.PkgInfo = Some[PkgInfo](PkgInfo{Dir: "", Name: "", ImportPath: "example.com/sendpulse-api-gateway", Decls: dynamicBoxingTestLocalImplDecls(), EnumIndex: None[map[string]EnumDeclIndexEntry]()})
+ /*line infer_dynamic_test.mygo:67:3*/	__mygo_expr_6 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "", "Widget", state)
 	if _, ok := __mygo_expr_6.(Option__None[struct {
 		F0 string
 		F1 string
 	}]); ok {
 		t.Fatalf("%s", "local package constructor resolution returned None")
- /*line zz_infer_dynamic.gen_test.go:65:1*/	} else {
- /*line infer_dynamic_test.mygo:66:3*/		if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Option__Some[struct {
+ /*line zz_infer_dynamic.gen_test.go:66:1*/	} else {
+ /*line infer_dynamic_test.mygo:67:3*/		if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Option__Some[struct {
 			F0 string
 			F1 string
 		}]); ok {
- /*line infer_dynamic_test.mygo:99:3*/			if __mygo_match___mygo_expr_7.F0.F1 != "MygoDynamicShowFromSendpulseapigatewayWidget" {
- /*line infer_dynamic_test.mygo:70:9*/				t.Fatalf("local package constructor resolution = %q, want import-path-derived symbol", __mygo_match___mygo_expr_7.F0.F1)
- /*line infer_dynamic_test.mygo:66:3*/			} else {
- /*line zz_infer_dynamic.gen_test.go:73:1*/			}
- /*line infer_dynamic_test.mygo:66:3*/		} else {
- /*line zz_infer_dynamic.gen_test.go:75:1*/		}
+ /*line infer_dynamic_test.mygo:214:3*/			if __mygo_match___mygo_expr_7.F0.F1 != "MygoDynamicShowFromSendpulseapigatewayWidget" {
+ /*line infer_dynamic_test.mygo:71:9*/				t.Fatalf("local package constructor resolution = %q, want import-path-derived symbol", __mygo_match___mygo_expr_7.F0.F1)
+ /*line infer_dynamic_test.mygo:67:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:74:1*/			}
+ /*line infer_dynamic_test.mygo:67:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:76:1*/		}
 	}
- /*line infer_dynamic_test.mygo:66:3*/	return
- /*line zz_infer_dynamic.gen_test.go:78:1*/}
- /*line infer_dynamic_test.mygo:76:1*/func TestDynamicBoxingResolutionRejectsMissingOrAmbiguousImplementation(t *testing.T) {
+ /*line infer_dynamic_test.mygo:67:3*/	return
+ /*line zz_infer_dynamic.gen_test.go:79:1*/}
+ /*line infer_dynamic_test.mygo:77:1*/func TestDynamicBoxingResolutionRejectsMissingOrAmbiguousImplementation(t *testing.T) {
 	state := NewInferState()
- /*line infer_dynamic_test.mygo:78:3*/	state.MyGoPackages = []MyGoPackageInfo{myGoPackageInfoForTest("contracts", "example.com/contracts", []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Show", []string{"A"}, []ast2.FuncSig{})}, ""), myGoPackageInfoForTest("backends", "example.com/backend", []ast2.Decl{}, ""), myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), dynamicBoxingTestMetadata(t))}
- /*line infer_dynamic_test.mygo:83:3*/	__mygo_expr_0 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/other", "Other", state)
+ /*line infer_dynamic_test.mygo:79:3*/	state.MyGoPackages = []MyGoPackageInfo{myGoPackageInfoForTest("contracts", "example.com/contracts", []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Show", []string{"A"}, []ast2.FuncSig{})}, ""), myGoPackageInfoForTest("backends", "example.com/backend", []ast2.Decl{}, ""), myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), dynamicBoxingTestMetadata(t))}
+ /*line infer_dynamic_test.mygo:84:3*/	__mygo_expr_0 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/other", "Other", state)
 	if _, ok := __mygo_expr_0.(Option__None[struct {
 		F0 string
 		F1 string
@@ -91,10 +92,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 		}]); ok {
 			t.Fatalf("%s", "missing implementation resolution did not return None")
 		} else {
- /*line zz_infer_dynamic.gen_test.go:94:1*/		}
+ /*line zz_infer_dynamic.gen_test.go:95:1*/		}
 	}
- /*line infer_dynamic_test.mygo:76:1*/	state.MyGoPackages = MygoIN5SliceM6Append(state.MyGoPackages, myGoPackageInfoForTest("adapter2", "example.com/adapter2", dynamicBoxingTestAdapterDecls(), ""))
- /*line infer_dynamic_test.mygo:99:3*/	__mygo_expr_1 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/backend", "Widget", state)
+ /*line infer_dynamic_test.mygo:77:1*/	state.MyGoPackages = MygoIN5SliceM6Append(state.MyGoPackages, myGoPackageInfoForTest("adapter2", "example.com/adapter2", dynamicBoxingTestAdapterDecls(), ""))
+ /*line infer_dynamic_test.mygo:100:3*/	__mygo_expr_1 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/backend", "Widget", state)
 	if _, ok := __mygo_expr_1.(Option__None[struct {
 		F0 string
 		F1 string
@@ -106,18 +107,18 @@ import . "github.com/mygo-lang/mygo/prelude"
 		}]); ok {
 			t.Fatalf("%s", "ambiguous implementation resolution did not return None")
 		} else {
- /*line zz_infer_dynamic.gen_test.go:109:1*/		}
+ /*line zz_infer_dynamic.gen_test.go:110:1*/		}
 	}
- /*line infer_dynamic_test.mygo:76:1*/	state.MyGoPackages = MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(state.MyGoPackages, 0, 3), []MyGoPackageInfo{})
- /*line infer_dynamic_test.mygo:110:3*/	__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(state.MyGoPackages, 2)
+ /*line infer_dynamic_test.mygo:77:1*/	state.MyGoPackages = MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(state.MyGoPackages, 0, 3), []MyGoPackageInfo{})
+ /*line infer_dynamic_test.mygo:111:3*/	__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(state.MyGoPackages, 2)
 	if _, ok := __mygo_expr_2.(Option__None[MyGoPackageInfo]); ok {
- /*line zz_infer_dynamic.gen_test.go:114:1*/	} else {
- /*line infer_dynamic_test.mygo:110:3*/		if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[MyGoPackageInfo]); ok {
- /*line infer_dynamic_test.mygo:113:7*/			MygoIT11IAssignableFN5SliceGN1TEGN5SliceGN1TEN3IntN1TEM3Set(state.MyGoPackages, 2, myGoPackageInfoForTest(__mygo_match___mygo_expr_3.F0.Alias, __mygo_match___mygo_expr_3.F0.Path, __mygo_match___mygo_expr_3.F0.Decls, ""))
- /*line infer_dynamic_test.mygo:110:3*/		} else {
- /*line zz_infer_dynamic.gen_test.go:118:1*/		}
+ /*line zz_infer_dynamic.gen_test.go:115:1*/	} else {
+ /*line infer_dynamic_test.mygo:111:3*/		if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[MyGoPackageInfo]); ok {
+ /*line infer_dynamic_test.mygo:114:7*/			MygoIT11IAssignableFN5SliceGN1TEGN5SliceGN1TEN3IntN1TEM3Set(state.MyGoPackages, 2, myGoPackageInfoForTest(__mygo_match___mygo_expr_3.F0.Alias, __mygo_match___mygo_expr_3.F0.Path, __mygo_match___mygo_expr_3.F0.Decls, ""))
+ /*line infer_dynamic_test.mygo:111:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:119:1*/		}
 	}
- /*line infer_dynamic_test.mygo:119:3*/	__mygo_expr_4 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/backend", "Widget", state)
+ /*line infer_dynamic_test.mygo:120:3*/	__mygo_expr_4 := resolveDynamicBoxingImpl("example.com/contracts", "Show", "example.com/backend", "Widget", state)
 	if _, ok := __mygo_expr_4.(Option__None[struct {
 		F0 string
 		F1 string
@@ -129,7 +130,85 @@ import . "github.com/mygo-lang/mygo/prelude"
 		}]); ok {
 			t.Fatalf("%s", "missing constructor metadata resolution did not return None")
 		} else {
- /*line zz_infer_dynamic.gen_test.go:132:1*/		}
+ /*line zz_infer_dynamic.gen_test.go:133:1*/		}
 	}
- /*line infer_dynamic_test.mygo:119:3*/	return
- /*line zz_infer_dynamic.gen_test.go:135:1*/}
+ /*line infer_dynamic_test.mygo:120:3*/	return
+ /*line zz_infer_dynamic.gen_test.go:136:1*/}
+ /*line infer_dynamic_test.mygo:132:1*/func TestDynamicBoxingDiagnosticsDistinguishMetadataFromSelection(t *testing.T) {
+	contracts := myGoPackageInfoForTest("contracts", "example.com/contracts", []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Show", []string{"A"}, []ast2.FuncSig{})}, "")
+	iface := ast2.TypeExpr__NamedType__Ctor("contracts.Show", []ast2.TypeExpr{})
+	actual := ast2.MonoType__TQualifiedName__Ctor("example.com/backend", &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Widget")}[0])
+	typ := ast2.MonoType__TCon__Ctor("MygoDynamicShow")
+	valuePos := ast2.SourcePos{SourceName: "boxing.mygo", Line: 9, Column: 3}
+	value := ast2.Expr{ID: 77, Pos: valuePos, Span: ast2.SourceSpan{Start: valuePos, End: valuePos}, Kind: ast2.ExprKind__IdentExpr__Ctor("widget"), Type: None[ast2.MonoType]()}
+	noCandidate := NewInferState()
+	noCandidate.MyGoPackages = []MyGoPackageInfo{contracts, myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), dynamicBoxingTestMetadata(t))}
+	other := ast2.MonoType__TQualifiedName__Ctor("example.com/other", &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Other")}[0])
+ /*line infer_dynamic_test.mygo:163:3*/	__mygo_expr_0 := dynamicBoxExpressionResult(value, other, iface, typ, initialEnv(), noCandidate)
+	if _, ok := __mygo_expr_0.(Result__Ok[ast2.Expr, string]); ok {
+		t.Fatalf("%s", "no-candidate boxing succeeded")
+ /*line zz_infer_dynamic.gen_test.go:150:1*/	} else {
+ /*line infer_dynamic_test.mygo:163:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[ast2.Expr, string]); ok {
+ /*line infer_dynamic_test.mygo:166:11*/			if !strings.Contains(__mygo_match___mygo_expr_1.F0, "no compatible implementation for example.com/other.Other") {
+ /*line infer_dynamic_test.mygo:167:9*/				t.Fatalf("no-candidate reason = %q", __mygo_match___mygo_expr_1.F0)
+ /*line infer_dynamic_test.mygo:163:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:155:1*/			}
+ /*line infer_dynamic_test.mygo:163:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:157:1*/		}
+	}
+ /*line infer_dynamic_test.mygo:132:1*/	ambiguous := NewInferState()
+	ambiguous.MyGoPackages = []MyGoPackageInfo{contracts, myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), dynamicBoxingTestMetadata(t)), myGoPackageInfoForTest("adapter2", "example.com/adapter2", dynamicBoxingTestAdapterDecls(), "")}
+ /*line infer_dynamic_test.mygo:177:3*/	__mygo_expr_2 := dynamicBoxExpressionResult(value, actual, iface, typ, initialEnv(), ambiguous)
+	if _, ok := __mygo_expr_2.(Result__Ok[ast2.Expr, string]); ok {
+		t.Fatalf("%s", "ambiguous boxing succeeded")
+ /*line zz_infer_dynamic.gen_test.go:164:1*/	} else {
+ /*line infer_dynamic_test.mygo:177:3*/		if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.Expr, string]); ok {
+ /*line infer_dynamic_test.mygo:180:11*/			if !strings.Contains(__mygo_match___mygo_expr_3.F0, "multiple compatible implementations (2)") {
+ /*line infer_dynamic_test.mygo:181:9*/				t.Fatalf("ambiguous reason = %q", __mygo_match___mygo_expr_3.F0)
+ /*line infer_dynamic_test.mygo:177:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:169:1*/			}
+ /*line infer_dynamic_test.mygo:177:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:171:1*/		}
+	}
+ /*line infer_dynamic_test.mygo:132:1*/	missing := NewInferState()
+	missing.MyGoPackages = []MyGoPackageInfo{contracts, myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), "")}
+	env := dynamicTestEnv(actual, initialEnv())
+ /*line infer_dynamic_test.mygo:191:3*/	__mygo_expr_4 := inferTypeAs(value, iface, env, missing)
+	if _, ok := __mygo_expr_4.(Result__Ok[struct {
+		F0 InferResult
+		F1 ast2.Expr
+	}, string]); ok {
+		t.Fatalf("%s", "missing-metadata boxing succeeded")
+ /*line zz_infer_dynamic.gen_test.go:182:1*/	} else {
+ /*line infer_dynamic_test.mygo:191:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Err[struct {
+			F0 InferResult
+			F1 ast2.Expr
+		}, string]); ok {
+ /*line infer_dynamic_test.mygo:194:11*/			if !strings.Contains(__mygo_match___mygo_expr_5.F0, "cannot dynamically box") || !strings.Contains(__mygo_match___mygo_expr_5.F0, "missing constructor metadata for example.com/adapter") {
+ /*line infer_dynamic_test.mygo:196:9*/				t.Fatalf("missing-metadata diagnostic = %q", __mygo_match___mygo_expr_5.F0)
+ /*line infer_dynamic_test.mygo:194:7*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:190:1*/			}
+ /*line infer_dynamic_test.mygo:198:10*/			if strings.Contains(__mygo_match___mygo_expr_5.F0, "no compatible implementation") {
+ /*line infer_dynamic_test.mygo:199:9*/				t.Fatalf("missing metadata misreported as selection failure: %q", __mygo_match___mygo_expr_5.F0)
+ /*line infer_dynamic_test.mygo:191:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:194:1*/			}
+ /*line infer_dynamic_test.mygo:191:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:196:1*/		}
+	}
+ /*line infer_dynamic_test.mygo:132:1*/	incompatibleMetadata := strings.Replace(dynamicBoxingTestMetadata(t), "\"schemaVersion\":2", "\"schemaVersion\":1", 1)
+	incompatible := NewInferState()
+	incompatible.MyGoPackages = []MyGoPackageInfo{contracts, myGoPackageInfoForTest("adapter", "example.com/adapter", dynamicBoxingTestAdapterDecls(), incompatibleMetadata)}
+ /*line infer_dynamic_test.mygo:214:3*/	__mygo_expr_6 := dynamicBoxExpressionResult(value, actual, iface, typ, initialEnv(), incompatible)
+	if _, ok := __mygo_expr_6.(Result__Ok[ast2.Expr, string]); ok {
+		t.Fatalf("%s", "incompatible-metadata boxing succeeded")
+ /*line zz_infer_dynamic.gen_test.go:204:1*/	} else {
+ /*line infer_dynamic_test.mygo:214:3*/		if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Result__Err[ast2.Expr, string]); ok {
+ /*line infer_dynamic_test.mygo:217:11*/			if !strings.Contains(__mygo_match___mygo_expr_7.F0, "incompatible constructor metadata for example.com/adapter") || !strings.Contains(__mygo_match___mygo_expr_7.F0, "schema version") {
+ /*line infer_dynamic_test.mygo:219:9*/				t.Fatalf("incompatible-metadata reason = %q", __mygo_match___mygo_expr_7.F0)
+ /*line infer_dynamic_test.mygo:214:3*/			} else {
+ /*line zz_infer_dynamic.gen_test.go:209:1*/			}
+ /*line infer_dynamic_test.mygo:214:3*/		} else {
+ /*line zz_infer_dynamic.gen_test.go:211:1*/		}
+	}
+ /*line infer_dynamic_test.mygo:214:3*/	return
+ /*line zz_infer_dynamic.gen_test.go:214:1*/}

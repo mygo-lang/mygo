@@ -45,3 +45,19 @@ func bootstrapReadMetadataJSON(dir string) string {
 	}
 	return string(data)
 }
+
+// bootstrapReadMetadataJSONFromSource extracts the canonical metadata record
+// from the text of a generated metadata Go file. It validates the record like
+// ReadDir but skips generated-source digest checks, since the caller already
+// holds the generated or cache-verified file set.
+func bootstrapReadMetadataJSONFromSource(source string) string {
+	value, err := metadata.ExtractSource(metadata.MetadataFileName, []byte(source))
+	if err != nil || value == nil {
+		return ""
+	}
+	data, err := json.Marshal(value)
+	if err != nil {
+		return ""
+	}
+	return string(data)
+}

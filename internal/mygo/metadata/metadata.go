@@ -20,7 +20,7 @@ import (
 
 const (
 	FormatName       = "mygo-package"
-	SchemaVersion    = 1
+	SchemaVersion    = 2
 	CompilerABI      = "1"
 	AdapterABI       = 1
 	MetadataBegin    = "// mygo:metadata-begin"
@@ -40,6 +40,7 @@ type PackageMetadata struct {
 	GeneratedSource []GeneratedSource `json:"generatedSources"`
 	Exports         Exports           `json:"exports"`
 	Implementations []Implementation  `json:"implementations"`
+	Impls           []ImplExport      `json:"impls,omitempty"`
 }
 
 // PackageImport preserves the source package's aliases while making package
@@ -165,6 +166,17 @@ type Implementation struct {
 	Methods     []Adapter    `json:"methods"`
 }
 
+// ImplExport is one importer-facing impl declaration. It preserves the source
+// form of an inherent impl, a named typeclass impl, or an anonymous default
+// instance so a metadata-only dependency can rebuild the same decl and helper
+// symbols as a source-parsed one. Method bodies are not recorded.
+type ImplExport struct {
+	TypeParams []TypeParam `json:"typeParameters,omitempty"`
+	Target     Type        `json:"target"`
+	Interface  *Type       `json:"interface,omitempty"`
+	Methods    []Method    `json:"methods,omitempty"`
+}
+
 // DynamicBoxingImplementation is the small metadata view used by MyGO's
 // resolver. It exposes records but deliberately performs no candidate
 // filtering or selection.
@@ -268,6 +280,7 @@ func RenderSource(packageName string, value PackageMetadata) ([]byte, error) {
 	value.Package.Name = packageName
 	value.GeneratedSource = sortedSources(value.GeneratedSource)
 	value.Exports = sortedExports(value.Exports)
+	value.Impls = sortedImplExports(value.Impls)
 	value.Implementations = append([]Implementation(nil), value.Implementations...)
 	sort.Slice(value.Implementations, func(i, j int) bool {
 		return value.Implementations[i].ID < value.Implementations[j].ID
@@ -377,6 +390,41 @@ func (m *PackageMetadata) Validate(goPackageName string) error {
 		}
 		if err := validateType(value.Type, "value "+value.Name); err != nil {
 			return err
+		}
+	}
+	for _, impl := range m.Impls {
+		if err := validateType(impl.Target, "impl target"); err != nil {
+			return err
+		}
+		if impl.Interface != nil {
+			if err := validateType(*impl.Interface, "impl interface"); err != nil {
+				return err
+			}
+		}
+		for _, method := range impl.Methods {
+			if method.Name == "" {
+				return fmt.Errorf("metadata: impl method has an empty name")
+			}
+			for _, param := range method.Parameters {
+				if err := validateType(param.Type, "impl method "+method.Name+" parameter "+param.Name); err != nil {
+					return err
+				}
+			}
+			for _, result := range method.Results {
+				if err := validateType(result, "impl method "+method.Name+" result"); err != nil {
+					return err
+				}
+			}
+			for _, use := range method.Using {
+				if use.Interface == "" {
+					return fmt.Errorf("metadata: impl method %s has an empty constraint interface", method.Name)
+				}
+				for _, arg := range use.Arguments {
+					if err := validateType(arg, "impl method "+method.Name+" constraint "+use.Interface); err != nil {
+						return err
+					}
+				}
+			}
 		}
 	}
 	return nil
@@ -535,7 +583,7 @@ func validateType(typ Type, at string) error {
 		validKind = typ.Name != "" && typ.Scope != ""
 	case "named":
 		validKind = typ.Name != "" && typ.Package != ""
-	case "slice", "reference":
+	case "slice", "reference", "set":
 		validKind = typ.Element != nil
 	case "map":
 		validKind = typ.Key != nil && typ.Value != nil
@@ -645,5 +693,28 @@ func sortedExports(value Exports) Exports {
 	sort.Slice(out.Functions, func(i, j int) bool { return out.Functions[i].Name < out.Functions[j].Name })
 	sort.Slice(out.Interfaces, func(i, j int) bool { return out.Interfaces[i].Name < out.Interfaces[j].Name })
 	sort.Slice(out.Values, func(i, j int) bool { return out.Values[i].Name < out.Values[j].Name })
+	return out
+}
+
+func sortedImplExports(items []ImplExport) []ImplExport {
+	if len(items) == 0 {
+		return nil
+	}
+	out := make([]ImplExport, len(items))
+	copy(out, items)
+	for i := range out {
+		if len(out[i].Methods) == 0 {
+			continue
+		}
+		methods := make([]Method, len(out[i].Methods))
+		copy(methods, out[i].Methods)
+		sort.SliceStable(methods, func(a, b int) bool { return methods[a].Name < methods[b].Name })
+		out[i].Methods = methods
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		left, _ := json.Marshal(out[i])
+		right, _ := json.Marshal(out[j])
+		return bytes.Compare(left, right) < 0
+	})
 	return out
 }

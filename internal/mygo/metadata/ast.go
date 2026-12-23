@@ -9,6 +9,11 @@ import (
 	"github.com/mygo-lang/mygo/prelude"
 )
 
+// preludeImportPath names the auto-imported standard package. Its types are
+// referenced unqualified in source, so reconstructed type expressions keep
+// their bare names instead of requiring an explicit import alias.
+const preludeImportPath = "github.com/mygo-lang/mygo/prelude"
+
 // ExportedDecls reconstructs the public MyGO declarations needed by the
 // inference engine from package metadata. Function bodies and implementation
 // bodies are intentionally absent; only their exported signatures are used
@@ -102,7 +107,7 @@ func (m *PackageMetadata) ExportedDecls() ([]ast2.Decl, error) {
 		if err != nil {
 			return nil, fmt.Errorf("metadata: function %s constraints: %w", exported.Name, err)
 		}
-		decls = append(decls, ast2.FuncDeclNode(exported.Name, typeParamNames(exported.TypeParams), params, ret, ast2.UnitExprNode(), using))
+		decls = append(decls, ast2.FuncDeclNode(exported.Name, typeParamNames(exported.TypeParams), params, ret, metadataPlaceholderBody(ret), using))
 	}
 	for _, exported := range m.Exports.Values {
 		typ, err := ctx.typeExpr(exported.Type)
@@ -141,12 +146,74 @@ func (m *PackageMetadata) ExportedDecls() ([]ast2.Decl, error) {
 		}
 		decls = append(decls, ast2.InterfaceDeclNode(exported.Name, typeParamNames(exported.TypeParams), methods))
 	}
+	for _, exported := range m.Impls {
+		typeParams := typeParamNames(exported.TypeParams)
+		target, err := ctx.typeExpr(exported.Target)
+		if err != nil {
+			return nil, fmt.Errorf("metadata: impl target: %w", err)
+		}
+		iface := abi.NoneOf[ast2.TypeExpr]()
+		if exported.Interface != nil {
+			value, err := ctx.typeExpr(*exported.Interface)
+			if err != nil {
+				return nil, fmt.Errorf("metadata: impl interface: %w", err)
+			}
+			iface = abi.SomeOf(value)
+		}
+		methods := make([]ast2.ImplMethod, 0, len(exported.Methods))
+		for _, method := range exported.Methods {
+			params, err := ctx.fieldsAsParams(method.Parameters)
+			if err != nil {
+				return nil, fmt.Errorf("metadata: impl method %s parameters: %w", method.Name, err)
+			}
+			ret, err := ctx.results(method.Results)
+			if err != nil {
+				return nil, fmt.Errorf("metadata: impl method %s results: %w", method.Name, err)
+			}
+			using, err := ctx.constraints(method.Using)
+			if err != nil {
+				return nil, fmt.Errorf("metadata: impl method %s constraints: %w", method.Name, err)
+			}
+			methods = append(methods, ast2.ImplMethod{
+				Sig: ast2.FuncSig{
+					Name:       method.Name,
+					TypeParams: typeParamNames(method.TypeParams),
+					Params:     params,
+					Ret:        ret,
+					Using:      using,
+				},
+				Body: metadataPlaceholderBody(ret),
+			})
+		}
+		decls = append(decls, ast2.ImplDeclNode(typeParams, target, iface, methods))
+	}
 	return decls, nil
 }
 
 type astContext struct {
 	packagePath string
 	aliases     map[string]string
+}
+
+// metadataPlaceholderBody produces a body expression that type-checks to the
+// declared result type without a real implementation. Inline Go expressions
+// already follow the Go boundary result mapping, so inference of a
+// metadata-described declaration accepts the same signatures as source.
+func metadataPlaceholderBody(ret prelude.Option[ast2.TypeExpr]) ast2.Expr {
+	if !abi.HasSome[ast2.TypeExpr](ret) {
+		return ast2.UnitExprNode()
+	}
+	typ := abi.ValueOr[ast2.TypeExpr](ret, ast2.UnitTypeExpr())
+	if ast2.TypeIsUnit(typ) {
+		return ast2.UnitExprNode()
+	}
+	return ast2.InlineGoExprNode(
+		typ,
+		`panic("unreachable metadata declaration")`,
+		nil,
+		nil,
+		abi.NoneOf[ast2.TypeExpr](),
+	)
 }
 
 func (c astContext) typeExpr(value Type) (ast2.TypeExpr, error) {
@@ -165,11 +232,15 @@ func (c astContext) typeExpr(value Type) (ast2.TypeExpr, error) {
 		}
 		name := value.Name
 		if value.Package != "" && value.Package != c.packagePath {
-			alias, ok := c.aliases[value.Package]
-			if !ok {
-				return ast2.UnitTypeExpr(), fmt.Errorf("no package import alias for %q", value.Package)
+			if value.Package == preludeImportPath {
+				name = value.Name
+			} else {
+				alias, ok := c.aliases[value.Package]
+				if !ok {
+					return ast2.UnitTypeExpr(), fmt.Errorf("no package import alias for %q", value.Package)
+				}
+				name = alias + "." + name
 			}
-			name = alias + "." + name
 		}
 		args := make([]ast2.TypeExpr, 0, len(value.Arguments))
 		for _, arg := range value.Arguments {
@@ -180,7 +251,7 @@ func (c astContext) typeExpr(value Type) (ast2.TypeExpr, error) {
 			args = append(args, typ)
 		}
 		return ast2.NamedTypeExpr(name, args), nil
-	case "slice", "reference":
+	case "slice", "reference", "set":
 		if value.Element == nil {
 			return ast2.UnitTypeExpr(), fmt.Errorf("%s descriptor has no element", value.Kind)
 		}
@@ -191,6 +262,8 @@ func (c astContext) typeExpr(value Type) (ast2.TypeExpr, error) {
 		name := "Slice"
 		if value.Kind == "reference" {
 			name = "Ref"
+		} else if value.Kind == "set" {
+			name = "Set"
 		}
 		return ast2.NamedTypeExpr(name, []ast2.TypeExpr{item}), nil
 	case "map":

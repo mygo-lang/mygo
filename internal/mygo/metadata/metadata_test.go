@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mygo-lang/mygo/internal/mygo/abi"
 	"github.com/mygo-lang/mygo/internal/mygo/ast2"
 )
 
@@ -348,5 +349,167 @@ func TestTypeExprReconstructsReservedChannelTypes(t *testing.T) {
 		if len(ast2.TypeNamedArgs(expr)) != 1 {
 			t.Fatalf("typeExpr(%s) carries %d arguments, want 1", name, len(ast2.TypeNamedArgs(expr)))
 		}
+	}
+}
+
+func TestExportedDeclsReconstructsImplsAndPreludeTypes(t *testing.T) {
+	configTypeParam := TypeParam{Name: "T", Scope: "impl:example.com/project/dep:1", Index: 0}
+	tParam := Type{Kind: "typeParam", Name: "T", Scope: configTypeParam.Scope, Index: 0}
+	value := &PackageMetadata{
+		Package: PackageIdentity{Name: "dep", ImportPath: "example.com/project/dep"},
+		Impls: []ImplExport{
+			{
+				Target: Type{Kind: "named", Package: "example.com/project/dep", Name: "Widget"},
+				Methods: []Method{{
+					Name:       "Make",
+					Parameters: []Field{{Name: "label", Type: Type{Kind: "builtin", Name: "string"}}},
+					Results:    []Type{{Kind: "named", Package: "example.com/project/dep", Name: "Widget"}},
+				}},
+			},
+			{
+				TypeParams: []TypeParam{configTypeParam},
+				Target:     Type{Kind: "named", Package: "example.com/project/dep", Name: "Bag", Arguments: []Type{tParam}},
+				Interface: &Type{
+					Kind:      "named",
+					Package:   "example.com/project/dep",
+					Name:      "Show",
+					Arguments: []Type{{Kind: "set", Element: &tParam}},
+				},
+				Methods: []Method{{
+					Name: "Show",
+					Parameters: []Field{{
+						Name: "value",
+						Type: Type{Kind: "named", Package: "example.com/project/dep", Name: "Bag", Arguments: []Type{tParam}},
+					}},
+					Results: []Type{{
+						Kind:      "named",
+						Package:   preludeImportPath,
+						Name:      "Result",
+						Arguments: []Type{{Kind: "builtin", Name: "string"}, {Kind: "builtin", Name: "error"}},
+					}},
+				}},
+			},
+			{
+				Target: Type{Kind: "named", Package: "example.com/project/dep", Name: "Other"},
+				Interface: &Type{
+					Kind:      "named",
+					Package:   "example.com/project/dep",
+					Name:      "Show",
+					Arguments: []Type{{Kind: "named", Package: "example.com/project/dep", Name: "Other"}},
+				},
+				Methods: []Method{{
+					Name:       "Show",
+					Parameters: []Field{{Name: "value", Type: Type{Kind: "named", Package: "example.com/project/dep", Name: "Other"}}},
+					Results:    []Type{{Kind: "builtin", Name: "string"}},
+				}},
+			},
+		},
+	}
+	decls, err := value.ExportedDecls()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(decls) != 3 {
+		t.Fatalf("reconstructed %d declarations, want 3 impls", len(decls))
+	}
+	for _, decl := range decls {
+		if !ast2.DeclIsImpl(decl) {
+			t.Fatalf("reconstructed declaration is not an impl: %#v", decl)
+		}
+	}
+	// Inherent impl keeps its bare target and method signature.
+	if target := ast2.DeclImplTarget(decls[0]); !ast2.TypeIsNamed(target) || ast2.TypeNamedName(target) != "Widget" {
+		t.Fatalf("inherent impl target = %#v", target)
+	}
+	if abi.HasSome[ast2.TypeExpr](ast2.DeclImplInterfaceOption(decls[0])) {
+		t.Fatal("inherent impl unexpectedly rebuilt an interface")
+	}
+	methods := ast2.DeclImplMethods(decls[0])
+	if len(methods) != 1 || methods[0].Sig.Name != "Make" {
+		t.Fatalf("inherent impl methods = %#v", methods)
+	}
+	// Generic anonymous-style impl keeps type parameters, interface args, and
+	// prelude result types without requiring an explicit prelude import.
+	if params := ast2.DeclImplParams(decls[1]); len(params) != 1 || params[0] != "T" {
+		t.Fatalf("generic impl type parameters = %v", params)
+	}
+	ifaceOpt := ast2.DeclImplInterfaceOption(decls[1])
+	if !abi.HasSome[ast2.TypeExpr](ifaceOpt) {
+		t.Fatal("typeclass impl is missing its interface")
+	}
+	iface := abi.ValueOr[ast2.TypeExpr](ifaceOpt, ast2.UnitTypeExpr())
+	if !ast2.TypeIsNamed(iface) || ast2.TypeNamedName(iface) != "Show" {
+		t.Fatalf("typeclass impl interface = %#v", iface)
+	}
+	ifaceArgs := ast2.TypeNamedArgs(iface)
+	if len(ifaceArgs) != 1 || !ast2.TypeIsNamed(ifaceArgs[0]) || ast2.TypeNamedName(ifaceArgs[0]) != "Set" {
+		t.Fatalf("typeclass impl interface args = %#v", ifaceArgs)
+	}
+	setArgs := ast2.TypeNamedArgs(ifaceArgs[0])
+	if len(setArgs) != 1 || !ast2.TypeIsNamed(setArgs[0]) || ast2.TypeNamedName(setArgs[0]) != "T" {
+		t.Fatalf("Set type argument = %#v", setArgs)
+	}
+	genericMethods := ast2.DeclImplMethods(decls[1])
+	if len(genericMethods) != 1 || !abi.HasSome[ast2.TypeExpr](genericMethods[0].Sig.Ret) {
+		t.Fatalf("generic impl methods = %#v", genericMethods)
+	}
+	ret := abi.ValueOr[ast2.TypeExpr](genericMethods[0].Sig.Ret, ast2.UnitTypeExpr())
+	if !ast2.TypeIsNamed(ret) || ast2.TypeNamedName(ret) != "Result" {
+		t.Fatalf("prelude result type = %#v", ret)
+	}
+	if len(ast2.TypeNamedArgs(ret)) != 2 || ast2.TypeNamedName(ast2.TypeNamedArgs(ret)[0]) != "String" {
+		t.Fatalf("prelude result args = %#v", ast2.TypeNamedArgs(ret))
+	}
+	// Explicit interface impl keeps both written target and interface.
+	if target := ast2.DeclImplTarget(decls[2]); ast2.TypeNamedName(target) != "Other" {
+		t.Fatalf("explicit impl target = %#v", target)
+	}
+}
+
+func TestRenderSourceSortsImplsDeterministically(t *testing.T) {
+	first := ImplExport{
+		Target:  Type{Kind: "named", Package: "example.com/dep", Name: "First"},
+		Methods: []Method{{Name: "Zed"}, {Name: "Alpha"}},
+	}
+	second := ImplExport{
+		Target:  Type{Kind: "named", Package: "example.com/dep", Name: "Second"},
+		Methods: []Method{{Name: "Beta"}},
+	}
+	left, err := RenderSource("dep", PackageMetadata{
+		Package: PackageIdentity{Name: "dep", ImportPath: "example.com/dep"},
+		Impls:   []ImplExport{second, first},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	right, err := RenderSource("dep", PackageMetadata{
+		Package: PackageIdentity{Name: "dep", ImportPath: "example.com/dep"},
+		Impls:   []ImplExport{first, second},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(left) != string(right) {
+		t.Fatal("metadata serialization with impls is not deterministic")
+	}
+	parsed, err := ExtractSource(MetadataFileName, left)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(parsed.Impls) != 2 || len(parsed.Impls[0].Methods) != 2 {
+		t.Fatalf("extracted impls = %#v", parsed.Impls)
+	}
+}
+
+func TestValidateRejectsPreviousSchemaVersion(t *testing.T) {
+	value := PackageMetadata{
+		Format:        FormatName,
+		SchemaVersion: SchemaVersion - 1,
+		CompilerABI:   CompilerABI,
+		AdapterABI:    AdapterABI,
+		Package:       PackageIdentity{Name: "dep", ImportPath: "example.com/dep"},
+	}
+	if err := value.Validate("dep"); err == nil || !strings.Contains(err.Error(), "schema version") {
+		t.Fatalf("Validate() error = %v, want schema version diagnostic", err)
 	}
 }

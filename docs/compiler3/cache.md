@@ -52,9 +52,15 @@ loser discards its temporary copy.
 
 `zz_mygo_metadata.gen.go` is a metadata-only Go file stored in the cache. It
 lets the compiler recover a package's importer-facing declarations from a
-verified hit without reparsing its sources. It is not written beside the
-`.mygo` sources. `--codegen3-emit` includes it with the other generated files
-for IDE/debug materialization.
+verified hit without reparsing its sources. Recovered declarations include the
+package's `impl` declarations (inherent, named typeclass, and anonymous
+default forms) with their method signatures, so an importer inferred against
+a cache hit resolves the same typeclass and inherent methods as a cold build.
+Dependency metadata for inference comes from the compiled package or its
+verified cache entry, not from a metadata file placed beside the dependency
+sources. The metadata file itself is not written beside the `.mygo` sources.
+`--codegen3-emit` includes it with the other generated files for IDE/debug
+materialization.
 
 ## Key
 

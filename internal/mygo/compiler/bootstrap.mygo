@@ -25,6 +25,10 @@ struct BootstrapState
   # collection prefers these so a binding without a source annotation can
   # expose the type inferred by its defining package.
   TypedSourcesCache: Map[String, Slice[typeinference2.PkgDeclSource]]
+  # Package metadata emitted or restored from cache in this build, keyed by
+  # package directory.  Dependency collection reads this before falling back
+  # to metadata beside the dependency sources.
+  MetadataJSON: Map[String, String]
   GenerateImportFiles: Bool
   Timing: Bool
   NoPrelude: Bool
@@ -86,6 +90,7 @@ func newBootstrapState(generateImportFiles: Bool, timing: Bool, noPrelude: Bool)
     Compiled: {},
     SourcesCache: {},
     TypedSourcesCache: {},
+    MetadataJSON: {},
     GenerateImportFiles: generateImportFiles,
     Timing: timing,
     NoPrelude: noPrelude,
@@ -158,11 +163,10 @@ func compileDirBootstrapEntryWithTiming(dir: String, timing: Bool) -> Result[Sli
 end
 
 # Sharing one BootstrapState across the whole sync run lets prelude (and every
-# other transitive dependency) be compiled exactly once.  In addition, the
-# per-package import walk and the prelude handler only request *inference* of
-# dependencies (no codegen and no write) because every package is a top-level
-# sync target on its own; its .gen.go files are produced when the package
-# itself is later processed by syncBootstrapDirs.
+# other transitive dependency) be compiled exactly once.  An import walk
+# generates imported workspace packages before the importer is inferred, so
+# their metadata and Go outputs are available to the importer regardless of
+# directory order; syncBootstrapDirs later reuses the completed entry.
 func syncBootstrapMyGO(root: String) -> Result[Slice[String], Error]
   syncBootstrapMyGOWithTiming(root, false)
 end
@@ -170,7 +174,7 @@ end
 func syncBootstrapMyGOWithTiming(root: String, timing: Bool) -> Result[Slice[String], Error]
   let dirs = bootstrapMygoDirs(root)
   switch dirs
-    case Ok(items) => syncBootstrapDirs(items, 0, newBootstrapState(false, timing, false), [])
+    case Ok(items) => syncBootstrapDirs(items, 0, newBootstrapState(true, timing, false), [])
     case Err(err) => Err(err)
   end
 end
@@ -178,7 +182,7 @@ end
 func syncBootstrapMyGONoPrelude(root: String) -> Result[Slice[String], Error]
   let dirs = bootstrapMygoDirs(root)
   switch dirs
-    case Ok(items) => syncBootstrapDirs(items, 0, newBootstrapState(false, false, true), [])
+    case Ok(items) => syncBootstrapDirs(items, 0, newBootstrapState(true, false, true), [])
     case Err(err) => Err(err)
   end
 end
@@ -300,7 +304,7 @@ func syncBootstrapDirs(
         switch compileDirBootstrapWithCodegen(dir, state, true)
           case Err(err) => Err(err)
           case Ok(files) then
-            syncBootstrapDirs(dirs, index + 1, state, appendBootstrapStrings(written, files))
+            syncBootstrapDirs(dirs, index + 1, state, bootstrapMergeWrittenPaths(written, files))
           end
         end
       end
@@ -687,6 +691,11 @@ func bootstrapFinishPackage(
       end
       case Ok(files) then
         bootstrapTimingLog(state, "codegen2", dir, codegenStarted)
+        let metadataJSON = switch files.Get("zz_mygo_metadata.gen.go")
+          case Some(source) => bootstrapMetadataJSONFromSource(source)
+          case None => ""
+        end
+        bootstrapRecordPackageMetadata(state, dir, metadataJSON)
         let writeStarted = bootstrapTimingStart()
         let written = bootstrapWriteGenerated(dir, files)
         switch written
@@ -837,6 +846,19 @@ func appendBootstrapStrings(left: Slice[String], right: Slice[String]) -> Slice[
   appendBootstrapStringsAt(left, right, 0)
 end
 
+# A dependency generated during an import walk is also returned when the sync
+# loop later reuses its completed entry.  Keep each written path once while
+# preserving the existing order.
+func bootstrapMergeWrittenPaths(written: Slice[String], files: Slice[String]) -> Slice[String]
+  files.Fold(written, func(acc: Slice[String], path: String) -> Slice[String]
+    if acc.Contains(path) then
+      acc
+    else
+      acc.Append(path)
+    end
+  end)
+end
+
 func appendBootstrapStringsAt(
   left: Slice[String],
   right: Slice[String],
@@ -850,6 +872,41 @@ func appendBootstrapStringsAt(
       case None => left
     end
   end
+end
+
+# Dependency generation writes beside MyGO sources for codegen2, so limit it
+# to workspace modules.  codegen3 stages external packages under its output
+# root and generates those itself.
+func bootstrapGenerateDependencyFiles(
+  state: BootstrapState,
+  fromDir: String,
+  dependencyDir: String
+) -> Bool
+  if state.Codegen3 then
+    true
+  else
+    bootstrapSameModuleRoot(fromDir, dependencyDir)
+  end
+end
+
+func bootstrapSameModuleRoot(left: String, right: String) -> Bool
+  let leftRoot = bootstrapWorkspaceRoot(left)
+  let rightRoot = bootstrapWorkspaceRoot(right)
+  if leftRoot == "" || rightRoot == "" then
+    false
+  else
+    switch (bootstrapAbsolutePath(leftRoot), bootstrapAbsolutePath(rightRoot))
+      case (Ok(leftAbs), Ok(rightAbs)) => filepath.Clean(leftAbs) == filepath.Clean(rightAbs)
+      case _ => leftRoot == rightRoot
+    end
+  end
+end
+
+# A dependency that is already being compiled closes an import cycle.  Fall
+# back to the inference-only path so cycle diagnostics keep reporting the
+# importer that entered the cycle, matching the inference-time check.
+func bootstrapDependencyCompiling(state: BootstrapState, dependencyDir: String) -> Bool
+  state.Compiling.Get(bootstrapPackageStateKey(dependencyDir)).UnwrapOr(false)
 end
 
 # Walk the package's non-Go imports in declaration order.  For each one we
@@ -884,7 +941,9 @@ func bootstrapWalkImports(
         switch resolved
           case Err(err) => Err(bootstrapImportContext(imp, err, true))
           case Ok(dependencyDir) then
-            let dependencyBuild = if state.GenerateImportFiles then
+            let dependencyBuild = if state.GenerateImportFiles &&
+              !bootstrapDependencyCompiling(state, dependencyDir) &&
+              bootstrapGenerateDependencyFiles(state, fromDir, dependencyDir) then
               compileDirBootstrapWithCodegen(dependencyDir, state, true)
             else
               compileDirBootstrapMyGO(dependencyDir, state)
@@ -1511,7 +1570,7 @@ func bootstrapCollectMyGoPkgInfos(
                     Alias: imp.Alias,
                     Path: imp.Path,
                     Decls: decls,
-                    DynamicMetadataJSON: bootstrapMetadataJSON(depDir),
+                    DynamicMetadataJSON: bootstrapDependencyMetadataJSON(state, depDir),
                     EnumIndex: typeinference2.BuildEnumDeclIndex(decls),
                     ValueIndex: typeinference2.BuildValueDeclIndex(decls),
                   }
@@ -1673,6 +1732,48 @@ end
 
 func bootstrapMetadataJSON(dir: String) -> String
   go[String] { code: "bootstrapReadMetadataJSON(dir)" in dir = dir }
+end
+
+func bootstrapMetadataJSONFromSource(source: String) -> String
+  go[String] { code: "bootstrapReadMetadataJSONFromSource({source})" in source = source }
+end
+
+func bootstrapPackageStateKey(dir: String) -> String
+  switch bootstrapAbsolutePath(dir)
+    case Ok(value) => filepath.Clean(value)
+    case Err(_) => filepath.Clean(dir)
+  end
+end
+
+func bootstrapRecordPackageMetadata(state: BootstrapState, dir: String, metadata: String) -> ()
+  if metadata != "" then
+    state.MetadataJSON.Set(bootstrapPackageStateKey(dir), metadata)
+  end
+  ()
+end
+
+func bootstrapDependencyMetadataJSON(state: BootstrapState, dir: String) -> String
+  let stored = state.MetadataJSON.Get(bootstrapPackageStateKey(dir)).UnwrapOr("")
+  if stored != "" then
+    stored
+  else
+    bootstrapMetadataJSON(dir)
+  end
+end
+
+func bootstrapCacheEntryMetadataJSON(entry: String) -> String
+  codegen3CacheEntryFiles(entry).Fold("", func(found: String, path: String) -> String
+    if found != "" then
+      found
+    elsif filepath.Base(path) != "zz_mygo_metadata.gen.go" then
+      ""
+    else
+      switch os.ReadFile(path)
+        case Err(_) => ""
+        case Ok(data) => bootstrapMetadataJSONFromSource(data as String)
+      end
+    end
+  end)
 end
 
 func bootstrapHasMyGoPackagePath(

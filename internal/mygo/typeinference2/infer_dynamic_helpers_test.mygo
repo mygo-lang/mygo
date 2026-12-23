@@ -37,6 +37,7 @@ func dynamicBoxingTestMetadata(t: Ref[testing.T]) -> String
       Interfaces: [],
       Values: [],
     },
+    Impls: [],
     Implementations: [metadata.Implementation {
       ID: "sha256:adapter-show-widget",
       Name: "",

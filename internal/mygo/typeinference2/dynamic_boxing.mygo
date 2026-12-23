@@ -12,12 +12,30 @@ func dynamicBoxExpression(
   env: Env,
   state: InferState
 ) -> Option[ast2.Expr]
+  if !isDynamicInterfaceType(expected) then
+    None
+  else
+    switch dynamicBoxExpressionResult(value, sourceType, interfaceType, expected, env, state)
+      case Ok(boxed) => Some(boxed)
+      case Err(_) => None
+    end
+  end
+end
+
+func dynamicBoxExpressionResult(
+  value: ast2.Expr,
+  sourceType: ast2.MonoType,
+  interfaceType: ast2.TypeExpr,
+  expected: ast2.MonoType,
+  env: Env,
+  state: InferState
+) -> Result[ast2.Expr, String]
   switch (
     dynamicInterfaceIdentity(interfaceType, state.MyGoPackages),
     dynamicSourceIdentity(sourceType)
   )
     case (Some((interfacePath, interfaceName)), Some((sourcePath, sourceName))) then
-      dynamicBoxExpressionWithIdentity(
+      dynamicBoxExpressionWithIdentityResult(
         value,
         interfacePath,
         interfaceName,
@@ -28,7 +46,7 @@ func dynamicBoxExpression(
         state
       )
     end
-    case _ => None
+    case _ => Err("no compatible implementation")
   end
 end
 
@@ -42,12 +60,39 @@ func dynamicBoxExpressionWithIdentity(
   env: Env,
   state: InferState
 ) -> Option[ast2.Expr]
+  switch dynamicBoxExpressionWithIdentityResult(
+    value,
+    interfacePath,
+    interfaceName,
+    sourcePath,
+    sourceName,
+    expected,
+    env,
+    state
+  )
+    case Ok(boxed) => Some(boxed)
+    case Err(_) => None
+  end
+end
+
+func dynamicBoxExpressionWithIdentityResult(
+  value: ast2.Expr,
+  interfacePath: String,
+  interfaceName: String,
+  sourcePath: String,
+  sourceName: String,
+  expected: ast2.MonoType,
+  env: Env,
+  state: InferState
+) -> Result[ast2.Expr, String]
   if !isDynamicInterfaceType(expected) then
-    None
+    Err("target is not a dynamic interface")
   else
-    switch resolveDynamicBoxingImpl(interfacePath, interfaceName, sourcePath, sourceName, state)
-      case Some((implementationID, constructorName)) then
-        Some(ast2.Expr {
+    switch resolveDynamicBoxingImplDetail(interfacePath, interfaceName, sourcePath, sourceName, state)
+      case Err(reason) => Err(reason)
+      case Ok(pair) then
+        let (implementationID, constructorName) = pair
+        Ok(ast2.Expr {
           ID: value.ID,
           Pos: value.Pos,
           Span: value.Span,
@@ -55,7 +100,6 @@ func dynamicBoxExpressionWithIdentity(
           Type: Some(expected),
         })
       end
-      case None => None
     end
   end
 end
@@ -185,8 +229,8 @@ func inferExprAtExpectedDynamicDiagnostic(
             })
           end
           case Err(_) then
-            switch dynamicBoxExpression(eir.Expr, eir.Result.Type, target, expected, env, eir.Result.State)
-              case Some(boxed) then
+            switch dynamicBoxExpressionResult(eir.Expr, eir.Result.Type, target, expected, env, eir.Result.State)
+              case Ok(boxed) then
                 Ok(ExprInferResult {
                   Expr: boxed,
                   Result: InferResult {
@@ -197,8 +241,8 @@ func inferExprAtExpectedDynamicDiagnostic(
                   },
                 })
               end
-              case None then
-                Err(inferenceDiagnostic("cannot dynamically box " + MonoStringFull(eir.Result.Type) + " as " + typeExprString(target) + ": no unique compatible implementation with constructor metadata"))
+              case Err(reason) then
+                Err(inferenceDiagnostic("cannot dynamically box " + MonoStringFull(eir.Result.Type) + " as " + typeExprString(target) + ": " + reason))
               end
             end
           end
@@ -279,6 +323,19 @@ func resolveDynamicBoxingImpl(
   sourceName: String,
   state: InferState
 ) -> Option[(String, String)]
+  switch resolveDynamicBoxingImplDetail(interfacePath, interfaceName, sourcePath, sourceName, state)
+    case Ok(value) => Some(value)
+    case Err(_) => None
+  end
+end
+
+func resolveDynamicBoxingImplDetail(
+  interfacePath: String,
+  interfaceName: String,
+  sourcePath: String,
+  sourceName: String,
+  state: InferState
+) -> Result[(String, String), String]
   let localCandidates = switch state.PkgInfo
     case Some(info) then
       collectDynamicBoxCandidates(
@@ -294,54 +351,107 @@ func resolveDynamicBoxingImpl(
     case None => []
   end
   if localCandidates.Len() == 1 then
-    localCandidates.Get(0)
+    switch localCandidates.Get(0)
+      case Some(candidate) => Ok(candidate)
+      case None => Err("malformed local implementation candidates")
+    end
+  elsif localCandidates.Len() > 1 then
+    Err(
+      "multiple compatible implementations (" +
+        localCandidates.Len().ToString() +
+        ") for " +
+        dynamicImplementationLabel(sourcePath, sourceName)
+    )
   else
-    if localCandidates.Len() > 1 then
-      None
-    else
-      let imported = collectDynamicBoxCandidatesInPackages(
-        state.MyGoPackages,
-        interfacePath,
-        interfaceName,
-        sourcePath,
-        sourceName,
-        0,
-        []
-      )
-      if imported.Len() == 1 then
-        switch imported.Get(0)
-          case Some((selectedID, constructorName)) then
-            switch dynamicImportedImplementationID(
-              selectedID,
-              interfacePath,
-              interfaceName,
-              sourcePath,
-              sourceName,
-              state
-            )
-              case Some(implementationID) => Some((implementationID, constructorName))
-              case None => None
-            end
+    let imported = collectDynamicBoxCandidatesInPackages(
+      state.MyGoPackages,
+      interfacePath,
+      interfaceName,
+      sourcePath,
+      sourceName,
+      0,
+      []
+    )
+    if imported.Len() == 1 then
+      switch imported.Get(0)
+        case Some((selectedID, constructorName)) then
+          switch dynamicImportedImplementationIDDetail(
+            selectedID,
+            interfacePath,
+            interfaceName,
+            sourcePath,
+            sourceName,
+            state
+          )
+            case Ok(implementationID) => Ok((implementationID, constructorName))
+            case Err(reason) => Err(reason)
           end
-          case None => None
         end
-      else
-        None
+        case None => Err("malformed imported implementation candidates")
+      end
+    elsif imported.Len() > 1 then
+      Err(
+        "multiple compatible implementations (" +
+          imported.Len().ToString() +
+          ") for " +
+          dynamicImplementationLabel(sourcePath, sourceName)
+      )
+    else
+      switch dynamicMetadataFailureForPackages(state.MyGoPackages, 0, "")
+        case Some(reason) => Err(reason)
+        case None => Err("no compatible implementation for " + dynamicImplementationLabel(sourcePath, sourceName))
       end
     end
   end
 end
 
-func dynamicImportedImplementationID(
+func dynamicImplementationLabel(sourcePath: String, sourceName: String) -> String
+  if sourcePath == "" then
+    sourceName
+  else
+    sourcePath + "." + sourceName
+  end
+end
+
+func dynamicMetadataFailureForPackages(
+  packages: Slice[MyGoPackageInfo],
+  index: Int,
+  first: String
+) -> Option[String]
+  if index >= packages.Len() then
+    if first == "" then None else Some(first) end
+  else
+    switch packages.Get(index)
+      case None => dynamicMetadataFailureForPackages(packages, index + 1, first)
+      case Some(pkg) then
+        if first != "" || pkg.DynamicMetadataJSON == "" then
+          dynamicMetadataFailureForPackages(packages, index + 1, first)
+        else
+          switch metadata.DynamicBoxingImplementations(pkg.DynamicMetadataJSON, pkg.Path)
+            case Ok(_) => dynamicMetadataFailureForPackages(packages, index + 1, first)
+            case Err(err) =>
+              dynamicMetadataFailureForPackages(
+                packages,
+                index + 1,
+                "missing or incompatible constructor metadata from " + pkg.Path + ": " + err.Error()
+              )
+          end
+        end
+      end
+    end
+  end
+end
+
+func dynamicImportedImplementationIDDetail(
   selectedID: String,
   interfacePath: String,
   interfaceName: String,
   targetPath: String,
   targetName: String,
   state: InferState
-) -> Option[String]
+) -> Result[String, String]
   if strings.HasPrefix(selectedID, "sha256:") then
-    Some(selectedID)
+    Ok(selectedID)
   else
     let suffix = ":" + interfaceName + ":" + targetName
     let ownerPath = strings.TrimSuffix(selectedID, suffix)
@@ -350,7 +460,7 @@ func dynamicImportedImplementationID(
     else
       targetPath
     end
-    dynamicImportedImplementationIDAt(
+    dynamicImportedImplementationIDAtDetail(
       state.MyGoPackages,
       ownerPath,
       canonicalTargetPath,
@@ -362,7 +472,7 @@ func dynamicImportedImplementationID(
   end
 end
 
-func dynamicImportedImplementationIDAt(
+func dynamicImportedImplementationIDAtDetail(
   packages: Slice[MyGoPackageInfo],
   ownerPath: String,
   targetPath: String,
@@ -370,14 +480,14 @@ func dynamicImportedImplementationIDAt(
   interfaceName: String,
   targetName: String,
   index: Int
-) -> Option[String]
+) -> Result[String, String]
   if index >= packages.Len() then
-    None
+    Err("missing constructor metadata for " + ownerPath)
   else
     switch packages.Get(index)
       case Some(pkg) then
         if pkg.Path != ownerPath then
-          dynamicImportedImplementationIDAt(
+          dynamicImportedImplementationIDAtDetail(
             packages,
             ownerPath,
             targetPath,
@@ -387,21 +497,26 @@ func dynamicImportedImplementationIDAt(
             index + 1
           )
         else
-          switch metadata.LookupDynamicImplementationID(
-            pkg.DynamicMetadataJSON,
-            ownerPath,
-            targetPath,
-            interfacePath,
-            interfaceName,
-            targetName
-          )
-            case Ok(id) => Some(id)
-            case Err(_) => None
+          if pkg.DynamicMetadataJSON == "" then
+            Err("missing constructor metadata for " + ownerPath)
+          else
+            switch metadata.LookupDynamicImplementationID(
+              pkg.DynamicMetadataJSON,
+              ownerPath,
+              targetPath,
+              interfacePath,
+              interfaceName,
+              targetName
+            )
+              case Ok(id) => Ok(id)
+              case Err(err) =>
+                Err("incompatible constructor metadata for " + ownerPath + ": " + err.Error())
+            end
           end
         end
       end
       case None then
-        dynamicImportedImplementationIDAt(
+        dynamicImportedImplementationIDAtDetail(
           packages,
           ownerPath,
           targetPath,

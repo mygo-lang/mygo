@@ -1868,26 +1868,9 @@ func inferTypeAsMismatch(
   if arrayTypeContains(expected) || arrayTypeContains(v.Type) then
     return Err(arrayErrorAtExpr(value, msg))
   end
-  switch dynamicBoxExpression(eir.Expr, v.Type, typ, expected, env, v.State)
-    case Some(boxed) then
-      Ok((
-        InferResult {
-          Type: expected,
-          Predicates: v.Predicates,
-          Subst: v.Subst,
-          State: v.State,
-        },
-        boxed
-      ))
-    end
-    case None then
-      if isDynamicInterfaceType(expected) then
-        Err(inferenceDiagnostic("cannot dynamically box " +
-          MonoStringFull(v.Type) +
-          " as " +
-          typeExprString(typ) +
-          ": no unique compatible implementation with constructor metadata"))
-      else
+  if isDynamicInterfaceType(expected) then
+    switch dynamicBoxExpressionResult(eir.Expr, v.Type, typ, expected, env, v.State)
+      case Ok(boxed) then
         Ok((
           InferResult {
             Type: expected,
@@ -1895,10 +1878,28 @@ func inferTypeAsMismatch(
             Subst: v.Subst,
             State: v.State,
           },
-          applyTypedExprSubst(v.Subst, eir.Expr)
+          boxed
         ))
       end
+      case Err(reason) then
+        Err(inferenceDiagnostic("cannot dynamically box " +
+          MonoStringFull(v.Type) +
+          " as " +
+          typeExprString(typ) +
+          ": " +
+          reason))
+      end
     end
+  else
+    Ok((
+      InferResult {
+        Type: expected,
+        Predicates: v.Predicates,
+        Subst: v.Subst,
+        State: v.State,
+      },
+      applyTypedExprSubst(v.Subst, eir.Expr)
+    ))
   end
 end
 

@@ -34,10 +34,14 @@ producer adapter when the adapter ABI supports them.
 
 Each compiled MyGO package emits `zz_mygo_metadata.gen.go`. Its delimited JSON
 metadata is stored in Go source comments and describes exported MyGO
-declarations, imports, implementation identities, adapter symbols, and
-generated-source digests. Callers read this metadata while compiling and can
-adopt an implementation package without its `.mygo` files or recompiling that
-package.
+declarations, imports, `impl` declarations (inherent, named typeclass, and
+anonymous default forms with their method signatures), implementation
+identities, adapter symbols, and generated-source digests. Callers read this
+metadata while compiling and can adopt an implementation package without its
+`.mygo` files or recompiling that package. The metadata schema version is
+checked when the file is read; metadata produced by an incompatible compiler
+is rejected with the dependency and version requirement instead of silently
+losing declared methods.
 
 Distribute the generated `.gen.go` sources, including the metadata file, with
 the package. Go archives do not retain source comments, so binary-only

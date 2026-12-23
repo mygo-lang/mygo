@@ -39,6 +39,7 @@ end
           Interfaces: [],
           Values: [],
         },
+        Impls: [],
         Implementations: [metadata.Implementation {
           ID: "sha256:parsed-widget-show",
           Name: "WidgetShow",

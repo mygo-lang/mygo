@@ -214,6 +214,86 @@ func TestPipelineBuild(t *testing.T) {
 	}
 }
 
+func TestPipelineBuildGeneratesWorkspaceDependencies(t *testing.T) {
+	t.Setenv("GOFLAGS", os.Getenv("GOFLAGS")+" -buildvcs=false")
+	dir := t.TempDir()
+	root, err := filepath.Abs("../..")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := map[string]string{
+		"go.mod": "module example.com/cli-dep-test\n\ngo 1.26.10\n\nrequire github.com/mygo-lang/mygo v0.0.0\nreplace github.com/mygo-lang/mygo => " + filepath.ToSlash(root) + "\n",
+		"internal/backends/backends.mygo": `package backends
+
+interface Backend[A]
+  func Send(self: A, from: String) -> String
+end
+
+struct MemoryBackend
+  Label: String
+end
+
+impl MemoryBackend
+  func New(label: String) -> MemoryBackend
+    MemoryBackend { Label: label }
+  end
+end
+
+impl Backend[MemoryBackend]
+  func Send(self: MemoryBackend, from: String) -> String
+    self.Label + from
+  end
+end
+`,
+		"internal/listener/listener.mygo": `package listener
+
+import backends "example.com/cli-dep-test/internal/backends"
+
+func Run() -> String
+  let sendPulseFwd = backends.MemoryBackend.New("a")
+  let forwarder = if false then
+    sendPulseFwd as backends.Backend
+  else
+    sendPulseFwd as backends.Backend
+  end
+  forwarder.Send("b")
+end
+`,
+		"cmd/app/main.mygo": `package main
+
+import listener "example.com/cli-dep-test/internal/listener"
+
+func main() -> ()
+  if listener.Run() != "ab" then
+    Panic("unexpected dynamic dispatch")
+  end
+end
+`,
+	}
+	for name, content := range files {
+		path := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, stderr, code := pipelineCLI(t, dir, "build", "./cmd/app")
+	if code != 0 {
+		t.Fatalf("mygo build ./cmd/app exit %d: %s", code, stderr)
+	}
+	for _, rel := range []string{
+		"internal/backends/zz_backends.gen.go",
+		"internal/listener/zz_listener.gen.go",
+		"cmd/app/zz_main.gen.go",
+	} {
+		if _, err := os.Stat(filepath.Join(dir, rel)); err != nil {
+			t.Fatalf("dependency output %s was not generated: %v", rel, err)
+		}
+	}
+}
+
 func TestPipelineFailureStopsBuild(t *testing.T) {
 	dir := pipelinePackage(t, "package main\nfunc main() -> ()\n  missingName\nend\n")
 	bin := t.TempDir()

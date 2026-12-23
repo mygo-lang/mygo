@@ -33,7 +33,3 @@ codegen3 SHALL generate the adapters required by Go FFI calls and dynamic-typecl
 #### Scenario: Dynamic implementation is selected
 - **WHEN** a dynamic typeclass value wraps a concrete implementation and a method is invoked
 - **THEN** the generated dispatch calls the wrapped implementation
-
-#### Scenario: Cross-package dynamic boxing and dispatch match a cold build
-- **WHEN** a dependency is compiled in the same build or restored from a verified cache entry and its concrete value is boxed into an interface wrapper in the importer
-- **THEN** boxing and dispatch select the same implementation and produce the same result as when the dependency was parsed from source

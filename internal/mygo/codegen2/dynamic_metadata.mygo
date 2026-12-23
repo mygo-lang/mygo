@@ -129,6 +129,7 @@ func dynamicMetadataSourceWithDeclsResult(
       Imports: dynamicMetadataImports(decls),
       Exports: dynamicMetadataExports(decls, importPath, aliases),
       Implementations: dynamicMetadataImplementations(decls, importPath, aliases, dependencies),
+      Impls: dynamicMetadataImplExports(decls, importPath, aliases),
       GeneratedSource: dynamicGeneratedSources(generated),
     }
     switch metadata.RenderSource(packageName, value)
@@ -286,6 +287,7 @@ func dynamicEmptyPackageMetadata() -> metadata.PackageMetadata
     Imports: [],
     Exports: dynamicEmptyExports(),
     Implementations: [],
+    Impls: [],
     GeneratedSource: [],
   }
 end
@@ -327,6 +329,7 @@ func dynamicDispatchLocalPackage(
           Imports: dynamicMetadataImports(decls),
           Exports: exports,
           Implementations: used,
+          Impls: [],
           GeneratedSource: [],
         },
       }])
@@ -1059,6 +1062,14 @@ func dynamicGoTypeResult(value: metadata.Type, imports: dynamicImportTable) -> R
         end
       end
     end
+    case "set" then
+      switch dynamicRefOption(value.Element)
+        case None => Err(errors.New("incomplete set descriptor").UnwrapErr())
+        case Some(element) then
+          dynamicGoTypeResult(element, imports).Map(func(goType: String) -> String "map[" + goType + "]struct{}" end)
+        end
+      end
+    end
     case "reference" then
       switch dynamicRefOption(value.Element)
         case None => Err(errors.New("incomplete reference descriptor").UnwrapErr())
@@ -1739,6 +1750,8 @@ func dynamicMetadataMonoNamed(
     dynamicElementMeta("reference", args.Get(0).UnwrapOr(dynamicSimpleType("", "")))
   elsif name == "Slice" && args.Len() == 1 then
     dynamicElementMeta("slice", args.Get(0).UnwrapOr(dynamicSimpleType("", "")))
+  elsif name == "Set" && args.Len() == 1 then
+    dynamicElementMeta("set", args.Get(0).UnwrapOr(dynamicSimpleType("", "")))
   elsif name == "Map" && args.Len() == 2 then
     dynamicMapMeta(
       args.Get(0).UnwrapOr(dynamicSimpleType("", "")),
@@ -1782,6 +1795,78 @@ func dynamicMetadataImplementations(
   dynamicFlattenOptions(decls.Filter(func(decl: ast2.Decl) -> Bool ast2.DeclIsImpl(decl) end).Map(func(decl: ast2.Decl) -> Option[metadata.Implementation]
     dynamicImplementationRecord(decl, decls, allDecls, dependencies, importPath, aliases)
   end))
+end
+
+# Impls records every impl declaration in source shape so a metadata-only
+# dependency can rebuild its typeclass and inherent methods for inference.
+# Method bodies are omitted.
+func dynamicMetadataImplExports(
+  decls: Slice[ast2.Decl],
+  importPath: String,
+  aliases: Map[String, String]
+) -> Slice[metadata.ImplExport]
+  dynamicIndexed(decls).Fold(
+    [] as Slice[metadata.ImplExport],
+    func(out: Slice[metadata.ImplExport], pair: (Int, ast2.Decl)) -> Slice[metadata.ImplExport]
+      let (index, decl) = pair
+      switch decl
+        case ImplDecl(typeParams, target, iface, methods) then
+          out.Append(dynamicMetadataImplExport(
+            typeParams,
+            target,
+            iface,
+            methods,
+            importPath,
+            aliases,
+            index
+          ))
+        end
+        case _ => out
+      end
+    end
+  )
+end
+
+func dynamicMetadataImplExport(
+  typeParams: Slice[String],
+  target: ast2.TypeExpr,
+  iface: Option[ast2.TypeExpr],
+  methods: Slice[ast2.ImplMethod],
+  importPath: String,
+  aliases: Map[String, String],
+  index: Int
+) -> metadata.ImplExport
+  let scope = "impl:" + importPath + ":" + index.ToString()
+  let ifaceRef: Ref[metadata.Type] = switch iface
+    case Some(interfaceType) => Ref.new(dynamicMetadataType(interfaceType, importPath, aliases, typeParams, scope))
+    case None => dynamicNoTypeRef()
+  end
+  metadata.ImplExport {
+    TypeParams: dynamicMetadataTypeParams(typeParams, scope),
+    Target: dynamicMetadataType(target, importPath, aliases, typeParams, scope),
+    Interface: ifaceRef,
+    Methods: methods.Map(func(method: ast2.ImplMethod) -> metadata.Method
+      dynamicMetadataImplMethodExport(method, typeParams, importPath, aliases, scope)
+    end),
+  }
+end
+
+func dynamicMetadataImplMethodExport(
+  method: ast2.ImplMethod,
+  implTypeParams: Slice[String],
+  importPath: String,
+  aliases: Map[String, String],
+  implScope: String
+) -> metadata.Method
+  let methodTypeParams = implTypeParams.Concat(method.Sig.TypeParams)
+  let scope = implScope + ":" + method.Sig.Name
+  metadata.Method {
+    Name: method.Sig.Name,
+    TypeParams: dynamicMetadataTypeParams(method.Sig.TypeParams, scope),
+    Parameters: dynamicMetadataFields(method.Sig.Params, importPath, aliases, methodTypeParams, scope),
+    Results: dynamicMetadataResults(method.Sig.Ret, importPath, aliases, methodTypeParams, scope),
+    Using: dynamicMetadataConstraints(method.Sig.Using, importPath, aliases, methodTypeParams, scope),
+  }
 end
 
 func dynamicImplementationRecord(
@@ -2430,9 +2515,20 @@ func dynamicMetadataNamedTypeValue(
         scope
       )
     )
-  elsif (name == "Slice" || name == "Set") && namedArgs.Len() == 1 then
+  elsif name == "Slice" && namedArgs.Len() == 1 then
     dynamicElementMeta(
       "slice",
+      dynamicMetadataType(
+        namedArgs.Get(0).UnwrapOr(ast2.TypeExpr.UnitType),
+        packagePath,
+        aliases,
+        params,
+        scope
+      )
+    )
+  elsif name == "Set" && namedArgs.Len() == 1 then
+    dynamicElementMeta(
+      "set",
       dynamicMetadataType(
         namedArgs.Get(0).UnwrapOr(ast2.TypeExpr.UnitType),
         packagePath,

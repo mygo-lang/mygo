@@ -99,31 +99,31 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line dynamic_metadata.mygo:120:5*/		return Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_1))
  /*line zz_dynamic_metadata.gen.go:100:1*/	} else {
  /*line dynamic_metadata.mygo:119:3*/		aliases := dynamicMetadataAliases(decls)
-		value := metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: packageName, ImportPath: importPath}, Imports: dynamicMetadataImports(decls), Exports: dynamicMetadataExports(decls, importPath, aliases), Implementations: dynamicMetadataImplementations(decls, importPath, aliases, dependencies), GeneratedSource: dynamicGeneratedSources(generated)}
- /*line dynamic_metadata.mygo:134:5*/		var __mygo_expr_3 Result[[]byte, error]
+		value := metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: packageName, ImportPath: importPath}, Imports: dynamicMetadataImports(decls), Exports: dynamicMetadataExports(decls, importPath, aliases), Implementations: dynamicMetadataImplementations(decls, importPath, aliases, dependencies), Impls: dynamicMetadataImplExports(decls, importPath, aliases), GeneratedSource: dynamicGeneratedSources(generated)}
+ /*line dynamic_metadata.mygo:135:5*/		var __mygo_expr_3 Result[[]byte, error]
 		__mygo_expr_4, __mygo_expr_2 := metadata.RenderSource(packageName, value)
 		if __mygo_expr_2 != nil {
 			__mygo_expr_3 = Err[[]byte, error](__mygo_expr_2)
 		} else {
 			__mygo_expr_3 = Ok[[]byte, error](__mygo_expr_4)
  /*line zz_dynamic_metadata.gen.go:109:1*/		}
- /*line dynamic_metadata.mygo:134:5*/		__mygo_expr_5 := __mygo_expr_3
+ /*line dynamic_metadata.mygo:135:5*/		__mygo_expr_5 := __mygo_expr_3
 		var __mygo_expr_6 Result[string, error]
 		if __mygo_match___mygo_expr_16, ok := __mygo_expr_5.(Result__Err[[]byte, error]); ok {
 			__mygo_expr_6 = Err[string, error](__mygo_match___mygo_expr_16.F0)
  /*line zz_dynamic_metadata.gen.go:114:1*/		} else {
- /*line dynamic_metadata.mygo:134:5*/			if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[[]byte, error]); ok {
- /*line dynamic_metadata.mygo:137:9*/				var __mygo_expr_9 Result[*ast.File, error]
+ /*line dynamic_metadata.mygo:135:5*/			if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[[]byte, error]); ok {
+ /*line dynamic_metadata.mygo:138:9*/				var __mygo_expr_9 Result[*ast.File, error]
 				__mygo_expr_10, __mygo_expr_8 := parser.ParseFile(token.NewFileSet(), metadata.MetadataFileName, string(__mygo_match___mygo_expr_7.F0), parser.AllErrors)
 				if __mygo_expr_8 != nil {
 					__mygo_expr_9 = Err[*ast.File, error](__mygo_expr_8)
 				} else {
 					__mygo_expr_9 = Ok[*ast.File, error](__mygo_expr_10)
  /*line zz_dynamic_metadata.gen.go:122:1*/				}
- /*line dynamic_metadata.mygo:137:9*/				__mygo_expr_11 := __mygo_expr_9
+ /*line dynamic_metadata.mygo:138:9*/				__mygo_expr_11 := __mygo_expr_9
 				var __mygo_expr_12 Result[string, error]
 				if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Err[*ast.File, error]); ok {
- /*line dynamic_metadata.mygo:144:17*/					var __mygo_expr_15 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:145:17*/					var __mygo_expr_15 Result[struct{}, error]
 					__mygo_expr_14 := errors.New("dynamic metadata: generated source is invalid Go: " + __mygo_match___mygo_expr_13.F0.Error())
 					if __mygo_expr_14 != nil {
 						__mygo_expr_15 = Err[struct{}, error](__mygo_expr_14)
@@ -131,37 +131,37 @@ import . "github.com/mygo-lang/mygo/prelude"
 						__mygo_expr_15 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:132:1*/						}{})
 					}
- /*line dynamic_metadata.mygo:137:9*/					__mygo_expr_12 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
+ /*line dynamic_metadata.mygo:138:9*/					__mygo_expr_12 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
  /*line zz_dynamic_metadata.gen.go:135:1*/				} else {
- /*line dynamic_metadata.mygo:137:9*/					if _, ok := __mygo_expr_11.(Result__Ok[*ast.File, error]); ok {
+ /*line dynamic_metadata.mygo:138:9*/					if _, ok := __mygo_expr_11.(Result__Ok[*ast.File, error]); ok {
 						__mygo_expr_12 = Ok[string, error](string(__mygo_match___mygo_expr_7.F0))
 					} else {
  /*line zz_dynamic_metadata.gen.go:139:1*/					}
 				}
- /*line dynamic_metadata.mygo:134:5*/				__mygo_expr_6 = __mygo_expr_12
+ /*line dynamic_metadata.mygo:135:5*/				__mygo_expr_6 = __mygo_expr_12
 			} else {
  /*line zz_dynamic_metadata.gen.go:143:1*/			}
 		}
- /*line dynamic_metadata.mygo:134:5*/		return __mygo_expr_6
+ /*line dynamic_metadata.mygo:135:5*/		return __mygo_expr_6
  /*line zz_dynamic_metadata.gen.go:146:1*/	}
 }
- /*line dynamic_metadata.mygo:157:1*/func PackageMetadataSource(packageName string, importPath string, generated map[string]string, decls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
- /*line dynamic_metadata.mygo:164:3*/	return dynamicMetadataSourceWithDeclsResult(packageName, importPath, generated, decls, dependencies)
+ /*line dynamic_metadata.mygo:158:1*/func PackageMetadataSource(packageName string, importPath string, generated map[string]string, decls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
+ /*line dynamic_metadata.mygo:165:3*/	return dynamicMetadataSourceWithDeclsResult(packageName, importPath, generated, decls, dependencies)
  /*line zz_dynamic_metadata.gen.go:150:1*/}
- /*line dynamic_metadata.mygo:173:1*/func dynamicGeneratedSources(generated map[string]string) []metadata.GeneratedSource {
- /*line dynamic_metadata.mygo:174:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(MygoIN3MapM7ToPairs(generated), func(pair struct {
- /*line dynamic_metadata.mygo:174:30*/		F0 string
+ /*line dynamic_metadata.mygo:174:1*/func dynamicGeneratedSources(generated map[string]string) []metadata.GeneratedSource {
+ /*line dynamic_metadata.mygo:175:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(MygoIN3MapM7ToPairs(generated), func(pair struct {
+ /*line dynamic_metadata.mygo:175:30*/		F0 string
 		F1 string
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 string
 			F1 string
  /*line zz_dynamic_metadata.gen.go:159:1*/		}
- /*line dynamic_metadata.mygo:174:30*/		__mygo_expr_0 = pair
+ /*line dynamic_metadata.mygo:175:30*/		__mygo_expr_0 = pair
 		var p0 string
 		p0 = __mygo_expr_0.F0
- /*line dynamic_metadata.mygo:176:5*/		return p0 != metadata.MetadataFileName
- /*line dynamic_metadata.mygo:177:12*/	}), func(pair_1 struct {
+ /*line dynamic_metadata.mygo:177:5*/		return p0 != metadata.MetadataFileName
+ /*line dynamic_metadata.mygo:178:12*/	}), func(pair_1 struct {
 		F0 string
 		F1 string
 	}) metadata.GeneratedSource {
@@ -169,100 +169,100 @@ import . "github.com/mygo-lang/mygo/prelude"
 			F0 string
 			F1 string
  /*line zz_dynamic_metadata.gen.go:171:1*/		}
- /*line dynamic_metadata.mygo:177:12*/		__mygo_expr_1 = pair_1
+ /*line dynamic_metadata.mygo:178:12*/		__mygo_expr_1 = pair_1
 		var p0_1 string
 		p0_1 = __mygo_expr_1.F0
 		var p1 string
 		p1 = __mygo_expr_1.F1
- /*line dynamic_metadata.mygo:179:5*/		return metadata.GeneratedSource{Path: p0_1, SHA256: fmt.Sprintf("%x", crypto.Sum256([]byte(p1)))}
- /*line dynamic_metadata.mygo:183:17*/	}), func(left metadata.GeneratedSource, right metadata.GeneratedSource) bool {
- /*line dynamic_metadata.mygo:184:5*/		return left.Path < right.Path
+ /*line dynamic_metadata.mygo:180:5*/		return metadata.GeneratedSource{Path: p0_1, SHA256: fmt.Sprintf("%x", crypto.Sum256([]byte(p1)))}
+ /*line dynamic_metadata.mygo:184:17*/	}), func(left metadata.GeneratedSource, right metadata.GeneratedSource) bool {
+ /*line dynamic_metadata.mygo:185:5*/		return left.Path < right.Path
  /*line zz_dynamic_metadata.gen.go:180:1*/	})
 }
- /*line dynamic_metadata.mygo:188:1*/func dynamicSortedKeys[V any](values map[string]V) []string {
+ /*line dynamic_metadata.mygo:189:1*/func dynamicSortedKeys[V any](values map[string]V) []string {
 	keys := MygoIN3MapM4Keys(values)
- /*line dynamic_metadata.mygo:190:3*/	sort.Strings(keys)
- /*line dynamic_metadata.mygo:191:3*/	return keys
+ /*line dynamic_metadata.mygo:191:3*/	sort.Strings(keys)
+ /*line dynamic_metadata.mygo:192:3*/	return keys
  /*line zz_dynamic_metadata.gen.go:186:1*/}
- /*line dynamic_metadata.mygo:196:1*/func dynamicDispatchSourceResult(packageName string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
- /*line dynamic_metadata.mygo:201:3*/	return dynamicDispatchSourceWithLocalResult(packageName, "", files, dependencies)
+ /*line dynamic_metadata.mygo:197:1*/func dynamicDispatchSourceResult(packageName string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
+ /*line dynamic_metadata.mygo:202:3*/	return dynamicDispatchSourceWithLocalResult(packageName, "", files, dependencies)
  /*line zz_dynamic_metadata.gen.go:189:1*/}
- /*line dynamic_metadata.mygo:204:1*/func dynamicDispatchSourceWithLocalResult(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
- /*line dynamic_metadata.mygo:210:6*/	if packageName == "" {
- /*line dynamic_metadata.mygo:211:5*/		return Ok[string, error]("")
+ /*line dynamic_metadata.mygo:205:1*/func dynamicDispatchSourceWithLocalResult(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[string, error] {
+ /*line dynamic_metadata.mygo:211:6*/	if packageName == "" {
+ /*line dynamic_metadata.mygo:212:5*/		return Ok[string, error]("")
  /*line zz_dynamic_metadata.gen.go:193:1*/	} else {
- /*line dynamic_metadata.mygo:213:5*/		__mygo_expr_0 := dynamicDispatchPackages(packageName, packageImportPath, files, dependencies)
+ /*line dynamic_metadata.mygo:214:5*/		__mygo_expr_0 := dynamicDispatchPackages(packageName, packageImportPath, files, dependencies)
 		var __mygo_expr_1 Result[string, error]
 		if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(Result__Err[[]dynamicDependency, error]); ok {
 			__mygo_expr_1 = Err[string, error](__mygo_match___mygo_expr_4.F0)
  /*line zz_dynamic_metadata.gen.go:198:1*/		} else {
- /*line dynamic_metadata.mygo:213:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]dynamicDependency, error]); ok {
- /*line dynamic_metadata.mygo:216:9*/				var __mygo_expr_3 Result[string, error]
- /*line dynamic_metadata.mygo:216:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0) == 0 {
- /*line dynamic_metadata.mygo:216:9*/					__mygo_expr_3 = Ok[string, error]("")
+ /*line dynamic_metadata.mygo:214:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:217:9*/				var __mygo_expr_3 Result[string, error]
+ /*line dynamic_metadata.mygo:217:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0) == 0 {
+ /*line dynamic_metadata.mygo:217:9*/					__mygo_expr_3 = Ok[string, error]("")
  /*line zz_dynamic_metadata.gen.go:203:1*/				} else {
- /*line dynamic_metadata.mygo:216:9*/					__mygo_expr_3 = dynamicDispatchSourceFromPackages(packageName, packageImportPath, files, __mygo_match___mygo_expr_2.F0)
+ /*line dynamic_metadata.mygo:217:9*/					__mygo_expr_3 = dynamicDispatchSourceFromPackages(packageName, packageImportPath, files, __mygo_match___mygo_expr_2.F0)
  /*line zz_dynamic_metadata.gen.go:205:1*/				}
- /*line dynamic_metadata.mygo:213:5*/				__mygo_expr_1 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:214:5*/				__mygo_expr_1 = __mygo_expr_3
 			} else {
  /*line zz_dynamic_metadata.gen.go:208:1*/			}
 		}
- /*line dynamic_metadata.mygo:213:5*/		return __mygo_expr_1
+ /*line dynamic_metadata.mygo:214:5*/		return __mygo_expr_1
  /*line zz_dynamic_metadata.gen.go:211:1*/	}
 }
- /*line dynamic_metadata.mygo:226:1*/func dynamicDispatchPackages(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
- /*line dynamic_metadata.mygo:232:3*/	__mygo_expr_8 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dependencies, Ok[[]dynamicDependency, error]([]dynamicDependency{}), func(acc Result[[]dynamicDependency, error], dependency typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
- /*line dynamic_metadata.mygo:235:7*/		var __mygo_expr_0 Result[[]dynamicDependency, error]
+ /*line dynamic_metadata.mygo:227:1*/func dynamicDispatchPackages(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
+ /*line dynamic_metadata.mygo:233:3*/	__mygo_expr_8 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dependencies, Ok[[]dynamicDependency, error]([]dynamicDependency{}), func(acc Result[[]dynamicDependency, error], dependency typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
+ /*line dynamic_metadata.mygo:236:7*/		var __mygo_expr_0 Result[[]dynamicDependency, error]
 		if __mygo_match___mygo_expr_7, ok := acc.(Result__Err[[]dynamicDependency, error]); ok {
 			__mygo_expr_0 = Err[[]dynamicDependency, error](__mygo_match___mygo_expr_7.F0)
  /*line zz_dynamic_metadata.gen.go:218:1*/		} else {
- /*line dynamic_metadata.mygo:235:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]dynamicDependency, error]); ok {
- /*line dynamic_metadata.mygo:238:11*/				var __mygo_expr_6 Result[[]dynamicDependency, error]
- /*line dynamic_metadata.mygo:238:14*/				if dependency.DynamicMetadataJSON == "" {
- /*line dynamic_metadata.mygo:238:11*/					__mygo_expr_6 = Ok[[]dynamicDependency, error](__mygo_match___mygo_expr_1.F0)
+ /*line dynamic_metadata.mygo:236:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:239:11*/				var __mygo_expr_6 Result[[]dynamicDependency, error]
+ /*line dynamic_metadata.mygo:239:14*/				if dependency.DynamicMetadataJSON == "" {
+ /*line dynamic_metadata.mygo:239:11*/					__mygo_expr_6 = Ok[[]dynamicDependency, error](__mygo_match___mygo_expr_1.F0)
  /*line zz_dynamic_metadata.gen.go:223:1*/				} else {
- /*line dynamic_metadata.mygo:241:13*/					__mygo_expr_2 := dynamicDecodeDependency(dependency)
+ /*line dynamic_metadata.mygo:242:13*/					__mygo_expr_2 := dynamicDecodeDependency(dependency)
 					var __mygo_expr_3 Result[[]dynamicDependency, error]
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_2.(Result__Err[dynamicDependency, error]); ok {
 						__mygo_expr_3 = Err[[]dynamicDependency, error](__mygo_match___mygo_expr_5.F0)
  /*line zz_dynamic_metadata.gen.go:228:1*/					} else {
- /*line dynamic_metadata.mygo:241:13*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:242:13*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[dynamicDependency, error]); ok {
 							__mygo_expr_3 = Ok[[]dynamicDependency, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_4.F0))
 						} else {
  /*line zz_dynamic_metadata.gen.go:232:1*/						}
 					}
- /*line dynamic_metadata.mygo:238:11*/					__mygo_expr_6 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:239:11*/					__mygo_expr_6 = __mygo_expr_3
  /*line zz_dynamic_metadata.gen.go:235:1*/				}
- /*line dynamic_metadata.mygo:235:7*/				__mygo_expr_0 = __mygo_expr_6
+ /*line dynamic_metadata.mygo:236:7*/				__mygo_expr_0 = __mygo_expr_6
 			} else {
  /*line zz_dynamic_metadata.gen.go:238:1*/			}
 		}
- /*line dynamic_metadata.mygo:235:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:236:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:241:1*/	})
- /*line dynamic_metadata.mygo:232:3*/	var __mygo_expr_9 Result[[]dynamicDependency, error]
+ /*line dynamic_metadata.mygo:233:3*/	var __mygo_expr_9 Result[[]dynamicDependency, error]
 	if __mygo_match___mygo_expr_15, ok := __mygo_expr_8.(Result__Err[[]dynamicDependency, error]); ok {
 		__mygo_expr_9 = Err[[]dynamicDependency, error](__mygo_match___mygo_expr_15.F0)
  /*line zz_dynamic_metadata.gen.go:245:1*/	} else {
- /*line dynamic_metadata.mygo:232:3*/		if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Ok[[]dynamicDependency, error]); ok {
- /*line dynamic_metadata.mygo:252:7*/			__mygo_expr_11 := dynamicDispatchLocalPackage(packageName, packageImportPath, files, dependencies)
+ /*line dynamic_metadata.mygo:233:3*/		if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Ok[[]dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:253:7*/			__mygo_expr_11 := dynamicDispatchLocalPackage(packageName, packageImportPath, files, dependencies)
 			var __mygo_expr_12 Result[[]dynamicDependency, error]
 			if __mygo_match___mygo_expr_14, ok := __mygo_expr_11.(Result__Err[[]dynamicDependency, error]); ok {
 				__mygo_expr_12 = Err[[]dynamicDependency, error](__mygo_match___mygo_expr_14.F0)
  /*line zz_dynamic_metadata.gen.go:251:1*/			} else {
- /*line dynamic_metadata.mygo:252:7*/				if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Ok[[]dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:253:7*/				if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Ok[[]dynamicDependency, error]); ok {
 					__mygo_expr_12 = Ok[[]dynamicDependency, error](MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_match___mygo_expr_13.F0, __mygo_match___mygo_expr_10.F0))
 				} else {
  /*line zz_dynamic_metadata.gen.go:255:1*/				}
 			}
- /*line dynamic_metadata.mygo:232:3*/			__mygo_expr_9 = __mygo_expr_12
+ /*line dynamic_metadata.mygo:233:3*/			__mygo_expr_9 = __mygo_expr_12
 		} else {
  /*line zz_dynamic_metadata.gen.go:259:1*/		}
 	}
- /*line dynamic_metadata.mygo:232:3*/	return __mygo_expr_9
+ /*line dynamic_metadata.mygo:233:3*/	return __mygo_expr_9
  /*line zz_dynamic_metadata.gen.go:262:1*/}
- /*line dynamic_metadata.mygo:260:1*/func dynamicDecodeDependency(dependency typeinference2.MyGoPackageInfo) Result[dynamicDependency, error] {
+ /*line dynamic_metadata.mygo:261:1*/func dynamicDecodeDependency(dependency typeinference2.MyGoPackageInfo) Result[dynamicDependency, error] {
 	var value metadata.PackageMetadata = dynamicEmptyPackageMetadata()
- /*line dynamic_metadata.mygo:264:3*/	var __mygo_expr_1 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:265:3*/	var __mygo_expr_1 Result[struct{}, error]
 	__mygo_expr_0 := json.Unmarshal([]byte(dependency.DynamicMetadataJSON), &value)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
@@ -270,10 +270,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 		__mygo_expr_1 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:271:1*/		}{})
 	}
- /*line dynamic_metadata.mygo:264:3*/	__mygo_expr_2 := __mygo_expr_1
+ /*line dynamic_metadata.mygo:265:3*/	__mygo_expr_2 := __mygo_expr_1
 	var __mygo_expr_3 Result[dynamicDependency, error]
 	if __mygo_match___mygo_expr_11, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
- /*line dynamic_metadata.mygo:266:11*/		var __mygo_expr_13 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:267:11*/		var __mygo_expr_13 Result[struct{}, error]
 		__mygo_expr_12 := errors.New("dynamic metadata for dependency " + dependency.Path + ": " + __mygo_match___mygo_expr_11.F0.Error())
 		if __mygo_expr_12 != nil {
 			__mygo_expr_13 = Err[struct{}, error](__mygo_expr_12)
@@ -281,10 +281,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_13 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:282:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:264:3*/		__mygo_expr_3 = Err[dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_13))
+ /*line dynamic_metadata.mygo:265:3*/		__mygo_expr_3 = Err[dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_13))
  /*line zz_dynamic_metadata.gen.go:285:1*/	} else {
- /*line dynamic_metadata.mygo:264:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
- /*line dynamic_metadata.mygo:269:7*/			var __mygo_expr_5 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:265:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
+ /*line dynamic_metadata.mygo:270:7*/			var __mygo_expr_5 Result[struct{}, error]
 			__mygo_expr_4 := value.Validate(value.Package.Name)
 			if __mygo_expr_4 != nil {
 				__mygo_expr_5 = Err[struct{}, error](__mygo_expr_4)
@@ -292,10 +292,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 				__mygo_expr_5 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:293:1*/				}{})
 			}
- /*line dynamic_metadata.mygo:269:7*/			__mygo_expr_6 := __mygo_expr_5
+ /*line dynamic_metadata.mygo:270:7*/			__mygo_expr_6 := __mygo_expr_5
 			var __mygo_expr_7 Result[dynamicDependency, error]
 			if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Err[struct{}, error]); ok {
- /*line dynamic_metadata.mygo:271:15*/				var __mygo_expr_10 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:272:15*/				var __mygo_expr_10 Result[struct{}, error]
 				__mygo_expr_9 := errors.New("dynamic metadata for dependency " + dependency.Path + ": " + __mygo_match___mygo_expr_8.F0.Error())
 				if __mygo_expr_9 != nil {
 					__mygo_expr_10 = Err[struct{}, error](__mygo_expr_9)
@@ -303,119 +303,119 @@ import . "github.com/mygo-lang/mygo/prelude"
 					__mygo_expr_10 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:304:1*/					}{})
 				}
- /*line dynamic_metadata.mygo:269:7*/				__mygo_expr_7 = Err[dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_10))
+ /*line dynamic_metadata.mygo:270:7*/				__mygo_expr_7 = Err[dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_10))
 			} else {
 				if _, ok := __mygo_expr_6.(Result__Ok[struct{}, error]); ok {
 					__mygo_expr_7 = Ok[dynamicDependency, error](dynamicDependency{Alias: dependency.Alias, Meta: value})
 				} else {
  /*line zz_dynamic_metadata.gen.go:311:1*/				}
 			}
- /*line dynamic_metadata.mygo:264:3*/			__mygo_expr_3 = __mygo_expr_7
+ /*line dynamic_metadata.mygo:265:3*/			__mygo_expr_3 = __mygo_expr_7
 		} else {
  /*line zz_dynamic_metadata.gen.go:315:1*/		}
 	}
- /*line dynamic_metadata.mygo:264:3*/	return __mygo_expr_3
+ /*line dynamic_metadata.mygo:265:3*/	return __mygo_expr_3
  /*line zz_dynamic_metadata.gen.go:318:1*/}
- /*line dynamic_metadata.mygo:279:1*/func dynamicEmptyPackageMetadata() metadata.PackageMetadata {
- /*line dynamic_metadata.mygo:280:3*/	return metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: "", ImportPath: ""}, Imports: []metadata.PackageImport{}, Exports: dynamicEmptyExports(), Implementations: []metadata.Implementation{}, GeneratedSource: []metadata.GeneratedSource{}}
+ /*line dynamic_metadata.mygo:280:1*/func dynamicEmptyPackageMetadata() metadata.PackageMetadata {
+ /*line dynamic_metadata.mygo:281:3*/	return metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: "", ImportPath: ""}, Imports: []metadata.PackageImport{}, Exports: dynamicEmptyExports(), Implementations: []metadata.Implementation{}, Impls: []metadata.ImplExport{}, GeneratedSource: []metadata.GeneratedSource{}}
  /*line zz_dynamic_metadata.gen.go:321:1*/}
- /*line dynamic_metadata.mygo:293:1*/func dynamicDispatchLocalPackage(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
- /*line dynamic_metadata.mygo:299:3*/	if packageImportPath == "" {
- /*line dynamic_metadata.mygo:300:5*/		return Ok[[]dynamicDependency, error]([]dynamicDependency{})
- /*line dynamic_metadata.mygo:299:3*/	} else {
+ /*line dynamic_metadata.mygo:295:1*/func dynamicDispatchLocalPackage(packageName string, packageImportPath string, files []SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[[]dynamicDependency, error] {
+ /*line dynamic_metadata.mygo:301:3*/	if packageImportPath == "" {
+ /*line dynamic_metadata.mygo:302:5*/		return Ok[[]dynamicDependency, error]([]dynamicDependency{})
+ /*line dynamic_metadata.mygo:301:3*/	} else {
 		decls := dynamicFileDecls(files)
 		aliases := dynamicMetadataAliases(decls)
 		exports := dynamicMetadataExports(decls, packageImportPath, aliases)
 		usedInterfaces := dynamicUsedLocalInterfaces(files, packageImportPath, exports.Interfaces)
- /*line dynamic_metadata.mygo:306:5*/		if MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM3Len(usedInterfaces) == 0 {
- /*line dynamic_metadata.mygo:307:7*/			return Ok[[]dynamicDependency, error]([]dynamicDependency{})
- /*line dynamic_metadata.mygo:306:5*/		} else {
+ /*line dynamic_metadata.mygo:308:5*/		if MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM3Len(usedInterfaces) == 0 {
+ /*line dynamic_metadata.mygo:309:7*/			return Ok[[]dynamicDependency, error]([]dynamicDependency{})
+ /*line dynamic_metadata.mygo:308:5*/		} else {
 			implementations := dynamicMetadataImplementations(decls, packageImportPath, aliases, dependencies)
 			used := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(implementations, func(implementation metadata.Implementation) bool {
- /*line dynamic_metadata.mygo:316:9*/				return implementation.Interface.Package == packageImportPath && MygoIN3MapM11ContainsKey(usedInterfaces, implementation.Interface.Name)
+ /*line dynamic_metadata.mygo:318:9*/				return implementation.Interface.Package == packageImportPath && MygoIN3MapM11ContainsKey(usedInterfaces, implementation.Interface.Name)
  /*line zz_dynamic_metadata.gen.go:336:1*/			})
- /*line dynamic_metadata.mygo:319:7*/			return Ok[[]dynamicDependency, error]([]dynamicDependency{dynamicDependency{Alias: "", Meta: metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: packageName, ImportPath: packageImportPath}, Imports: dynamicMetadataImports(decls), Exports: exports, Implementations: used, GeneratedSource: []metadata.GeneratedSource{}}}})
+ /*line dynamic_metadata.mygo:321:7*/			return Ok[[]dynamicDependency, error]([]dynamicDependency{dynamicDependency{Alias: "", Meta: metadata.PackageMetadata{Format: "", SchemaVersion: 0, CompilerABI: "", AdapterABI: 0, Package: metadata.PackageIdentity{Name: packageName, ImportPath: packageImportPath}, Imports: dynamicMetadataImports(decls), Exports: exports, Implementations: used, Impls: []metadata.ImplExport{}, GeneratedSource: []metadata.GeneratedSource{}}}})
  /*line zz_dynamic_metadata.gen.go:338:1*/		}
 	}
 }
- /*line dynamic_metadata.mygo:337:1*/func dynamicDispatchSourceFromPackages(packageName string, packageImportPath string, files []SourceFileInput, packages []dynamicDependency) Result[string, error] {
+ /*line dynamic_metadata.mygo:340:1*/func dynamicDispatchSourceFromPackages(packageName string, packageImportPath string, files []SourceFileInput, packages []dynamicDependency) Result[string, error] {
 	sorted := MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(packages, func(left dynamicDependency, right dynamicDependency) bool {
- /*line dynamic_metadata.mygo:344:5*/		return left.Meta.Package.ImportPath < right.Meta.Package.ImportPath
+ /*line dynamic_metadata.mygo:347:5*/		return left.Meta.Package.ImportPath < right.Meta.Package.ImportPath
  /*line zz_dynamic_metadata.gen.go:344:1*/	})
- /*line dynamic_metadata.mygo:346:3*/	__mygo_expr_0 := dynamicUniqueDependencies(sorted)
+ /*line dynamic_metadata.mygo:349:3*/	__mygo_expr_0 := dynamicUniqueDependencies(sorted)
 	var __mygo_expr_1 Result[string, error]
 	if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(Result__Err[[]dynamicDependency, error]); ok {
 		__mygo_expr_1 = Err[string, error](__mygo_match___mygo_expr_13.F0)
  /*line zz_dynamic_metadata.gen.go:349:1*/	} else {
- /*line dynamic_metadata.mygo:346:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]dynamicDependency, error]); ok {
- /*line dynamic_metadata.mygo:349:7*/			var byPath map[string]dynamicDependency = map[string]dynamicDependency{}
- /*line dynamic_metadata.mygo:350:7*/			MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_2.F0, func(dep dynamicDependency) {
- /*line dynamic_metadata.mygo:351:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(byPath, dep.Meta.Package.ImportPath, dep)
+ /*line dynamic_metadata.mygo:349:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]dynamicDependency, error]); ok {
+ /*line dynamic_metadata.mygo:352:7*/			var byPath map[string]dynamicDependency = map[string]dynamicDependency{}
+ /*line dynamic_metadata.mygo:353:7*/			MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_2.F0, func(dep dynamicDependency) {
+ /*line dynamic_metadata.mygo:354:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(byPath, dep.Meta.Package.ImportPath, dep)
 				return
  /*line zz_dynamic_metadata.gen.go:355:1*/			})
- /*line dynamic_metadata.mygo:349:7*/			imports := newDynamicImportTable(packageName, packageImportPath, files, __mygo_match___mygo_expr_2.F0)
- /*line dynamic_metadata.mygo:354:7*/			__mygo_expr_3 := dynamicCollectImplementations(__mygo_match___mygo_expr_2.F0)
+ /*line dynamic_metadata.mygo:352:7*/			imports := newDynamicImportTable(packageName, packageImportPath, files, __mygo_match___mygo_expr_2.F0)
+ /*line dynamic_metadata.mygo:357:7*/			__mygo_expr_3 := dynamicCollectImplementations(__mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 Result[string, error]
 			if __mygo_match___mygo_expr_12, ok := __mygo_expr_3.(Result__Err[[]dynamicImplementationRef, error]); ok {
 				__mygo_expr_4 = Err[string, error](__mygo_match___mygo_expr_12.F0)
  /*line zz_dynamic_metadata.gen.go:361:1*/			} else {
- /*line dynamic_metadata.mygo:354:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]dynamicImplementationRef, error]); ok {
- /*line dynamic_metadata.mygo:357:11*/					var __mygo_expr_11 Result[string, error]
- /*line dynamic_metadata.mygo:357:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F0) == 0 {
- /*line dynamic_metadata.mygo:357:11*/						__mygo_expr_11 = Ok[string, error]("")
+ /*line dynamic_metadata.mygo:357:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]dynamicImplementationRef, error]); ok {
+ /*line dynamic_metadata.mygo:360:11*/					var __mygo_expr_11 Result[string, error]
+ /*line dynamic_metadata.mygo:360:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F0) == 0 {
+ /*line dynamic_metadata.mygo:360:11*/						__mygo_expr_11 = Ok[string, error]("")
  /*line zz_dynamic_metadata.gen.go:366:1*/					} else {
- /*line dynamic_metadata.mygo:360:13*/						sortedImplementations := MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(__mygo_match___mygo_expr_5.F0, func(left_1 dynamicImplementationRef, right_1 dynamicImplementationRef) bool {
- /*line dynamic_metadata.mygo:361:15*/							return left_1.Value.ID < right_1.Value.ID
+ /*line dynamic_metadata.mygo:363:13*/						sortedImplementations := MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(__mygo_match___mygo_expr_5.F0, func(left_1 dynamicImplementationRef, right_1 dynamicImplementationRef) bool {
+ /*line dynamic_metadata.mygo:364:15*/							return left_1.Value.ID < right_1.Value.ID
  /*line zz_dynamic_metadata.gen.go:369:1*/						})
- /*line dynamic_metadata.mygo:360:13*/						emitted := dynamicEmittedInterfaces(files, packageImportPath, sortedImplementations, byPath)
- /*line dynamic_metadata.mygo:364:13*/						__mygo_expr_6 := dynamicDispatchDeclarations(sortedImplementations, emitted, byPath, imports)
+ /*line dynamic_metadata.mygo:363:13*/						emitted := dynamicEmittedInterfaces(files, packageImportPath, sortedImplementations, byPath)
+ /*line dynamic_metadata.mygo:367:13*/						__mygo_expr_6 := dynamicDispatchDeclarations(sortedImplementations, emitted, byPath, imports)
 						var __mygo_expr_7 Result[string, error]
 						if __mygo_match___mygo_expr_10, ok := __mygo_expr_6.(Result__Err[[]string, error]); ok {
 							__mygo_expr_7 = Err[string, error](__mygo_match___mygo_expr_10.F0)
  /*line zz_dynamic_metadata.gen.go:375:1*/						} else {
- /*line dynamic_metadata.mygo:364:13*/							if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:367:17*/								var __mygo_expr_9 Result[string, error]
- /*line dynamic_metadata.mygo:367:20*/								if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F0) == 0 {
- /*line dynamic_metadata.mygo:367:17*/									__mygo_expr_9 = Ok[string, error]("")
+ /*line dynamic_metadata.mygo:367:13*/							if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:370:17*/								var __mygo_expr_9 Result[string, error]
+ /*line dynamic_metadata.mygo:370:20*/								if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F0) == 0 {
+ /*line dynamic_metadata.mygo:370:17*/									__mygo_expr_9 = Ok[string, error]("")
  /*line zz_dynamic_metadata.gen.go:380:1*/								} else {
- /*line dynamic_metadata.mygo:367:17*/									__mygo_expr_9 = dynamicWrapDispatchSource(packageName, __mygo_match___mygo_expr_8.F0, imports)
+ /*line dynamic_metadata.mygo:370:17*/									__mygo_expr_9 = dynamicWrapDispatchSource(packageName, __mygo_match___mygo_expr_8.F0, imports)
  /*line zz_dynamic_metadata.gen.go:382:1*/								}
- /*line dynamic_metadata.mygo:364:13*/								__mygo_expr_7 = __mygo_expr_9
+ /*line dynamic_metadata.mygo:367:13*/								__mygo_expr_7 = __mygo_expr_9
 							} else {
  /*line zz_dynamic_metadata.gen.go:385:1*/							}
 						}
- /*line dynamic_metadata.mygo:357:11*/						__mygo_expr_11 = __mygo_expr_7
+ /*line dynamic_metadata.mygo:360:11*/						__mygo_expr_11 = __mygo_expr_7
  /*line zz_dynamic_metadata.gen.go:388:1*/					}
- /*line dynamic_metadata.mygo:354:7*/					__mygo_expr_4 = __mygo_expr_11
+ /*line dynamic_metadata.mygo:357:7*/					__mygo_expr_4 = __mygo_expr_11
 				} else {
  /*line zz_dynamic_metadata.gen.go:391:1*/				}
 			}
- /*line dynamic_metadata.mygo:346:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line dynamic_metadata.mygo:349:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
  /*line zz_dynamic_metadata.gen.go:395:1*/		}
 	}
- /*line dynamic_metadata.mygo:346:3*/	return __mygo_expr_1
+ /*line dynamic_metadata.mygo:349:3*/	return __mygo_expr_1
  /*line zz_dynamic_metadata.gen.go:398:1*/}
- /*line dynamic_metadata.mygo:381:1*/func dynamicUniqueDependencies(packages []dynamicDependency) Result[[]dynamicDependency, error] {
+ /*line dynamic_metadata.mygo:384:1*/func dynamicUniqueDependencies(packages []dynamicDependency) Result[[]dynamicDependency, error] {
 	conflict := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, None[string](), func(acc Option[string], item dynamicDependency) Option[string] {
- /*line dynamic_metadata.mygo:387:7*/		var __mygo_expr_0 Option[string]
+ /*line dynamic_metadata.mygo:390:7*/		var __mygo_expr_0 Option[string]
 		if __mygo_match___mygo_expr_1, ok := acc.(Option__Some[string]); ok {
 			__mygo_expr_0 = Some[string](__mygo_match___mygo_expr_1.F0)
 		} else {
 			if _, ok := acc.(Option__None[string]); ok {
 				__mygo_expr_0 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(packages, func(other dynamicDependency) bool {
- /*line dynamic_metadata.mygo:391:13*/					return other.Meta.Package.ImportPath == item.Meta.Package.ImportPath && other.Meta.Package.Name != item.Meta.Package.Name
- /*line dynamic_metadata.mygo:393:20*/				}), func(_ *dynamicDependency) string {
- /*line dynamic_metadata.mygo:394:13*/					return "dynamic metadata package identity conflict for " + item.Meta.Package.ImportPath
+ /*line dynamic_metadata.mygo:394:13*/					return other.Meta.Package.ImportPath == item.Meta.Package.ImportPath && other.Meta.Package.Name != item.Meta.Package.Name
+ /*line dynamic_metadata.mygo:396:20*/				}), func(_ *dynamicDependency) string {
+ /*line dynamic_metadata.mygo:397:13*/					return "dynamic metadata package identity conflict for " + item.Meta.Package.ImportPath
  /*line zz_dynamic_metadata.gen.go:410:1*/				})
- /*line dynamic_metadata.mygo:387:7*/			} else {
+ /*line dynamic_metadata.mygo:390:7*/			} else {
  /*line zz_dynamic_metadata.gen.go:412:1*/			}
 		}
- /*line dynamic_metadata.mygo:387:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:390:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:415:1*/	})
- /*line dynamic_metadata.mygo:400:3*/	var __mygo_expr_2 Result[[]dynamicDependency, error]
+ /*line dynamic_metadata.mygo:403:3*/	var __mygo_expr_2 Result[[]dynamicDependency, error]
 	if __mygo_match___mygo_expr_3, ok := conflict.(Option__Some[string]); ok {
- /*line dynamic_metadata.mygo:401:31*/		var __mygo_expr_5 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:404:31*/		var __mygo_expr_5 Result[struct{}, error]
 		__mygo_expr_4 := errors.New(__mygo_match___mygo_expr_3.F0)
 		if __mygo_expr_4 != nil {
 			__mygo_expr_5 = Err[struct{}, error](__mygo_expr_4)
@@ -423,49 +423,49 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_5 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:424:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:400:3*/		__mygo_expr_2 = Err[[]dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_5))
+ /*line dynamic_metadata.mygo:403:3*/		__mygo_expr_2 = Err[[]dynamicDependency, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_5))
 	} else {
 		if _, ok := conflict.(Option__None[string]); ok {
 			__mygo_expr_2 = Ok[[]dynamicDependency, error](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, []dynamicDependency{}, func(acc_1 []dynamicDependency, item_1 dynamicDependency) []dynamicDependency {
- /*line dynamic_metadata.mygo:406:11*/				if MygoIN6OptionM6IsSome[*dynamicDependency](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(acc_1, func(existing dynamicDependency) bool {
- /*line dynamic_metadata.mygo:407:13*/					return existing.Meta.Package.ImportPath == item_1.Meta.Package.ImportPath
- /*line dynamic_metadata.mygo:406:11*/				})) {
- /*line dynamic_metadata.mygo:409:13*/					return acc_1
- /*line dynamic_metadata.mygo:406:11*/				} else {
- /*line dynamic_metadata.mygo:411:13*/					return MygoIN5SliceM6Append(acc_1, item_1)
+ /*line dynamic_metadata.mygo:409:11*/				if MygoIN6OptionM6IsSome[*dynamicDependency](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(acc_1, func(existing dynamicDependency) bool {
+ /*line dynamic_metadata.mygo:410:13*/					return existing.Meta.Package.ImportPath == item_1.Meta.Package.ImportPath
+ /*line dynamic_metadata.mygo:409:11*/				})) {
+ /*line dynamic_metadata.mygo:412:13*/					return acc_1
+ /*line dynamic_metadata.mygo:409:11*/				} else {
+ /*line dynamic_metadata.mygo:414:13*/					return MygoIN5SliceM6Append(acc_1, item_1)
  /*line zz_dynamic_metadata.gen.go:436:1*/				}
 			}))
- /*line dynamic_metadata.mygo:400:3*/		} else {
+ /*line dynamic_metadata.mygo:403:3*/		} else {
  /*line zz_dynamic_metadata.gen.go:439:1*/		}
 	}
- /*line dynamic_metadata.mygo:400:3*/	return __mygo_expr_2
+ /*line dynamic_metadata.mygo:403:3*/	return __mygo_expr_2
  /*line zz_dynamic_metadata.gen.go:442:1*/}
- /*line dynamic_metadata.mygo:419:1*/func dynamicCollectImplementations(packages []dynamicDependency) Result[[]dynamicImplementationRef, error] {
- /*line dynamic_metadata.mygo:422:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, Ok[[]dynamicImplementationRef, error]([]dynamicImplementationRef{}), func(acc Result[[]dynamicImplementationRef, error], item dynamicDependency) Result[[]dynamicImplementationRef, error] {
- /*line dynamic_metadata.mygo:425:7*/		var __mygo_expr_0 Result[[]dynamicImplementationRef, error]
+ /*line dynamic_metadata.mygo:422:1*/func dynamicCollectImplementations(packages []dynamicDependency) Result[[]dynamicImplementationRef, error] {
+ /*line dynamic_metadata.mygo:425:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, Ok[[]dynamicImplementationRef, error]([]dynamicImplementationRef{}), func(acc Result[[]dynamicImplementationRef, error], item dynamicDependency) Result[[]dynamicImplementationRef, error] {
+ /*line dynamic_metadata.mygo:428:7*/		var __mygo_expr_0 Result[[]dynamicImplementationRef, error]
 		if __mygo_match___mygo_expr_11, ok := acc.(Result__Err[[]dynamicImplementationRef, error]); ok {
 			__mygo_expr_0 = Err[[]dynamicImplementationRef, error](__mygo_match___mygo_expr_11.F0)
  /*line zz_dynamic_metadata.gen.go:448:1*/		} else {
- /*line dynamic_metadata.mygo:425:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]dynamicImplementationRef, error]); ok {
+ /*line dynamic_metadata.mygo:428:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]dynamicImplementationRef, error]); ok {
 				__mygo_expr_0 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(item.Meta.Implementations, Ok[[]dynamicImplementationRef, error](__mygo_match___mygo_expr_1.F0), func(inner Result[[]dynamicImplementationRef, error], implementation metadata.Implementation) Result[[]dynamicImplementationRef, error] {
- /*line dynamic_metadata.mygo:431:15*/					var __mygo_expr_2 Result[[]dynamicImplementationRef, error]
+ /*line dynamic_metadata.mygo:434:15*/					var __mygo_expr_2 Result[[]dynamicImplementationRef, error]
 					if __mygo_match___mygo_expr_10, ok := inner.(Result__Err[[]dynamicImplementationRef, error]); ok {
 						__mygo_expr_2 = Err[[]dynamicImplementationRef, error](__mygo_match___mygo_expr_10.F0)
  /*line zz_dynamic_metadata.gen.go:454:1*/					} else {
- /*line dynamic_metadata.mygo:431:15*/						if __mygo_match___mygo_expr_3, ok := inner.(Result__Ok[[]dynamicImplementationRef, error]); ok {
- /*line dynamic_metadata.mygo:434:19*/							__mygo_expr_4 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_3.F0, func(existing dynamicImplementationRef) bool {
- /*line dynamic_metadata.mygo:435:21*/								return existing.Value.ID == implementation.ID
+ /*line dynamic_metadata.mygo:434:15*/						if __mygo_match___mygo_expr_3, ok := inner.(Result__Ok[[]dynamicImplementationRef, error]); ok {
+ /*line dynamic_metadata.mygo:437:19*/							__mygo_expr_4 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_3.F0, func(existing dynamicImplementationRef) bool {
+ /*line dynamic_metadata.mygo:438:21*/								return existing.Value.ID == implementation.ID
  /*line zz_dynamic_metadata.gen.go:458:1*/							})
- /*line dynamic_metadata.mygo:434:19*/							var __mygo_expr_5 Result[[]dynamicImplementationRef, error]
+ /*line dynamic_metadata.mygo:437:19*/							var __mygo_expr_5 Result[[]dynamicImplementationRef, error]
 							if _, ok := __mygo_expr_4.(Option__None[*dynamicImplementationRef]); ok {
 								__mygo_expr_5 = Ok[[]dynamicImplementationRef, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_3.F0, dynamicImplementationRef{ProducerPath: item.Meta.Package.ImportPath, Value: implementation}))
  /*line zz_dynamic_metadata.gen.go:462:1*/							} else {
- /*line dynamic_metadata.mygo:434:19*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[*dynamicImplementationRef]); ok {
- /*line dynamic_metadata.mygo:444:23*/									var __mygo_expr_9 Result[[]dynamicImplementationRef, error]
- /*line dynamic_metadata.mygo:444:26*/									if reflect.DeepEqual((*__mygo_match___mygo_expr_6.F0).Value, implementation) {
- /*line dynamic_metadata.mygo:444:23*/										__mygo_expr_9 = Ok[[]dynamicImplementationRef, error](__mygo_match___mygo_expr_3.F0)
+ /*line dynamic_metadata.mygo:437:19*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[*dynamicImplementationRef]); ok {
+ /*line dynamic_metadata.mygo:447:23*/									var __mygo_expr_9 Result[[]dynamicImplementationRef, error]
+ /*line dynamic_metadata.mygo:447:26*/									if reflect.DeepEqual((*__mygo_match___mygo_expr_6.F0).Value, implementation) {
+ /*line dynamic_metadata.mygo:447:23*/										__mygo_expr_9 = Ok[[]dynamicImplementationRef, error](__mygo_match___mygo_expr_3.F0)
 									} else {
- /*line dynamic_metadata.mygo:447:29*/										var __mygo_expr_8 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:450:29*/										var __mygo_expr_8 Result[struct{}, error]
 										__mygo_expr_7 := errors.New("dynamic implementation " + implementation.ID + " has conflicting metadata")
 										if __mygo_expr_7 != nil {
 											__mygo_expr_8 = Err[struct{}, error](__mygo_expr_7)
@@ -473,58 +473,58 @@ import . "github.com/mygo-lang/mygo/prelude"
 											__mygo_expr_8 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:474:1*/											}{})
 										}
- /*line dynamic_metadata.mygo:444:23*/										__mygo_expr_9 = Err[[]dynamicImplementationRef, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_8))
+ /*line dynamic_metadata.mygo:447:23*/										__mygo_expr_9 = Err[[]dynamicImplementationRef, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_8))
  /*line zz_dynamic_metadata.gen.go:477:1*/									}
- /*line dynamic_metadata.mygo:434:19*/									__mygo_expr_5 = __mygo_expr_9
+ /*line dynamic_metadata.mygo:437:19*/									__mygo_expr_5 = __mygo_expr_9
 								} else {
  /*line zz_dynamic_metadata.gen.go:480:1*/								}
 							}
- /*line dynamic_metadata.mygo:431:15*/							__mygo_expr_2 = __mygo_expr_5
+ /*line dynamic_metadata.mygo:434:15*/							__mygo_expr_2 = __mygo_expr_5
 						} else {
  /*line zz_dynamic_metadata.gen.go:484:1*/						}
 					}
- /*line dynamic_metadata.mygo:431:15*/					return __mygo_expr_2
+ /*line dynamic_metadata.mygo:434:15*/					return __mygo_expr_2
  /*line zz_dynamic_metadata.gen.go:487:1*/				})
- /*line dynamic_metadata.mygo:425:7*/			} else {
+ /*line dynamic_metadata.mygo:428:7*/			} else {
  /*line zz_dynamic_metadata.gen.go:489:1*/			}
 		}
- /*line dynamic_metadata.mygo:425:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:428:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:492:1*/	})
 }
- /*line dynamic_metadata.mygo:461:1*/func dynamicDispatchDeclarations(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
- /*line dynamic_metadata.mygo:467:3*/	__mygo_expr_0 := dynamicInterfaceAliases(implementations, emittedInterfaces, byPath, imports)
+ /*line dynamic_metadata.mygo:464:1*/func dynamicDispatchDeclarations(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:470:3*/	__mygo_expr_0 := dynamicInterfaceAliases(implementations, emittedInterfaces, byPath, imports)
 	var __mygo_expr_1 Result[[]string, error]
 	if __mygo_match___mygo_expr_7, ok := __mygo_expr_0.(Result__Err[[]string, error]); ok {
 		__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_7.F0)
  /*line zz_dynamic_metadata.gen.go:499:1*/	} else {
- /*line dynamic_metadata.mygo:467:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:470:7*/			__mygo_expr_3 := dynamicConstructorDeclarations(implementations, emittedInterfaces, byPath, imports)
+ /*line dynamic_metadata.mygo:470:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:473:7*/			__mygo_expr_3 := dynamicConstructorDeclarations(implementations, emittedInterfaces, byPath, imports)
 			var __mygo_expr_4 Result[[]string, error]
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[[]string, error]); ok {
 				__mygo_expr_4 = Err[[]string, error](__mygo_match___mygo_expr_6.F0)
  /*line zz_dynamic_metadata.gen.go:505:1*/			} else {
- /*line dynamic_metadata.mygo:470:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:473:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]string, error]); ok {
 					__mygo_expr_4 = dynamicDispatchGroups(implementations, byPath, imports, MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0))
 				} else {
  /*line zz_dynamic_metadata.gen.go:509:1*/				}
 			}
- /*line dynamic_metadata.mygo:467:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line dynamic_metadata.mygo:470:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
  /*line zz_dynamic_metadata.gen.go:513:1*/		}
 	}
- /*line dynamic_metadata.mygo:467:3*/	return __mygo_expr_1
+ /*line dynamic_metadata.mygo:470:3*/	return __mygo_expr_1
  /*line zz_dynamic_metadata.gen.go:516:1*/}
- /*line dynamic_metadata.mygo:485:1*/func dynamicInterfaceAliases(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
- /*line dynamic_metadata.mygo:491:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(implementations, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], implementation dynamicImplementationRef) Result[[]string, error] {
- /*line dynamic_metadata.mygo:494:7*/		var __mygo_expr_0 Result[[]string, error]
+ /*line dynamic_metadata.mygo:488:1*/func dynamicInterfaceAliases(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:494:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(implementations, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], implementation dynamicImplementationRef) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:497:7*/		var __mygo_expr_0 Result[[]string, error]
 		if __mygo_match___mygo_expr_13, ok := acc.(Result__Err[[]string, error]); ok {
 			__mygo_expr_0 = Err[[]string, error](__mygo_match___mygo_expr_13.F0)
  /*line zz_dynamic_metadata.gen.go:522:1*/		} else {
- /*line dynamic_metadata.mygo:494:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:497:11*/				interfaceID := implementation.Value.Interface
- /*line dynamic_metadata.mygo:498:11*/				var __mygo_expr_12 Result[[]string, error]
- /*line dynamic_metadata.mygo:498:14*/				if !MygoIN3MapM11ContainsKey(byPath, interfaceID.Package) {
- /*line dynamic_metadata.mygo:499:17*/					var __mygo_expr_3 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:497:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:500:11*/				interfaceID := implementation.Value.Interface
+ /*line dynamic_metadata.mygo:501:11*/				var __mygo_expr_12 Result[[]string, error]
+ /*line dynamic_metadata.mygo:501:14*/				if !MygoIN3MapM11ContainsKey(byPath, interfaceID.Package) {
+ /*line dynamic_metadata.mygo:502:17*/					var __mygo_expr_3 Result[struct{}, error]
 					__mygo_expr_2 := errors.New("dynamic implementation " + implementation.Value.ID + " references interface package " + interfaceID.Package + " missing from caller dependency graph (metadata available for " + MygoIN6StringM4Join(", ", dynamicSortedKeys(byPath)) + ")")
 					if __mygo_expr_2 != nil {
 						__mygo_expr_3 = Err[struct{}, error](__mygo_expr_2)
@@ -532,64 +532,64 @@ import . "github.com/mygo-lang/mygo/prelude"
 						__mygo_expr_3 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:533:1*/						}{})
 					}
- /*line dynamic_metadata.mygo:498:11*/					__mygo_expr_12 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
+ /*line dynamic_metadata.mygo:501:11*/					__mygo_expr_12 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
  /*line zz_dynamic_metadata.gen.go:536:1*/				} else {
- /*line dynamic_metadata.mygo:506:17*/					var __mygo_expr_11 Result[[]string, error]
- /*line dynamic_metadata.mygo:506:17*/					if !dynamicInterfaceEmitted(emittedInterfaces, interfaceID) {
- /*line dynamic_metadata.mygo:506:17*/						__mygo_expr_11 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
+ /*line dynamic_metadata.mygo:509:17*/					var __mygo_expr_11 Result[[]string, error]
+ /*line dynamic_metadata.mygo:509:17*/					if !dynamicInterfaceEmitted(emittedInterfaces, interfaceID) {
+ /*line dynamic_metadata.mygo:509:17*/						__mygo_expr_11 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
  /*line zz_dynamic_metadata.gen.go:540:1*/					} else {
- /*line dynamic_metadata.mygo:509:13*/						__mygo_expr_4 := dynamicImportTablePackageName(imports, interfaceID.Package)
+ /*line dynamic_metadata.mygo:512:13*/						__mygo_expr_4 := dynamicImportTablePackageName(imports, interfaceID.Package)
 						var __mygo_expr_5 Result[[]string, error]
 						if __mygo_match___mygo_expr_10, ok := __mygo_expr_4.(Result__Err[string, error]); ok {
 							__mygo_expr_5 = Err[[]string, error](__mygo_match___mygo_expr_10.F0)
  /*line zz_dynamic_metadata.gen.go:545:1*/						} else {
- /*line dynamic_metadata.mygo:509:13*/							if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:512:17*/								ifaceTypeName := "MygoDynamic" + sanitizeGoIdent(interfaceID.Name)
+ /*line dynamic_metadata.mygo:512:13*/							if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:515:17*/								ifaceTypeName := "MygoDynamic" + sanitizeGoIdent(interfaceID.Name)
 								qualified := dynamicQualifiedName(__mygo_match___mygo_expr_6.F0, ifaceTypeName)
- /*line dynamic_metadata.mygo:514:17*/								__mygo_expr_7 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_1.F0, func(line string) bool {
- /*line dynamic_metadata.mygo:515:19*/									return line == "type "+ifaceTypeName+" = "+qualified
+ /*line dynamic_metadata.mygo:517:17*/								__mygo_expr_7 := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_1.F0, func(line string) bool {
+ /*line dynamic_metadata.mygo:518:19*/									return line == "type "+ifaceTypeName+" = "+qualified
  /*line zz_dynamic_metadata.gen.go:551:1*/								})
- /*line dynamic_metadata.mygo:514:17*/								var __mygo_expr_8 Result[[]string, error]
+ /*line dynamic_metadata.mygo:517:17*/								var __mygo_expr_8 Result[[]string, error]
 								if _, ok := __mygo_expr_7.(Option__Some[*string]); ok {
 									__mygo_expr_8 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
  /*line zz_dynamic_metadata.gen.go:555:1*/								} else {
- /*line dynamic_metadata.mygo:514:17*/									if _, ok := __mygo_expr_7.(Option__None[*string]); ok {
- /*line dynamic_metadata.mygo:519:21*/										var __mygo_expr_9 Result[[]string, error]
- /*line dynamic_metadata.mygo:2812:3*/										if __mygo_match___mygo_expr_6.F0 == "" {
- /*line dynamic_metadata.mygo:519:21*/											__mygo_expr_9 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
+ /*line dynamic_metadata.mygo:517:17*/									if _, ok := __mygo_expr_7.(Option__None[*string]); ok {
+ /*line dynamic_metadata.mygo:522:21*/										var __mygo_expr_9 Result[[]string, error]
+ /*line dynamic_metadata.mygo:2908:3*/										if __mygo_match___mygo_expr_6.F0 == "" {
+ /*line dynamic_metadata.mygo:522:21*/											__mygo_expr_9 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
  /*line zz_dynamic_metadata.gen.go:560:1*/										} else {
- /*line dynamic_metadata.mygo:519:21*/											__mygo_expr_9 = Ok[[]string, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, "type "+ifaceTypeName+" = "+qualified))
+ /*line dynamic_metadata.mygo:522:21*/											__mygo_expr_9 = Ok[[]string, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, "type "+ifaceTypeName+" = "+qualified))
  /*line zz_dynamic_metadata.gen.go:562:1*/										}
- /*line dynamic_metadata.mygo:514:17*/										__mygo_expr_8 = __mygo_expr_9
+ /*line dynamic_metadata.mygo:517:17*/										__mygo_expr_8 = __mygo_expr_9
 									} else {
  /*line zz_dynamic_metadata.gen.go:565:1*/									}
 								}
- /*line dynamic_metadata.mygo:509:13*/								__mygo_expr_5 = __mygo_expr_8
+ /*line dynamic_metadata.mygo:512:13*/								__mygo_expr_5 = __mygo_expr_8
 							} else {
  /*line zz_dynamic_metadata.gen.go:569:1*/							}
 						}
- /*line dynamic_metadata.mygo:506:17*/						__mygo_expr_11 = __mygo_expr_5
+ /*line dynamic_metadata.mygo:509:17*/						__mygo_expr_11 = __mygo_expr_5
  /*line zz_dynamic_metadata.gen.go:572:1*/					}
- /*line dynamic_metadata.mygo:498:11*/					__mygo_expr_12 = __mygo_expr_11
+ /*line dynamic_metadata.mygo:501:11*/					__mygo_expr_12 = __mygo_expr_11
  /*line zz_dynamic_metadata.gen.go:574:1*/				}
- /*line dynamic_metadata.mygo:494:7*/				__mygo_expr_0 = __mygo_expr_12
+ /*line dynamic_metadata.mygo:497:7*/				__mygo_expr_0 = __mygo_expr_12
 			} else {
  /*line zz_dynamic_metadata.gen.go:577:1*/			}
 		}
- /*line dynamic_metadata.mygo:494:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:497:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:580:1*/	})
 }
- /*line dynamic_metadata.mygo:535:1*/func dynamicConstructorDeclarations(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
- /*line dynamic_metadata.mygo:541:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(implementations, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], implementation dynamicImplementationRef) Result[[]string, error] {
- /*line dynamic_metadata.mygo:544:7*/		var __mygo_expr_0 Result[[]string, error]
+ /*line dynamic_metadata.mygo:538:1*/func dynamicConstructorDeclarations(implementations []dynamicImplementationRef, emittedInterfaces map[string]bool, byPath map[string]dynamicDependency, imports dynamicImportTable) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:544:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(implementations, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], implementation dynamicImplementationRef) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:547:7*/		var __mygo_expr_0 Result[[]string, error]
 		if __mygo_match___mygo_expr_10, ok := acc.(Result__Err[[]string, error]); ok {
 			__mygo_expr_0 = Err[[]string, error](__mygo_match___mygo_expr_10.F0)
  /*line zz_dynamic_metadata.gen.go:587:1*/		} else {
- /*line dynamic_metadata.mygo:544:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:547:11*/				interfacePackage := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, implementation.Value.Interface.Package)
- /*line dynamic_metadata.mygo:548:11*/				var __mygo_expr_2 Result[[]string, error]
+ /*line dynamic_metadata.mygo:547:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:550:11*/				interfacePackage := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, implementation.Value.Interface.Package)
+ /*line dynamic_metadata.mygo:551:11*/				var __mygo_expr_2 Result[[]string, error]
 				if _, ok := interfacePackage.(Option__None[dynamicDependency]); ok {
- /*line dynamic_metadata.mygo:550:19*/					var __mygo_expr_9 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:553:19*/					var __mygo_expr_9 Result[struct{}, error]
 					__mygo_expr_8 := errors.New("dynamic implementation " + implementation.Value.ID + " references interface package " + implementation.Value.Interface.Package + " missing from caller dependency graph")
 					if __mygo_expr_8 != nil {
 						__mygo_expr_9 = Err[struct{}, error](__mygo_expr_8)
@@ -597,44 +597,44 @@ import . "github.com/mygo-lang/mygo/prelude"
 						__mygo_expr_9 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:598:1*/						}{})
 					}
- /*line dynamic_metadata.mygo:548:11*/					__mygo_expr_2 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_9))
+ /*line dynamic_metadata.mygo:551:11*/					__mygo_expr_2 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_9))
  /*line zz_dynamic_metadata.gen.go:601:1*/				} else {
- /*line dynamic_metadata.mygo:548:11*/					if _, ok := interfacePackage.(Option__Some[dynamicDependency]); ok {
- /*line dynamic_metadata.mygo:557:15*/						var __mygo_expr_7 Result[[]string, error]
- /*line dynamic_metadata.mygo:557:18*/						if !dynamicInterfaceEmitted(emittedInterfaces, implementation.Value.Interface) {
- /*line dynamic_metadata.mygo:557:15*/							__mygo_expr_7 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
+ /*line dynamic_metadata.mygo:551:11*/					if _, ok := interfacePackage.(Option__Some[dynamicDependency]); ok {
+ /*line dynamic_metadata.mygo:560:15*/						var __mygo_expr_7 Result[[]string, error]
+ /*line dynamic_metadata.mygo:560:18*/						if !dynamicInterfaceEmitted(emittedInterfaces, implementation.Value.Interface) {
+ /*line dynamic_metadata.mygo:560:15*/							__mygo_expr_7 = Ok[[]string, error](__mygo_match___mygo_expr_1.F0)
  /*line zz_dynamic_metadata.gen.go:606:1*/						} else {
- /*line dynamic_metadata.mygo:560:17*/							__mygo_expr_3 := dynamicConstructorSource(implementation, imports)
+ /*line dynamic_metadata.mygo:563:17*/							__mygo_expr_3 := dynamicConstructorSource(implementation, imports)
 							var __mygo_expr_4 Result[[]string, error]
 							if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[string, error]); ok {
 								__mygo_expr_4 = Err[[]string, error](__mygo_match___mygo_expr_6.F0)
  /*line zz_dynamic_metadata.gen.go:611:1*/							} else {
- /*line dynamic_metadata.mygo:560:17*/								if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:563:17*/								if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
 									__mygo_expr_4 = Ok[[]string, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_5.F0))
 								} else {
  /*line zz_dynamic_metadata.gen.go:615:1*/								}
 							}
- /*line dynamic_metadata.mygo:557:15*/							__mygo_expr_7 = __mygo_expr_4
+ /*line dynamic_metadata.mygo:560:15*/							__mygo_expr_7 = __mygo_expr_4
  /*line zz_dynamic_metadata.gen.go:618:1*/						}
- /*line dynamic_metadata.mygo:548:11*/						__mygo_expr_2 = __mygo_expr_7
+ /*line dynamic_metadata.mygo:551:11*/						__mygo_expr_2 = __mygo_expr_7
 					} else {
  /*line zz_dynamic_metadata.gen.go:621:1*/					}
 				}
- /*line dynamic_metadata.mygo:544:7*/				__mygo_expr_0 = __mygo_expr_2
+ /*line dynamic_metadata.mygo:547:7*/				__mygo_expr_0 = __mygo_expr_2
 			} else {
  /*line zz_dynamic_metadata.gen.go:625:1*/			}
 		}
- /*line dynamic_metadata.mygo:544:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:547:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:628:1*/	})
 }
- /*line dynamic_metadata.mygo:573:1*/func dynamicInterfaceEmitted(emitted map[string]bool, interfaceID metadata.TypeclassID) bool {
- /*line dynamic_metadata.mygo:574:3*/	return MygoIN3MapM11ContainsKey(emitted, interfaceID.Package+"\x00"+interfaceID.Name)
+ /*line dynamic_metadata.mygo:576:1*/func dynamicInterfaceEmitted(emitted map[string]bool, interfaceID metadata.TypeclassID) bool {
+ /*line dynamic_metadata.mygo:577:3*/	return MygoIN3MapM11ContainsKey(emitted, interfaceID.Package+"\x00"+interfaceID.Name)
  /*line zz_dynamic_metadata.gen.go:632:1*/}
- /*line dynamic_metadata.mygo:577:1*/func dynamicConstructorSource(ref dynamicImplementationRef, imports dynamicImportTable) Result[string, error] {
- /*line dynamic_metadata.mygo:581:3*/	__mygo_expr_0 := dynamicGoTypeResult(ref.Value.Target, imports)
+ /*line dynamic_metadata.mygo:580:1*/func dynamicConstructorSource(ref dynamicImplementationRef, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:584:3*/	__mygo_expr_0 := dynamicGoTypeResult(ref.Value.Target, imports)
 	var __mygo_expr_1 Result[string, error]
 	if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
- /*line dynamic_metadata.mygo:583:11*/		var __mygo_expr_15 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:586:11*/		var __mygo_expr_15 Result[struct{}, error]
 		__mygo_expr_14 := errors.New("dynamic implementation " + ref.Value.ID + " target: " + __mygo_match___mygo_expr_13.F0.Error())
 		if __mygo_expr_14 != nil {
 			__mygo_expr_15 = Err[struct{}, error](__mygo_expr_14)
@@ -642,30 +642,30 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_15 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:643:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:581:3*/		__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
+ /*line dynamic_metadata.mygo:584:3*/		__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
  /*line zz_dynamic_metadata.gen.go:646:1*/	} else {
- /*line dynamic_metadata.mygo:581:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:586:7*/			__mygo_expr_3 := dynamicImportTablePackageName(imports, ref.Value.Interface.Package)
+ /*line dynamic_metadata.mygo:584:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:589:7*/			__mygo_expr_3 := dynamicImportTablePackageName(imports, ref.Value.Interface.Package)
 			var __mygo_expr_4 Result[string, error]
 			if __mygo_match___mygo_expr_12, ok := __mygo_expr_3.(Result__Err[string, error]); ok {
 				__mygo_expr_4 = Err[string, error](__mygo_match___mygo_expr_12.F0)
  /*line zz_dynamic_metadata.gen.go:652:1*/			} else {
- /*line dynamic_metadata.mygo:586:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:589:11*/					ifaceName := "MygoDynamic" + sanitizeGoIdent(ref.Value.Interface.Name)
- /*line dynamic_metadata.mygo:590:11*/					__mygo_expr_6 := dynamicTypeParamDecls(ref.Value.TypeParams)
+ /*line dynamic_metadata.mygo:589:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:592:11*/					ifaceName := "MygoDynamic" + sanitizeGoIdent(ref.Value.Interface.Name)
+ /*line dynamic_metadata.mygo:593:11*/					__mygo_expr_6 := dynamicTypeParamDecls(ref.Value.TypeParams)
 					var __mygo_expr_7 Result[string, error]
 					if __mygo_match___mygo_expr_10, ok := __mygo_expr_6.(Option__Some[[]string]); ok {
- /*line dynamic_metadata.mygo:592:15*/						var __mygo_expr_11 string
- /*line dynamic_metadata.mygo:592:35*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_10.F0) == 0 {
- /*line dynamic_metadata.mygo:592:15*/							__mygo_expr_11 = ""
+ /*line dynamic_metadata.mygo:595:15*/						var __mygo_expr_11 string
+ /*line dynamic_metadata.mygo:595:35*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_10.F0) == 0 {
+ /*line dynamic_metadata.mygo:595:15*/							__mygo_expr_11 = ""
  /*line zz_dynamic_metadata.gen.go:661:1*/						} else {
- /*line dynamic_metadata.mygo:592:15*/							__mygo_expr_11 = "[" + strings.Join(__mygo_match___mygo_expr_10.F0, ", ") + "]"
+ /*line dynamic_metadata.mygo:595:15*/							__mygo_expr_11 = "[" + strings.Join(__mygo_match___mygo_expr_10.F0, ", ") + "]"
  /*line zz_dynamic_metadata.gen.go:663:1*/						}
- /*line dynamic_metadata.mygo:592:15*/						typeParams := __mygo_expr_11
- /*line dynamic_metadata.mygo:590:11*/						__mygo_expr_7 = Ok[string, error]("func " + dynamicConstructorName(ref) + typeParams + "(payload " + __mygo_match___mygo_expr_2.F0 + ") " + ifaceName + " { return " + dynamicQualifiedName(__mygo_match___mygo_expr_5.F0, "New"+ifaceName) + "(payload, " + strconv.Quote(ref.Value.ID) + ") }")
+ /*line dynamic_metadata.mygo:595:15*/						typeParams := __mygo_expr_11
+ /*line dynamic_metadata.mygo:593:11*/						__mygo_expr_7 = Ok[string, error]("func " + dynamicConstructorName(ref) + typeParams + "(payload " + __mygo_match___mygo_expr_2.F0 + ") " + ifaceName + " { return " + dynamicQualifiedName(__mygo_match___mygo_expr_5.F0, "New"+ifaceName) + "(payload, " + strconv.Quote(ref.Value.ID) + ") }")
 					} else {
 						if _, ok := __mygo_expr_6.(Option__None[[]string]); ok {
- /*line dynamic_metadata.mygo:607:19*/							var __mygo_expr_9 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:610:19*/							var __mygo_expr_9 Result[struct{}, error]
 							__mygo_expr_8 := errors.New("dynamic implementation " + ref.Value.ID + " has unsupported higher-kinded target parameter")
 							if __mygo_expr_8 != nil {
 								__mygo_expr_9 = Err[struct{}, error](__mygo_expr_8)
@@ -673,90 +673,90 @@ import . "github.com/mygo-lang/mygo/prelude"
 								__mygo_expr_9 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:674:1*/								}{})
 							}
- /*line dynamic_metadata.mygo:590:11*/							__mygo_expr_7 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_9))
+ /*line dynamic_metadata.mygo:593:11*/							__mygo_expr_7 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_9))
 						} else {
  /*line zz_dynamic_metadata.gen.go:678:1*/						}
 					}
- /*line dynamic_metadata.mygo:586:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line dynamic_metadata.mygo:589:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
  /*line zz_dynamic_metadata.gen.go:682:1*/				}
 			}
- /*line dynamic_metadata.mygo:581:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line dynamic_metadata.mygo:584:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
  /*line zz_dynamic_metadata.gen.go:686:1*/		}
 	}
- /*line dynamic_metadata.mygo:581:3*/	return __mygo_expr_1
+ /*line dynamic_metadata.mygo:584:3*/	return __mygo_expr_1
  /*line zz_dynamic_metadata.gen.go:689:1*/}
- /*line dynamic_metadata.mygo:618:1*/func dynamicTypeParamDecls(typeParams []metadata.TypeParam) Option[[]string] {
- /*line dynamic_metadata.mygo:619:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(typeParams, func(typeParam metadata.TypeParam) string {
- /*line dynamic_metadata.mygo:620:5*/		return typeParam.Name + " any"
- /*line dynamic_metadata.mygo:622:5*/	}), Some[[]string]([]string{}), func(acc Option[[]string], decl string) Option[[]string] {
- /*line dynamic_metadata.mygo:624:7*/		var __mygo_expr_0 Option[[]string]
+ /*line dynamic_metadata.mygo:621:1*/func dynamicTypeParamDecls(typeParams []metadata.TypeParam) Option[[]string] {
+ /*line dynamic_metadata.mygo:622:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(typeParams, func(typeParam metadata.TypeParam) string {
+ /*line dynamic_metadata.mygo:623:5*/		return typeParam.Name + " any"
+ /*line dynamic_metadata.mygo:625:5*/	}), Some[[]string]([]string{}), func(acc Option[[]string], decl string) Option[[]string] {
+ /*line dynamic_metadata.mygo:627:7*/		var __mygo_expr_0 Option[[]string]
 		if _, ok := acc.(Option__None[[]string]); ok {
 			__mygo_expr_0 = None[[]string]()
  /*line zz_dynamic_metadata.gen.go:697:1*/		} else {
- /*line dynamic_metadata.mygo:624:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Option__Some[[]string]); ok {
- /*line dynamic_metadata.mygo:627:11*/				var __mygo_expr_2 Option[[]string]
- /*line dynamic_metadata.mygo:627:14*/				if strings.Contains(decl, "[") {
- /*line dynamic_metadata.mygo:627:11*/					__mygo_expr_2 = None[[]string]()
+ /*line dynamic_metadata.mygo:627:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Option__Some[[]string]); ok {
+ /*line dynamic_metadata.mygo:630:11*/				var __mygo_expr_2 Option[[]string]
+ /*line dynamic_metadata.mygo:630:14*/				if strings.Contains(decl, "[") {
+ /*line dynamic_metadata.mygo:630:11*/					__mygo_expr_2 = None[[]string]()
  /*line zz_dynamic_metadata.gen.go:702:1*/				} else {
- /*line dynamic_metadata.mygo:627:11*/					__mygo_expr_2 = Some[[]string](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, decl))
+ /*line dynamic_metadata.mygo:630:11*/					__mygo_expr_2 = Some[[]string](MygoIN5SliceM6Append(__mygo_match___mygo_expr_1.F0, decl))
  /*line zz_dynamic_metadata.gen.go:704:1*/				}
- /*line dynamic_metadata.mygo:624:7*/				__mygo_expr_0 = __mygo_expr_2
+ /*line dynamic_metadata.mygo:627:7*/				__mygo_expr_0 = __mygo_expr_2
 			} else {
  /*line zz_dynamic_metadata.gen.go:707:1*/			}
 		}
- /*line dynamic_metadata.mygo:624:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:627:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:710:1*/	})
 }
- /*line dynamic_metadata.mygo:638:1*/func dynamicConstructorName(ref dynamicImplementationRef) string {
+ /*line dynamic_metadata.mygo:641:1*/func dynamicConstructorName(ref dynamicImplementationRef) string {
 	var __mygo_expr_0 string
 	if ref.Value.Name == "" {
 		__mygo_expr_0 = ref.Value.Target.Name
 	} else {
 		__mygo_expr_0 = ref.Value.Name
  /*line zz_dynamic_metadata.gen.go:718:1*/	}
- /*line dynamic_metadata.mygo:638:1*/	implementationName := __mygo_expr_0
- /*line dynamic_metadata.mygo:644:3*/	return metadata.DynamicConstructorName(ref.ProducerPath, ref.Value.Interface.Name, implementationName)
+ /*line dynamic_metadata.mygo:641:1*/	implementationName := __mygo_expr_0
+ /*line dynamic_metadata.mygo:647:3*/	return metadata.DynamicConstructorName(ref.ProducerPath, ref.Value.Interface.Name, implementationName)
  /*line zz_dynamic_metadata.gen.go:721:1*/}
- /*line dynamic_metadata.mygo:647:1*/func dynamicGroupImplementations(values []dynamicImplementationRef) map[string][]dynamicImplementationRef {
+ /*line dynamic_metadata.mygo:650:1*/func dynamicGroupImplementations(values []dynamicImplementationRef) map[string][]dynamicImplementationRef {
 	var groups map[string][]dynamicImplementationRef = map[string][]dynamicImplementationRef{}
- /*line dynamic_metadata.mygo:651:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(values, func(value dynamicImplementationRef) {
- /*line dynamic_metadata.mygo:651:15*/		key := value.Value.Interface.Package + "\x00" + value.Value.Interface.Name
- /*line dynamic_metadata.mygo:653:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(groups, key, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{}), value))
+ /*line dynamic_metadata.mygo:654:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(values, func(value dynamicImplementationRef) {
+ /*line dynamic_metadata.mygo:654:15*/		key := value.Value.Interface.Package + "\x00" + value.Value.Interface.Name
+ /*line dynamic_metadata.mygo:656:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(groups, key, MygoIN5SliceM6Append(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{}), value))
 		return
  /*line zz_dynamic_metadata.gen.go:728:1*/	})
- /*line dynamic_metadata.mygo:655:3*/	return groups
+ /*line dynamic_metadata.mygo:658:3*/	return groups
  /*line zz_dynamic_metadata.gen.go:730:1*/}
- /*line dynamic_metadata.mygo:658:1*/func dynamicDispatchGroups(implementations []dynamicImplementationRef, byPath map[string]dynamicDependency, imports dynamicImportTable, declarations []string) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:661:1*/func dynamicDispatchGroups(implementations []dynamicImplementationRef, byPath map[string]dynamicDependency, imports dynamicImportTable, declarations []string) Result[[]string, error] {
 	groups := dynamicGroupImplementations(implementations)
- /*line dynamic_metadata.mygo:665:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dynamicSortedKeys(groups), Ok[[]string, error](declarations), func(acc Result[[]string, error], key string) Result[[]string, error] {
- /*line dynamic_metadata.mygo:668:7*/		var __mygo_expr_0 Result[[]string, error]
+ /*line dynamic_metadata.mygo:668:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dynamicSortedKeys(groups), Ok[[]string, error](declarations), func(acc Result[[]string, error], key string) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:671:7*/		var __mygo_expr_0 Result[[]string, error]
 		if __mygo_match___mygo_expr_2, ok := acc.(Result__Err[[]string, error]); ok {
 			__mygo_expr_0 = Err[[]string, error](__mygo_match___mygo_expr_2.F0)
  /*line zz_dynamic_metadata.gen.go:737:1*/		} else {
- /*line dynamic_metadata.mygo:668:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:671:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[[]string, error]); ok {
 				__mygo_expr_0 = dynamicDispatchGroupMethods(MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{}), byPath, imports, __mygo_match___mygo_expr_1.F0)
 			} else {
  /*line zz_dynamic_metadata.gen.go:741:1*/			}
 		}
- /*line dynamic_metadata.mygo:668:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:671:7*/		return __mygo_expr_0
  /*line zz_dynamic_metadata.gen.go:744:1*/	})
 }
- /*line dynamic_metadata.mygo:683:1*/func dynamicDispatchGroupMethods(refs []dynamicImplementationRef, byPath map[string]dynamicDependency, imports dynamicImportTable, declarations []string) Result[[]string, error] {
- /*line dynamic_metadata.mygo:689:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
+ /*line dynamic_metadata.mygo:686:1*/func dynamicDispatchGroupMethods(refs []dynamicImplementationRef, byPath map[string]dynamicDependency, imports dynamicImportTable, declarations []string) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:692:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
 	var __mygo_expr_1 Result[[]string, error]
 	if _, ok := __mygo_expr_0.(Option__None[dynamicImplementationRef]); ok {
 		__mygo_expr_1 = Ok[[]string, error](declarations)
  /*line zz_dynamic_metadata.gen.go:751:1*/	} else {
- /*line dynamic_metadata.mygo:689:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
- /*line dynamic_metadata.mygo:692:7*/			interfaceID := __mygo_match___mygo_expr_2.F0.Value.Interface
- /*line dynamic_metadata.mygo:693:7*/			__mygo_expr_3 := MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, interfaceID.Package), func(item dynamicDependency) metadata.PackageMetadata {
- /*line dynamic_metadata.mygo:694:9*/				return item.Meta
+ /*line dynamic_metadata.mygo:692:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
+ /*line dynamic_metadata.mygo:695:7*/			interfaceID := __mygo_match___mygo_expr_2.F0.Value.Interface
+ /*line dynamic_metadata.mygo:696:7*/			__mygo_expr_3 := MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, interfaceID.Package), func(item dynamicDependency) metadata.PackageMetadata {
+ /*line dynamic_metadata.mygo:697:9*/				return item.Meta
  /*line zz_dynamic_metadata.gen.go:756:1*/			})
- /*line dynamic_metadata.mygo:693:7*/			var __mygo_expr_4 Result[[]string, error]
+ /*line dynamic_metadata.mygo:696:7*/			var __mygo_expr_4 Result[[]string, error]
 			if _, ok := __mygo_expr_3.(Option__None[metadata.PackageMetadata]); ok {
- /*line dynamic_metadata.mygo:697:15*/				var __mygo_expr_15 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:700:15*/				var __mygo_expr_15 Result[struct{}, error]
 				__mygo_expr_14 := errors.New("dynamic interface " + interfaceID.Package + "." + interfaceID.Name + " is missing from the dependency graph")
 				if __mygo_expr_14 != nil {
 					__mygo_expr_15 = Err[struct{}, error](__mygo_expr_14)
@@ -764,13 +764,13 @@ import . "github.com/mygo-lang/mygo/prelude"
 					__mygo_expr_15 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:765:1*/					}{})
 				}
- /*line dynamic_metadata.mygo:693:7*/				__mygo_expr_4 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
+ /*line dynamic_metadata.mygo:696:7*/				__mygo_expr_4 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
  /*line zz_dynamic_metadata.gen.go:768:1*/			} else {
- /*line dynamic_metadata.mygo:693:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[metadata.PackageMetadata]); ok {
- /*line dynamic_metadata.mygo:704:11*/					__mygo_expr_6 := dynamicFindMetadataInterface(__mygo_match___mygo_expr_5.F0, interfaceID.Name)
+ /*line dynamic_metadata.mygo:696:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[metadata.PackageMetadata]); ok {
+ /*line dynamic_metadata.mygo:707:11*/					__mygo_expr_6 := dynamicFindMetadataInterface(__mygo_match___mygo_expr_5.F0, interfaceID.Name)
 					var __mygo_expr_7 Result[[]string, error]
 					if _, ok := __mygo_expr_6.(Option__None[metadata.InterfaceExport]); ok {
- /*line dynamic_metadata.mygo:706:19*/						var __mygo_expr_13 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:709:19*/						var __mygo_expr_13 Result[struct{}, error]
 						__mygo_expr_12 := errors.New("dynamic interface " + interfaceID.Package + "." + interfaceID.Name + " is missing from metadata")
 						if __mygo_expr_12 != nil {
 							__mygo_expr_13 = Err[struct{}, error](__mygo_expr_12)
@@ -778,60 +778,60 @@ import . "github.com/mygo-lang/mygo/prelude"
 							__mygo_expr_13 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:779:1*/							}{})
 						}
- /*line dynamic_metadata.mygo:704:11*/						__mygo_expr_7 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_13))
+ /*line dynamic_metadata.mygo:707:11*/						__mygo_expr_7 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_13))
  /*line zz_dynamic_metadata.gen.go:782:1*/					} else {
- /*line dynamic_metadata.mygo:704:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[metadata.InterfaceExport]); ok {
+ /*line dynamic_metadata.mygo:707:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[metadata.InterfaceExport]); ok {
 							__mygo_expr_7 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_match___mygo_expr_8.F0.Methods, Ok[[]string, error](declarations), func(acc Result[[]string, error], method metadata.Method) Result[[]string, error] {
- /*line dynamic_metadata.mygo:716:19*/								var __mygo_expr_9 Result[[]string, error]
+ /*line dynamic_metadata.mygo:719:19*/								var __mygo_expr_9 Result[[]string, error]
 								if __mygo_match___mygo_expr_11, ok := acc.(Result__Err[[]string, error]); ok {
 									__mygo_expr_9 = Err[[]string, error](__mygo_match___mygo_expr_11.F0)
  /*line zz_dynamic_metadata.gen.go:788:1*/								} else {
- /*line dynamic_metadata.mygo:716:19*/									if __mygo_match___mygo_expr_10, ok := acc.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:719:19*/									if __mygo_match___mygo_expr_10, ok := acc.(Result__Ok[[]string, error]); ok {
 										__mygo_expr_9 = dynamicDispatchMethodFor(__mygo_match___mygo_expr_8.F0, method, refs, imports, __mygo_match___mygo_expr_10.F0)
 									} else {
  /*line zz_dynamic_metadata.gen.go:792:1*/									}
 								}
- /*line dynamic_metadata.mygo:716:19*/								return __mygo_expr_9
+ /*line dynamic_metadata.mygo:719:19*/								return __mygo_expr_9
  /*line zz_dynamic_metadata.gen.go:795:1*/							})
- /*line dynamic_metadata.mygo:704:11*/						} else {
+ /*line dynamic_metadata.mygo:707:11*/						} else {
  /*line zz_dynamic_metadata.gen.go:797:1*/						}
 					}
- /*line dynamic_metadata.mygo:693:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line dynamic_metadata.mygo:696:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
  /*line zz_dynamic_metadata.gen.go:801:1*/				}
 			}
- /*line dynamic_metadata.mygo:689:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line dynamic_metadata.mygo:692:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
  /*line zz_dynamic_metadata.gen.go:805:1*/		}
 	}
- /*line dynamic_metadata.mygo:689:3*/	return __mygo_expr_1
+ /*line dynamic_metadata.mygo:692:3*/	return __mygo_expr_1
  /*line zz_dynamic_metadata.gen.go:808:1*/}
- /*line dynamic_metadata.mygo:730:1*/func dynamicDispatchMethodFor(iface metadata.InterfaceExport, method metadata.Method, refs []dynamicImplementationRef, imports dynamicImportTable, declarations []string) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:733:1*/func dynamicDispatchMethodFor(iface metadata.InterfaceExport, method metadata.Method, refs []dynamicImplementationRef, imports dynamicImportTable, declarations []string) Result[[]string, error] {
 	adapters := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(refs, func(ref dynamicImplementationRef) Option[metadata.Adapter] {
- /*line dynamic_metadata.mygo:738:5*/		return dynamicFindMetadataAdapter(ref.Value, method.Name)
+ /*line dynamic_metadata.mygo:741:5*/		return dynamicFindMetadataAdapter(ref.Value, method.Name)
  /*line zz_dynamic_metadata.gen.go:812:1*/	})
- /*line dynamic_metadata.mygo:740:6*/	if MygoIN5SliceM3Any(adapters, func(adapter Option[metadata.Adapter]) bool {
- /*line dynamic_metadata.mygo:741:5*/		var __mygo_expr_0 bool
+ /*line dynamic_metadata.mygo:743:6*/	if MygoIN5SliceM3Any(adapters, func(adapter Option[metadata.Adapter]) bool {
+ /*line dynamic_metadata.mygo:744:5*/		var __mygo_expr_0 bool
 		if _, ok := adapter.(Option__None[metadata.Adapter]); ok {
 			__mygo_expr_0 = true
  /*line zz_dynamic_metadata.gen.go:817:1*/		} else {
- /*line dynamic_metadata.mygo:741:5*/			if __mygo_match___mygo_expr_1, ok := adapter.(Option__Some[metadata.Adapter]); ok {
+ /*line dynamic_metadata.mygo:744:5*/			if __mygo_match___mygo_expr_1, ok := adapter.(Option__Some[metadata.Adapter]); ok {
 				__mygo_expr_0 = !__mygo_match___mygo_expr_1.F0.Supported
 			} else {
  /*line zz_dynamic_metadata.gen.go:821:1*/			}
 		}
- /*line dynamic_metadata.mygo:741:5*/		return __mygo_expr_0
- /*line dynamic_metadata.mygo:740:3*/	}) {
- /*line dynamic_metadata.mygo:746:5*/		return Ok[[]string, error](declarations)
+ /*line dynamic_metadata.mygo:744:5*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:743:3*/	}) {
+ /*line dynamic_metadata.mygo:749:5*/		return Ok[[]string, error](declarations)
  /*line zz_dynamic_metadata.gen.go:826:1*/	} else {
- /*line dynamic_metadata.mygo:740:3*/		visible := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(adapters, func(adapter_1 Option[metadata.Adapter]) metadata.Adapter {
- /*line dynamic_metadata.mygo:749:7*/			return MygoIN6OptionM8UnwrapOr(adapter_1, dynamicEmptyAdapter())
+ /*line dynamic_metadata.mygo:743:3*/		visible := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(adapters, func(adapter_1 Option[metadata.Adapter]) metadata.Adapter {
+ /*line dynamic_metadata.mygo:752:7*/			return MygoIN6OptionM8UnwrapOr(adapter_1, dynamicEmptyAdapter())
  /*line zz_dynamic_metadata.gen.go:829:1*/		})
- /*line dynamic_metadata.mygo:740:3*/		inconsistent := MygoIN5SliceM3Any(visible, func(adapter_2 metadata.Adapter) bool {
- /*line dynamic_metadata.mygo:752:7*/			return adapter_2.HiddenParameterIndex != MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), adapter_2).HiddenParameterIndex || !dynamicSameTypeParams(adapter_2.TypeParams, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), adapter_2).TypeParams)
+ /*line dynamic_metadata.mygo:743:3*/		inconsistent := MygoIN5SliceM3Any(visible, func(adapter_2 metadata.Adapter) bool {
+ /*line dynamic_metadata.mygo:755:7*/			return adapter_2.HiddenParameterIndex != MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), adapter_2).HiddenParameterIndex || !dynamicSameTypeParams(adapter_2.TypeParams, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), adapter_2).TypeParams)
  /*line zz_dynamic_metadata.gen.go:832:1*/		})
- /*line dynamic_metadata.mygo:755:8*/		if inconsistent {
- /*line dynamic_metadata.mygo:756:11*/			var __mygo_expr_3 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:758:8*/		if inconsistent {
+ /*line dynamic_metadata.mygo:759:11*/			var __mygo_expr_3 Result[struct{}, error]
 			__mygo_expr_2 := errors.New("dynamic interface " + iface.Name + " method " + method.Name + " has inconsistent adapter signatures")
 			if __mygo_expr_2 != nil {
 				__mygo_expr_3 = Err[struct{}, error](__mygo_expr_2)
@@ -839,26 +839,26 @@ import . "github.com/mygo-lang/mygo/prelude"
 				__mygo_expr_3 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:840:1*/				}{})
 			}
- /*line dynamic_metadata.mygo:756:7*/			return Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
+ /*line dynamic_metadata.mygo:759:7*/			return Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
  /*line zz_dynamic_metadata.gen.go:843:1*/		} else {
- /*line dynamic_metadata.mygo:762:7*/			__mygo_expr_4 := dynamicDispatchMethodSource(iface, method, refs, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), dynamicEmptyAdapter()), imports)
+ /*line dynamic_metadata.mygo:765:7*/			__mygo_expr_4 := dynamicDispatchMethodSource(iface, method, refs, MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(visible, 0), dynamicEmptyAdapter()), imports)
 			var __mygo_expr_5 Result[[]string, error]
 			if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Err[string, error]); ok {
 				__mygo_expr_5 = Err[[]string, error](__mygo_match___mygo_expr_7.F0)
  /*line zz_dynamic_metadata.gen.go:848:1*/			} else {
- /*line dynamic_metadata.mygo:762:7*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:765:7*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
 					__mygo_expr_5 = Ok[[]string, error](MygoIN5SliceM6Append(declarations, __mygo_match___mygo_expr_6.F0))
 				} else {
  /*line zz_dynamic_metadata.gen.go:852:1*/				}
 			}
- /*line dynamic_metadata.mygo:762:7*/			return __mygo_expr_5
+ /*line dynamic_metadata.mygo:765:7*/			return __mygo_expr_5
  /*line zz_dynamic_metadata.gen.go:855:1*/		}
 	}
 }
- /*line dynamic_metadata.mygo:776:1*/func dynamicDispatchMethodSource(iface metadata.InterfaceExport, method metadata.Method, refs []dynamicImplementationRef, adapter metadata.Adapter, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:779:1*/func dynamicDispatchMethodSource(iface metadata.InterfaceExport, method metadata.Method, refs []dynamicImplementationRef, adapter metadata.Adapter, imports dynamicImportTable) Result[string, error] {
 	hiddenIndex := adapter.HiddenParameterIndex
- /*line dynamic_metadata.mygo:784:6*/	if hiddenIndex < 0 || hiddenIndex >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(method.Parameters) {
- /*line dynamic_metadata.mygo:785:9*/		var __mygo_expr_1 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:787:6*/	if hiddenIndex < 0 || hiddenIndex >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(method.Parameters) {
+ /*line dynamic_metadata.mygo:788:9*/		var __mygo_expr_1 Result[struct{}, error]
 		__mygo_expr_0 := errors.New("dynamic interface " + iface.Name + " method " + method.Name + " has invalid hidden parameter index")
 		if __mygo_expr_0 != nil {
 			__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
@@ -866,12 +866,12 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_1 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:867:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:785:5*/		return Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_1))
+ /*line dynamic_metadata.mygo:788:5*/		return Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_1))
  /*line zz_dynamic_metadata.gen.go:870:1*/	} else {
- /*line dynamic_metadata.mygo:791:5*/		__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
+ /*line dynamic_metadata.mygo:794:5*/		__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
 		var __mygo_expr_3 Result[string, error]
 		if _, ok := __mygo_expr_2.(Option__None[dynamicImplementationRef]); ok {
- /*line dynamic_metadata.mygo:793:13*/			var __mygo_expr_41 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:796:13*/			var __mygo_expr_41 Result[struct{}, error]
 			__mygo_expr_40 := errors.New("dynamic interface " + iface.Name + " has no implementations")
 			if __mygo_expr_40 != nil {
 				__mygo_expr_41 = Err[struct{}, error](__mygo_expr_40)
@@ -879,42 +879,42 @@ import . "github.com/mygo-lang/mygo/prelude"
 				__mygo_expr_41 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:880:1*/				}{})
 			}
- /*line dynamic_metadata.mygo:791:5*/			__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_41))
+ /*line dynamic_metadata.mygo:794:5*/			__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_41))
  /*line zz_dynamic_metadata.gen.go:883:1*/		} else {
- /*line dynamic_metadata.mygo:791:5*/			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[dynamicImplementationRef]); ok {
- /*line dynamic_metadata.mygo:796:9*/				__mygo_expr_5 := dynamicImportTablePackageName(imports, __mygo_match___mygo_expr_4.F0.Value.Interface.Package)
+ /*line dynamic_metadata.mygo:794:5*/			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[dynamicImplementationRef]); ok {
+ /*line dynamic_metadata.mygo:799:9*/				__mygo_expr_5 := dynamicImportTablePackageName(imports, __mygo_match___mygo_expr_4.F0.Value.Interface.Package)
 				var __mygo_expr_6 Result[string, error]
 				if __mygo_match___mygo_expr_39, ok := __mygo_expr_5.(Result__Err[string, error]); ok {
 					__mygo_expr_6 = Err[string, error](__mygo_match___mygo_expr_39.F0)
  /*line zz_dynamic_metadata.gen.go:889:1*/				} else {
- /*line dynamic_metadata.mygo:796:9*/					if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:799:13*/						ifaceName := "MygoDynamic" + sanitizeGoIdent(iface.Name)
+ /*line dynamic_metadata.mygo:799:9*/					if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:802:13*/						ifaceName := "MygoDynamic" + sanitizeGoIdent(iface.Name)
 						qualifiedInterface := dynamicQualifiedName(__mygo_match___mygo_expr_7.F0, ifaceName)
 						params := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dynamicIndexed(method.Parameters), Ok[[]string, error]([]string{}), func(acc Result[[]string, error], pair struct {
- /*line dynamic_metadata.mygo:803:15*/							F0 int
+ /*line dynamic_metadata.mygo:806:15*/							F0 int
 							F1 metadata.Field
 						}) Result[[]string, error] {
 							var __mygo_expr_8 struct {
 								F0 int
 								F1 metadata.Field
  /*line zz_dynamic_metadata.gen.go:900:1*/							}
- /*line dynamic_metadata.mygo:803:15*/							__mygo_expr_8 = pair
+ /*line dynamic_metadata.mygo:806:15*/							__mygo_expr_8 = pair
 							var index int
 							index = __mygo_expr_8.F0
 							var field metadata.Field
 							field = __mygo_expr_8.F1
- /*line dynamic_metadata.mygo:805:20*/							if index == hiddenIndex {
- /*line dynamic_metadata.mygo:806:19*/								return acc
+ /*line dynamic_metadata.mygo:808:20*/							if index == hiddenIndex {
+ /*line dynamic_metadata.mygo:809:19*/								return acc
  /*line zz_dynamic_metadata.gen.go:908:1*/							} else {
- /*line dynamic_metadata.mygo:808:19*/								var __mygo_expr_9 Result[[]string, error]
+ /*line dynamic_metadata.mygo:811:19*/								var __mygo_expr_9 Result[[]string, error]
 								if __mygo_match___mygo_expr_17, ok := acc.(Result__Err[[]string, error]); ok {
 									__mygo_expr_9 = Err[[]string, error](__mygo_match___mygo_expr_17.F0)
  /*line zz_dynamic_metadata.gen.go:912:1*/								} else {
- /*line dynamic_metadata.mygo:808:19*/									if __mygo_match___mygo_expr_10, ok := acc.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:811:23*/										__mygo_expr_11 := dynamicGoTypeResult(field.Type, imports)
+ /*line dynamic_metadata.mygo:811:19*/									if __mygo_match___mygo_expr_10, ok := acc.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:814:23*/										__mygo_expr_11 := dynamicGoTypeResult(field.Type, imports)
 										var __mygo_expr_12 Result[[]string, error]
 										if __mygo_match___mygo_expr_14, ok := __mygo_expr_11.(Result__Err[string, error]); ok {
- /*line dynamic_metadata.mygo:813:31*/											var __mygo_expr_16 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:816:31*/											var __mygo_expr_16 Result[struct{}, error]
 											__mygo_expr_15 := errors.New("dynamic interface " + iface.Name + " method " + method.Name + " parameter " + field.Name + ": " + __mygo_match___mygo_expr_14.F0.Error())
 											if __mygo_expr_15 != nil {
 												__mygo_expr_16 = Err[struct{}, error](__mygo_expr_15)
@@ -922,38 +922,38 @@ import . "github.com/mygo-lang/mygo/prelude"
 												__mygo_expr_16 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:923:1*/												}{})
 											}
- /*line dynamic_metadata.mygo:811:23*/											__mygo_expr_12 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_16))
+ /*line dynamic_metadata.mygo:814:23*/											__mygo_expr_12 = Err[[]string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_16))
  /*line zz_dynamic_metadata.gen.go:926:1*/										} else {
- /*line dynamic_metadata.mygo:811:23*/											if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:814:23*/											if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Ok[string, error]); ok {
 												__mygo_expr_12 = Ok[[]string, error](MygoIN5SliceM6Append(__mygo_match___mygo_expr_10.F0, safeGoParamName(field.Name, index)+" "+__mygo_match___mygo_expr_13.F0))
 											} else {
  /*line zz_dynamic_metadata.gen.go:930:1*/											}
 										}
- /*line dynamic_metadata.mygo:808:19*/										__mygo_expr_9 = __mygo_expr_12
+ /*line dynamic_metadata.mygo:811:19*/										__mygo_expr_9 = __mygo_expr_12
 									} else {
  /*line zz_dynamic_metadata.gen.go:934:1*/									}
 								}
- /*line dynamic_metadata.mygo:808:19*/								return __mygo_expr_9
+ /*line dynamic_metadata.mygo:811:19*/								return __mygo_expr_9
  /*line zz_dynamic_metadata.gen.go:937:1*/							}
 						})
- /*line dynamic_metadata.mygo:824:13*/						var __mygo_expr_18 Result[string, error]
+ /*line dynamic_metadata.mygo:827:13*/						var __mygo_expr_18 Result[string, error]
 						if __mygo_match___mygo_expr_38, ok := params.(Result__Err[[]string, error]); ok {
 							__mygo_expr_18 = Err[string, error](__mygo_match___mygo_expr_38.F0)
  /*line zz_dynamic_metadata.gen.go:942:1*/						} else {
- /*line dynamic_metadata.mygo:824:13*/							if __mygo_match___mygo_expr_19, ok := params.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:827:17*/								__mygo_expr_20 := dynamicMethodTypeParams(method, iface)
+ /*line dynamic_metadata.mygo:827:13*/							if __mygo_match___mygo_expr_19, ok := params.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:830:17*/								__mygo_expr_20 := dynamicMethodTypeParams(method, iface)
 								var __mygo_expr_21 Result[string, error]
 								if __mygo_match___mygo_expr_37, ok := __mygo_expr_20.(Result__Err[dynamicMethodTypeParamView, error]); ok {
 									__mygo_expr_21 = Err[string, error](__mygo_match___mygo_expr_37.F0)
  /*line zz_dynamic_metadata.gen.go:948:1*/								} else {
- /*line dynamic_metadata.mygo:827:17*/									if __mygo_match___mygo_expr_22, ok := __mygo_expr_20.(Result__Ok[dynamicMethodTypeParamView, error]); ok {
- /*line dynamic_metadata.mygo:830:21*/										__mygo_expr_23 := dynamicResultTypes(method.Results, imports)
+ /*line dynamic_metadata.mygo:830:17*/									if __mygo_match___mygo_expr_22, ok := __mygo_expr_20.(Result__Ok[dynamicMethodTypeParamView, error]); ok {
+ /*line dynamic_metadata.mygo:833:21*/										__mygo_expr_23 := dynamicResultTypes(method.Results, imports)
 										var __mygo_expr_24 Result[string, error]
 										if __mygo_match___mygo_expr_36, ok := __mygo_expr_23.(Result__Err[[]string, error]); ok {
 											__mygo_expr_24 = Err[string, error](__mygo_match___mygo_expr_36.F0)
  /*line zz_dynamic_metadata.gen.go:954:1*/										} else {
- /*line dynamic_metadata.mygo:830:21*/											if __mygo_match___mygo_expr_25, ok := __mygo_expr_23.(Result__Ok[[]string, error]); ok {
- /*line dynamic_metadata.mygo:833:25*/												typeParamDecls := __mygo_match___mygo_expr_22.F0.Decls
+ /*line dynamic_metadata.mygo:833:21*/											if __mygo_match___mygo_expr_25, ok := __mygo_expr_23.(Result__Ok[[]string, error]); ok {
+ /*line dynamic_metadata.mygo:836:25*/												typeParamDecls := __mygo_match___mygo_expr_22.F0.Decls
 												typeParamUses := __mygo_match___mygo_expr_22.F0.Uses
 												var __mygo_expr_26 string
 												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeParamDecls) == 0 {
@@ -961,93 +961,93 @@ import . "github.com/mygo-lang/mygo/prelude"
 												} else {
 													__mygo_expr_26 = "[" + strings.Join(typeParamDecls, ", ") + "]"
  /*line zz_dynamic_metadata.gen.go:963:1*/												}
- /*line dynamic_metadata.mygo:833:25*/												genericDecl := __mygo_expr_26
+ /*line dynamic_metadata.mygo:836:25*/												genericDecl := __mygo_expr_26
 												var __mygo_expr_27 string
 												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(typeParamUses) == 0 {
 													__mygo_expr_27 = ""
 												} else {
 													__mygo_expr_27 = "[" + strings.Join(typeParamUses, ", ") + "]"
  /*line zz_dynamic_metadata.gen.go:970:1*/												}
- /*line dynamic_metadata.mygo:833:25*/												callSuffix := __mygo_expr_27
+ /*line dynamic_metadata.mygo:836:25*/												callSuffix := __mygo_expr_27
 												var __mygo_expr_29 string
- /*line dynamic_metadata.mygo:845:45*/												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 0 {
- /*line dynamic_metadata.mygo:833:25*/													__mygo_expr_29 = " error"
+ /*line dynamic_metadata.mygo:848:45*/												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 0 {
+ /*line dynamic_metadata.mygo:836:25*/													__mygo_expr_29 = " error"
  /*line zz_dynamic_metadata.gen.go:975:1*/												} else {
- /*line dynamic_metadata.mygo:847:31*/													var __mygo_expr_28 string
- /*line dynamic_metadata.mygo:847:31*/													if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 1 {
- /*line dynamic_metadata.mygo:847:31*/														__mygo_expr_28 = " " + MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_25.F0, 0), "")
+ /*line dynamic_metadata.mygo:850:31*/													var __mygo_expr_28 string
+ /*line dynamic_metadata.mygo:850:31*/													if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 1 {
+ /*line dynamic_metadata.mygo:850:31*/														__mygo_expr_28 = " " + MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_25.F0, 0), "")
  /*line zz_dynamic_metadata.gen.go:979:1*/													} else {
- /*line dynamic_metadata.mygo:847:31*/														__mygo_expr_28 = "(" + strings.Join(__mygo_match___mygo_expr_25.F0, ", ") + ")"
+ /*line dynamic_metadata.mygo:850:31*/														__mygo_expr_28 = "(" + strings.Join(__mygo_match___mygo_expr_25.F0, ", ") + ")"
  /*line zz_dynamic_metadata.gen.go:981:1*/													}
- /*line dynamic_metadata.mygo:833:25*/													__mygo_expr_29 = __mygo_expr_28
+ /*line dynamic_metadata.mygo:836:25*/													__mygo_expr_29 = __mygo_expr_28
  /*line zz_dynamic_metadata.gen.go:983:1*/												}
- /*line dynamic_metadata.mygo:833:25*/												resultDecl := __mygo_expr_29
+ /*line dynamic_metadata.mygo:836:25*/												resultDecl := __mygo_expr_29
 												var __mygo_expr_30 string
- /*line dynamic_metadata.mygo:852:47*/												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 0 {
- /*line dynamic_metadata.mygo:833:25*/													__mygo_expr_30 = "return nil"
+ /*line dynamic_metadata.mygo:855:47*/												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_25.F0) == 0 {
+ /*line dynamic_metadata.mygo:836:25*/													__mygo_expr_30 = "return nil"
 												} else {
 													__mygo_expr_30 = "return "
  /*line zz_dynamic_metadata.gen.go:990:1*/												}
- /*line dynamic_metadata.mygo:833:25*/												returnPrefix := __mygo_expr_30
+ /*line dynamic_metadata.mygo:836:25*/												returnPrefix := __mygo_expr_30
 												argNames := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dynamicIndexed(method.Parameters), []string{}, func(acc_1 []string, pair_1 struct {
- /*line dynamic_metadata.mygo:859:27*/													F0 int
+ /*line dynamic_metadata.mygo:862:27*/													F0 int
 													F1 metadata.Field
 												}) []string {
 													var __mygo_expr_31 struct {
 														F0 int
 														F1 metadata.Field
  /*line zz_dynamic_metadata.gen.go:999:1*/													}
- /*line dynamic_metadata.mygo:859:27*/													__mygo_expr_31 = pair_1
+ /*line dynamic_metadata.mygo:862:27*/													__mygo_expr_31 = pair_1
 													var index_1 int
 													index_1 = __mygo_expr_31.F0
 													var field_1 metadata.Field
 													field_1 = __mygo_expr_31.F1
- /*line dynamic_metadata.mygo:861:29*/													if index_1 == hiddenIndex {
- /*line dynamic_metadata.mygo:862:31*/														return acc_1
- /*line dynamic_metadata.mygo:861:29*/													} else {
- /*line dynamic_metadata.mygo:864:31*/														return MygoIN5SliceM6Append(acc_1, safeGoParamName(field_1.Name, index_1))
+ /*line dynamic_metadata.mygo:864:29*/													if index_1 == hiddenIndex {
+ /*line dynamic_metadata.mygo:865:31*/														return acc_1
+ /*line dynamic_metadata.mygo:864:29*/													} else {
+ /*line dynamic_metadata.mygo:867:31*/														return MygoIN5SliceM6Append(acc_1, safeGoParamName(field_1.Name, index_1))
  /*line zz_dynamic_metadata.gen.go:1009:1*/													}
 												})
- /*line dynamic_metadata.mygo:833:25*/												callArgs := strings.Join(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]string{qualifiedInterface + "Payload(value)"}, argNames), ", ")
- /*line dynamic_metadata.mygo:872:25*/												__mygo_expr_32 := dynamicDispatchCases(refs, method, qualifiedInterface, returnPrefix, callSuffix, callArgs, imports)
+ /*line dynamic_metadata.mygo:836:25*/												callArgs := strings.Join(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]string{qualifiedInterface + "Payload(value)"}, argNames), ", ")
+ /*line dynamic_metadata.mygo:875:25*/												__mygo_expr_32 := dynamicDispatchCases(refs, method, qualifiedInterface, returnPrefix, callSuffix, callArgs, imports)
 												var __mygo_expr_33 Result[string, error]
 												if __mygo_match___mygo_expr_35, ok := __mygo_expr_32.(Result__Err[string, error]); ok {
 													__mygo_expr_33 = Err[string, error](__mygo_match___mygo_expr_35.F0)
  /*line zz_dynamic_metadata.gen.go:1016:1*/												} else {
- /*line dynamic_metadata.mygo:872:25*/													if __mygo_match___mygo_expr_34, ok := __mygo_expr_32.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:875:25*/													if __mygo_match___mygo_expr_34, ok := __mygo_expr_32.(Result__Ok[string, error]); ok {
 														__mygo_expr_33 = Ok[string, error]("func " + "MygoDynamic" + sanitizeGoIdent(iface.Name) + "Call" + sanitizeGoIdent(method.Name) + genericDecl + "(" + strings.Join(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]string{"value " + ifaceName}, __mygo_match___mygo_expr_19.F0), ", ") + ")" + resultDecl + " {\n" + __mygo_match___mygo_expr_34.F0 + "}\n")
 													} else {
  /*line zz_dynamic_metadata.gen.go:1020:1*/													}
 												}
- /*line dynamic_metadata.mygo:830:21*/												__mygo_expr_24 = __mygo_expr_33
+ /*line dynamic_metadata.mygo:833:21*/												__mygo_expr_24 = __mygo_expr_33
 											} else {
  /*line zz_dynamic_metadata.gen.go:1024:1*/											}
 										}
- /*line dynamic_metadata.mygo:827:17*/										__mygo_expr_21 = __mygo_expr_24
+ /*line dynamic_metadata.mygo:830:17*/										__mygo_expr_21 = __mygo_expr_24
 									} else {
  /*line zz_dynamic_metadata.gen.go:1028:1*/									}
 								}
- /*line dynamic_metadata.mygo:824:13*/								__mygo_expr_18 = __mygo_expr_21
+ /*line dynamic_metadata.mygo:827:13*/								__mygo_expr_18 = __mygo_expr_21
 							} else {
  /*line zz_dynamic_metadata.gen.go:1032:1*/							}
 						}
- /*line dynamic_metadata.mygo:796:9*/						__mygo_expr_6 = __mygo_expr_18
+ /*line dynamic_metadata.mygo:799:9*/						__mygo_expr_6 = __mygo_expr_18
 					} else {
  /*line zz_dynamic_metadata.gen.go:1036:1*/					}
 				}
- /*line dynamic_metadata.mygo:791:5*/				__mygo_expr_3 = __mygo_expr_6
+ /*line dynamic_metadata.mygo:794:5*/				__mygo_expr_3 = __mygo_expr_6
 			} else {
  /*line zz_dynamic_metadata.gen.go:1040:1*/			}
 		}
- /*line dynamic_metadata.mygo:791:5*/		return __mygo_expr_3
+ /*line dynamic_metadata.mygo:794:5*/		return __mygo_expr_3
  /*line zz_dynamic_metadata.gen.go:1043:1*/	}
 }
- /*line dynamic_metadata.mygo:911:1*/func dynamicMethodTypeParams(method metadata.Method, iface metadata.InterfaceExport) Result[dynamicMethodTypeParamView, error] {
+ /*line dynamic_metadata.mygo:914:1*/func dynamicMethodTypeParams(method metadata.Method, iface metadata.InterfaceExport) Result[dynamicMethodTypeParamView, error] {
 	unsupported := MygoIN5SliceM3Any(method.TypeParams, func(typeParam metadata.TypeParam) bool {
- /*line dynamic_metadata.mygo:916:5*/		return strings.Contains(typeParam.Name, "[")
+ /*line dynamic_metadata.mygo:919:5*/		return strings.Contains(typeParam.Name, "[")
  /*line zz_dynamic_metadata.gen.go:1048:1*/	})
- /*line dynamic_metadata.mygo:918:3*/	if unsupported {
- /*line dynamic_metadata.mygo:919:9*/		var __mygo_expr_1 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:921:3*/	if unsupported {
+ /*line dynamic_metadata.mygo:922:9*/		var __mygo_expr_1 Result[struct{}, error]
 		__mygo_expr_0 := errors.New("dynamic interface " + iface.Name + " method " + method.Name + " has unsupported higher-kinded method parameter")
 		if __mygo_expr_0 != nil {
 			__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
@@ -1055,26 +1055,26 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_1 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:1056:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:919:5*/		return Err[dynamicMethodTypeParamView, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_1))
- /*line dynamic_metadata.mygo:918:3*/	} else {
- /*line dynamic_metadata.mygo:925:5*/		return Ok[dynamicMethodTypeParamView, error](dynamicMethodTypeParamView{Decls: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(method.TypeParams, func(typeParam_1 metadata.TypeParam) string {
- /*line dynamic_metadata.mygo:927:9*/			return typeParam_1.Name + " any"
- /*line dynamic_metadata.mygo:925:8*/		}), Uses: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(method.TypeParams, func(typeParam_2 metadata.TypeParam) string {
- /*line dynamic_metadata.mygo:930:9*/			return typeParam_2.Name
+ /*line dynamic_metadata.mygo:922:5*/		return Err[dynamicMethodTypeParamView, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_1))
+ /*line dynamic_metadata.mygo:921:3*/	} else {
+ /*line dynamic_metadata.mygo:928:5*/		return Ok[dynamicMethodTypeParamView, error](dynamicMethodTypeParamView{Decls: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(method.TypeParams, func(typeParam_1 metadata.TypeParam) string {
+ /*line dynamic_metadata.mygo:930:9*/			return typeParam_1.Name + " any"
+ /*line dynamic_metadata.mygo:928:8*/		}), Uses: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(method.TypeParams, func(typeParam_2 metadata.TypeParam) string {
+ /*line dynamic_metadata.mygo:933:9*/			return typeParam_2.Name
  /*line zz_dynamic_metadata.gen.go:1064:1*/		})})
 	}
 }
- /*line dynamic_metadata.mygo:936:1*/func dynamicDispatchCases(refs []dynamicImplementationRef, method metadata.Method, qualifiedInterface string, returnPrefix string, callSuffix string, callArgs string, imports dynamicImportTable) Result[string, error] {
- /*line dynamic_metadata.mygo:945:3*/	return MygoIN6ResultM3Map[string, error](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(refs, Ok[string, error](""), func(acc Result[string, error], ref dynamicImplementationRef) Result[string, error] {
- /*line dynamic_metadata.mygo:948:7*/		var __mygo_expr_0 Result[string, error]
+ /*line dynamic_metadata.mygo:939:1*/func dynamicDispatchCases(refs []dynamicImplementationRef, method metadata.Method, qualifiedInterface string, returnPrefix string, callSuffix string, callArgs string, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:948:3*/	return MygoIN6ResultM3Map[string, error](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(refs, Ok[string, error](""), func(acc Result[string, error], ref dynamicImplementationRef) Result[string, error] {
+ /*line dynamic_metadata.mygo:951:7*/		var __mygo_expr_0 Result[string, error]
 		if __mygo_match___mygo_expr_15, ok := acc.(Result__Err[string, error]); ok {
 			__mygo_expr_0 = Err[string, error](__mygo_match___mygo_expr_15.F0)
  /*line zz_dynamic_metadata.gen.go:1072:1*/		} else {
- /*line dynamic_metadata.mygo:948:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:951:11*/				__mygo_expr_2 := dynamicFindMetadataAdapter(ref.Value, method.Name)
+ /*line dynamic_metadata.mygo:951:7*/			if __mygo_match___mygo_expr_1, ok := acc.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:954:11*/				__mygo_expr_2 := dynamicFindMetadataAdapter(ref.Value, method.Name)
 				var __mygo_expr_3 Result[string, error]
 				if _, ok := __mygo_expr_2.(Option__None[metadata.Adapter]); ok {
- /*line dynamic_metadata.mygo:953:19*/					var __mygo_expr_14 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:956:19*/					var __mygo_expr_14 Result[struct{}, error]
 					__mygo_expr_13 := errors.New("dynamic interface method " + method.Name + " has inconsistent adapter set")
 					if __mygo_expr_13 != nil {
 						__mygo_expr_14 = Err[struct{}, error](__mygo_expr_13)
@@ -1082,12 +1082,12 @@ import . "github.com/mygo-lang/mygo/prelude"
 						__mygo_expr_14 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:1083:1*/						}{})
 					}
- /*line dynamic_metadata.mygo:951:11*/					__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_14))
+ /*line dynamic_metadata.mygo:954:11*/					__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_14))
  /*line zz_dynamic_metadata.gen.go:1086:1*/				} else {
- /*line dynamic_metadata.mygo:951:11*/					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[metadata.Adapter]); ok {
- /*line dynamic_metadata.mygo:956:15*/						var __mygo_expr_12 Result[string, error]
- /*line dynamic_metadata.mygo:1645:3*/						if !__mygo_match___mygo_expr_4.F0.Supported {
- /*line dynamic_metadata.mygo:957:21*/							var __mygo_expr_6 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:954:11*/					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[metadata.Adapter]); ok {
+ /*line dynamic_metadata.mygo:959:15*/						var __mygo_expr_12 Result[string, error]
+ /*line dynamic_metadata.mygo:1656:3*/						if !__mygo_match___mygo_expr_4.F0.Supported {
+ /*line dynamic_metadata.mygo:960:21*/							var __mygo_expr_6 Result[struct{}, error]
 							__mygo_expr_5 := errors.New("dynamic interface method " + method.Name + " has inconsistent adapter set")
 							if __mygo_expr_5 != nil {
 								__mygo_expr_6 = Err[struct{}, error](__mygo_expr_5)
@@ -1095,89 +1095,89 @@ import . "github.com/mygo-lang/mygo/prelude"
 								__mygo_expr_6 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:1096:1*/								}{})
 							}
- /*line dynamic_metadata.mygo:956:15*/							__mygo_expr_12 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_6))
+ /*line dynamic_metadata.mygo:959:15*/							__mygo_expr_12 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_6))
  /*line zz_dynamic_metadata.gen.go:1099:1*/						} else {
- /*line dynamic_metadata.mygo:959:17*/							__mygo_expr_7 := dynamicImportTablePackageName(imports, ref.ProducerPath)
+ /*line dynamic_metadata.mygo:962:17*/							__mygo_expr_7 := dynamicImportTablePackageName(imports, ref.ProducerPath)
 							var __mygo_expr_8 Result[string, error]
 							if __mygo_match___mygo_expr_11, ok := __mygo_expr_7.(Result__Err[string, error]); ok {
 								__mygo_expr_8 = Err[string, error](__mygo_match___mygo_expr_11.F0)
  /*line zz_dynamic_metadata.gen.go:1104:1*/							} else {
- /*line dynamic_metadata.mygo:959:17*/								if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:962:21*/									adapterName := dynamicQualifiedName(__mygo_match___mygo_expr_9.F0, __mygo_match___mygo_expr_4.F0.Symbol)
+ /*line dynamic_metadata.mygo:962:17*/								if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:965:21*/									adapterName := dynamicQualifiedName(__mygo_match___mygo_expr_9.F0, __mygo_match___mygo_expr_4.F0.Symbol)
 									var __mygo_expr_10 string
 									if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(method.TypeParams) == 0 {
 										__mygo_expr_10 = ""
 									} else {
 										__mygo_expr_10 = callSuffix
  /*line zz_dynamic_metadata.gen.go:1112:1*/									}
- /*line dynamic_metadata.mygo:962:21*/									suffix := __mygo_expr_10
- /*line dynamic_metadata.mygo:959:17*/									__mygo_expr_8 = Ok[string, error](__mygo_match___mygo_expr_1.F0 + "case " + strconv.Quote(ref.Value.ID) + ":\n" + returnPrefix + adapterName + suffix + "(" + callArgs + ")\n")
+ /*line dynamic_metadata.mygo:965:21*/									suffix := __mygo_expr_10
+ /*line dynamic_metadata.mygo:962:17*/									__mygo_expr_8 = Ok[string, error](__mygo_match___mygo_expr_1.F0 + "case " + strconv.Quote(ref.Value.ID) + ":\n" + returnPrefix + adapterName + suffix + "(" + callArgs + ")\n")
 								} else {
  /*line zz_dynamic_metadata.gen.go:1116:1*/								}
 							}
- /*line dynamic_metadata.mygo:956:15*/							__mygo_expr_12 = __mygo_expr_8
+ /*line dynamic_metadata.mygo:959:15*/							__mygo_expr_12 = __mygo_expr_8
  /*line zz_dynamic_metadata.gen.go:1119:1*/						}
- /*line dynamic_metadata.mygo:951:11*/						__mygo_expr_3 = __mygo_expr_12
+ /*line dynamic_metadata.mygo:954:11*/						__mygo_expr_3 = __mygo_expr_12
 					} else {
  /*line zz_dynamic_metadata.gen.go:1122:1*/					}
 				}
- /*line dynamic_metadata.mygo:948:7*/				__mygo_expr_0 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:951:7*/				__mygo_expr_0 = __mygo_expr_3
 			} else {
  /*line zz_dynamic_metadata.gen.go:1126:1*/			}
 		}
- /*line dynamic_metadata.mygo:948:7*/		return __mygo_expr_0
- /*line dynamic_metadata.mygo:982:9*/	}), func(cases string) string {
- /*line dynamic_metadata.mygo:983:5*/		return "switch " + qualifiedInterface + "Implementation(value) {\n" + cases + "default:\npanic(\"MyGO dynamic implementation is not available for this operation\")\n}\n"
+ /*line dynamic_metadata.mygo:951:7*/		return __mygo_expr_0
+ /*line dynamic_metadata.mygo:985:9*/	}), func(cases string) string {
+ /*line dynamic_metadata.mygo:986:5*/		return "switch " + qualifiedInterface + "Implementation(value) {\n" + cases + "default:\npanic(\"MyGO dynamic implementation is not available for this operation\")\n}\n"
  /*line zz_dynamic_metadata.gen.go:1131:1*/	})
 }
- /*line dynamic_metadata.mygo:991:1*/func dynamicEmptyAdapter() metadata.Adapter {
- /*line dynamic_metadata.mygo:992:3*/	return metadata.Adapter{Method: "", Symbol: "", HiddenParameterIndex: 0, TypeParams: []metadata.TypeParam{}, LogicalParameters: []metadata.Field{}, LogicalResults: []metadata.Type{}, LogicalUsing: []metadata.Constraint{}, GoParameters: []metadata.Type{}, GoResults: []metadata.Type{}, ABI: 0, Supported: false, UnsupportedReason: ""}
+ /*line dynamic_metadata.mygo:994:1*/func dynamicEmptyAdapter() metadata.Adapter {
+ /*line dynamic_metadata.mygo:995:3*/	return metadata.Adapter{Method: "", Symbol: "", HiddenParameterIndex: 0, TypeParams: []metadata.TypeParam{}, LogicalParameters: []metadata.Field{}, LogicalResults: []metadata.Type{}, LogicalUsing: []metadata.Constraint{}, GoParameters: []metadata.Type{}, GoResults: []metadata.Type{}, ABI: 0, Supported: false, UnsupportedReason: ""}
  /*line zz_dynamic_metadata.gen.go:1135:1*/}
- /*line dynamic_metadata.mygo:1008:1*/func dynamicSameTypeParams(left []metadata.TypeParam, right []metadata.TypeParam) bool {
- /*line dynamic_metadata.mygo:1012:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(left) == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(right) && MygoIN5SliceM3All(MygoIN5SliceM3Zip(left, right), func(pair struct {
- /*line dynamic_metadata.mygo:1013:25*/		F0 metadata.TypeParam
+ /*line dynamic_metadata.mygo:1011:1*/func dynamicSameTypeParams(left []metadata.TypeParam, right []metadata.TypeParam) bool {
+ /*line dynamic_metadata.mygo:1015:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(left) == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(right) && MygoIN5SliceM3All(MygoIN5SliceM3Zip(left, right), func(pair struct {
+ /*line dynamic_metadata.mygo:1016:25*/		F0 metadata.TypeParam
 		F1 metadata.TypeParam
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 metadata.TypeParam
 			F1 metadata.TypeParam
  /*line zz_dynamic_metadata.gen.go:1144:1*/		}
- /*line dynamic_metadata.mygo:1013:25*/		__mygo_expr_0 = pair
+ /*line dynamic_metadata.mygo:1016:25*/		__mygo_expr_0 = pair
 		var a metadata.TypeParam
 		a = __mygo_expr_0.F0
 		var b metadata.TypeParam
 		b = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:1015:7*/		return a.Name == b.Name && a.Index == b.Index
+ /*line dynamic_metadata.mygo:1018:7*/		return a.Name == b.Name && a.Index == b.Index
  /*line zz_dynamic_metadata.gen.go:1151:1*/	})
 }
- /*line dynamic_metadata.mygo:1019:1*/func safeGoParamName(name string, index int) string {
+ /*line dynamic_metadata.mygo:1022:1*/func safeGoParamName(name string, index int) string {
 	cleaned := sanitizeGoIdent(name)
- /*line dynamic_metadata.mygo:1021:3*/	if cleaned == "" || cleaned == "value" || cleaned == "payload" {
- /*line dynamic_metadata.mygo:1022:5*/		return "dynamicArg" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index)
- /*line dynamic_metadata.mygo:1021:3*/	} else {
- /*line dynamic_metadata.mygo:1024:5*/		return cleaned
+ /*line dynamic_metadata.mygo:1024:3*/	if cleaned == "" || cleaned == "value" || cleaned == "payload" {
+ /*line dynamic_metadata.mygo:1025:5*/		return "dynamicArg" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index)
+ /*line dynamic_metadata.mygo:1024:3*/	} else {
+ /*line dynamic_metadata.mygo:1027:5*/		return cleaned
  /*line zz_dynamic_metadata.gen.go:1159:1*/	}
 }
- /*line dynamic_metadata.mygo:1030:1*/func dynamicGoTypeResult(value metadata.Type, imports dynamicImportTable) Result[string, error] {
- /*line dynamic_metadata.mygo:1031:3*/	__mygo_expr_0 := value.Kind
+ /*line dynamic_metadata.mygo:1033:1*/func dynamicGoTypeResult(value metadata.Type, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:1034:3*/	__mygo_expr_0 := value.Kind
 	var __mygo_expr_1 Result[string, error]
 	if __mygo_expr_0 == "builtin" {
 		__mygo_expr_1 = Ok[string, error](value.Name)
  /*line zz_dynamic_metadata.gen.go:1166:1*/	} else {
- /*line dynamic_metadata.mygo:1031:3*/		if __mygo_expr_0 == "typeParam" {
+ /*line dynamic_metadata.mygo:1034:3*/		if __mygo_expr_0 == "typeParam" {
 			__mygo_expr_1 = Ok[string, error](value.Name)
  /*line zz_dynamic_metadata.gen.go:1169:1*/		} else {
- /*line dynamic_metadata.mygo:1031:3*/			if __mygo_expr_0 == "named" {
+ /*line dynamic_metadata.mygo:1034:3*/			if __mygo_expr_0 == "named" {
 				__mygo_expr_1 = dynamicNamedGoType(value, imports)
  /*line zz_dynamic_metadata.gen.go:1172:1*/			} else {
- /*line dynamic_metadata.mygo:1031:3*/				if __mygo_expr_0 == "applied" {
+ /*line dynamic_metadata.mygo:1034:3*/				if __mygo_expr_0 == "applied" {
 					__mygo_expr_1 = dynamicNamedGoType(metadata.Type{Kind: "named", Name: value.Name, Scope: "", Index: 0, Package: "", Arguments: value.Arguments, Parameters: []metadata.Type{}, Results: []metadata.Type{}, Element: dynamicNoTypeRef(), Key: dynamicNoTypeRef(), Value: dynamicNoTypeRef(), Tag: ""}, imports)
  /*line zz_dynamic_metadata.gen.go:1175:1*/				} else {
- /*line dynamic_metadata.mygo:1031:3*/					if __mygo_expr_0 == "slice" {
- /*line dynamic_metadata.mygo:1055:7*/						__mygo_expr_2 := dynamicRefOption(value.Element)
+ /*line dynamic_metadata.mygo:1034:3*/					if __mygo_expr_0 == "slice" {
+ /*line dynamic_metadata.mygo:1058:7*/						__mygo_expr_2 := dynamicRefOption(value.Element)
 						var __mygo_expr_3 Result[string, error]
 						if _, ok := __mygo_expr_2.(Option__None[metadata.Type]); ok {
- /*line dynamic_metadata.mygo:1056:26*/							var __mygo_expr_6 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:1059:26*/							var __mygo_expr_6 Result[struct{}, error]
 							__mygo_expr_5 := errors.New("incomplete slice descriptor")
 							if __mygo_expr_5 != nil {
 								__mygo_expr_6 = Err[struct{}, error](__mygo_expr_5)
@@ -1185,118 +1185,142 @@ import . "github.com/mygo-lang/mygo/prelude"
 								__mygo_expr_6 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:1186:1*/								}{})
 							}
- /*line dynamic_metadata.mygo:1055:7*/							__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_6))
+ /*line dynamic_metadata.mygo:1058:7*/							__mygo_expr_3 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_6))
  /*line zz_dynamic_metadata.gen.go:1189:1*/						} else {
- /*line dynamic_metadata.mygo:1055:7*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[metadata.Type]); ok {
+ /*line dynamic_metadata.mygo:1058:7*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[metadata.Type]); ok {
 								__mygo_expr_3 = MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(__mygo_match___mygo_expr_4.F0, imports), func(goType string) string {
- /*line dynamic_metadata.mygo:1058:84*/									return "[]" + goType
+ /*line dynamic_metadata.mygo:1061:84*/									return "[]" + goType
  /*line zz_dynamic_metadata.gen.go:1193:1*/								})
- /*line dynamic_metadata.mygo:1055:7*/							} else {
+ /*line dynamic_metadata.mygo:1058:7*/							} else {
  /*line zz_dynamic_metadata.gen.go:1195:1*/							}
 						}
- /*line dynamic_metadata.mygo:1031:3*/						__mygo_expr_1 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:1034:3*/						__mygo_expr_1 = __mygo_expr_3
  /*line zz_dynamic_metadata.gen.go:1198:1*/					} else {
- /*line dynamic_metadata.mygo:1031:3*/						if __mygo_expr_0 == "reference" {
- /*line dynamic_metadata.mygo:1063:7*/							__mygo_expr_7 := dynamicRefOption(value.Element)
+ /*line dynamic_metadata.mygo:1034:3*/						if __mygo_expr_0 == "set" {
+ /*line dynamic_metadata.mygo:1066:7*/							__mygo_expr_7 := dynamicRefOption(value.Element)
 							var __mygo_expr_8 Result[string, error]
 							if _, ok := __mygo_expr_7.(Option__None[metadata.Type]); ok {
- /*line dynamic_metadata.mygo:1064:26*/								var __mygo_expr_11 Result[struct{}, error]
-								__mygo_expr_10 := errors.New("incomplete reference descriptor")
+ /*line dynamic_metadata.mygo:1067:26*/								var __mygo_expr_11 Result[struct{}, error]
+								__mygo_expr_10 := errors.New("incomplete set descriptor")
 								if __mygo_expr_10 != nil {
 									__mygo_expr_11 = Err[struct{}, error](__mygo_expr_10)
 								} else {
 									__mygo_expr_11 = Ok[struct{}, error](struct {
  /*line zz_dynamic_metadata.gen.go:1209:1*/									}{})
 								}
- /*line dynamic_metadata.mygo:1063:7*/								__mygo_expr_8 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_11))
+ /*line dynamic_metadata.mygo:1066:7*/								__mygo_expr_8 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_11))
  /*line zz_dynamic_metadata.gen.go:1212:1*/							} else {
- /*line dynamic_metadata.mygo:1063:7*/								if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[metadata.Type]); ok {
+ /*line dynamic_metadata.mygo:1066:7*/								if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[metadata.Type]); ok {
 									__mygo_expr_8 = MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(__mygo_match___mygo_expr_9.F0, imports), func(goType_1 string) string {
- /*line dynamic_metadata.mygo:1066:84*/										return "*" + goType_1
+ /*line dynamic_metadata.mygo:1069:84*/										return "map[" + goType_1 + "]struct{}"
  /*line zz_dynamic_metadata.gen.go:1216:1*/									})
- /*line dynamic_metadata.mygo:1063:7*/								} else {
+ /*line dynamic_metadata.mygo:1066:7*/								} else {
  /*line zz_dynamic_metadata.gen.go:1218:1*/								}
 							}
- /*line dynamic_metadata.mygo:1031:3*/							__mygo_expr_1 = __mygo_expr_8
+ /*line dynamic_metadata.mygo:1034:3*/							__mygo_expr_1 = __mygo_expr_8
  /*line zz_dynamic_metadata.gen.go:1221:1*/						} else {
- /*line dynamic_metadata.mygo:1031:3*/							if __mygo_expr_0 == "map" {
- /*line dynamic_metadata.mygo:1071:7*/								__mygo_expr_12 := struct {
- /*line dynamic_metadata.mygo:1071:14*/									F0 Option[metadata.Type]
-									F1 Option[metadata.Type]
-								}{F0: dynamicRefOption(value.Key), F1: dynamicRefOption(value.Value)}
- /*line dynamic_metadata.mygo:1071:7*/								var __mygo_expr_13 Result[string, error]
-								if __mygo_match___mygo_expr_16, ok := __mygo_expr_12.F0.(Option__Some[metadata.Type]); ok {
-									if __mygo_match___mygo_expr_19, ok := __mygo_expr_12.F1.(Option__Some[metadata.Type]); ok {
-										__mygo_expr_13 = MygoIN6ResultM7AndThen[string, error, string](dynamicGoTypeResult(__mygo_match___mygo_expr_16.F0, imports), func(keyType string) Result[string, error] {
- /*line dynamic_metadata.mygo:1074:13*/											return MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(__mygo_match___mygo_expr_19.F0, imports), func(valueType string) string {
- /*line dynamic_metadata.mygo:1075:15*/												return "map[" + keyType + "]" + valueType
- /*line zz_dynamic_metadata.gen.go:1233:1*/											})
-										})
- /*line dynamic_metadata.mygo:1071:7*/									} else {
- /*line dynamic_metadata.mygo:1079:23*/										var __mygo_expr_18 Result[struct{}, error]
-										__mygo_expr_17 := errors.New("incomplete map descriptor")
-										if __mygo_expr_17 != nil {
-											__mygo_expr_18 = Err[struct{}, error](__mygo_expr_17)
+ /*line dynamic_metadata.mygo:1034:3*/							if __mygo_expr_0 == "reference" {
+ /*line dynamic_metadata.mygo:1074:7*/								__mygo_expr_12 := dynamicRefOption(value.Element)
+								var __mygo_expr_13 Result[string, error]
+								if _, ok := __mygo_expr_12.(Option__None[metadata.Type]); ok {
+ /*line dynamic_metadata.mygo:1075:26*/									var __mygo_expr_16 Result[struct{}, error]
+									__mygo_expr_15 := errors.New("incomplete reference descriptor")
+									if __mygo_expr_15 != nil {
+										__mygo_expr_16 = Err[struct{}, error](__mygo_expr_15)
+									} else {
+										__mygo_expr_16 = Ok[struct{}, error](struct {
+ /*line zz_dynamic_metadata.gen.go:1232:1*/										}{})
+									}
+ /*line dynamic_metadata.mygo:1074:7*/									__mygo_expr_13 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_16))
+ /*line zz_dynamic_metadata.gen.go:1235:1*/								} else {
+ /*line dynamic_metadata.mygo:1074:7*/									if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[metadata.Type]); ok {
+										__mygo_expr_13 = MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(__mygo_match___mygo_expr_14.F0, imports), func(goType_2 string) string {
+ /*line dynamic_metadata.mygo:1077:84*/											return "*" + goType_2
+ /*line zz_dynamic_metadata.gen.go:1239:1*/										})
+ /*line dynamic_metadata.mygo:1074:7*/									} else {
+ /*line zz_dynamic_metadata.gen.go:1241:1*/									}
+								}
+ /*line dynamic_metadata.mygo:1034:3*/								__mygo_expr_1 = __mygo_expr_13
+ /*line zz_dynamic_metadata.gen.go:1244:1*/							} else {
+ /*line dynamic_metadata.mygo:1034:3*/								if __mygo_expr_0 == "map" {
+ /*line dynamic_metadata.mygo:1082:7*/									__mygo_expr_17 := struct {
+ /*line dynamic_metadata.mygo:1082:14*/										F0 Option[metadata.Type]
+										F1 Option[metadata.Type]
+									}{F0: dynamicRefOption(value.Key), F1: dynamicRefOption(value.Value)}
+ /*line dynamic_metadata.mygo:1082:7*/									var __mygo_expr_18 Result[string, error]
+									if __mygo_match___mygo_expr_21, ok := __mygo_expr_17.F0.(Option__Some[metadata.Type]); ok {
+										if __mygo_match___mygo_expr_24, ok := __mygo_expr_17.F1.(Option__Some[metadata.Type]); ok {
+											__mygo_expr_18 = MygoIN6ResultM7AndThen[string, error, string](dynamicGoTypeResult(__mygo_match___mygo_expr_21.F0, imports), func(keyType string) Result[string, error] {
+ /*line dynamic_metadata.mygo:1085:13*/												return MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(__mygo_match___mygo_expr_24.F0, imports), func(valueType string) string {
+ /*line dynamic_metadata.mygo:1086:15*/													return "map[" + keyType + "]" + valueType
+ /*line zz_dynamic_metadata.gen.go:1256:1*/												})
+											})
+ /*line dynamic_metadata.mygo:1082:7*/										} else {
+ /*line dynamic_metadata.mygo:1090:23*/											var __mygo_expr_23 Result[struct{}, error]
+											__mygo_expr_22 := errors.New("incomplete map descriptor")
+											if __mygo_expr_22 != nil {
+												__mygo_expr_23 = Err[struct{}, error](__mygo_expr_22)
+											} else {
+												__mygo_expr_23 = Ok[struct{}, error](struct {
+ /*line zz_dynamic_metadata.gen.go:1265:1*/												}{})
+											}
+ /*line dynamic_metadata.mygo:1082:7*/											__mygo_expr_18 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_23))
+ /*line zz_dynamic_metadata.gen.go:1268:1*/										}
+ /*line dynamic_metadata.mygo:1082:7*/									} else {
+ /*line dynamic_metadata.mygo:1090:23*/										var __mygo_expr_20 Result[struct{}, error]
+										__mygo_expr_19 := errors.New("incomplete map descriptor")
+										if __mygo_expr_19 != nil {
+											__mygo_expr_20 = Err[struct{}, error](__mygo_expr_19)
 										} else {
-											__mygo_expr_18 = Ok[struct{}, error](struct {
- /*line zz_dynamic_metadata.gen.go:1242:1*/											}{})
+											__mygo_expr_20 = Ok[struct{}, error](struct {
+ /*line zz_dynamic_metadata.gen.go:1276:1*/											}{})
 										}
- /*line dynamic_metadata.mygo:1071:7*/										__mygo_expr_13 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_18))
- /*line zz_dynamic_metadata.gen.go:1245:1*/									}
- /*line dynamic_metadata.mygo:1071:7*/								} else {
- /*line dynamic_metadata.mygo:1079:23*/									var __mygo_expr_15 Result[struct{}, error]
-									__mygo_expr_14 := errors.New("incomplete map descriptor")
-									if __mygo_expr_14 != nil {
-										__mygo_expr_15 = Err[struct{}, error](__mygo_expr_14)
-									} else {
-										__mygo_expr_15 = Ok[struct{}, error](struct {
- /*line zz_dynamic_metadata.gen.go:1253:1*/										}{})
-									}
- /*line dynamic_metadata.mygo:1071:7*/									__mygo_expr_13 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_15))
- /*line zz_dynamic_metadata.gen.go:1256:1*/								}
- /*line dynamic_metadata.mygo:1031:3*/								__mygo_expr_1 = __mygo_expr_13
-							} else {
-								if __mygo_expr_0 == "tuple" {
- /*line dynamic_metadata.mygo:1083:7*/									var __mygo_expr_20 Result[string, error]
-									if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(value.Arguments) == 0 {
-										__mygo_expr_20 = Ok[string, error]("struct{}")
-									} else {
-										__mygo_expr_20 = MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Arguments, imports), func(items []string) string {
- /*line dynamic_metadata.mygo:1087:11*/											return "(" + strings.Join(items, ", ") + ")"
- /*line zz_dynamic_metadata.gen.go:1266:1*/										})
-									}
- /*line dynamic_metadata.mygo:1031:3*/									__mygo_expr_1 = __mygo_expr_20
+ /*line dynamic_metadata.mygo:1082:7*/										__mygo_expr_18 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_20))
+ /*line zz_dynamic_metadata.gen.go:1279:1*/									}
+ /*line dynamic_metadata.mygo:1034:3*/									__mygo_expr_1 = __mygo_expr_18
 								} else {
-									if __mygo_expr_0 == "function" {
-										__mygo_expr_1 = MygoIN6ResultM7AndThen[[]string, error, string](dynamicResultTypes(value.Parameters, imports), func(params []string) Result[string, error] {
- /*line dynamic_metadata.mygo:1093:9*/											return MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Results, imports), func(results []string) string {
- /*line dynamic_metadata.mygo:1093:56*/												var __mygo_expr_22 string
-												if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 0 {
-													__mygo_expr_22 = ""
-												} else {
- /*line dynamic_metadata.mygo:1096:17*/													var __mygo_expr_21 string
-													if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 1 {
-														__mygo_expr_21 = " " + MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0), "")
-													} else {
-														__mygo_expr_21 = " (" + strings.Join(results, ", ") + ")"
- /*line zz_dynamic_metadata.gen.go:1282:1*/													}
- /*line dynamic_metadata.mygo:1093:56*/													__mygo_expr_22 = __mygo_expr_21
- /*line zz_dynamic_metadata.gen.go:1284:1*/												}
- /*line dynamic_metadata.mygo:1093:56*/												result := __mygo_expr_22
- /*line dynamic_metadata.mygo:1101:11*/												return "func(" + strings.Join(params, ", ") + ")" + result
- /*line zz_dynamic_metadata.gen.go:1287:1*/											})
-										})
- /*line dynamic_metadata.mygo:1031:3*/									} else {
- /*line dynamic_metadata.mygo:1105:19*/										var __mygo_expr_24 Result[struct{}, error]
-										__mygo_expr_23 := errors.New("unsupported descriptor kind " + strconv.Quote(value.Kind))
-										if __mygo_expr_23 != nil {
-											__mygo_expr_24 = Err[struct{}, error](__mygo_expr_23)
+									if __mygo_expr_0 == "tuple" {
+ /*line dynamic_metadata.mygo:1094:7*/										var __mygo_expr_25 Result[string, error]
+										if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(value.Arguments) == 0 {
+											__mygo_expr_25 = Ok[string, error]("struct{}")
 										} else {
-											__mygo_expr_24 = Ok[struct{}, error](struct {
- /*line zz_dynamic_metadata.gen.go:1296:1*/											}{})
+											__mygo_expr_25 = MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Arguments, imports), func(items []string) string {
+ /*line dynamic_metadata.mygo:1098:11*/												return "(" + strings.Join(items, ", ") + ")"
+ /*line zz_dynamic_metadata.gen.go:1289:1*/											})
 										}
- /*line dynamic_metadata.mygo:1031:3*/										__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_24))
- /*line zz_dynamic_metadata.gen.go:1299:1*/									}
+ /*line dynamic_metadata.mygo:1034:3*/										__mygo_expr_1 = __mygo_expr_25
+									} else {
+										if __mygo_expr_0 == "function" {
+											__mygo_expr_1 = MygoIN6ResultM7AndThen[[]string, error, string](dynamicResultTypes(value.Parameters, imports), func(params []string) Result[string, error] {
+ /*line dynamic_metadata.mygo:1104:9*/												return MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Results, imports), func(results []string) string {
+ /*line dynamic_metadata.mygo:1104:56*/													var __mygo_expr_27 string
+													if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 0 {
+														__mygo_expr_27 = ""
+													} else {
+ /*line dynamic_metadata.mygo:1107:17*/														var __mygo_expr_26 string
+														if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 1 {
+															__mygo_expr_26 = " " + MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0), "")
+														} else {
+															__mygo_expr_26 = " (" + strings.Join(results, ", ") + ")"
+ /*line zz_dynamic_metadata.gen.go:1305:1*/														}
+ /*line dynamic_metadata.mygo:1104:56*/														__mygo_expr_27 = __mygo_expr_26
+ /*line zz_dynamic_metadata.gen.go:1307:1*/													}
+ /*line dynamic_metadata.mygo:1104:56*/													result := __mygo_expr_27
+ /*line dynamic_metadata.mygo:1112:11*/													return "func(" + strings.Join(params, ", ") + ")" + result
+ /*line zz_dynamic_metadata.gen.go:1310:1*/												})
+											})
+ /*line dynamic_metadata.mygo:1034:3*/										} else {
+ /*line dynamic_metadata.mygo:1116:19*/											var __mygo_expr_29 Result[struct{}, error]
+											__mygo_expr_28 := errors.New("unsupported descriptor kind " + strconv.Quote(value.Kind))
+											if __mygo_expr_28 != nil {
+												__mygo_expr_29 = Err[struct{}, error](__mygo_expr_28)
+											} else {
+												__mygo_expr_29 = Ok[struct{}, error](struct {
+ /*line zz_dynamic_metadata.gen.go:1319:1*/												}{})
+											}
+ /*line dynamic_metadata.mygo:1034:3*/											__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_29))
+ /*line zz_dynamic_metadata.gen.go:1322:1*/										}
+									}
 								}
 							}
 						}
@@ -1305,279 +1329,279 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line dynamic_metadata.mygo:1031:3*/	return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:1309:1*/}
- /*line dynamic_metadata.mygo:1109:1*/func dynamicNamedGoType(value metadata.Type, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:1034:3*/	return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:1333:1*/}
+ /*line dynamic_metadata.mygo:1120:1*/func dynamicNamedGoType(value metadata.Type, imports dynamicImportTable) Result[string, error] {
 	var __mygo_expr_0 Option[metadata.Type]
 	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(value.Arguments) == 1 {
 		__mygo_expr_0 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(typeinference2.ChannelGoPrefix(value.Name), func(spelling string) metadata.Type {
- /*line dynamic_metadata.mygo:1112:7*/			return value
- /*line zz_dynamic_metadata.gen.go:1315:1*/		})
- /*line dynamic_metadata.mygo:1109:1*/	} else {
+ /*line dynamic_metadata.mygo:1123:7*/			return value
+ /*line zz_dynamic_metadata.gen.go:1339:1*/		})
+ /*line dynamic_metadata.mygo:1120:1*/	} else {
 		__mygo_expr_0 = None[metadata.Type]()
- /*line zz_dynamic_metadata.gen.go:1318:1*/	}
- /*line dynamic_metadata.mygo:1109:1*/	channelElement := __mygo_expr_0
- /*line dynamic_metadata.mygo:1117:3*/	var __mygo_expr_1 Result[string, error]
+ /*line zz_dynamic_metadata.gen.go:1342:1*/	}
+ /*line dynamic_metadata.mygo:1120:1*/	channelElement := __mygo_expr_0
+ /*line dynamic_metadata.mygo:1128:3*/	var __mygo_expr_1 Result[string, error]
 	if _, ok := channelElement.(Option__Some[metadata.Type]); ok {
- /*line dynamic_metadata.mygo:1119:7*/		spelling_1 := MygoIN6OptionM8UnwrapOr(typeinference2.ChannelGoPrefix(value.Name), "")
+ /*line dynamic_metadata.mygo:1130:7*/		spelling_1 := MygoIN6OptionM8UnwrapOr(typeinference2.ChannelGoPrefix(value.Name), "")
 		elementType := dynamicGoTypeResult(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(value.Arguments, 0), dynamicSimpleType("", "")), imports)
- /*line dynamic_metadata.mygo:1117:3*/		__mygo_expr_1 = MygoIN6ResultM3Map[string, error](elementType, func(element string) string {
- /*line dynamic_metadata.mygo:1124:55*/			return spelling_1 + element
- /*line zz_dynamic_metadata.gen.go:1326:1*/		})
+ /*line dynamic_metadata.mygo:1128:3*/		__mygo_expr_1 = MygoIN6ResultM3Map[string, error](elementType, func(element string) string {
+ /*line dynamic_metadata.mygo:1135:55*/			return spelling_1 + element
+ /*line zz_dynamic_metadata.gen.go:1350:1*/		})
 	} else {
- /*line dynamic_metadata.mygo:1117:3*/		if _, ok := channelElement.(Option__None[metadata.Type]); ok {
- /*line dynamic_metadata.mygo:1127:7*/			var __mygo_expr_2 Result[string, error]
+ /*line dynamic_metadata.mygo:1128:3*/		if _, ok := channelElement.(Option__None[metadata.Type]); ok {
+ /*line dynamic_metadata.mygo:1138:7*/			var __mygo_expr_2 Result[string, error]
 			if value.Package == "" {
 				__mygo_expr_2 = Ok[string, error](value.Name)
 			} else {
 				__mygo_expr_2 = MygoIN6ResultM3Map[string, error](dynamicImportTablePackageName(imports, value.Package), func(alias string) string {
- /*line dynamic_metadata.mygo:1131:11*/					if alias == "" {
- /*line dynamic_metadata.mygo:1132:13*/						return value.Name
- /*line dynamic_metadata.mygo:1131:11*/					} else {
- /*line dynamic_metadata.mygo:1134:13*/						return alias + "." + value.Name
- /*line zz_dynamic_metadata.gen.go:1338:1*/					}
+ /*line dynamic_metadata.mygo:1142:11*/					if alias == "" {
+ /*line dynamic_metadata.mygo:1143:13*/						return value.Name
+ /*line dynamic_metadata.mygo:1142:11*/					} else {
+ /*line dynamic_metadata.mygo:1145:13*/						return alias + "." + value.Name
+ /*line zz_dynamic_metadata.gen.go:1362:1*/					}
 				})
 			}
- /*line dynamic_metadata.mygo:1127:7*/			qualified := __mygo_expr_2
- /*line dynamic_metadata.mygo:1138:7*/			var __mygo_expr_3 Result[string, error]
+ /*line dynamic_metadata.mygo:1138:7*/			qualified := __mygo_expr_2
+ /*line dynamic_metadata.mygo:1149:7*/			var __mygo_expr_3 Result[string, error]
 			if __mygo_match___mygo_expr_6, ok := qualified.(Result__Err[string, error]); ok {
 				__mygo_expr_3 = Err[string, error](__mygo_match___mygo_expr_6.F0)
- /*line zz_dynamic_metadata.gen.go:1345:1*/			} else {
- /*line dynamic_metadata.mygo:1138:7*/				if __mygo_match___mygo_expr_4, ok := qualified.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:1141:11*/					var __mygo_expr_5 Result[string, error]
- /*line dynamic_metadata.mygo:1141:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(value.Arguments) == 0 {
- /*line dynamic_metadata.mygo:1141:11*/						__mygo_expr_5 = Ok[string, error](__mygo_match___mygo_expr_4.F0)
- /*line zz_dynamic_metadata.gen.go:1350:1*/					} else {
- /*line dynamic_metadata.mygo:1141:11*/						__mygo_expr_5 = MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Arguments, imports), func(args []string) string {
- /*line dynamic_metadata.mygo:1145:22*/							return __mygo_match___mygo_expr_4.F0 + "[" + strings.Join(args, ", ") + "]"
- /*line zz_dynamic_metadata.gen.go:1353:1*/						})
+ /*line zz_dynamic_metadata.gen.go:1369:1*/			} else {
+ /*line dynamic_metadata.mygo:1149:7*/				if __mygo_match___mygo_expr_4, ok := qualified.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:1152:11*/					var __mygo_expr_5 Result[string, error]
+ /*line dynamic_metadata.mygo:1152:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(value.Arguments) == 0 {
+ /*line dynamic_metadata.mygo:1152:11*/						__mygo_expr_5 = Ok[string, error](__mygo_match___mygo_expr_4.F0)
+ /*line zz_dynamic_metadata.gen.go:1374:1*/					} else {
+ /*line dynamic_metadata.mygo:1152:11*/						__mygo_expr_5 = MygoIN6ResultM3Map[[]string, error](dynamicResultTypes(value.Arguments, imports), func(args []string) string {
+ /*line dynamic_metadata.mygo:1156:22*/							return __mygo_match___mygo_expr_4.F0 + "[" + strings.Join(args, ", ") + "]"
+ /*line zz_dynamic_metadata.gen.go:1377:1*/						})
 					}
- /*line dynamic_metadata.mygo:1138:7*/					__mygo_expr_3 = __mygo_expr_5
+ /*line dynamic_metadata.mygo:1149:7*/					__mygo_expr_3 = __mygo_expr_5
 				} else {
- /*line zz_dynamic_metadata.gen.go:1357:1*/				}
+ /*line zz_dynamic_metadata.gen.go:1381:1*/				}
 			}
- /*line dynamic_metadata.mygo:1117:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:1128:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_dynamic_metadata.gen.go:1361:1*/		}
+ /*line zz_dynamic_metadata.gen.go:1385:1*/		}
 	}
- /*line dynamic_metadata.mygo:1117:3*/	return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:1364:1*/}
- /*line dynamic_metadata.mygo:1154:1*/func dynamicResultTypes(results []metadata.Type, imports dynamicImportTable) Result[[]string, error] {
- /*line dynamic_metadata.mygo:1158:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(results, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], result metadata.Type) Result[[]string, error] {
- /*line dynamic_metadata.mygo:1161:7*/		return MygoIN6ResultM7AndThen[[]string, error, []string](acc, func(items []string) Result[[]string, error] {
- /*line dynamic_metadata.mygo:1162:9*/			return MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(result, imports), func(typ string) []string {
- /*line dynamic_metadata.mygo:1163:11*/				return MygoIN5SliceM6Append(items, typ)
- /*line zz_dynamic_metadata.gen.go:1370:1*/			})
+ /*line dynamic_metadata.mygo:1128:3*/	return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:1388:1*/}
+ /*line dynamic_metadata.mygo:1165:1*/func dynamicResultTypes(results []metadata.Type, imports dynamicImportTable) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:1169:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(results, Ok[[]string, error]([]string{}), func(acc Result[[]string, error], result metadata.Type) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:1172:7*/		return MygoIN6ResultM7AndThen[[]string, error, []string](acc, func(items []string) Result[[]string, error] {
+ /*line dynamic_metadata.mygo:1173:9*/			return MygoIN6ResultM3Map[string, error](dynamicGoTypeResult(result, imports), func(typ string) []string {
+ /*line dynamic_metadata.mygo:1174:11*/				return MygoIN5SliceM6Append(items, typ)
+ /*line zz_dynamic_metadata.gen.go:1394:1*/			})
 		})
 	})
 }
- /*line dynamic_metadata.mygo:1172:1*/func newDynamicImportTable(packageName string, packageImportPath string, files []SourceFileInput, packages []dynamicDependency) dynamicImportTable {
+ /*line dynamic_metadata.mygo:1183:1*/func newDynamicImportTable(packageName string, packageImportPath string, files []SourceFileInput, packages []dynamicDependency) dynamicImportTable {
 	table := dynamicImportTable{ByPath: map[string]string{}, ByName: map[string]bool{}, CurrentPath: packageImportPath}
- /*line dynamic_metadata.mygo:1183:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
- /*line dynamic_metadata.mygo:1183:14*/		fileImports := dynamicMetadataImports(file.File.Decls)
- /*line dynamic_metadata.mygo:1185:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(fileImports, func(imported metadata.PackageImport) {
- /*line dynamic_metadata.mygo:1186:7*/			if imported.Alias != "." && imported.Alias != "_" {
- /*line dynamic_metadata.mygo:1187:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, imported.Path, imported.Alias)
- /*line dynamic_metadata.mygo:1188:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, imported.Alias, true)
+ /*line dynamic_metadata.mygo:1194:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
+ /*line dynamic_metadata.mygo:1194:14*/		fileImports := dynamicMetadataImports(file.File.Decls)
+ /*line dynamic_metadata.mygo:1196:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(fileImports, func(imported metadata.PackageImport) {
+ /*line dynamic_metadata.mygo:1197:7*/			if imported.Alias != "." && imported.Alias != "_" {
+ /*line dynamic_metadata.mygo:1198:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, imported.Path, imported.Alias)
+ /*line dynamic_metadata.mygo:1199:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, imported.Alias, true)
 				return
- /*line dynamic_metadata.mygo:1186:7*/			} else {
+ /*line dynamic_metadata.mygo:1197:7*/			} else {
 				return
- /*line zz_dynamic_metadata.gen.go:1385:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1409:1*/			}
 		})
- /*line dynamic_metadata.mygo:1185:5*/		return
- /*line zz_dynamic_metadata.gen.go:1388:1*/	})
- /*line dynamic_metadata.mygo:1192:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(packages, func(pkg dynamicDependency) {
- /*line dynamic_metadata.mygo:1192:17*/		pathValue := pkg.Meta.Package.ImportPath
- /*line dynamic_metadata.mygo:1194:5*/		if pathValue != packageImportPath && !MygoIN3MapM11ContainsKey(table.ByPath, pathValue) {
+ /*line dynamic_metadata.mygo:1196:5*/		return
+ /*line zz_dynamic_metadata.gen.go:1412:1*/	})
+ /*line dynamic_metadata.mygo:1203:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(packages, func(pkg dynamicDependency) {
+ /*line dynamic_metadata.mygo:1203:17*/		pathValue := pkg.Meta.Package.ImportPath
+ /*line dynamic_metadata.mygo:1205:5*/		if pathValue != packageImportPath && !MygoIN3MapM11ContainsKey(table.ByPath, pathValue) {
 			alias := uniqueDynamicAlias(pkg.Meta.Package.Name, pathValue, table.ByName)
- /*line dynamic_metadata.mygo:1196:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, pathValue, alias)
- /*line dynamic_metadata.mygo:1197:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, alias, true)
+ /*line dynamic_metadata.mygo:1207:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, pathValue, alias)
+ /*line dynamic_metadata.mygo:1208:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, alias, true)
 			return
- /*line dynamic_metadata.mygo:1194:5*/		} else {
+ /*line dynamic_metadata.mygo:1205:5*/		} else {
 			return
- /*line zz_dynamic_metadata.gen.go:1398:1*/		}
+ /*line zz_dynamic_metadata.gen.go:1422:1*/		}
 	})
- /*line dynamic_metadata.mygo:1200:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(packages, func(pkg_1 dynamicDependency) {
- /*line dynamic_metadata.mygo:1201:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(pkg_1.Meta.Imports, func(imported_1 metadata.PackageImport) {
- /*line dynamic_metadata.mygo:1202:7*/			if !MygoIN3MapM11ContainsKey(table.ByPath, imported_1.Path) {
+ /*line dynamic_metadata.mygo:1211:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(packages, func(pkg_1 dynamicDependency) {
+ /*line dynamic_metadata.mygo:1212:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(pkg_1.Meta.Imports, func(imported_1 metadata.PackageImport) {
+ /*line dynamic_metadata.mygo:1213:7*/			if !MygoIN3MapM11ContainsKey(table.ByPath, imported_1.Path) {
 				var __mygo_expr_0 string
 				if imported_1.Alias == "." || imported_1.Alias == "_" || imported_1.Alias == "" {
 					__mygo_expr_0 = pathBase(imported_1.Path)
 				} else {
 					__mygo_expr_0 = imported_1.Alias
- /*line zz_dynamic_metadata.gen.go:1408:1*/				}
- /*line dynamic_metadata.mygo:1202:7*/				alias_1 := __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:1432:1*/				}
+ /*line dynamic_metadata.mygo:1213:7*/				alias_1 := __mygo_expr_0
 				unique := uniqueDynamicAlias(alias_1, imported_1.Path, table.ByName)
- /*line dynamic_metadata.mygo:1209:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, imported_1.Path, unique)
- /*line dynamic_metadata.mygo:1210:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, unique, true)
+ /*line dynamic_metadata.mygo:1220:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, imported_1.Path, unique)
+ /*line dynamic_metadata.mygo:1221:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, unique, true)
 				return
- /*line dynamic_metadata.mygo:1202:7*/			} else {
+ /*line dynamic_metadata.mygo:1213:7*/			} else {
 				return
- /*line zz_dynamic_metadata.gen.go:1416:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1440:1*/			}
 		})
- /*line dynamic_metadata.mygo:1201:5*/		return
- /*line zz_dynamic_metadata.gen.go:1419:1*/	})
- /*line dynamic_metadata.mygo:1214:3*/	if dynamicPackagesUsePrelude(packages) && !MygoIN3MapM11ContainsKey(table.ByPath, dynamicPreludeImportPath) {
+ /*line dynamic_metadata.mygo:1212:5*/		return
+ /*line zz_dynamic_metadata.gen.go:1443:1*/	})
+ /*line dynamic_metadata.mygo:1225:3*/	if dynamicPackagesUsePrelude(packages) && !MygoIN3MapM11ContainsKey(table.ByPath, dynamicPreludeImportPath) {
 		alias_2 := uniqueDynamicAlias("prelude", dynamicPreludeImportPath, table.ByName)
- /*line dynamic_metadata.mygo:1216:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, dynamicPreludeImportPath, alias_2)
- /*line dynamic_metadata.mygo:1214:3*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, alias_2, true)
+ /*line dynamic_metadata.mygo:1227:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByPath, dynamicPreludeImportPath, alias_2)
+ /*line dynamic_metadata.mygo:1225:3*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(table.ByName, alias_2, true)
 	} else {
- /*line zz_dynamic_metadata.gen.go:1425:1*/	}
- /*line dynamic_metadata.mygo:1219:3*/	return table
- /*line zz_dynamic_metadata.gen.go:1427:1*/}
- /*line dynamic_metadata.mygo:1222:1*/func dynamicImportTablePackageName(table dynamicImportTable, pathValue string) Result[string, error] {
- /*line dynamic_metadata.mygo:1226:6*/	if pathValue == table.CurrentPath && pathValue != "" {
- /*line dynamic_metadata.mygo:1227:5*/		return Ok[string, error]("")
- /*line zz_dynamic_metadata.gen.go:1431:1*/	} else {
- /*line dynamic_metadata.mygo:1229:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(table.ByPath, pathValue)
+ /*line zz_dynamic_metadata.gen.go:1449:1*/	}
+ /*line dynamic_metadata.mygo:1230:3*/	return table
+ /*line zz_dynamic_metadata.gen.go:1451:1*/}
+ /*line dynamic_metadata.mygo:1233:1*/func dynamicImportTablePackageName(table dynamicImportTable, pathValue string) Result[string, error] {
+ /*line dynamic_metadata.mygo:1237:6*/	if pathValue == table.CurrentPath && pathValue != "" {
+ /*line dynamic_metadata.mygo:1238:5*/		return Ok[string, error]("")
+ /*line zz_dynamic_metadata.gen.go:1455:1*/	} else {
+ /*line dynamic_metadata.mygo:1240:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(table.ByPath, pathValue)
 		var __mygo_expr_1 Result[string, error]
 		if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = Ok[string, error](__mygo_match___mygo_expr_4.F0)
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line dynamic_metadata.mygo:1232:13*/				var __mygo_expr_3 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:1243:13*/				var __mygo_expr_3 Result[struct{}, error]
 				__mygo_expr_2 := errors.New("dynamic API type refers to package " + pathValue + " outside the import graph")
 				if __mygo_expr_2 != nil {
 					__mygo_expr_3 = Err[struct{}, error](__mygo_expr_2)
 				} else {
 					__mygo_expr_3 = Ok[struct{}, error](struct {
- /*line zz_dynamic_metadata.gen.go:1444:1*/					}{})
+ /*line zz_dynamic_metadata.gen.go:1468:1*/					}{})
 				}
- /*line dynamic_metadata.mygo:1229:5*/				__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
+ /*line dynamic_metadata.mygo:1240:5*/				__mygo_expr_1 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_3))
 			} else {
- /*line zz_dynamic_metadata.gen.go:1448:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1472:1*/			}
 		}
- /*line dynamic_metadata.mygo:1229:5*/		return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:1451:1*/	}
+ /*line dynamic_metadata.mygo:1240:5*/		return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:1475:1*/	}
 }
- /*line dynamic_metadata.mygo:1238:1*/func dynamicImportTableList(table dynamicImportTable) []dynamicImport {
+ /*line dynamic_metadata.mygo:1249:1*/func dynamicImportTableList(table dynamicImportTable) []dynamicImport {
 	pairs := MygoIN3MapM7ToPairs(table.ByPath)
 	items := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pairs, func(pair struct {
- /*line dynamic_metadata.mygo:1240:25*/		F0 string
+ /*line dynamic_metadata.mygo:1251:25*/		F0 string
 		F1 string
 	}) dynamicImport {
 		var __mygo_expr_0 struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_metadata.gen.go:1462:1*/		}
- /*line dynamic_metadata.mygo:1240:25*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:1486:1*/		}
+ /*line dynamic_metadata.mygo:1251:25*/		__mygo_expr_0 = pair
 		var pathValue string
 		pathValue = __mygo_expr_0.F0
 		var alias string
 		alias = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:1242:5*/		return dynamicImport{Alias: alias, Path: pathValue}
- /*line zz_dynamic_metadata.gen.go:1469:1*/	})
- /*line dynamic_metadata.mygo:1247:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(items, func(left dynamicImport, right dynamicImport) bool {
- /*line dynamic_metadata.mygo:1247:74*/		return left.Path < right.Path
- /*line zz_dynamic_metadata.gen.go:1472:1*/	})
+ /*line dynamic_metadata.mygo:1253:5*/		return dynamicImport{Alias: alias, Path: pathValue}
+ /*line zz_dynamic_metadata.gen.go:1493:1*/	})
+ /*line dynamic_metadata.mygo:1258:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(items, func(left dynamicImport, right dynamicImport) bool {
+ /*line dynamic_metadata.mygo:1258:74*/		return left.Path < right.Path
+ /*line zz_dynamic_metadata.gen.go:1496:1*/	})
 }
- /*line dynamic_metadata.mygo:1252:1*/func dynamicMetadataImports(decls []ast2.Decl) []metadata.PackageImport {
+ /*line dynamic_metadata.mygo:1263:1*/func dynamicMetadataImports(decls []ast2.Decl) []metadata.PackageImport {
 	importDecls := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1253:64*/		return ast2.DeclIsImport(decl)
- /*line zz_dynamic_metadata.gen.go:1477:1*/	})
- /*line dynamic_metadata.mygo:1252:1*/	mapped := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(importDecls, func(decl_1 ast2.Decl) metadata.PackageImport {
- /*line dynamic_metadata.mygo:1254:32*/		rawPath := ast2.DeclImportPath(decl_1)
+ /*line dynamic_metadata.mygo:1264:64*/		return ast2.DeclIsImport(decl)
+ /*line zz_dynamic_metadata.gen.go:1501:1*/	})
+ /*line dynamic_metadata.mygo:1263:1*/	mapped := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(importDecls, func(decl_1 ast2.Decl) metadata.PackageImport {
+ /*line dynamic_metadata.mygo:1265:32*/		rawPath := ast2.DeclImportPath(decl_1)
 		pathValue := strings.TrimPrefix(rawPath, "go:")
 		var __mygo_expr_0 string
 		if ast2.DeclImportAlias(decl_1) == "" {
 			__mygo_expr_0 = pathBase(pathValue)
 		} else {
 			__mygo_expr_0 = ast2.DeclImportAlias(decl_1)
- /*line zz_dynamic_metadata.gen.go:1486:1*/		}
- /*line dynamic_metadata.mygo:1254:32*/		alias := __mygo_expr_0
- /*line dynamic_metadata.mygo:1258:5*/		return metadata.PackageImport{Alias: alias, Path: pathValue, Go: strings.HasPrefix(rawPath, "go:")}
- /*line zz_dynamic_metadata.gen.go:1489:1*/	})
- /*line dynamic_metadata.mygo:1252:1*/	var seen map[string]bool = map[string]bool{}
-	unique := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(mapped, func(imported metadata.PackageImport) bool {
- /*line dynamic_metadata.mygo:1265:30*/		key := imported.Alias + "\x00" + imported.Path
- /*line dynamic_metadata.mygo:1267:5*/		if MygoIN3MapM11ContainsKey(seen, key) {
- /*line dynamic_metadata.mygo:1268:7*/			return false
- /*line dynamic_metadata.mygo:1267:5*/		} else {
- /*line dynamic_metadata.mygo:1270:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(seen, key, true)
- /*line dynamic_metadata.mygo:1271:7*/			return true
- /*line zz_dynamic_metadata.gen.go:1498:1*/		}
-	})
- /*line dynamic_metadata.mygo:1274:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(unique, dynamicImportLess)
- /*line zz_dynamic_metadata.gen.go:1501:1*/}
- /*line dynamic_metadata.mygo:1277:1*/func dynamicImportLess(left metadata.PackageImport, right metadata.PackageImport) bool {
- /*line dynamic_metadata.mygo:1278:3*/	if left.Alias != right.Alias {
- /*line dynamic_metadata.mygo:1279:5*/		return left.Alias < right.Alias
- /*line dynamic_metadata.mygo:1278:3*/	} else {
- /*line dynamic_metadata.mygo:1280:9*/		if left.Path != right.Path {
- /*line dynamic_metadata.mygo:1281:5*/			return left.Path < right.Path
- /*line dynamic_metadata.mygo:1280:9*/		} else {
- /*line dynamic_metadata.mygo:1283:5*/			return !left.Go && right.Go
  /*line zz_dynamic_metadata.gen.go:1510:1*/		}
+ /*line dynamic_metadata.mygo:1265:32*/		alias := __mygo_expr_0
+ /*line dynamic_metadata.mygo:1269:5*/		return metadata.PackageImport{Alias: alias, Path: pathValue, Go: strings.HasPrefix(rawPath, "go:")}
+ /*line zz_dynamic_metadata.gen.go:1513:1*/	})
+ /*line dynamic_metadata.mygo:1263:1*/	var seen map[string]bool = map[string]bool{}
+	unique := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(mapped, func(imported metadata.PackageImport) bool {
+ /*line dynamic_metadata.mygo:1276:30*/		key := imported.Alias + "\x00" + imported.Path
+ /*line dynamic_metadata.mygo:1278:5*/		if MygoIN3MapM11ContainsKey(seen, key) {
+ /*line dynamic_metadata.mygo:1279:7*/			return false
+ /*line dynamic_metadata.mygo:1278:5*/		} else {
+ /*line dynamic_metadata.mygo:1281:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(seen, key, true)
+ /*line dynamic_metadata.mygo:1282:7*/			return true
+ /*line zz_dynamic_metadata.gen.go:1522:1*/		}
+	})
+ /*line dynamic_metadata.mygo:1285:3*/	return MygoIT8IOrderedFN13SliceIOrderedGN1TEGN5SliceGN1TEN1TEM8SortedBy(unique, dynamicImportLess)
+ /*line zz_dynamic_metadata.gen.go:1525:1*/}
+ /*line dynamic_metadata.mygo:1288:1*/func dynamicImportLess(left metadata.PackageImport, right metadata.PackageImport) bool {
+ /*line dynamic_metadata.mygo:1289:3*/	if left.Alias != right.Alias {
+ /*line dynamic_metadata.mygo:1290:5*/		return left.Alias < right.Alias
+ /*line dynamic_metadata.mygo:1289:3*/	} else {
+ /*line dynamic_metadata.mygo:1291:9*/		if left.Path != right.Path {
+ /*line dynamic_metadata.mygo:1292:5*/			return left.Path < right.Path
+ /*line dynamic_metadata.mygo:1291:9*/		} else {
+ /*line dynamic_metadata.mygo:1294:5*/			return !left.Go && right.Go
+ /*line zz_dynamic_metadata.gen.go:1534:1*/		}
 	}
 }
- /*line dynamic_metadata.mygo:1287:1*/func dynamicMetadataAliases(decls []ast2.Decl) map[string]string {
+ /*line dynamic_metadata.mygo:1298:1*/func dynamicMetadataAliases(decls []ast2.Decl) map[string]string {
 	var aliases map[string]string = map[string]string{}
 	importDecls := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1289:64*/		return ast2.DeclIsImport(decl)
- /*line zz_dynamic_metadata.gen.go:1517:1*/	})
- /*line dynamic_metadata.mygo:1290:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(importDecls, func(decl_1 ast2.Decl) {
- /*line dynamic_metadata.mygo:1290:20*/		pathValue := strings.TrimPrefix(ast2.DeclImportPath(decl_1), "go:")
+ /*line dynamic_metadata.mygo:1300:64*/		return ast2.DeclIsImport(decl)
+ /*line zz_dynamic_metadata.gen.go:1541:1*/	})
+ /*line dynamic_metadata.mygo:1301:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(importDecls, func(decl_1 ast2.Decl) {
+ /*line dynamic_metadata.mygo:1301:20*/		pathValue := strings.TrimPrefix(ast2.DeclImportPath(decl_1), "go:")
 		var __mygo_expr_0 string
 		if ast2.DeclImportAlias(decl_1) == "" {
 			__mygo_expr_0 = pathBase(pathValue)
 		} else {
 			__mygo_expr_0 = ast2.DeclImportAlias(decl_1)
- /*line zz_dynamic_metadata.gen.go:1525:1*/		}
- /*line dynamic_metadata.mygo:1290:20*/		alias := __mygo_expr_0
- /*line dynamic_metadata.mygo:1293:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(aliases, alias, pathValue)
+ /*line zz_dynamic_metadata.gen.go:1549:1*/		}
+ /*line dynamic_metadata.mygo:1301:20*/		alias := __mygo_expr_0
+ /*line dynamic_metadata.mygo:1304:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(aliases, alias, pathValue)
 		return
- /*line zz_dynamic_metadata.gen.go:1529:1*/	})
- /*line dynamic_metadata.mygo:1295:3*/	return aliases
- /*line zz_dynamic_metadata.gen.go:1531:1*/}
- /*line dynamic_metadata.mygo:1298:1*/func pathBase(value string) string {
+ /*line zz_dynamic_metadata.gen.go:1553:1*/	})
+ /*line dynamic_metadata.mygo:1306:3*/	return aliases
+ /*line zz_dynamic_metadata.gen.go:1555:1*/}
+ /*line dynamic_metadata.mygo:1309:1*/func pathBase(value string) string {
 	slash := strings.LastIndex(value, "/")
- /*line dynamic_metadata.mygo:1300:3*/	if slash >= 0 {
- /*line dynamic_metadata.mygo:1301:5*/		return dynamicSubstringFrom(value, slash+1)
- /*line dynamic_metadata.mygo:1300:3*/	} else {
- /*line dynamic_metadata.mygo:1303:5*/		return path.Base(value)
- /*line zz_dynamic_metadata.gen.go:1538:1*/	}
+ /*line dynamic_metadata.mygo:1311:3*/	if slash >= 0 {
+ /*line dynamic_metadata.mygo:1312:5*/		return dynamicSubstringFrom(value, slash+1)
+ /*line dynamic_metadata.mygo:1311:3*/	} else {
+ /*line dynamic_metadata.mygo:1314:5*/		return path.Base(value)
+ /*line zz_dynamic_metadata.gen.go:1562:1*/	}
 }
- /*line dynamic_metadata.mygo:1307:1*/func dynamicSubstringFrom(value string, start int) string {
- /*line dynamic_metadata.mygo:1308:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(value, start, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(value)), "")
- /*line zz_dynamic_metadata.gen.go:1542:1*/}
- /*line dynamic_metadata.mygo:1311:1*/func dynamicPrefix(value string, length int) string {
- /*line dynamic_metadata.mygo:1312:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(value, 0, length), "")
- /*line zz_dynamic_metadata.gen.go:1545:1*/}
- /*line dynamic_metadata.mygo:1315:1*/func dynamicQualifiedName(alias string, name string) string {
- /*line dynamic_metadata.mygo:1316:3*/	if alias == "" {
- /*line dynamic_metadata.mygo:1317:5*/		return name
- /*line dynamic_metadata.mygo:1316:3*/	} else {
- /*line dynamic_metadata.mygo:1319:5*/		return alias + "." + name
- /*line zz_dynamic_metadata.gen.go:1551:1*/	}
+ /*line dynamic_metadata.mygo:1318:1*/func dynamicSubstringFrom(value string, start int) string {
+ /*line dynamic_metadata.mygo:1319:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(value, start, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(value)), "")
+ /*line zz_dynamic_metadata.gen.go:1566:1*/}
+ /*line dynamic_metadata.mygo:1322:1*/func dynamicPrefix(value string, length int) string {
+ /*line dynamic_metadata.mygo:1323:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(value, 0, length), "")
+ /*line zz_dynamic_metadata.gen.go:1569:1*/}
+ /*line dynamic_metadata.mygo:1326:1*/func dynamicQualifiedName(alias string, name string) string {
+ /*line dynamic_metadata.mygo:1327:3*/	if alias == "" {
+ /*line dynamic_metadata.mygo:1328:5*/		return name
+ /*line dynamic_metadata.mygo:1327:3*/	} else {
+ /*line dynamic_metadata.mygo:1330:5*/		return alias + "." + name
+ /*line zz_dynamic_metadata.gen.go:1575:1*/	}
 }
- /*line dynamic_metadata.mygo:1323:1*/func uniqueDynamicAlias(preferred string, pathValue string, used map[string]bool) string {
+ /*line dynamic_metadata.mygo:1334:1*/func uniqueDynamicAlias(preferred string, pathValue string, used map[string]bool) string {
 	cleaned := sanitizeGoIdent(preferred)
 	var __mygo_expr_0 string
 	if cleaned == "" || cleaned == "_" || cleaned == "." {
 		__mygo_expr_0 = sanitizeGoIdent(pathBase(pathValue))
 	} else {
 		__mygo_expr_0 = cleaned
- /*line zz_dynamic_metadata.gen.go:1560:1*/	}
- /*line dynamic_metadata.mygo:1323:1*/	base := __mygo_expr_0
- /*line dynamic_metadata.mygo:1330:3*/	if !MygoIN3MapM11ContainsKey(used, base) {
- /*line dynamic_metadata.mygo:1331:5*/		return base
- /*line dynamic_metadata.mygo:1330:3*/	} else {
- /*line dynamic_metadata.mygo:1333:5*/		return dynamicUniqueAliasFrom(base, 2, used)
- /*line zz_dynamic_metadata.gen.go:1566:1*/	}
+ /*line zz_dynamic_metadata.gen.go:1584:1*/	}
+ /*line dynamic_metadata.mygo:1334:1*/	base := __mygo_expr_0
+ /*line dynamic_metadata.mygo:1341:3*/	if !MygoIN3MapM11ContainsKey(used, base) {
+ /*line dynamic_metadata.mygo:1342:5*/		return base
+ /*line dynamic_metadata.mygo:1341:3*/	} else {
+ /*line dynamic_metadata.mygo:1344:5*/		return dynamicUniqueAliasFrom(base, 2, used)
+ /*line zz_dynamic_metadata.gen.go:1590:1*/	}
 }
- /*line dynamic_metadata.mygo:1337:1*/func dynamicUniqueAliasFrom(base string, index int, used map[string]bool) string {
+ /*line dynamic_metadata.mygo:1348:1*/func dynamicUniqueAliasFrom(base string, index int, used map[string]bool) string {
 	return __mygo_mt_codegen2_dynamicUniqueAliasFrom(base, index, used, 0)
- /*line zz_dynamic_metadata.gen.go:1570:1*/}
- /*line dynamic_metadata.mygo:1346:1*/func sanitizeGoIdent(value string) string {
+ /*line zz_dynamic_metadata.gen.go:1594:1*/}
+ /*line dynamic_metadata.mygo:1357:1*/func sanitizeGoIdent(value string) string {
 	var __mygo_expr_1 struct {
 		F0 int
 		F1 []rune
- /*line zz_dynamic_metadata.gen.go:1575:1*/	}
- /*line dynamic_metadata.mygo:1346:1*/	__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold([]rune(value), struct {
- /*line dynamic_metadata.mygo:1348:5*/		F0 int
+ /*line zz_dynamic_metadata.gen.go:1599:1*/	}
+ /*line dynamic_metadata.mygo:1357:1*/	__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold([]rune(value), struct {
+ /*line dynamic_metadata.mygo:1359:5*/		F0 int
 		F1 []rune
 	}{F0: 0, F1: []rune{}}, func(acc struct {
- /*line dynamic_metadata.mygo:1349:5*/		F0 int
+ /*line dynamic_metadata.mygo:1360:5*/		F0 int
 		F1 []rune
 	}, ch rune) struct {
 		F0 int
@@ -1586,39 +1610,39 @@ import . "github.com/mygo-lang/mygo/prelude"
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 []rune
- /*line zz_dynamic_metadata.gen.go:1589:1*/		}
- /*line dynamic_metadata.mygo:1349:5*/		__mygo_expr_0 = acc
+ /*line zz_dynamic_metadata.gen.go:1613:1*/		}
+ /*line dynamic_metadata.mygo:1360:5*/		__mygo_expr_0 = acc
 		var index int
 		index = __mygo_expr_0.F0
 		var out []rune
 		out = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:1351:7*/		if dynamicIdentRune(ch, index) {
- /*line dynamic_metadata.mygo:1352:9*/			return struct {
+ /*line dynamic_metadata.mygo:1362:7*/		if dynamicIdentRune(ch, index) {
+ /*line dynamic_metadata.mygo:1363:9*/			return struct {
 				F0 int
 				F1 []rune
 			}{F0: index + 1, F1: MygoIN5SliceM6Append(out, ch)}
- /*line dynamic_metadata.mygo:1351:7*/		} else {
- /*line dynamic_metadata.mygo:1353:13*/			if index == 0 && ch >= '0' && ch <= '9' {
- /*line dynamic_metadata.mygo:1354:9*/				return struct {
+ /*line dynamic_metadata.mygo:1362:7*/		} else {
+ /*line dynamic_metadata.mygo:1364:13*/			if index == 0 && ch >= '0' && ch <= '9' {
+ /*line dynamic_metadata.mygo:1365:9*/				return struct {
 					F0 int
 					F1 []rune
 				}{F0: index + 1, F1: MygoIN5SliceM6Append(MygoIN5SliceM6Append(out, '_'), ch)}
- /*line dynamic_metadata.mygo:1353:13*/			} else {
- /*line dynamic_metadata.mygo:1356:9*/				return struct {
+ /*line dynamic_metadata.mygo:1364:13*/			} else {
+ /*line dynamic_metadata.mygo:1367:9*/				return struct {
 					F0 int
 					F1 []rune
 				}{F0: index + 1, F1: out}
- /*line zz_dynamic_metadata.gen.go:1611:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1635:1*/			}
 		}
 	})
- /*line dynamic_metadata.mygo:1346:1*/	var runes []rune
+ /*line dynamic_metadata.mygo:1357:1*/	var runes []rune
 	runes = __mygo_expr_1.F1
- /*line dynamic_metadata.mygo:1360:3*/	return string(runes)
- /*line zz_dynamic_metadata.gen.go:1617:1*/}
- /*line dynamic_metadata.mygo:1363:1*/func dynamicIdentRune(ch rune, index int) bool {
- /*line dynamic_metadata.mygo:1364:3*/	return ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch == '_' || index > 0 && ch >= '0' && ch <= '9'
- /*line zz_dynamic_metadata.gen.go:1620:1*/}
- /*line dynamic_metadata.mygo:1370:1*/func dynamicIndexed[T any](items []T) []struct {
+ /*line dynamic_metadata.mygo:1371:3*/	return string(runes)
+ /*line zz_dynamic_metadata.gen.go:1641:1*/}
+ /*line dynamic_metadata.mygo:1374:1*/func dynamicIdentRune(ch rune, index int) bool {
+ /*line dynamic_metadata.mygo:1375:3*/	return ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch == '_' || index > 0 && ch >= '0' && ch <= '9'
+ /*line zz_dynamic_metadata.gen.go:1644:1*/}
+ /*line dynamic_metadata.mygo:1381:1*/func dynamicIndexed[T any](items []T) []struct {
 	F0 int
 	F1 T
 } {
@@ -1627,931 +1651,983 @@ import . "github.com/mygo-lang/mygo/prelude"
 		F1 []struct {
 			F0 int
 			F1 T
- /*line zz_dynamic_metadata.gen.go:1630:1*/		}
+ /*line zz_dynamic_metadata.gen.go:1654:1*/		}
 	}
- /*line dynamic_metadata.mygo:1370:1*/	__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, struct {
- /*line dynamic_metadata.mygo:1372:5*/		F0 int
+ /*line dynamic_metadata.mygo:1381:1*/	__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, struct {
+ /*line dynamic_metadata.mygo:1383:5*/		F0 int
 		F1 []struct {
 			F0 int
 			F1 T
- /*line zz_dynamic_metadata.gen.go:1637:1*/		}
- /*line dynamic_metadata.mygo:1372:5*/	}{F0: 0, F1: []struct {
- /*line dynamic_metadata.mygo:1372:9*/		F0 int
+ /*line zz_dynamic_metadata.gen.go:1661:1*/		}
+ /*line dynamic_metadata.mygo:1383:5*/	}{F0: 0, F1: []struct {
+ /*line dynamic_metadata.mygo:1383:9*/		F0 int
 		F1 T
- /*line dynamic_metadata.mygo:1373:5*/	}{}}, func(acc struct {
+ /*line dynamic_metadata.mygo:1384:5*/	}{}}, func(acc struct {
 		F0 int
 		F1 []struct {
 			F0 int
 			F1 T
- /*line zz_dynamic_metadata.gen.go:1646:1*/		}
- /*line dynamic_metadata.mygo:1373:5*/	}, item T) struct {
+ /*line zz_dynamic_metadata.gen.go:1670:1*/		}
+ /*line dynamic_metadata.mygo:1384:5*/	}, item T) struct {
 		F0 int
 		F1 []struct {
 			F0 int
 			F1 T
- /*line zz_dynamic_metadata.gen.go:1652:1*/		}
- /*line dynamic_metadata.mygo:1373:5*/	} {
+ /*line zz_dynamic_metadata.gen.go:1676:1*/		}
+ /*line dynamic_metadata.mygo:1384:5*/	} {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 []struct {
 				F0 int
 				F1 T
- /*line zz_dynamic_metadata.gen.go:1659:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1683:1*/			}
 		}
- /*line dynamic_metadata.mygo:1373:5*/		__mygo_expr_0 = acc
+ /*line dynamic_metadata.mygo:1384:5*/		__mygo_expr_0 = acc
 		var index int
 		index = __mygo_expr_0.F0
 		var out []struct {
 			F0 int
 			F1 T
- /*line zz_dynamic_metadata.gen.go:1667:1*/		}
- /*line dynamic_metadata.mygo:1373:5*/		out = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:1375:7*/		return struct {
+ /*line zz_dynamic_metadata.gen.go:1691:1*/		}
+ /*line dynamic_metadata.mygo:1384:5*/		out = __mygo_expr_0.F1
+ /*line dynamic_metadata.mygo:1386:7*/		return struct {
 			F0 int
 			F1 []struct {
 				F0 int
 				F1 T
- /*line zz_dynamic_metadata.gen.go:1674:1*/			}
- /*line dynamic_metadata.mygo:1375:7*/		}{F0: index + 1, F1: MygoIN5SliceM6Append(out, struct {
- /*line dynamic_metadata.mygo:1375:30*/			F0 int
+ /*line zz_dynamic_metadata.gen.go:1698:1*/			}
+ /*line dynamic_metadata.mygo:1386:7*/		}{F0: index + 1, F1: MygoIN5SliceM6Append(out, struct {
+ /*line dynamic_metadata.mygo:1386:30*/			F0 int
 			F1 T
 		}{F0: index, F1: item})}
- /*line zz_dynamic_metadata.gen.go:1679:1*/	})
- /*line dynamic_metadata.mygo:1370:1*/	var pairs []struct {
+ /*line zz_dynamic_metadata.gen.go:1703:1*/	})
+ /*line dynamic_metadata.mygo:1381:1*/	var pairs []struct {
 		F0 int
 		F1 T
- /*line zz_dynamic_metadata.gen.go:1683:1*/	}
- /*line dynamic_metadata.mygo:1370:1*/	pairs = __mygo_expr_1.F1
- /*line dynamic_metadata.mygo:1378:3*/	return pairs
- /*line zz_dynamic_metadata.gen.go:1686:1*/}
- /*line dynamic_metadata.mygo:1381:1*/func ast2Exported(name string) bool {
- /*line dynamic_metadata.mygo:1382:3*/	return MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) > 0 && strings.Contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ", dynamicPrefix(name, 1))
- /*line zz_dynamic_metadata.gen.go:1689:1*/}
- /*line dynamic_metadata.mygo:1385:1*/func dynamicOptionString(value Option[string]) string {
- /*line dynamic_metadata.mygo:1386:3*/	return MygoIN6OptionM8UnwrapOr(value, "")
- /*line zz_dynamic_metadata.gen.go:1692:1*/}
- /*line dynamic_metadata.mygo:1389:1*/func typePtr(value metadata.Type) *metadata.Type {
- /*line dynamic_metadata.mygo:1390:3*/	return &value
- /*line zz_dynamic_metadata.gen.go:1695:1*/}
- /*line dynamic_metadata.mygo:1393:1*/func dynamicEmptyExports() metadata.Exports {
- /*line dynamic_metadata.mygo:1394:3*/	return metadata.Exports{Types: []metadata.TypeExport{}, Aliases: []metadata.AliasExport{}, Functions: []metadata.FunctionExport{}, Interfaces: []metadata.InterfaceExport{}, Values: []metadata.ValueExport{}}
- /*line zz_dynamic_metadata.gen.go:1698:1*/}
- /*line dynamic_metadata.mygo:1403:1*/func dynamicFlattenOptions[T any](items []Option[T]) []T {
- /*line dynamic_metadata.mygo:1404:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, []T{}, func(acc []T, item Option[T]) []T {
- /*line dynamic_metadata.mygo:1407:7*/		var __mygo_expr_0 []T
+ /*line zz_dynamic_metadata.gen.go:1707:1*/	}
+ /*line dynamic_metadata.mygo:1381:1*/	pairs = __mygo_expr_1.F1
+ /*line dynamic_metadata.mygo:1389:3*/	return pairs
+ /*line zz_dynamic_metadata.gen.go:1710:1*/}
+ /*line dynamic_metadata.mygo:1392:1*/func ast2Exported(name string) bool {
+ /*line dynamic_metadata.mygo:1393:3*/	return MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) > 0 && strings.Contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ", dynamicPrefix(name, 1))
+ /*line zz_dynamic_metadata.gen.go:1713:1*/}
+ /*line dynamic_metadata.mygo:1396:1*/func dynamicOptionString(value Option[string]) string {
+ /*line dynamic_metadata.mygo:1397:3*/	return MygoIN6OptionM8UnwrapOr(value, "")
+ /*line zz_dynamic_metadata.gen.go:1716:1*/}
+ /*line dynamic_metadata.mygo:1400:1*/func typePtr(value metadata.Type) *metadata.Type {
+ /*line dynamic_metadata.mygo:1401:3*/	return &value
+ /*line zz_dynamic_metadata.gen.go:1719:1*/}
+ /*line dynamic_metadata.mygo:1404:1*/func dynamicEmptyExports() metadata.Exports {
+ /*line dynamic_metadata.mygo:1405:3*/	return metadata.Exports{Types: []metadata.TypeExport{}, Aliases: []metadata.AliasExport{}, Functions: []metadata.FunctionExport{}, Interfaces: []metadata.InterfaceExport{}, Values: []metadata.ValueExport{}}
+ /*line zz_dynamic_metadata.gen.go:1722:1*/}
+ /*line dynamic_metadata.mygo:1414:1*/func dynamicFlattenOptions[T any](items []Option[T]) []T {
+ /*line dynamic_metadata.mygo:1415:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, []T{}, func(acc []T, item Option[T]) []T {
+ /*line dynamic_metadata.mygo:1418:7*/		var __mygo_expr_0 []T
 		if __mygo_match___mygo_expr_1, ok := item.(Option__Some[T]); ok {
 			__mygo_expr_0 = MygoIN5SliceM6Append(acc, __mygo_match___mygo_expr_1.F0)
 		} else {
 			if _, ok := item.(Option__None[T]); ok {
 				__mygo_expr_0 = acc
 			} else {
- /*line zz_dynamic_metadata.gen.go:1708:1*/			}
+ /*line zz_dynamic_metadata.gen.go:1732:1*/			}
 		}
- /*line dynamic_metadata.mygo:1407:7*/		return __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:1711:1*/	})
+ /*line dynamic_metadata.mygo:1418:7*/		return __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:1735:1*/	})
 }
- /*line dynamic_metadata.mygo:1417:1*/func dynamicMetadataExports(decls []ast2.Decl, importPath string, aliases map[string]string) metadata.Exports {
+ /*line dynamic_metadata.mygo:1428:1*/func dynamicMetadataExports(decls []ast2.Decl, importPath string, aliases map[string]string) metadata.Exports {
 	monoContext := dynamicMonoContext{PackagePath: importPath, LocalTypes: dynamicMetadataLocalTypes(decls)}
 	typeExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1426:64*/		return ast2.DeclIsType(decl)
- /*line dynamic_metadata.mygo:1426:95*/	}), func(decl_1 ast2.Decl) metadata.TypeExport {
+ /*line dynamic_metadata.mygo:1437:64*/		return ast2.DeclIsType(decl)
+ /*line dynamic_metadata.mygo:1437:95*/	}), func(decl_1 ast2.Decl) metadata.TypeExport {
 		name := ast2.DeclTypeName(decl_1)
 		typeParams := ast2.DeclTypeParams(decl_1)
 		target := ast2.DeclTypeTarget(decl_1)
- /*line dynamic_metadata.mygo:1430:5*/		return metadata.TypeExport{Name: name, Kind: dynamicNamedTypeKind(target), TypeParams: dynamicMetadataTypeParams(typeParams, "type:"+importPath+":"+name), Fields: []metadata.Field{}, Variants: []metadata.Variant{}, Underlying: &[]metadata.Type{dynamicMetadataType(target, importPath, aliases, typeParams, "type:"+name)}[0]}
- /*line zz_dynamic_metadata.gen.go:1722:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	structExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_2 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1439:66*/		return ast2.DeclIsStruct(decl_2)
- /*line dynamic_metadata.mygo:1439:99*/	}), func(decl_3 ast2.Decl) metadata.TypeExport {
+ /*line dynamic_metadata.mygo:1441:5*/		return metadata.TypeExport{Name: name, Kind: dynamicNamedTypeKind(target), TypeParams: dynamicMetadataTypeParams(typeParams, "type:"+importPath+":"+name), Fields: []metadata.Field{}, Variants: []metadata.Variant{}, Underlying: &[]metadata.Type{dynamicMetadataType(target, importPath, aliases, typeParams, "type:"+name)}[0]}
+ /*line zz_dynamic_metadata.gen.go:1746:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	structExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_2 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1450:66*/		return ast2.DeclIsStruct(decl_2)
+ /*line dynamic_metadata.mygo:1450:99*/	}), func(decl_3 ast2.Decl) metadata.TypeExport {
 		name_1 := ast2.DeclStructName(decl_3)
 		typeParams_1 := ast2.DeclStructParams(decl_3)
- /*line dynamic_metadata.mygo:1442:5*/		return metadata.TypeExport{Name: name_1, Kind: "struct", TypeParams: dynamicMetadataTypeParams(typeParams_1, "type:"+importPath+":"+name_1), Fields: dynamicMetadataStructFields(ast2.DeclStructFields(decl_3), importPath, aliases, typeParams_1, "type:"+name_1), Variants: []metadata.Variant{}, Underlying: dynamicNoTypeRef()}
- /*line zz_dynamic_metadata.gen.go:1729:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	enumExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_4 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1451:64*/		return ast2.DeclIsEnum(decl_4)
- /*line dynamic_metadata.mygo:1451:95*/	}), func(decl_5 ast2.Decl) metadata.TypeExport {
+ /*line dynamic_metadata.mygo:1453:5*/		return metadata.TypeExport{Name: name_1, Kind: "struct", TypeParams: dynamicMetadataTypeParams(typeParams_1, "type:"+importPath+":"+name_1), Fields: dynamicMetadataStructFields(ast2.DeclStructFields(decl_3), importPath, aliases, typeParams_1, "type:"+name_1), Variants: []metadata.Variant{}, Underlying: dynamicNoTypeRef()}
+ /*line zz_dynamic_metadata.gen.go:1753:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	enumExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_4 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1462:64*/		return ast2.DeclIsEnum(decl_4)
+ /*line dynamic_metadata.mygo:1462:95*/	}), func(decl_5 ast2.Decl) metadata.TypeExport {
 		name_2 := ast2.DeclEnumName(decl_5)
 		typeParams_2 := ast2.DeclEnumParams(decl_5)
- /*line dynamic_metadata.mygo:1454:5*/		return metadata.TypeExport{Name: name_2, Kind: "enum", TypeParams: dynamicMetadataTypeParams(typeParams_2, "type:"+importPath+":"+name_2), Fields: []metadata.Field{}, Variants: dynamicMetadataVariants(ast2.DeclEnumVariants(decl_5), importPath, aliases, typeParams_2, "type:"+name_2), Underlying: dynamicNoTypeRef()}
- /*line zz_dynamic_metadata.gen.go:1736:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	interfaceExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_6 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1469:69*/		return ast2.DeclIsInterface(decl_6)
- /*line dynamic_metadata.mygo:1469:105*/	}), func(decl_7 ast2.Decl) metadata.InterfaceExport {
+ /*line dynamic_metadata.mygo:1465:5*/		return metadata.TypeExport{Name: name_2, Kind: "enum", TypeParams: dynamicMetadataTypeParams(typeParams_2, "type:"+importPath+":"+name_2), Fields: []metadata.Field{}, Variants: dynamicMetadataVariants(ast2.DeclEnumVariants(decl_5), importPath, aliases, typeParams_2, "type:"+name_2), Underlying: dynamicNoTypeRef()}
+ /*line zz_dynamic_metadata.gen.go:1760:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	interfaceExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_6 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1480:69*/		return ast2.DeclIsInterface(decl_6)
+ /*line dynamic_metadata.mygo:1480:105*/	}), func(decl_7 ast2.Decl) metadata.InterfaceExport {
 		name_3 := ast2.DeclInterfaceName(decl_7)
 		typeParams_3 := ast2.DeclInterfaceParams(decl_7)
- /*line dynamic_metadata.mygo:1472:5*/		return metadata.InterfaceExport{Name: name_3, TypeParams: dynamicMetadataTypeParams(typeParams_3, "interface:"+importPath+":"+name_3), Methods: dynamicMetadataMethods(ast2.DeclInterfaceMethods(decl_7), importPath, aliases, typeParams_3, "interface:"+name_3)}
- /*line zz_dynamic_metadata.gen.go:1743:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	dynamicTypes := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(interfaceExports, func(iface metadata.InterfaceExport) metadata.TypeExport {
- /*line dynamic_metadata.mygo:1485:5*/		return metadata.TypeExport{Name: "MygoDynamic" + sanitizeGoIdent(iface.Name), Kind: "defined", TypeParams: []metadata.TypeParam{}, Fields: []metadata.Field{}, Variants: []metadata.Variant{}, Underlying: &[]metadata.Type{dynamicSimpleType("builtin", "any")}[0]}
- /*line zz_dynamic_metadata.gen.go:1746:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	aliasExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_8 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1494:65*/		return ast2.DeclIsTypeAlias(decl_8)
- /*line dynamic_metadata.mygo:1494:101*/	}), func(decl_9 ast2.Decl) metadata.AliasExport {
+ /*line dynamic_metadata.mygo:1483:5*/		return metadata.InterfaceExport{Name: name_3, TypeParams: dynamicMetadataTypeParams(typeParams_3, "interface:"+importPath+":"+name_3), Methods: dynamicMetadataMethods(ast2.DeclInterfaceMethods(decl_7), importPath, aliases, typeParams_3, "interface:"+name_3)}
+ /*line zz_dynamic_metadata.gen.go:1767:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	dynamicTypes := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(interfaceExports, func(iface metadata.InterfaceExport) metadata.TypeExport {
+ /*line dynamic_metadata.mygo:1496:5*/		return metadata.TypeExport{Name: "MygoDynamic" + sanitizeGoIdent(iface.Name), Kind: "defined", TypeParams: []metadata.TypeParam{}, Fields: []metadata.Field{}, Variants: []metadata.Variant{}, Underlying: &[]metadata.Type{dynamicSimpleType("builtin", "any")}[0]}
+ /*line zz_dynamic_metadata.gen.go:1770:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	aliasExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_8 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1505:65*/		return ast2.DeclIsTypeAlias(decl_8)
+ /*line dynamic_metadata.mygo:1505:101*/	}), func(decl_9 ast2.Decl) metadata.AliasExport {
 		name_4 := ast2.DeclTypeAliasName(decl_9)
 		typeParams_4 := ast2.DeclTypeAliasParams(decl_9)
- /*line dynamic_metadata.mygo:1497:5*/		return metadata.AliasExport{Name: name_4, TypeParams: dynamicMetadataTypeParams(typeParams_4, "alias:"+importPath+":"+name_4), Target: dynamicMetadataType(ast2.DeclTypeAliasTarget(decl_9), importPath, aliases, typeParams_4, "alias:"+name_4)}
- /*line zz_dynamic_metadata.gen.go:1753:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	functionExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_10 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1509:68*/		return ast2.DeclIsFunc(decl_10)
- /*line dynamic_metadata.mygo:1509:99*/	}), func(decl_11 ast2.Decl) metadata.FunctionExport {
+ /*line dynamic_metadata.mygo:1508:5*/		return metadata.AliasExport{Name: name_4, TypeParams: dynamicMetadataTypeParams(typeParams_4, "alias:"+importPath+":"+name_4), Target: dynamicMetadataType(ast2.DeclTypeAliasTarget(decl_9), importPath, aliases, typeParams_4, "alias:"+name_4)}
+ /*line zz_dynamic_metadata.gen.go:1777:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	functionExports := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_10 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1520:68*/		return ast2.DeclIsFunc(decl_10)
+ /*line dynamic_metadata.mygo:1520:99*/	}), func(decl_11 ast2.Decl) metadata.FunctionExport {
 		name_5 := ast2.DeclFuncName(decl_11)
 		typeParams_5 := ast2.DeclFuncParams(decl_11)
- /*line dynamic_metadata.mygo:1512:5*/		return metadata.FunctionExport{Name: name_5, TypeParams: dynamicMetadataTypeParams(typeParams_5, "func:"+importPath+":"+name_5), Parameters: dynamicMetadataFields(ast2.DeclFuncArguments(decl_11), importPath, aliases, typeParams_5, "func:"+name_5), Results: dynamicMetadataResults(ast2.DeclFuncResultOption(decl_11), importPath, aliases, typeParams_5, "func:"+name_5), Using: dynamicMetadataConstraints(ast2.DeclFuncUsing(decl_11), importPath, aliases, typeParams_5, "func:"+name_5)}
- /*line zz_dynamic_metadata.gen.go:1760:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	letValues := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_12 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1532:62*/		return ast2.DeclIsLet(decl_12)
- /*line dynamic_metadata.mygo:1532:92*/	}), func(decl_13 ast2.Decl) Option[metadata.ValueExport] {
- /*line dynamic_metadata.mygo:1533:5*/		return dynamicValueExport(ast2.DeclLetBind(decl_13), false, monoContext, aliases)
- /*line zz_dynamic_metadata.gen.go:1765:1*/	})
- /*line dynamic_metadata.mygo:1417:1*/	varValues := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_14 ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1535:62*/		return ast2.DeclIsVar(decl_14)
- /*line dynamic_metadata.mygo:1535:92*/	}), func(decl_15 ast2.Decl) Option[metadata.ValueExport] {
- /*line dynamic_metadata.mygo:1536:5*/		return dynamicValueExport(ast2.DeclVarBind(decl_15), true, monoContext, aliases)
- /*line zz_dynamic_metadata.gen.go:1770:1*/	})
- /*line dynamic_metadata.mygo:1538:3*/	return metadata.Exports{Types: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(typeExports, structExports), enumExports), dynamicTypes), Aliases: aliasExports, Functions: functionExports, Interfaces: interfaceExports, Values: dynamicFlattenOptions(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(letValues, varValues))}
- /*line zz_dynamic_metadata.gen.go:1772:1*/}
- /*line dynamic_metadata.mygo:1547:1*/func dynamicValueExport(bind ast2.Bind, mutable bool, ctx dynamicMonoContext, aliases map[string]string) Option[metadata.ValueExport] {
- /*line dynamic_metadata.mygo:1553:3*/	if !ast2Exported(bind.Name) {
- /*line dynamic_metadata.mygo:1554:5*/		return None[metadata.ValueExport]()
- /*line dynamic_metadata.mygo:1553:3*/	} else {
- /*line dynamic_metadata.mygo:1556:5*/		return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataValueType(bind, ctx, aliases), func(typ metadata.Type) metadata.ValueExport {
- /*line dynamic_metadata.mygo:1557:7*/			return metadata.ValueExport{Name: bind.Name, Type: typ, Mutable: mutable}
- /*line zz_dynamic_metadata.gen.go:1779:1*/		})
+ /*line dynamic_metadata.mygo:1523:5*/		return metadata.FunctionExport{Name: name_5, TypeParams: dynamicMetadataTypeParams(typeParams_5, "func:"+importPath+":"+name_5), Parameters: dynamicMetadataFields(ast2.DeclFuncArguments(decl_11), importPath, aliases, typeParams_5, "func:"+name_5), Results: dynamicMetadataResults(ast2.DeclFuncResultOption(decl_11), importPath, aliases, typeParams_5, "func:"+name_5), Using: dynamicMetadataConstraints(ast2.DeclFuncUsing(decl_11), importPath, aliases, typeParams_5, "func:"+name_5)}
+ /*line zz_dynamic_metadata.gen.go:1784:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	letValues := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_12 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1543:62*/		return ast2.DeclIsLet(decl_12)
+ /*line dynamic_metadata.mygo:1543:92*/	}), func(decl_13 ast2.Decl) Option[metadata.ValueExport] {
+ /*line dynamic_metadata.mygo:1544:5*/		return dynamicValueExport(ast2.DeclLetBind(decl_13), false, monoContext, aliases)
+ /*line zz_dynamic_metadata.gen.go:1789:1*/	})
+ /*line dynamic_metadata.mygo:1428:1*/	varValues := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl_14 ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1546:62*/		return ast2.DeclIsVar(decl_14)
+ /*line dynamic_metadata.mygo:1546:92*/	}), func(decl_15 ast2.Decl) Option[metadata.ValueExport] {
+ /*line dynamic_metadata.mygo:1547:5*/		return dynamicValueExport(ast2.DeclVarBind(decl_15), true, monoContext, aliases)
+ /*line zz_dynamic_metadata.gen.go:1794:1*/	})
+ /*line dynamic_metadata.mygo:1549:3*/	return metadata.Exports{Types: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(typeExports, structExports), enumExports), dynamicTypes), Aliases: aliasExports, Functions: functionExports, Interfaces: interfaceExports, Values: dynamicFlattenOptions(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(letValues, varValues))}
+ /*line zz_dynamic_metadata.gen.go:1796:1*/}
+ /*line dynamic_metadata.mygo:1558:1*/func dynamicValueExport(bind ast2.Bind, mutable bool, ctx dynamicMonoContext, aliases map[string]string) Option[metadata.ValueExport] {
+ /*line dynamic_metadata.mygo:1564:3*/	if !ast2Exported(bind.Name) {
+ /*line dynamic_metadata.mygo:1565:5*/		return None[metadata.ValueExport]()
+ /*line dynamic_metadata.mygo:1564:3*/	} else {
+ /*line dynamic_metadata.mygo:1567:5*/		return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataValueType(bind, ctx, aliases), func(typ metadata.Type) metadata.ValueExport {
+ /*line dynamic_metadata.mygo:1568:7*/			return metadata.ValueExport{Name: bind.Name, Type: typ, Mutable: mutable}
+ /*line zz_dynamic_metadata.gen.go:1803:1*/		})
 	}
 }
- /*line dynamic_metadata.mygo:1566:1*/func dynamicMetadataVariants(variants []ast2.Variant, importPath string, aliases map[string]string, params []string, scope string) []metadata.Variant {
- /*line dynamic_metadata.mygo:1573:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(variants, func(variant ast2.Variant) metadata.Variant {
- /*line dynamic_metadata.mygo:1574:5*/		return metadata.Variant{Name: variant.Name, Fields: dynamicMetadataVariantFields(variant, importPath, aliases, params, scope)}
- /*line zz_dynamic_metadata.gen.go:1785:1*/	})
+ /*line dynamic_metadata.mygo:1577:1*/func dynamicMetadataVariants(variants []ast2.Variant, importPath string, aliases map[string]string, params []string, scope string) []metadata.Variant {
+ /*line dynamic_metadata.mygo:1584:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(variants, func(variant ast2.Variant) metadata.Variant {
+ /*line dynamic_metadata.mygo:1585:5*/		return metadata.Variant{Name: variant.Name, Fields: dynamicMetadataVariantFields(variant, importPath, aliases, params, scope)}
+ /*line zz_dynamic_metadata.gen.go:1809:1*/	})
 }
- /*line dynamic_metadata.mygo:1581:1*/func dynamicMetadataVariantFields(variant ast2.Variant, importPath string, aliases map[string]string, params []string, scope string) []metadata.Field {
- /*line dynamic_metadata.mygo:1588:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(dynamicIndexed(variant.Fields), func(pair struct {
- /*line dynamic_metadata.mygo:1588:38*/		F0 int
+ /*line dynamic_metadata.mygo:1592:1*/func dynamicMetadataVariantFields(variant ast2.Variant, importPath string, aliases map[string]string, params []string, scope string) []metadata.Field {
+ /*line dynamic_metadata.mygo:1599:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(dynamicIndexed(variant.Fields), func(pair struct {
+ /*line dynamic_metadata.mygo:1599:38*/		F0 int
 		F1 ast2.TypeExpr
 	}) metadata.Field {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 ast2.TypeExpr
- /*line zz_dynamic_metadata.gen.go:1795:1*/		}
- /*line dynamic_metadata.mygo:1588:38*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:1819:1*/		}
+ /*line dynamic_metadata.mygo:1599:38*/		__mygo_expr_0 = pair
 		var index int
 		index = __mygo_expr_0.F0
 		var fieldType ast2.TypeExpr
 		fieldType = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:1591:13*/		var __mygo_expr_1 string
+ /*line dynamic_metadata.mygo:1602:13*/		var __mygo_expr_1 string
 		if variant.Named && index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(variant.Names) {
 			__mygo_expr_1 = MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(variant.Names, index), "")
 		} else {
 			__mygo_expr_1 = ""
- /*line zz_dynamic_metadata.gen.go:1806:1*/		}
- /*line dynamic_metadata.mygo:1590:5*/		return metadata.Field{Name: __mygo_expr_1, Type: dynamicMetadataType(fieldType, importPath, aliases, params, scope), Tag: ""}
- /*line zz_dynamic_metadata.gen.go:1808:1*/	})
+ /*line zz_dynamic_metadata.gen.go:1830:1*/		}
+ /*line dynamic_metadata.mygo:1601:5*/		return metadata.Field{Name: __mygo_expr_1, Type: dynamicMetadataType(fieldType, importPath, aliases, params, scope), Tag: ""}
+ /*line zz_dynamic_metadata.gen.go:1832:1*/	})
 }
- /*line dynamic_metadata.mygo:1602:1*/func dynamicMetadataLocalTypes(decls []ast2.Decl) map[string]bool {
- /*line dynamic_metadata.mygo:1603:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, map[string]bool(map[string]bool{}), func(acc map[string]bool, decl ast2.Decl) map[string]bool {
- /*line dynamic_metadata.mygo:1605:5*/		var __mygo_expr_4 string
+ /*line dynamic_metadata.mygo:1613:1*/func dynamicMetadataLocalTypes(decls []ast2.Decl) map[string]bool {
+ /*line dynamic_metadata.mygo:1614:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, map[string]bool(map[string]bool{}), func(acc map[string]bool, decl ast2.Decl) map[string]bool {
+ /*line dynamic_metadata.mygo:1616:5*/		var __mygo_expr_4 string
 		if ast2.DeclIsType(decl) {
 			__mygo_expr_4 = ast2.DeclTypeName(decl)
 		} else {
- /*line dynamic_metadata.mygo:1608:13*/			var __mygo_expr_3 string
+ /*line dynamic_metadata.mygo:1619:13*/			var __mygo_expr_3 string
 			if ast2.DeclIsTypeAlias(decl) {
 				__mygo_expr_3 = ast2.DeclTypeAliasName(decl)
 			} else {
- /*line dynamic_metadata.mygo:1610:13*/				var __mygo_expr_2 string
+ /*line dynamic_metadata.mygo:1621:13*/				var __mygo_expr_2 string
 				if ast2.DeclIsStruct(decl) {
 					__mygo_expr_2 = ast2.DeclStructName(decl)
 				} else {
- /*line dynamic_metadata.mygo:1612:13*/					var __mygo_expr_1 string
+ /*line dynamic_metadata.mygo:1623:13*/					var __mygo_expr_1 string
 					if ast2.DeclIsEnum(decl) {
 						__mygo_expr_1 = ast2.DeclEnumName(decl)
 					} else {
- /*line dynamic_metadata.mygo:1614:13*/						var __mygo_expr_0 string
+ /*line dynamic_metadata.mygo:1625:13*/						var __mygo_expr_0 string
 						if ast2.DeclIsInterface(decl) {
 							__mygo_expr_0 = ast2.DeclInterfaceName(decl)
 						} else {
 							__mygo_expr_0 = ""
- /*line zz_dynamic_metadata.gen.go:1833:1*/						}
- /*line dynamic_metadata.mygo:1612:13*/						__mygo_expr_1 = __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:1835:1*/					}
- /*line dynamic_metadata.mygo:1610:13*/					__mygo_expr_2 = __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:1837:1*/				}
- /*line dynamic_metadata.mygo:1608:13*/				__mygo_expr_3 = __mygo_expr_2
- /*line zz_dynamic_metadata.gen.go:1839:1*/			}
- /*line dynamic_metadata.mygo:1605:5*/			__mygo_expr_4 = __mygo_expr_3
- /*line zz_dynamic_metadata.gen.go:1841:1*/		}
- /*line dynamic_metadata.mygo:1605:5*/		name := __mygo_expr_4
- /*line dynamic_metadata.mygo:1619:7*/		if name != "" {
- /*line dynamic_metadata.mygo:1620:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(acc, name, true)
- /*line dynamic_metadata.mygo:1619:7*/		} else {
- /*line zz_dynamic_metadata.gen.go:1846:1*/		}
- /*line dynamic_metadata.mygo:1622:7*/		return acc
- /*line zz_dynamic_metadata.gen.go:1848:1*/	})
+ /*line zz_dynamic_metadata.gen.go:1857:1*/						}
+ /*line dynamic_metadata.mygo:1623:13*/						__mygo_expr_1 = __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:1859:1*/					}
+ /*line dynamic_metadata.mygo:1621:13*/					__mygo_expr_2 = __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:1861:1*/				}
+ /*line dynamic_metadata.mygo:1619:13*/				__mygo_expr_3 = __mygo_expr_2
+ /*line zz_dynamic_metadata.gen.go:1863:1*/			}
+ /*line dynamic_metadata.mygo:1616:5*/			__mygo_expr_4 = __mygo_expr_3
+ /*line zz_dynamic_metadata.gen.go:1865:1*/		}
+ /*line dynamic_metadata.mygo:1616:5*/		name := __mygo_expr_4
+ /*line dynamic_metadata.mygo:1630:7*/		if name != "" {
+ /*line dynamic_metadata.mygo:1631:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(acc, name, true)
+ /*line dynamic_metadata.mygo:1630:7*/		} else {
+ /*line zz_dynamic_metadata.gen.go:1870:1*/		}
+ /*line dynamic_metadata.mygo:1633:7*/		return acc
+ /*line zz_dynamic_metadata.gen.go:1872:1*/	})
 }
- /*line dynamic_metadata.mygo:1627:1*/func dynamicMetadataValueType(bind ast2.Bind, ctx dynamicMonoContext, aliases map[string]string) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:1632:3*/	__mygo_expr_0 := bind.Value.Type
+ /*line dynamic_metadata.mygo:1638:1*/func dynamicMetadataValueType(bind ast2.Bind, ctx dynamicMonoContext, aliases map[string]string) Option[metadata.Type] {
+ /*line dynamic_metadata.mygo:1643:3*/	__mygo_expr_0 := bind.Value.Type
 	var __mygo_expr_1 Option[metadata.Type]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
 		__mygo_expr_1 = dynamicMetadataMonoType(__mygo_match___mygo_expr_2.F0, ctx)
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
 			__mygo_expr_1 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(bind.Type, func(expr ast2.TypeExpr) metadata.Type {
- /*line dynamic_metadata.mygo:1636:9*/				return dynamicMetadataType(expr, ctx.PackagePath, aliases, []string{}, "value:"+bind.Name)
- /*line zz_dynamic_metadata.gen.go:1859:1*/			})
- /*line dynamic_metadata.mygo:1632:3*/		} else {
- /*line zz_dynamic_metadata.gen.go:1861:1*/		}
+ /*line dynamic_metadata.mygo:1647:9*/				return dynamicMetadataType(expr, ctx.PackagePath, aliases, []string{}, "value:"+bind.Name)
+ /*line zz_dynamic_metadata.gen.go:1883:1*/			})
+ /*line dynamic_metadata.mygo:1643:3*/		} else {
+ /*line zz_dynamic_metadata.gen.go:1885:1*/		}
 	}
- /*line dynamic_metadata.mygo:1632:3*/	return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:1864:1*/}
- /*line dynamic_metadata.mygo:1644:1*/func dynamicMetadataMonoType(typ ast2.MonoType, ctx dynamicMonoContext) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:1645:3*/	var __mygo_expr_0 Option[metadata.Type]
+ /*line dynamic_metadata.mygo:1643:3*/	return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:1888:1*/}
+ /*line dynamic_metadata.mygo:1655:1*/func dynamicMetadataMonoType(typ ast2.MonoType, ctx dynamicMonoContext) Option[metadata.Type] {
+ /*line dynamic_metadata.mygo:1656:3*/	var __mygo_expr_0 Option[metadata.Type]
 	if __mygo_match___mygo_expr_10, ok := typ.(ast2.MonoType__TCon); ok {
 		__mygo_expr_0 = Some[metadata.Type](dynamicMetadataMonoNamed(__mygo_match___mygo_expr_10.F0, []metadata.Type{}, dynamicMonoBarePackage(__mygo_match___mygo_expr_10.F0, ctx), ctx))
- /*line zz_dynamic_metadata.gen.go:1869:1*/	} else {
- /*line dynamic_metadata.mygo:1645:3*/		if __mygo_match___mygo_expr_5, ok := typ.(ast2.MonoType__TApp); ok {
+ /*line zz_dynamic_metadata.gen.go:1893:1*/	} else {
+ /*line dynamic_metadata.mygo:1656:3*/		if __mygo_match___mygo_expr_5, ok := typ.(ast2.MonoType__TApp); ok {
 			__mygo_expr_0 = MygoIN6OptionM7AndThen[[]metadata.Type, metadata.Type](dynamicMetadataMonoTypes(__mygo_match___mygo_expr_5.F1, ctx), func(converted_1 []metadata.Type) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:1651:9*/				__mygo_expr_6 := *__mygo_match___mygo_expr_5.F0
+ /*line dynamic_metadata.mygo:1662:9*/				__mygo_expr_6 := *__mygo_match___mygo_expr_5.F0
 				var __mygo_expr_7 Option[metadata.Type]
 				if __mygo_match___mygo_expr_9, ok := __mygo_expr_6.(ast2.MonoType__TCon); ok {
 					__mygo_expr_7 = Some[metadata.Type](dynamicMetadataMonoNamed(__mygo_match___mygo_expr_9.F0, converted_1, dynamicMonoBarePackage(__mygo_match___mygo_expr_9.F0, ctx), ctx))
- /*line zz_dynamic_metadata.gen.go:1876:1*/				} else {
- /*line dynamic_metadata.mygo:1651:9*/					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(ast2.MonoType__TQualifiedName); ok {
+ /*line zz_dynamic_metadata.gen.go:1900:1*/				} else {
+ /*line dynamic_metadata.mygo:1662:9*/					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(ast2.MonoType__TQualifiedName); ok {
 						__mygo_expr_7 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMonoQualifiedName(*__mygo_match___mygo_expr_8.F1), func(name_1 string) metadata.Type {
- /*line dynamic_metadata.mygo:1657:15*/							return dynamicMetadataMonoNamed(name_1, converted_1, dynamicMonoPathPackage(__mygo_match___mygo_expr_8.F0), ctx)
- /*line zz_dynamic_metadata.gen.go:1880:1*/						})
- /*line dynamic_metadata.mygo:1651:9*/					} else {
+ /*line dynamic_metadata.mygo:1668:15*/							return dynamicMetadataMonoNamed(name_1, converted_1, dynamicMonoPathPackage(__mygo_match___mygo_expr_8.F0), ctx)
+ /*line zz_dynamic_metadata.gen.go:1904:1*/						})
+ /*line dynamic_metadata.mygo:1662:9*/					} else {
 						__mygo_expr_7 = None[metadata.Type]()
- /*line zz_dynamic_metadata.gen.go:1883:1*/					}
+ /*line zz_dynamic_metadata.gen.go:1907:1*/					}
 				}
- /*line dynamic_metadata.mygo:1651:9*/				return __mygo_expr_7
- /*line zz_dynamic_metadata.gen.go:1886:1*/			})
+ /*line dynamic_metadata.mygo:1662:9*/				return __mygo_expr_7
+ /*line zz_dynamic_metadata.gen.go:1910:1*/			})
 		} else {
- /*line dynamic_metadata.mygo:1645:3*/			if __mygo_match___mygo_expr_4, ok := typ.(ast2.MonoType__TQualifiedName); ok {
+ /*line dynamic_metadata.mygo:1656:3*/			if __mygo_match___mygo_expr_4, ok := typ.(ast2.MonoType__TQualifiedName); ok {
 				__mygo_expr_0 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMonoQualifiedName(*__mygo_match___mygo_expr_4.F1), func(name string) metadata.Type {
- /*line dynamic_metadata.mygo:1666:9*/					return dynamicMetadataMonoNamed(name, []metadata.Type{}, dynamicMonoPathPackage(__mygo_match___mygo_expr_4.F0), ctx)
- /*line zz_dynamic_metadata.gen.go:1891:1*/				})
+ /*line dynamic_metadata.mygo:1677:9*/					return dynamicMetadataMonoNamed(name, []metadata.Type{}, dynamicMonoPathPackage(__mygo_match___mygo_expr_4.F0), ctx)
+ /*line zz_dynamic_metadata.gen.go:1915:1*/				})
 			} else {
- /*line dynamic_metadata.mygo:1645:3*/				if __mygo_match___mygo_expr_3, ok := typ.(ast2.MonoType__TFunc); ok {
+ /*line dynamic_metadata.mygo:1656:3*/				if __mygo_match___mygo_expr_3, ok := typ.(ast2.MonoType__TFunc); ok {
 					__mygo_expr_0 = dynamicMetadataMonoFunction(__mygo_match___mygo_expr_3.F0, *__mygo_match___mygo_expr_3.F1, ctx)
- /*line zz_dynamic_metadata.gen.go:1895:1*/				} else {
- /*line dynamic_metadata.mygo:1645:3*/					if __mygo_match___mygo_expr_2, ok := typ.(ast2.MonoType__TTuple); ok {
+ /*line zz_dynamic_metadata.gen.go:1919:1*/				} else {
+ /*line dynamic_metadata.mygo:1656:3*/					if __mygo_match___mygo_expr_2, ok := typ.(ast2.MonoType__TTuple); ok {
 						__mygo_expr_0 = MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataMonoTypes(__mygo_match___mygo_expr_2.F0, ctx), func(converted []metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:1672:9*/							return dynamicFullType("tuple", "", "", 0, "", converted, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:1899:1*/						})
+ /*line dynamic_metadata.mygo:1683:9*/							return dynamicFullType("tuple", "", "", 0, "", converted, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:1923:1*/						})
 					} else {
- /*line dynamic_metadata.mygo:1645:3*/						if _, ok := typ.(ast2.MonoType__TUnit); ok {
+ /*line dynamic_metadata.mygo:1656:3*/						if _, ok := typ.(ast2.MonoType__TUnit); ok {
 							__mygo_expr_0 = Some[metadata.Type](dynamicSimpleType("tuple", ""))
- /*line zz_dynamic_metadata.gen.go:1903:1*/						} else {
- /*line dynamic_metadata.mygo:1645:3*/							if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TVariadic); ok {
+ /*line zz_dynamic_metadata.gen.go:1927:1*/						} else {
+ /*line dynamic_metadata.mygo:1656:3*/							if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TVariadic); ok {
 								__mygo_expr_0 = dynamicMetadataMonoFunction(__mygo_match___mygo_expr_1.F0, *__mygo_match___mygo_expr_1.F1, ctx)
 							} else {
 								__mygo_expr_0 = None[metadata.Type]()
- /*line zz_dynamic_metadata.gen.go:1908:1*/							}
+ /*line zz_dynamic_metadata.gen.go:1932:1*/							}
 						}
 					}
 				}
 			}
 		}
 	}
- /*line dynamic_metadata.mygo:1645:3*/	return __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:1916:1*/}
- /*line dynamic_metadata.mygo:1694:1*/func dynamicMetadataMonoFunction(params []ast2.MonoType, ret ast2.MonoType, ctx dynamicMonoContext) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:1699:3*/	return MygoIN6OptionM7AndThen[[]metadata.Type, metadata.Type](dynamicMetadataMonoTypes(params, ctx), func(converted []metadata.Type) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:1700:5*/		return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataMonoType(ret, ctx), func(result metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:1701:7*/			return dynamicFunctionMeta(converted, []metadata.Type{result})
- /*line zz_dynamic_metadata.gen.go:1921:1*/		})
+ /*line dynamic_metadata.mygo:1656:3*/	return __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:1940:1*/}
+ /*line dynamic_metadata.mygo:1705:1*/func dynamicMetadataMonoFunction(params []ast2.MonoType, ret ast2.MonoType, ctx dynamicMonoContext) Option[metadata.Type] {
+ /*line dynamic_metadata.mygo:1710:3*/	return MygoIN6OptionM7AndThen[[]metadata.Type, metadata.Type](dynamicMetadataMonoTypes(params, ctx), func(converted []metadata.Type) Option[metadata.Type] {
+ /*line dynamic_metadata.mygo:1711:5*/		return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataMonoType(ret, ctx), func(result metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:1712:7*/			return dynamicFunctionMeta(converted, []metadata.Type{result})
+ /*line zz_dynamic_metadata.gen.go:1945:1*/		})
 	})
 }
- /*line dynamic_metadata.mygo:1706:1*/func dynamicMetadataMonoTypes(types []ast2.MonoType, ctx dynamicMonoContext) Option[[]metadata.Type] {
- /*line dynamic_metadata.mygo:1710:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(types, Some[[]metadata.Type]([]metadata.Type{}), func(acc Option[[]metadata.Type], typ ast2.MonoType) Option[[]metadata.Type] {
- /*line dynamic_metadata.mygo:1713:7*/		return MygoIN6OptionM7AndThen[[]metadata.Type, []metadata.Type](acc, func(items []metadata.Type) Option[[]metadata.Type] {
- /*line dynamic_metadata.mygo:1714:9*/			return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataMonoType(typ, ctx), func(converted metadata.Type) []metadata.Type {
- /*line dynamic_metadata.mygo:1715:11*/				return MygoIN5SliceM6Append(items, converted)
- /*line zz_dynamic_metadata.gen.go:1929:1*/			})
+ /*line dynamic_metadata.mygo:1717:1*/func dynamicMetadataMonoTypes(types []ast2.MonoType, ctx dynamicMonoContext) Option[[]metadata.Type] {
+ /*line dynamic_metadata.mygo:1721:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(types, Some[[]metadata.Type]([]metadata.Type{}), func(acc Option[[]metadata.Type], typ ast2.MonoType) Option[[]metadata.Type] {
+ /*line dynamic_metadata.mygo:1724:7*/		return MygoIN6OptionM7AndThen[[]metadata.Type, []metadata.Type](acc, func(items []metadata.Type) Option[[]metadata.Type] {
+ /*line dynamic_metadata.mygo:1725:9*/			return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicMetadataMonoType(typ, ctx), func(converted metadata.Type) []metadata.Type {
+ /*line dynamic_metadata.mygo:1726:11*/				return MygoIN5SliceM6Append(items, converted)
+ /*line zz_dynamic_metadata.gen.go:1953:1*/			})
 		})
 	})
 }
- /*line dynamic_metadata.mygo:1722:1*/func dynamicMonoQualifiedName(inner ast2.MonoType) Option[string] {
- /*line dynamic_metadata.mygo:1723:3*/	var __mygo_expr_0 Option[string]
+ /*line dynamic_metadata.mygo:1733:1*/func dynamicMonoQualifiedName(inner ast2.MonoType) Option[string] {
+ /*line dynamic_metadata.mygo:1734:3*/	var __mygo_expr_0 Option[string]
 	if __mygo_match___mygo_expr_1, ok := inner.(ast2.MonoType__TCon); ok {
 		__mygo_expr_0 = Some[string](__mygo_match___mygo_expr_1.F0)
 	} else {
 		__mygo_expr_0 = None[string]()
- /*line zz_dynamic_metadata.gen.go:1939:1*/	}
- /*line dynamic_metadata.mygo:1723:3*/	return __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:1941:1*/}
- /*line dynamic_metadata.mygo:1729:1*/func dynamicMetadataMonoNamed(name string, args []metadata.Type, packagePath string, ctx dynamicMonoContext) metadata.Type {
+ /*line zz_dynamic_metadata.gen.go:1963:1*/	}
+ /*line dynamic_metadata.mygo:1734:3*/	return __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:1965:1*/}
+ /*line dynamic_metadata.mygo:1740:1*/func dynamicMetadataMonoNamed(name string, args []metadata.Type, packagePath string, ctx dynamicMonoContext) metadata.Type {
 	primitive := dynamicPrimitiveName(name)
- /*line dynamic_metadata.mygo:1736:3*/	if primitive != "" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 0 {
- /*line dynamic_metadata.mygo:1737:5*/		return dynamicSimpleType("builtin", primitive)
- /*line dynamic_metadata.mygo:1736:3*/	} else {
- /*line dynamic_metadata.mygo:1738:9*/		if name == "Ref" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 1 {
- /*line dynamic_metadata.mygo:1739:5*/			return dynamicElementMeta("reference", MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")))
- /*line dynamic_metadata.mygo:1738:9*/		} else {
- /*line dynamic_metadata.mygo:1740:9*/			if name == "Slice" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 1 {
- /*line dynamic_metadata.mygo:1741:5*/				return dynamicElementMeta("slice", MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")))
- /*line dynamic_metadata.mygo:1740:9*/			} else {
- /*line dynamic_metadata.mygo:1742:9*/				if name == "Map" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 2 {
- /*line dynamic_metadata.mygo:1743:5*/					return dynamicMapMeta(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")), MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 1), dynamicSimpleType("", "")))
- /*line dynamic_metadata.mygo:1742:9*/				} else {
- /*line dynamic_metadata.mygo:1748:5*/					return dynamicNamedMeta(name, packagePath, args)
- /*line zz_dynamic_metadata.gen.go:1957:1*/				}
+ /*line dynamic_metadata.mygo:1747:3*/	if primitive != "" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 0 {
+ /*line dynamic_metadata.mygo:1748:5*/		return dynamicSimpleType("builtin", primitive)
+ /*line dynamic_metadata.mygo:1747:3*/	} else {
+ /*line dynamic_metadata.mygo:1749:9*/		if name == "Ref" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 1 {
+ /*line dynamic_metadata.mygo:1750:5*/			return dynamicElementMeta("reference", MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")))
+ /*line dynamic_metadata.mygo:1749:9*/		} else {
+ /*line dynamic_metadata.mygo:1751:9*/			if name == "Slice" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 1 {
+ /*line dynamic_metadata.mygo:1752:5*/				return dynamicElementMeta("slice", MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")))
+ /*line dynamic_metadata.mygo:1751:9*/			} else {
+ /*line dynamic_metadata.mygo:1753:9*/				if name == "Set" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 1 {
+ /*line dynamic_metadata.mygo:1754:5*/					return dynamicElementMeta("set", MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")))
+ /*line dynamic_metadata.mygo:1753:9*/				} else {
+ /*line dynamic_metadata.mygo:1755:9*/					if name == "Map" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 2 {
+ /*line dynamic_metadata.mygo:1756:5*/						return dynamicMapMeta(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), dynamicSimpleType("", "")), MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 1), dynamicSimpleType("", "")))
+ /*line dynamic_metadata.mygo:1755:9*/					} else {
+ /*line dynamic_metadata.mygo:1761:5*/						return dynamicNamedMeta(name, packagePath, args)
+ /*line zz_dynamic_metadata.gen.go:1984:1*/					}
+				}
 			}
 		}
 	}
 }
- /*line dynamic_metadata.mygo:1752:1*/func dynamicMonoBarePackage(name string, ctx dynamicMonoContext) string {
- /*line dynamic_metadata.mygo:1753:3*/	if MygoIN3MapM11ContainsKey(ctx.LocalTypes, name) {
- /*line dynamic_metadata.mygo:1754:5*/		return ctx.PackagePath
- /*line dynamic_metadata.mygo:1753:3*/	} else {
- /*line dynamic_metadata.mygo:1756:5*/		return ""
- /*line zz_dynamic_metadata.gen.go:1967:1*/	}
+ /*line dynamic_metadata.mygo:1765:1*/func dynamicMonoBarePackage(name string, ctx dynamicMonoContext) string {
+ /*line dynamic_metadata.mygo:1766:3*/	if MygoIN3MapM11ContainsKey(ctx.LocalTypes, name) {
+ /*line dynamic_metadata.mygo:1767:5*/		return ctx.PackagePath
+ /*line dynamic_metadata.mygo:1766:3*/	} else {
+ /*line dynamic_metadata.mygo:1769:5*/		return ""
+ /*line zz_dynamic_metadata.gen.go:1995:1*/	}
 }
- /*line dynamic_metadata.mygo:1760:1*/func dynamicMonoPathPackage(pathValue string) string {
- /*line dynamic_metadata.mygo:1761:3*/	if pathValue == dynamicPreludeImportPath {
- /*line dynamic_metadata.mygo:1762:5*/		return ""
- /*line dynamic_metadata.mygo:1761:3*/	} else {
- /*line dynamic_metadata.mygo:1764:5*/		return strings.TrimPrefix(pathValue, "go:")
- /*line zz_dynamic_metadata.gen.go:1974:1*/	}
+ /*line dynamic_metadata.mygo:1773:1*/func dynamicMonoPathPackage(pathValue string) string {
+ /*line dynamic_metadata.mygo:1774:3*/	if pathValue == dynamicPreludeImportPath {
+ /*line dynamic_metadata.mygo:1775:5*/		return ""
+ /*line dynamic_metadata.mygo:1774:3*/	} else {
+ /*line dynamic_metadata.mygo:1777:5*/		return strings.TrimPrefix(pathValue, "go:")
+ /*line zz_dynamic_metadata.gen.go:2002:1*/	}
 }
- /*line dynamic_metadata.mygo:1770:1*/func dynamicMetadataImplementations(decls []ast2.Decl, importPath string, aliases map[string]string, dependencies []typeinference2.MyGoPackageInfo) []metadata.Implementation {
+ /*line dynamic_metadata.mygo:1783:1*/func dynamicMetadataImplementations(decls []ast2.Decl, importPath string, aliases map[string]string, dependencies []typeinference2.MyGoPackageInfo) []metadata.Implementation {
 	allDecls := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(decls, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dependencies, []ast2.Decl{}, func(acc []ast2.Decl, dependency typeinference2.MyGoPackageInfo) []ast2.Decl {
- /*line dynamic_metadata.mygo:1779:7*/		return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(acc, dependency.Decls)
- /*line zz_dynamic_metadata.gen.go:1979:1*/	}))
- /*line dynamic_metadata.mygo:1782:3*/	return dynamicFlattenOptions(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1782:68*/		return ast2.DeclIsImpl(decl)
- /*line dynamic_metadata.mygo:1782:99*/	}), func(decl_1 ast2.Decl) Option[metadata.Implementation] {
- /*line dynamic_metadata.mygo:1783:5*/		return dynamicImplementationRecord(decl_1, decls, allDecls, dependencies, importPath, aliases)
- /*line zz_dynamic_metadata.gen.go:1984:1*/	}))
+ /*line dynamic_metadata.mygo:1792:7*/		return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(acc, dependency.Decls)
+ /*line zz_dynamic_metadata.gen.go:2007:1*/	}))
+ /*line dynamic_metadata.mygo:1795:3*/	return dynamicFlattenOptions(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(decls, func(decl ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1795:68*/		return ast2.DeclIsImpl(decl)
+ /*line dynamic_metadata.mygo:1795:99*/	}), func(decl_1 ast2.Decl) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1796:5*/		return dynamicImplementationRecord(decl_1, decls, allDecls, dependencies, importPath, aliases)
+ /*line zz_dynamic_metadata.gen.go:2012:1*/	}))
 }
- /*line dynamic_metadata.mygo:1787:1*/func dynamicImplementationRecord(decl ast2.Decl, decls []ast2.Decl, allDecls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo, importPath string, aliases map[string]string) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1803:1*/func dynamicMetadataImplExports(decls []ast2.Decl, importPath string, aliases map[string]string) []metadata.ImplExport {
+ /*line dynamic_metadata.mygo:1808:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(dynamicIndexed(decls), []metadata.ImplExport{}, func(out []metadata.ImplExport, pair struct {
+ /*line dynamic_metadata.mygo:1810:5*/		F0 int
+		F1 ast2.Decl
+	}) []metadata.ImplExport {
+		var __mygo_expr_0 struct {
+			F0 int
+			F1 ast2.Decl
+ /*line zz_dynamic_metadata.gen.go:2022:1*/		}
+ /*line dynamic_metadata.mygo:1810:5*/		__mygo_expr_0 = pair
+		var index int
+		index = __mygo_expr_0.F0
+		var decl ast2.Decl
+		decl = __mygo_expr_0.F1
+ /*line dynamic_metadata.mygo:1812:7*/		var __mygo_expr_1 []metadata.ImplExport
+		if __mygo_match___mygo_expr_2, ok := decl.(ast2.Decl__ImplDecl); ok {
+			__mygo_expr_1 = MygoIN5SliceM6Append(out, dynamicMetadataImplExport(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, __mygo_match___mygo_expr_2.F3, importPath, aliases, index))
+		} else {
+			__mygo_expr_1 = out
+ /*line zz_dynamic_metadata.gen.go:2033:1*/		}
+ /*line dynamic_metadata.mygo:1812:7*/		return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2035:1*/	})
+}
+ /*line dynamic_metadata.mygo:1830:1*/func dynamicMetadataImplExport(typeParams []string, target ast2.TypeExpr, iface Option[ast2.TypeExpr], methods []ast2.ImplMethod, importPath string, aliases map[string]string, index int) metadata.ImplExport {
+	scope := "impl:" + importPath + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index)
+ /*line dynamic_metadata.mygo:1840:38*/	var __mygo_expr_0 *metadata.Type
+	if __mygo_match___mygo_expr_1, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
+		__mygo_expr_0 = &[]metadata.Type{dynamicMetadataType(__mygo_match___mygo_expr_1.F0, importPath, aliases, typeParams, scope)}[0]
+	} else {
+		if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
+			__mygo_expr_0 = dynamicNoTypeRef()
+		} else {
+ /*line zz_dynamic_metadata.gen.go:2046:1*/		}
+	}
+ /*line dynamic_metadata.mygo:1830:1*/	var ifaceRef *metadata.Type = __mygo_expr_0
+ /*line dynamic_metadata.mygo:1844:3*/	return metadata.ImplExport{TypeParams: dynamicMetadataTypeParams(typeParams, scope), Target: dynamicMetadataType(target, importPath, aliases, typeParams, scope), Interface: ifaceRef, Methods: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(methods, func(method ast2.ImplMethod) metadata.Method {
+ /*line dynamic_metadata.mygo:1849:7*/		return dynamicMetadataImplMethodExport(method, typeParams, importPath, aliases, scope)
+ /*line zz_dynamic_metadata.gen.go:2051:1*/	})}
+}
+ /*line dynamic_metadata.mygo:1854:1*/func dynamicMetadataImplMethodExport(method ast2.ImplMethod, implTypeParams []string, importPath string, aliases map[string]string, implScope string) metadata.Method {
+	methodTypeParams := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(implTypeParams, method.Sig.TypeParams)
+	scope := implScope + ":" + method.Sig.Name
+ /*line dynamic_metadata.mygo:1863:3*/	return metadata.Method{Name: method.Sig.Name, TypeParams: dynamicMetadataTypeParams(method.Sig.TypeParams, scope), Parameters: dynamicMetadataFields(method.Sig.Params, importPath, aliases, methodTypeParams, scope), Results: dynamicMetadataResults(method.Sig.Ret, importPath, aliases, methodTypeParams, scope), Using: dynamicMetadataConstraints(method.Sig.Using, importPath, aliases, methodTypeParams, scope)}
+ /*line zz_dynamic_metadata.gen.go:2057:1*/}
+ /*line dynamic_metadata.mygo:1872:1*/func dynamicImplementationRecord(decl ast2.Decl, decls []ast2.Decl, allDecls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo, importPath string, aliases map[string]string) Option[metadata.Implementation] {
 	implTypeParams := ast2.DeclImplParams(decl)
- /*line dynamic_metadata.mygo:1796:3*/	return MygoIN6OptionM7AndThen[dynamicImplInterfaceView, metadata.Implementation](dynamicMetadataImplInterface(decl, decls, dependencies), func(pair dynamicImplInterfaceView) Option[metadata.Implementation] {
- /*line dynamic_metadata.mygo:1796:67*/		iface := pair.Iface
+ /*line dynamic_metadata.mygo:1881:3*/	return MygoIN6OptionM7AndThen[dynamicImplInterfaceView, metadata.Implementation](dynamicMetadataImplInterface(decl, decls, dependencies), func(pair dynamicImplInterfaceView) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1881:67*/		iface := pair.Iface
 		dynamicTarget := pair.DynamicTarget
 		adapterTarget := pair.AdapterTarget
- /*line dynamic_metadata.mygo:1800:5*/		return MygoIN6OptionM7AndThen[dynamicNamedTypeView, metadata.Implementation](dynamicMetadataNamedType(iface), func(named dynamicNamedTypeView) Option[metadata.Implementation] {
- /*line dynamic_metadata.mygo:1800:45*/			qualifiedName := named.Name
+ /*line dynamic_metadata.mygo:1885:5*/		return MygoIN6OptionM7AndThen[dynamicNamedTypeView, metadata.Implementation](dynamicMetadataNamedType(iface), func(named dynamicNamedTypeView) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1885:45*/			qualifiedName := named.Name
 			ifaceArgs := named.Args
 			qualifiedAlias := named.Alias
- /*line dynamic_metadata.mygo:1804:7*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(ifaceArgs) == 0 {
- /*line dynamic_metadata.mygo:1805:9*/				return None[metadata.Implementation]()
- /*line dynamic_metadata.mygo:1804:7*/			} else {
+ /*line dynamic_metadata.mygo:1889:7*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(ifaceArgs) == 0 {
+ /*line dynamic_metadata.mygo:1890:9*/				return None[metadata.Implementation]()
+ /*line dynamic_metadata.mygo:1889:7*/			} else {
 				ifaceName := dynamicTypeShortName(qualifiedName)
 				ifacePackage := dynamicInterfacePackage(qualifiedAlias, ifaceName, decls, dependencies, aliases, importPath)
- /*line dynamic_metadata.mygo:1816:9*/				return MygoIN6OptionM7AndThen[ast2.Decl, metadata.Implementation](dynamicFindInterfaceDecl(allDecls, ifaceName), func(ifaceDecl ast2.Decl) Option[metadata.Implementation] {
- /*line dynamic_metadata.mygo:1817:11*/					if ifacePackage == "" {
- /*line dynamic_metadata.mygo:1818:13*/						return None[metadata.Implementation]()
- /*line dynamic_metadata.mygo:1817:11*/					} else {
- /*line dynamic_metadata.mygo:1820:13*/						return dynamicBuildImplementation(decl, iface, dynamicTarget, adapterTarget, ast2.DeclInterfaceParams(ifaceDecl), ast2.DeclInterfaceMethods(ifaceDecl), ifaceName, ifacePackage, ifaceArgs, importPath, aliases, implTypeParams)
- /*line zz_dynamic_metadata.gen.go:2006:1*/					}
+ /*line dynamic_metadata.mygo:1901:9*/				return MygoIN6OptionM7AndThen[ast2.Decl, metadata.Implementation](dynamicFindInterfaceDecl(allDecls, ifaceName), func(ifaceDecl ast2.Decl) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1902:11*/					if ifacePackage == "" {
+ /*line dynamic_metadata.mygo:1903:13*/						return None[metadata.Implementation]()
+ /*line dynamic_metadata.mygo:1902:11*/					} else {
+ /*line dynamic_metadata.mygo:1905:13*/						return dynamicBuildImplementation(decl, iface, dynamicTarget, adapterTarget, ast2.DeclInterfaceParams(ifaceDecl), ast2.DeclInterfaceMethods(ifaceDecl), ifaceName, ifacePackage, ifaceArgs, importPath, aliases, implTypeParams)
+ /*line zz_dynamic_metadata.gen.go:2078:1*/					}
 				})
 			}
 		})
 	})
 }
- /*line dynamic_metadata.mygo:1841:1*/func dynamicTypeShortName(value string) string {
+ /*line dynamic_metadata.mygo:1926:1*/func dynamicTypeShortName(value string) string {
 	dot := strings.LastIndex(value, ".")
- /*line dynamic_metadata.mygo:1843:3*/	if dot >= 0 {
- /*line dynamic_metadata.mygo:1844:5*/		return dynamicSubstringFrom(value, dot+1)
- /*line dynamic_metadata.mygo:1843:3*/	} else {
- /*line dynamic_metadata.mygo:1846:5*/		return value
- /*line zz_dynamic_metadata.gen.go:2018:1*/	}
+ /*line dynamic_metadata.mygo:1928:3*/	if dot >= 0 {
+ /*line dynamic_metadata.mygo:1929:5*/		return dynamicSubstringFrom(value, dot+1)
+ /*line dynamic_metadata.mygo:1928:3*/	} else {
+ /*line dynamic_metadata.mygo:1931:5*/		return value
+ /*line zz_dynamic_metadata.gen.go:2090:1*/	}
 }
- /*line dynamic_metadata.mygo:1850:1*/func dynamicInterfacePackage(alias string, name string, decls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo, aliases map[string]string, importPath string) string {
+ /*line dynamic_metadata.mygo:1935:1*/func dynamicInterfacePackage(alias string, name string, decls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo, aliases map[string]string, importPath string) string {
 	var __mygo_expr_0 Option[string]
 	if alias == "" {
 		__mygo_expr_0 = None[string]()
 	} else {
 		__mygo_expr_0 = MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(aliases, alias)
- /*line zz_dynamic_metadata.gen.go:2026:1*/	}
- /*line dynamic_metadata.mygo:1850:1*/	aliased := __mygo_expr_0
- /*line dynamic_metadata.mygo:1863:3*/	var __mygo_expr_1 string
+ /*line zz_dynamic_metadata.gen.go:2098:1*/	}
+ /*line dynamic_metadata.mygo:1935:1*/	aliased := __mygo_expr_0
+ /*line dynamic_metadata.mygo:1948:3*/	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_3, ok := aliased.(Option__Some[string]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_3.F0
- /*line zz_dynamic_metadata.gen.go:2031:1*/	} else {
- /*line dynamic_metadata.mygo:1863:3*/		if _, ok := aliased.(Option__None[string]); ok {
- /*line dynamic_metadata.mygo:1866:7*/			var __mygo_expr_2 string
- /*line dynamic_metadata.mygo:1866:10*/			if alias == "" && dynamicHasInterface(decls, name) {
- /*line dynamic_metadata.mygo:1866:7*/				__mygo_expr_2 = importPath
- /*line zz_dynamic_metadata.gen.go:2036:1*/			} else {
- /*line dynamic_metadata.mygo:1869:9*/				found := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dependencies, func(dependency typeinference2.MyGoPackageInfo) bool {
- /*line dynamic_metadata.mygo:1870:11*/					return dynamicHasInterface(dependency.Decls, name)
- /*line zz_dynamic_metadata.gen.go:2039:1*/				})
- /*line dynamic_metadata.mygo:1869:9*/				packagePath := MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(found, func(match *typeinference2.MyGoPackageInfo) string {
- /*line dynamic_metadata.mygo:1873:11*/					return (*match).Path
- /*line zz_dynamic_metadata.gen.go:2042:1*/				})
- /*line dynamic_metadata.mygo:1866:7*/				__mygo_expr_2 = MygoIN6OptionM8UnwrapOr(packagePath, "")
- /*line zz_dynamic_metadata.gen.go:2044:1*/			}
- /*line dynamic_metadata.mygo:1863:3*/			__mygo_expr_1 = __mygo_expr_2
+ /*line zz_dynamic_metadata.gen.go:2103:1*/	} else {
+ /*line dynamic_metadata.mygo:1948:3*/		if _, ok := aliased.(Option__None[string]); ok {
+ /*line dynamic_metadata.mygo:1951:7*/			var __mygo_expr_2 string
+ /*line dynamic_metadata.mygo:1951:10*/			if alias == "" && dynamicHasInterface(decls, name) {
+ /*line dynamic_metadata.mygo:1951:7*/				__mygo_expr_2 = importPath
+ /*line zz_dynamic_metadata.gen.go:2108:1*/			} else {
+ /*line dynamic_metadata.mygo:1954:9*/				found := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dependencies, func(dependency typeinference2.MyGoPackageInfo) bool {
+ /*line dynamic_metadata.mygo:1955:11*/					return dynamicHasInterface(dependency.Decls, name)
+ /*line zz_dynamic_metadata.gen.go:2111:1*/				})
+ /*line dynamic_metadata.mygo:1954:9*/				packagePath := MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(found, func(match *typeinference2.MyGoPackageInfo) string {
+ /*line dynamic_metadata.mygo:1958:11*/					return (*match).Path
+ /*line zz_dynamic_metadata.gen.go:2114:1*/				})
+ /*line dynamic_metadata.mygo:1951:7*/				__mygo_expr_2 = MygoIN6OptionM8UnwrapOr(packagePath, "")
+ /*line zz_dynamic_metadata.gen.go:2116:1*/			}
+ /*line dynamic_metadata.mygo:1948:3*/			__mygo_expr_1 = __mygo_expr_2
 		} else {
- /*line zz_dynamic_metadata.gen.go:2047:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2119:1*/		}
 	}
- /*line dynamic_metadata.mygo:1863:3*/	return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:2050:1*/}
- /*line dynamic_metadata.mygo:1881:1*/func dynamicHasInterface(decls []ast2.Decl, name string) bool {
- /*line dynamic_metadata.mygo:1882:3*/	return MygoIN6OptionM6IsSome[ast2.Decl](dynamicFindInterfaceDecl(decls, name))
- /*line zz_dynamic_metadata.gen.go:2053:1*/}
- /*line dynamic_metadata.mygo:1885:1*/func dynamicFindInterfaceDecl(decls []ast2.Decl, name string) Option[ast2.Decl] {
- /*line dynamic_metadata.mygo:1886:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(decls, func(decl ast2.Decl) bool {
- /*line dynamic_metadata.mygo:1887:5*/		return ast2.DeclIsInterface(decl) && ast2.DeclInterfaceName(decl) == name
- /*line dynamic_metadata.mygo:1888:12*/	}), func(found *ast2.Decl) ast2.Decl {
- /*line dynamic_metadata.mygo:1888:53*/		return *found
- /*line zz_dynamic_metadata.gen.go:2059:1*/	})
+ /*line dynamic_metadata.mygo:1948:3*/	return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2122:1*/}
+ /*line dynamic_metadata.mygo:1966:1*/func dynamicHasInterface(decls []ast2.Decl, name string) bool {
+ /*line dynamic_metadata.mygo:1967:3*/	return MygoIN6OptionM6IsSome[ast2.Decl](dynamicFindInterfaceDecl(decls, name))
+ /*line zz_dynamic_metadata.gen.go:2125:1*/}
+ /*line dynamic_metadata.mygo:1970:1*/func dynamicFindInterfaceDecl(decls []ast2.Decl, name string) Option[ast2.Decl] {
+ /*line dynamic_metadata.mygo:1971:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(decls, func(decl ast2.Decl) bool {
+ /*line dynamic_metadata.mygo:1972:5*/		return ast2.DeclIsInterface(decl) && ast2.DeclInterfaceName(decl) == name
+ /*line dynamic_metadata.mygo:1973:12*/	}), func(found *ast2.Decl) ast2.Decl {
+ /*line dynamic_metadata.mygo:1973:53*/		return *found
+ /*line zz_dynamic_metadata.gen.go:2131:1*/	})
 }
- /*line dynamic_metadata.mygo:1891:1*/func dynamicMetadataImplInterface(implDecl ast2.Decl, localDecls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo) Option[dynamicImplInterfaceView] {
+ /*line dynamic_metadata.mygo:1976:1*/func dynamicMetadataImplInterface(implDecl ast2.Decl, localDecls []ast2.Decl, dependencies []typeinference2.MyGoPackageInfo) Option[dynamicImplInterfaceView] {
 	target := ast2.DeclImplTarget(implDecl)
- /*line dynamic_metadata.mygo:1897:3*/	__mygo_expr_0 := ast2.DeclImplInterfaceOption(implDecl)
+ /*line dynamic_metadata.mygo:1982:3*/	__mygo_expr_0 := ast2.DeclImplInterfaceOption(implDecl)
 	var __mygo_expr_1 Option[dynamicImplInterfaceView]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.TypeExpr]); ok {
 		__mygo_expr_1 = MygoIN6OptionM7AndThen[dynamicNamedTypeView, dynamicImplInterfaceView](dynamicMetadataNamedType(__mygo_match___mygo_expr_2.F0), func(named_1 dynamicNamedTypeView) Option[dynamicImplInterfaceView] {
- /*line dynamic_metadata.mygo:1899:47*/			args_1 := named_1.Args
- /*line dynamic_metadata.mygo:1901:12*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args_1) == 0 {
- /*line dynamic_metadata.mygo:1902:11*/				return None[dynamicImplInterfaceView]()
- /*line zz_dynamic_metadata.gen.go:2070:1*/			} else {
- /*line dynamic_metadata.mygo:1904:11*/				return Some[dynamicImplInterfaceView](dynamicImplInterfaceView{Iface: __mygo_match___mygo_expr_2.F0, DynamicTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args_1, 0), ast2.TypeExpr__UnitType__Ctor()), AdapterTarget: target})
- /*line zz_dynamic_metadata.gen.go:2072:1*/			}
+ /*line dynamic_metadata.mygo:1984:47*/			args_1 := named_1.Args
+ /*line dynamic_metadata.mygo:1986:12*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args_1) == 0 {
+ /*line dynamic_metadata.mygo:1987:11*/				return None[dynamicImplInterfaceView]()
+ /*line zz_dynamic_metadata.gen.go:2142:1*/			} else {
+ /*line dynamic_metadata.mygo:1989:11*/				return Some[dynamicImplInterfaceView](dynamicImplInterfaceView{Iface: __mygo_match___mygo_expr_2.F0, DynamicTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args_1, 0), ast2.TypeExpr__UnitType__Ctor()), AdapterTarget: target})
+ /*line zz_dynamic_metadata.gen.go:2144:1*/			}
 		})
 	} else {
- /*line dynamic_metadata.mygo:1897:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.TypeExpr]); ok {
+ /*line dynamic_metadata.mygo:1982:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.TypeExpr]); ok {
 			__mygo_expr_1 = MygoIN6OptionM7AndThen[dynamicNamedTypeView, dynamicImplInterfaceView](dynamicMetadataNamedType(target), func(named dynamicNamedTypeView) Option[dynamicImplInterfaceView] {
- /*line dynamic_metadata.mygo:1913:48*/				qualifiedName := named.Name
+ /*line dynamic_metadata.mygo:1998:48*/				qualifiedName := named.Name
 				args := named.Args
 				alias := named.Alias
- /*line dynamic_metadata.mygo:1917:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 0 {
- /*line dynamic_metadata.mygo:1918:11*/					return None[dynamicImplInterfaceView]()
- /*line zz_dynamic_metadata.gen.go:2082:1*/				} else {
- /*line dynamic_metadata.mygo:1917:9*/					shortName := dynamicTypeShortName(qualifiedName)
+ /*line dynamic_metadata.mygo:2002:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(args) == 0 {
+ /*line dynamic_metadata.mygo:2003:11*/					return None[dynamicImplInterfaceView]()
+ /*line zz_dynamic_metadata.gen.go:2154:1*/				} else {
+ /*line dynamic_metadata.mygo:2002:9*/					shortName := dynamicTypeShortName(qualifiedName)
 					known := dynamicHasInterface(localDecls, shortName) || alias != "" && MygoIN6OptionM6IsSome[*typeinference2.MyGoPackageInfo](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dependencies, func(dependency typeinference2.MyGoPackageInfo) bool {
- /*line dynamic_metadata.mygo:1924:17*/						return dependency.Alias == alias && dynamicHasInterface(dependency.Decls, shortName)
- /*line zz_dynamic_metadata.gen.go:2086:1*/					}))
- /*line dynamic_metadata.mygo:1926:14*/					if known {
- /*line dynamic_metadata.mygo:1927:13*/						return Some[dynamicImplInterfaceView](dynamicImplInterfaceView{Iface: target, DynamicTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), ast2.TypeExpr__UnitType__Ctor()), AdapterTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), ast2.TypeExpr__UnitType__Ctor())})
- /*line dynamic_metadata.mygo:1926:11*/					} else {
- /*line dynamic_metadata.mygo:1933:13*/						return None[dynamicImplInterfaceView]()
- /*line zz_dynamic_metadata.gen.go:2091:1*/					}
+ /*line dynamic_metadata.mygo:2009:17*/						return dependency.Alias == alias && dynamicHasInterface(dependency.Decls, shortName)
+ /*line zz_dynamic_metadata.gen.go:2158:1*/					}))
+ /*line dynamic_metadata.mygo:2011:14*/					if known {
+ /*line dynamic_metadata.mygo:2012:13*/						return Some[dynamicImplInterfaceView](dynamicImplInterfaceView{Iface: target, DynamicTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), ast2.TypeExpr__UnitType__Ctor()), AdapterTarget: MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, 0), ast2.TypeExpr__UnitType__Ctor())})
+ /*line dynamic_metadata.mygo:2011:11*/					} else {
+ /*line dynamic_metadata.mygo:2018:13*/						return None[dynamicImplInterfaceView]()
+ /*line zz_dynamic_metadata.gen.go:2163:1*/					}
 				}
 			})
- /*line dynamic_metadata.mygo:1897:3*/		} else {
- /*line zz_dynamic_metadata.gen.go:2095:1*/		}
+ /*line dynamic_metadata.mygo:1982:3*/		} else {
+ /*line zz_dynamic_metadata.gen.go:2167:1*/		}
 	}
- /*line dynamic_metadata.mygo:1897:3*/	return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:2098:1*/}
- /*line dynamic_metadata.mygo:1941:1*/func dynamicBuildImplementation(decl ast2.Decl, iface ast2.TypeExpr, dynamicTarget ast2.TypeExpr, adapterTarget ast2.TypeExpr, ifaceTps []string, ifaceMethods []ast2.FuncSig, ifaceName string, ifacePackage string, ifaceArgs []ast2.TypeExpr, importPath string, aliases map[string]string, implTypeParams []string) Option[metadata.Implementation] {
+ /*line dynamic_metadata.mygo:1982:3*/	return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2170:1*/}
+ /*line dynamic_metadata.mygo:2026:1*/func dynamicBuildImplementation(decl ast2.Decl, iface ast2.TypeExpr, dynamicTarget ast2.TypeExpr, adapterTarget ast2.TypeExpr, ifaceTps []string, ifaceMethods []ast2.FuncSig, ifaceName string, ifacePackage string, ifaceArgs []ast2.TypeExpr, importPath string, aliases map[string]string, implTypeParams []string) Option[metadata.Implementation] {
 	instanceName := dynamicMetadataName(adapterTarget)
 	identity := metadata.ImplementationIdentity{Package: importPath, Interface: metadata.TypeclassID{Package: ifacePackage, Name: ifaceName, Arguments: dynamicMetadataTypes(ifaceArgs, importPath, aliases, implTypeParams, "impl:"+instanceName)}, Target: dynamicMetadataType(dynamicTarget, importPath, aliases, implTypeParams, "impl:"+instanceName), Name: instanceName}
- /*line dynamic_metadata.mygo:1966:3*/	var __mygo_expr_1 Result[string, error]
+ /*line dynamic_metadata.mygo:2051:3*/	var __mygo_expr_1 Result[string, error]
 	__mygo_expr_2, __mygo_expr_0 := metadata.StableImplementationID(identity)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[string, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[string, error](__mygo_expr_2)
- /*line zz_dynamic_metadata.gen.go:2108:1*/	}
- /*line dynamic_metadata.mygo:1966:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2180:1*/	}
+ /*line dynamic_metadata.mygo:2051:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 Option[metadata.Implementation]
 	if _, ok := __mygo_expr_3.(Result__Err[string, error]); ok {
 		__mygo_expr_4 = None[metadata.Implementation]()
- /*line zz_dynamic_metadata.gen.go:2113:1*/	} else {
- /*line dynamic_metadata.mygo:1966:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
- /*line dynamic_metadata.mygo:1969:7*/			base := metadata.Implementation{ID: __mygo_match___mygo_expr_5.F0, Name: identity.Name, Interface: identity.Interface, Target: identity.Target, TypeParams: dynamicMetadataTypeParams(implTypeParams, "impl:"+__mygo_match___mygo_expr_5.F0), Constraints: []metadata.Constraint{}, Methods: []metadata.Adapter{}}
- /*line dynamic_metadata.mygo:1966:3*/			__mygo_expr_4 = Some[metadata.Implementation](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(ast2.DeclImplMethods(decl), base, func(record metadata.Implementation, method ast2.ImplMethod) metadata.Implementation {
- /*line dynamic_metadata.mygo:1981:11*/				return dynamicImplementationMethod(record, method, ifaceMethods, ifaceTps, ifaceArgs, iface, dynamicTarget, adapterTarget, implTypeParams, __mygo_match___mygo_expr_5.F0, importPath, aliases)
- /*line zz_dynamic_metadata.gen.go:2118:1*/			}))
- /*line dynamic_metadata.mygo:1966:3*/		} else {
- /*line zz_dynamic_metadata.gen.go:2120:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2185:1*/	} else {
+ /*line dynamic_metadata.mygo:2051:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
+ /*line dynamic_metadata.mygo:2054:7*/			base := metadata.Implementation{ID: __mygo_match___mygo_expr_5.F0, Name: identity.Name, Interface: identity.Interface, Target: identity.Target, TypeParams: dynamicMetadataTypeParams(implTypeParams, "impl:"+__mygo_match___mygo_expr_5.F0), Constraints: []metadata.Constraint{}, Methods: []metadata.Adapter{}}
+ /*line dynamic_metadata.mygo:2051:3*/			__mygo_expr_4 = Some[metadata.Implementation](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(ast2.DeclImplMethods(decl), base, func(record metadata.Implementation, method ast2.ImplMethod) metadata.Implementation {
+ /*line dynamic_metadata.mygo:2066:11*/				return dynamicImplementationMethod(record, method, ifaceMethods, ifaceTps, ifaceArgs, iface, dynamicTarget, adapterTarget, implTypeParams, __mygo_match___mygo_expr_5.F0, importPath, aliases)
+ /*line zz_dynamic_metadata.gen.go:2190:1*/			}))
+ /*line dynamic_metadata.mygo:2051:3*/		} else {
+ /*line zz_dynamic_metadata.gen.go:2192:1*/		}
 	}
- /*line dynamic_metadata.mygo:1966:3*/	return __mygo_expr_4
- /*line zz_dynamic_metadata.gen.go:2123:1*/}
- /*line dynamic_metadata.mygo:2001:1*/func dynamicImplementationMethod(record metadata.Implementation, method ast2.ImplMethod, ifaceMethods []ast2.FuncSig, ifaceTps []string, ifaceArgs []ast2.TypeExpr, iface ast2.TypeExpr, dynamicTarget ast2.TypeExpr, adapterTarget ast2.TypeExpr, implTypeParams []string, id string, importPath string, aliases map[string]string) metadata.Implementation {
+ /*line dynamic_metadata.mygo:2051:3*/	return __mygo_expr_4
+ /*line zz_dynamic_metadata.gen.go:2195:1*/}
+ /*line dynamic_metadata.mygo:2086:1*/func dynamicImplementationMethod(record metadata.Implementation, method ast2.ImplMethod, ifaceMethods []ast2.FuncSig, ifaceTps []string, ifaceArgs []ast2.TypeExpr, iface ast2.TypeExpr, dynamicTarget ast2.TypeExpr, adapterTarget ast2.TypeExpr, implTypeParams []string, id string, importPath string, aliases map[string]string) metadata.Implementation {
 	scope := "method:" + id + ":" + method.Sig.Name
 	methodTypeParams := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(implTypeParams, method.Sig.TypeParams)
 	logical := metadata.Adapter{Method: method.Sig.Name, Symbol: "", HiddenParameterIndex: 0, TypeParams: dynamicMetadataTypeParams(method.Sig.TypeParams, scope), LogicalParameters: dynamicMetadataFields(method.Sig.Params, importPath, aliases, methodTypeParams, scope), LogicalResults: dynamicMetadataResults(method.Sig.Ret, importPath, aliases, methodTypeParams, scope), LogicalUsing: dynamicMetadataConstraints(method.Sig.Using, importPath, aliases, methodTypeParams, scope), GoParameters: []metadata.Type{}, GoResults: []metadata.Type{}, ABI: metadata.AdapterABI, Supported: false, UnsupportedReason: ""}
- /*line dynamic_metadata.mygo:2031:17*/	__mygo_expr_0 := dynamicMetadataMethodByName(ifaceMethods, method.Sig.Name)
+ /*line dynamic_metadata.mygo:2116:17*/	__mygo_expr_0 := dynamicMetadataMethodByName(ifaceMethods, method.Sig.Name)
 	var __mygo_expr_1 metadata.Adapter
 	if _, ok := __mygo_expr_0.(Option__None[ast2.FuncSig]); ok {
 		__mygo_expr_1 = dynamicAdapterReason(logical, "implementation method is missing from the interface")
- /*line zz_dynamic_metadata.gen.go:2132:1*/	} else {
- /*line dynamic_metadata.mygo:2031:17*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.FuncSig]); ok {
- /*line dynamic_metadata.mygo:2036:7*/			var __mygo_expr_8 metadata.Adapter
- /*line dynamic_metadata.mygo:2036:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(implTypeParams) > 0 {
- /*line dynamic_metadata.mygo:2036:7*/				__mygo_expr_8 = dynamicAdapterReason(logical, "adapter cannot capture implementation target type parameters")
- /*line zz_dynamic_metadata.gen.go:2137:1*/			} else {
- /*line dynamic_metadata.mygo:2038:13*/				var __mygo_expr_7 metadata.Adapter
- /*line dynamic_metadata.mygo:2038:13*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(method.Sig.Using) > 0 {
- /*line dynamic_metadata.mygo:2038:13*/					__mygo_expr_7 = dynamicAdapterReason(logical, "method requires using dictionaries outside the dynamic adapter ABI")
- /*line zz_dynamic_metadata.gen.go:2141:1*/				} else {
- /*line dynamic_metadata.mygo:2041:9*/					__mygo_expr_3 := dynamicHiddenParameter(method.Sig.Params, dynamicTarget, Some[ast2.FuncSig](__mygo_match___mygo_expr_2.F0), ifaceTps, ifaceArgs, 0, -1)
+ /*line zz_dynamic_metadata.gen.go:2204:1*/	} else {
+ /*line dynamic_metadata.mygo:2116:17*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.FuncSig]); ok {
+ /*line dynamic_metadata.mygo:2121:7*/			var __mygo_expr_8 metadata.Adapter
+ /*line dynamic_metadata.mygo:2121:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(implTypeParams) > 0 {
+ /*line dynamic_metadata.mygo:2121:7*/				__mygo_expr_8 = dynamicAdapterReason(logical, "adapter cannot capture implementation target type parameters")
+ /*line zz_dynamic_metadata.gen.go:2209:1*/			} else {
+ /*line dynamic_metadata.mygo:2123:13*/				var __mygo_expr_7 metadata.Adapter
+ /*line dynamic_metadata.mygo:2123:13*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(method.Sig.Using) > 0 {
+ /*line dynamic_metadata.mygo:2123:13*/					__mygo_expr_7 = dynamicAdapterReason(logical, "method requires using dictionaries outside the dynamic adapter ABI")
+ /*line zz_dynamic_metadata.gen.go:2213:1*/				} else {
+ /*line dynamic_metadata.mygo:2126:9*/					__mygo_expr_3 := dynamicHiddenParameter(method.Sig.Params, dynamicTarget, Some[ast2.FuncSig](__mygo_match___mygo_expr_2.F0), ifaceTps, ifaceArgs, 0, -1)
 					var __mygo_expr_4 metadata.Adapter
 					if _, ok := __mygo_expr_3.(Option__None[int]); ok {
 						__mygo_expr_4 = dynamicAdapterReason(logical, "method does not have exactly one direct hidden-type parameter")
- /*line zz_dynamic_metadata.gen.go:2146:1*/					} else {
- /*line dynamic_metadata.mygo:2041:9*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[int]); ok {
- /*line dynamic_metadata.mygo:2054:13*/							var __mygo_expr_6 metadata.Adapter
- /*line dynamic_metadata.mygo:2054:16*/							if dynamicHasNestedHiddenParams(__mygo_match___mygo_expr_2.F0, ifaceTps, ifaceArgs, __mygo_match___mygo_expr_5.F0) {
- /*line dynamic_metadata.mygo:2054:13*/								__mygo_expr_6 = dynamicAdapterReason(logical, "method parameter contains a callback or nested value of the hidden type")
- /*line zz_dynamic_metadata.gen.go:2151:1*/							} else {
- /*line dynamic_metadata.mygo:2054:13*/								__mygo_expr_6 = dynamicAdapterUpdate(logical, dynamicAdapterSymbol(implStem(adapterTarget, Some[ast2.TypeExpr](iface), typeParamSet(implTypeParams)), ifaceNameOf(iface), method.Sig.Name), __mygo_match___mygo_expr_5.F0, true, dynamicAdapterGoParameters(method.Sig.Params, __mygo_match___mygo_expr_5.F0, importPath, aliases, scope), logical.LogicalResults, "")
- /*line zz_dynamic_metadata.gen.go:2153:1*/							}
- /*line dynamic_metadata.mygo:2041:9*/							__mygo_expr_4 = __mygo_expr_6
+ /*line zz_dynamic_metadata.gen.go:2218:1*/					} else {
+ /*line dynamic_metadata.mygo:2126:9*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[int]); ok {
+ /*line dynamic_metadata.mygo:2139:13*/							var __mygo_expr_6 metadata.Adapter
+ /*line dynamic_metadata.mygo:2139:16*/							if dynamicHasNestedHiddenParams(__mygo_match___mygo_expr_2.F0, ifaceTps, ifaceArgs, __mygo_match___mygo_expr_5.F0) {
+ /*line dynamic_metadata.mygo:2139:13*/								__mygo_expr_6 = dynamicAdapterReason(logical, "method parameter contains a callback or nested value of the hidden type")
+ /*line zz_dynamic_metadata.gen.go:2223:1*/							} else {
+ /*line dynamic_metadata.mygo:2139:13*/								__mygo_expr_6 = dynamicAdapterUpdate(logical, dynamicAdapterSymbol(implStem(adapterTarget, Some[ast2.TypeExpr](iface), typeParamSet(implTypeParams)), ifaceNameOf(iface), method.Sig.Name), __mygo_match___mygo_expr_5.F0, true, dynamicAdapterGoParameters(method.Sig.Params, __mygo_match___mygo_expr_5.F0, importPath, aliases, scope), logical.LogicalResults, "")
+ /*line zz_dynamic_metadata.gen.go:2225:1*/							}
+ /*line dynamic_metadata.mygo:2126:9*/							__mygo_expr_4 = __mygo_expr_6
 						} else {
- /*line zz_dynamic_metadata.gen.go:2156:1*/						}
+ /*line zz_dynamic_metadata.gen.go:2228:1*/						}
 					}
- /*line dynamic_metadata.mygo:2038:13*/					__mygo_expr_7 = __mygo_expr_4
- /*line zz_dynamic_metadata.gen.go:2159:1*/				}
- /*line dynamic_metadata.mygo:2036:7*/				__mygo_expr_8 = __mygo_expr_7
- /*line zz_dynamic_metadata.gen.go:2161:1*/			}
- /*line dynamic_metadata.mygo:2031:17*/			__mygo_expr_1 = __mygo_expr_8
+ /*line dynamic_metadata.mygo:2123:13*/					__mygo_expr_7 = __mygo_expr_4
+ /*line zz_dynamic_metadata.gen.go:2231:1*/				}
+ /*line dynamic_metadata.mygo:2121:7*/				__mygo_expr_8 = __mygo_expr_7
+ /*line zz_dynamic_metadata.gen.go:2233:1*/			}
+ /*line dynamic_metadata.mygo:2116:17*/			__mygo_expr_1 = __mygo_expr_8
 		} else {
- /*line zz_dynamic_metadata.gen.go:2164:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2236:1*/		}
 	}
- /*line dynamic_metadata.mygo:2001:1*/	adapter := __mygo_expr_1
- /*line dynamic_metadata.mygo:2085:3*/	return metadata.Implementation{ID: record.ID, Name: record.Name, Interface: record.Interface, Target: record.Target, TypeParams: record.TypeParams, Constraints: record.Constraints, Methods: MygoIN5SliceM6Append(record.Methods, adapter)}
- /*line zz_dynamic_metadata.gen.go:2168:1*/}
- /*line dynamic_metadata.mygo:2096:1*/func dynamicAdapterUpdate(adapter metadata.Adapter, symbol string, hidden int, supported bool, goParameters []metadata.Type, goResults []metadata.Type, reason string) metadata.Adapter {
- /*line dynamic_metadata.mygo:2105:3*/	return metadata.Adapter{Method: adapter.Method, Symbol: symbol, HiddenParameterIndex: hidden, TypeParams: adapter.TypeParams, LogicalParameters: adapter.LogicalParameters, LogicalResults: adapter.LogicalResults, LogicalUsing: adapter.LogicalUsing, GoParameters: goParameters, GoResults: goResults, ABI: adapter.ABI, Supported: supported, UnsupportedReason: reason}
- /*line zz_dynamic_metadata.gen.go:2171:1*/}
- /*line dynamic_metadata.mygo:2121:1*/func dynamicAdapterReason(adapter metadata.Adapter, reason string) metadata.Adapter {
- /*line dynamic_metadata.mygo:2122:3*/	return dynamicAdapterUpdate(adapter, adapter.Symbol, adapter.HiddenParameterIndex, false, []metadata.Type{}, []metadata.Type{}, reason)
- /*line zz_dynamic_metadata.gen.go:2174:1*/}
- /*line dynamic_metadata.mygo:2125:1*/func dynamicAdapterGoParameters(params []ast2.Param, hiddenIndex int, importPath string, aliases map[string]string, scope string) []metadata.Type {
- /*line dynamic_metadata.mygo:2132:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]metadata.Type{dynamicSimpleType("builtin", "any")}, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(dynamicIndexed(params), func(pair struct {
- /*line dynamic_metadata.mygo:2132:78*/		F0 int
+ /*line dynamic_metadata.mygo:2086:1*/	adapter := __mygo_expr_1
+ /*line dynamic_metadata.mygo:2170:3*/	return metadata.Implementation{ID: record.ID, Name: record.Name, Interface: record.Interface, Target: record.Target, TypeParams: record.TypeParams, Constraints: record.Constraints, Methods: MygoIN5SliceM6Append(record.Methods, adapter)}
+ /*line zz_dynamic_metadata.gen.go:2240:1*/}
+ /*line dynamic_metadata.mygo:2181:1*/func dynamicAdapterUpdate(adapter metadata.Adapter, symbol string, hidden int, supported bool, goParameters []metadata.Type, goResults []metadata.Type, reason string) metadata.Adapter {
+ /*line dynamic_metadata.mygo:2190:3*/	return metadata.Adapter{Method: adapter.Method, Symbol: symbol, HiddenParameterIndex: hidden, TypeParams: adapter.TypeParams, LogicalParameters: adapter.LogicalParameters, LogicalResults: adapter.LogicalResults, LogicalUsing: adapter.LogicalUsing, GoParameters: goParameters, GoResults: goResults, ABI: adapter.ABI, Supported: supported, UnsupportedReason: reason}
+ /*line zz_dynamic_metadata.gen.go:2243:1*/}
+ /*line dynamic_metadata.mygo:2206:1*/func dynamicAdapterReason(adapter metadata.Adapter, reason string) metadata.Adapter {
+ /*line dynamic_metadata.mygo:2207:3*/	return dynamicAdapterUpdate(adapter, adapter.Symbol, adapter.HiddenParameterIndex, false, []metadata.Type{}, []metadata.Type{}, reason)
+ /*line zz_dynamic_metadata.gen.go:2246:1*/}
+ /*line dynamic_metadata.mygo:2210:1*/func dynamicAdapterGoParameters(params []ast2.Param, hiddenIndex int, importPath string, aliases map[string]string, scope string) []metadata.Type {
+ /*line dynamic_metadata.mygo:2217:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]metadata.Type{dynamicSimpleType("builtin", "any")}, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(dynamicIndexed(params), func(pair struct {
+ /*line dynamic_metadata.mygo:2217:78*/		F0 int
 		F1 ast2.Param
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 ast2.Param
- /*line zz_dynamic_metadata.gen.go:2183:1*/		}
- /*line dynamic_metadata.mygo:2132:78*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:2255:1*/		}
+ /*line dynamic_metadata.mygo:2217:78*/		__mygo_expr_0 = pair
 		var index int
 		index = __mygo_expr_0.F0
- /*line dynamic_metadata.mygo:2134:5*/		return index != hiddenIndex
- /*line dynamic_metadata.mygo:2135:12*/	}), func(pair_1 struct {
+ /*line dynamic_metadata.mygo:2219:5*/		return index != hiddenIndex
+ /*line dynamic_metadata.mygo:2220:12*/	}), func(pair_1 struct {
 		F0 int
 		F1 ast2.Param
 	}) metadata.Type {
 		var __mygo_expr_1 struct {
 			F0 int
 			F1 ast2.Param
- /*line zz_dynamic_metadata.gen.go:2195:1*/		}
- /*line dynamic_metadata.mygo:2135:12*/		__mygo_expr_1 = pair_1
+ /*line zz_dynamic_metadata.gen.go:2267:1*/		}
+ /*line dynamic_metadata.mygo:2220:12*/		__mygo_expr_1 = pair_1
 		var param ast2.Param
 		param = __mygo_expr_1.F1
- /*line dynamic_metadata.mygo:2137:5*/		return dynamicMetadataType(param.Type, importPath, aliases, []string{}, scope)
- /*line zz_dynamic_metadata.gen.go:2200:1*/	}))
+ /*line dynamic_metadata.mygo:2222:5*/		return dynamicMetadataType(param.Type, importPath, aliases, []string{}, scope)
+ /*line zz_dynamic_metadata.gen.go:2272:1*/	}))
 }
- /*line dynamic_metadata.mygo:2141:1*/func ifaceNameOf(iface ast2.TypeExpr) string {
- /*line dynamic_metadata.mygo:2142:3*/	if ast2.TypeIsNamed(iface) {
- /*line dynamic_metadata.mygo:2143:5*/		return dynamicTypeShortName(ast2.TypeNamedName(iface))
- /*line dynamic_metadata.mygo:2142:3*/	} else {
- /*line dynamic_metadata.mygo:2145:5*/		return ""
- /*line zz_dynamic_metadata.gen.go:2207:1*/	}
+ /*line dynamic_metadata.mygo:2226:1*/func ifaceNameOf(iface ast2.TypeExpr) string {
+ /*line dynamic_metadata.mygo:2227:3*/	if ast2.TypeIsNamed(iface) {
+ /*line dynamic_metadata.mygo:2228:5*/		return dynamicTypeShortName(ast2.TypeNamedName(iface))
+ /*line dynamic_metadata.mygo:2227:3*/	} else {
+ /*line dynamic_metadata.mygo:2230:5*/		return ""
+ /*line zz_dynamic_metadata.gen.go:2279:1*/	}
 }
- /*line dynamic_metadata.mygo:2149:1*/func dynamicHasNestedHiddenParams(method ast2.FuncSig, ifaceTps []string, ifaceArgs []ast2.TypeExpr, hiddenIndex int) bool {
- /*line dynamic_metadata.mygo:2155:3*/	return MygoIN6OptionM6IsSome[*struct {
+ /*line dynamic_metadata.mygo:2234:1*/func dynamicHasNestedHiddenParams(method ast2.FuncSig, ifaceTps []string, ifaceArgs []ast2.TypeExpr, hiddenIndex int) bool {
+ /*line dynamic_metadata.mygo:2240:3*/	return MygoIN6OptionM6IsSome[*struct {
 		F0 int
 		F1 ast2.Param
- /*line dynamic_metadata.mygo:2155:3*/	}](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(method.Params), func(pair struct {
- /*line dynamic_metadata.mygo:2155:38*/		F0 int
+ /*line dynamic_metadata.mygo:2240:3*/	}](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(method.Params), func(pair struct {
+ /*line dynamic_metadata.mygo:2240:38*/		F0 int
 		F1 ast2.Param
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 ast2.Param
- /*line zz_dynamic_metadata.gen.go:2220:1*/		}
- /*line dynamic_metadata.mygo:2155:38*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:2292:1*/		}
+ /*line dynamic_metadata.mygo:2240:38*/		__mygo_expr_0 = pair
 		var index int
 		index = __mygo_expr_0.F0
 		var param ast2.Param
 		param = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:2157:5*/		return index != hiddenIndex && dynamicTypeContains(dynamicSubstitute(param.Type, ifaceTps, ifaceArgs), MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(ifaceArgs, 0), ast2.TypeExpr__UnitType__Ctor()))
- /*line zz_dynamic_metadata.gen.go:2227:1*/	}))
+ /*line dynamic_metadata.mygo:2242:5*/		return index != hiddenIndex && dynamicTypeContains(dynamicSubstitute(param.Type, ifaceTps, ifaceArgs), MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(ifaceArgs, 0), ast2.TypeExpr__UnitType__Ctor()))
+ /*line zz_dynamic_metadata.gen.go:2299:1*/	}))
 }
- /*line dynamic_metadata.mygo:2165:1*/func dynamicTypeContains(typ ast2.TypeExpr, target ast2.TypeExpr) bool {
- /*line dynamic_metadata.mygo:2167:5*/	var __mygo_expr_4 bool
+ /*line dynamic_metadata.mygo:2250:1*/func dynamicTypeContains(typ ast2.TypeExpr, target ast2.TypeExpr) bool {
+ /*line dynamic_metadata.mygo:2252:5*/	var __mygo_expr_4 bool
 	if ast2.TypeIsNamed(typ) {
 		__mygo_expr_4 = dynamicTypeListContains(ast2.TypeNamedArgs(typ), target)
 	} else {
- /*line dynamic_metadata.mygo:2169:11*/		var __mygo_expr_3 bool
+ /*line dynamic_metadata.mygo:2254:11*/		var __mygo_expr_3 bool
 		if ast2.TypeIsFunc(typ) {
 			__mygo_expr_3 = dynamicTypeListContains(ast2.TypeFuncParams(typ), target) || dynamicTypeContains(ast2.TypeFuncRet(typ), target)
 		} else {
- /*line dynamic_metadata.mygo:2172:11*/			var __mygo_expr_2 bool
+ /*line dynamic_metadata.mygo:2257:11*/			var __mygo_expr_2 bool
 			if ast2.TypeIsTuple(typ) {
 				__mygo_expr_2 = dynamicTypeListContains(ast2.TypeTupleItems(typ), target)
 			} else {
- /*line dynamic_metadata.mygo:2174:11*/				var __mygo_expr_1 bool
+ /*line dynamic_metadata.mygo:2259:11*/				var __mygo_expr_1 bool
 				if ast2.TypeIsInlineGo(typ) {
 					__mygo_expr_1 = dynamicTypeContains(ast2.TypeInlineGoInner(typ), target)
 				} else {
- /*line dynamic_metadata.mygo:2176:11*/					var __mygo_expr_0 bool
+ /*line dynamic_metadata.mygo:2261:11*/					var __mygo_expr_0 bool
 					if ast2.TypeIsArray(typ) {
 						__mygo_expr_0 = dynamicTypeContains(ast2.TypeArrayElement(typ), target)
 					} else {
 						__mygo_expr_0 = false
- /*line zz_dynamic_metadata.gen.go:2251:1*/					}
- /*line dynamic_metadata.mygo:2174:11*/					__mygo_expr_1 = __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:2253:1*/				}
- /*line dynamic_metadata.mygo:2172:11*/				__mygo_expr_2 = __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:2255:1*/			}
- /*line dynamic_metadata.mygo:2169:11*/			__mygo_expr_3 = __mygo_expr_2
- /*line zz_dynamic_metadata.gen.go:2257:1*/		}
- /*line dynamic_metadata.mygo:2167:5*/		__mygo_expr_4 = __mygo_expr_3
- /*line zz_dynamic_metadata.gen.go:2259:1*/	}
- /*line dynamic_metadata.mygo:2166:3*/	return ast2.TypesEqual(typ, target) || __mygo_expr_4
- /*line zz_dynamic_metadata.gen.go:2261:1*/}
- /*line dynamic_metadata.mygo:2184:1*/func dynamicTypeListContains(values []ast2.TypeExpr, target ast2.TypeExpr) bool {
- /*line dynamic_metadata.mygo:2185:3*/	return MygoIN6OptionM6IsSome[*ast2.TypeExpr](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(values, func(value ast2.TypeExpr) bool {
- /*line dynamic_metadata.mygo:2185:50*/		return dynamicTypeContains(value, target)
- /*line zz_dynamic_metadata.gen.go:2265:1*/	}))
+ /*line zz_dynamic_metadata.gen.go:2323:1*/					}
+ /*line dynamic_metadata.mygo:2259:11*/					__mygo_expr_1 = __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:2325:1*/				}
+ /*line dynamic_metadata.mygo:2257:11*/				__mygo_expr_2 = __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2327:1*/			}
+ /*line dynamic_metadata.mygo:2254:11*/			__mygo_expr_3 = __mygo_expr_2
+ /*line zz_dynamic_metadata.gen.go:2329:1*/		}
+ /*line dynamic_metadata.mygo:2252:5*/		__mygo_expr_4 = __mygo_expr_3
+ /*line zz_dynamic_metadata.gen.go:2331:1*/	}
+ /*line dynamic_metadata.mygo:2251:3*/	return ast2.TypesEqual(typ, target) || __mygo_expr_4
+ /*line zz_dynamic_metadata.gen.go:2333:1*/}
+ /*line dynamic_metadata.mygo:2269:1*/func dynamicTypeListContains(values []ast2.TypeExpr, target ast2.TypeExpr) bool {
+ /*line dynamic_metadata.mygo:2270:3*/	return MygoIN6OptionM6IsSome[*ast2.TypeExpr](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(values, func(value ast2.TypeExpr) bool {
+ /*line dynamic_metadata.mygo:2270:50*/		return dynamicTypeContains(value, target)
+ /*line zz_dynamic_metadata.gen.go:2337:1*/	}))
 }
- /*line dynamic_metadata.mygo:2188:1*/func dynamicSubstitute(typ ast2.TypeExpr, params []string, args []ast2.TypeExpr) ast2.TypeExpr {
- /*line dynamic_metadata.mygo:2193:3*/	if ast2.TypeIsNamed(typ) {
+ /*line dynamic_metadata.mygo:2273:1*/func dynamicSubstitute(typ ast2.TypeExpr, params []string, args []ast2.TypeExpr) ast2.TypeExpr {
+ /*line dynamic_metadata.mygo:2278:3*/	if ast2.TypeIsNamed(typ) {
 		name := ast2.TypeNamedName(typ)
 		namedArgs := ast2.TypeNamedArgs(typ)
- /*line dynamic_metadata.mygo:2196:5*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
- /*line dynamic_metadata.mygo:2197:7*/			return MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicParamIndex(params, name), func(index int) ast2.TypeExpr {
- /*line dynamic_metadata.mygo:2198:9*/				return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index), typ)
- /*line dynamic_metadata.mygo:2199:21*/			}), typ)
- /*line dynamic_metadata.mygo:2196:5*/		} else {
- /*line dynamic_metadata.mygo:2201:7*/			return ast2.NamedTypeExpr(name, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(namedArgs, func(arg ast2.TypeExpr) ast2.TypeExpr {
- /*line dynamic_metadata.mygo:2204:11*/				return dynamicSubstitute(arg, params, args)
- /*line zz_dynamic_metadata.gen.go:2278:1*/			}))
+ /*line dynamic_metadata.mygo:2281:5*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
+ /*line dynamic_metadata.mygo:2282:7*/			return MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicParamIndex(params, name), func(index int) ast2.TypeExpr {
+ /*line dynamic_metadata.mygo:2283:9*/				return MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(args, index), typ)
+ /*line dynamic_metadata.mygo:2284:21*/			}), typ)
+ /*line dynamic_metadata.mygo:2281:5*/		} else {
+ /*line dynamic_metadata.mygo:2286:7*/			return ast2.NamedTypeExpr(name, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(namedArgs, func(arg ast2.TypeExpr) ast2.TypeExpr {
+ /*line dynamic_metadata.mygo:2289:11*/				return dynamicSubstitute(arg, params, args)
+ /*line zz_dynamic_metadata.gen.go:2350:1*/			}))
 		}
- /*line dynamic_metadata.mygo:2193:3*/	} else {
- /*line dynamic_metadata.mygo:2208:9*/		if ast2.TypeIsFunc(typ) {
- /*line dynamic_metadata.mygo:2209:5*/			return ast2.FuncTypeExpr(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(ast2.TypeFuncParams(typ), func(param ast2.TypeExpr) ast2.TypeExpr {
- /*line dynamic_metadata.mygo:2211:9*/				return dynamicSubstitute(param, params, args)
- /*line dynamic_metadata.mygo:2213:7*/			}), dynamicSubstitute(ast2.TypeFuncRet(typ), params, args))
- /*line dynamic_metadata.mygo:2208:9*/		} else {
- /*line dynamic_metadata.mygo:2215:9*/			if ast2.TypeIsTuple(typ) {
- /*line dynamic_metadata.mygo:2216:5*/				return ast2.TupleTypeExpr(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(ast2.TypeTupleItems(typ), func(item ast2.TypeExpr) ast2.TypeExpr {
- /*line dynamic_metadata.mygo:2217:7*/					return dynamicSubstitute(item, params, args)
- /*line zz_dynamic_metadata.gen.go:2289:1*/				}))
- /*line dynamic_metadata.mygo:2215:9*/			} else {
- /*line dynamic_metadata.mygo:2219:9*/				if ast2.TypeIsArray(typ) {
- /*line dynamic_metadata.mygo:2220:5*/					return ast2.ArrayTypeExpr(dynamicSubstitute(ast2.TypeArrayElement(typ), params, args), ast2.TypeArrayLength(typ))
- /*line dynamic_metadata.mygo:2219:9*/				} else {
- /*line dynamic_metadata.mygo:2225:5*/					return typ
- /*line zz_dynamic_metadata.gen.go:2295:1*/				}
+ /*line dynamic_metadata.mygo:2278:3*/	} else {
+ /*line dynamic_metadata.mygo:2293:9*/		if ast2.TypeIsFunc(typ) {
+ /*line dynamic_metadata.mygo:2294:5*/			return ast2.FuncTypeExpr(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(ast2.TypeFuncParams(typ), func(param ast2.TypeExpr) ast2.TypeExpr {
+ /*line dynamic_metadata.mygo:2296:9*/				return dynamicSubstitute(param, params, args)
+ /*line dynamic_metadata.mygo:2298:7*/			}), dynamicSubstitute(ast2.TypeFuncRet(typ), params, args))
+ /*line dynamic_metadata.mygo:2293:9*/		} else {
+ /*line dynamic_metadata.mygo:2300:9*/			if ast2.TypeIsTuple(typ) {
+ /*line dynamic_metadata.mygo:2301:5*/				return ast2.TupleTypeExpr(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(ast2.TypeTupleItems(typ), func(item ast2.TypeExpr) ast2.TypeExpr {
+ /*line dynamic_metadata.mygo:2302:7*/					return dynamicSubstitute(item, params, args)
+ /*line zz_dynamic_metadata.gen.go:2361:1*/				}))
+ /*line dynamic_metadata.mygo:2300:9*/			} else {
+ /*line dynamic_metadata.mygo:2304:9*/				if ast2.TypeIsArray(typ) {
+ /*line dynamic_metadata.mygo:2305:5*/					return ast2.ArrayTypeExpr(dynamicSubstitute(ast2.TypeArrayElement(typ), params, args), ast2.TypeArrayLength(typ))
+ /*line dynamic_metadata.mygo:2304:9*/				} else {
+ /*line dynamic_metadata.mygo:2310:5*/					return typ
+ /*line zz_dynamic_metadata.gen.go:2367:1*/				}
 			}
 		}
 	}
 }
- /*line dynamic_metadata.mygo:2229:1*/func dynamicParamIndex(params []string, name string) Option[int] {
- /*line dynamic_metadata.mygo:2230:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(params), func(pair struct {
- /*line dynamic_metadata.mygo:2230:31*/		F0 int
+ /*line dynamic_metadata.mygo:2314:1*/func dynamicParamIndex(params []string, name string) Option[int] {
+ /*line dynamic_metadata.mygo:2315:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(params), func(pair struct {
+ /*line dynamic_metadata.mygo:2315:31*/		F0 int
 		F1 string
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 string
- /*line zz_dynamic_metadata.gen.go:2308:1*/		}
- /*line dynamic_metadata.mygo:2230:31*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:2380:1*/		}
+ /*line dynamic_metadata.mygo:2315:31*/		__mygo_expr_0 = pair
 		var param string
 		param = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:2232:5*/		return param == name
- /*line dynamic_metadata.mygo:2233:12*/	}), func(found *struct {
+ /*line dynamic_metadata.mygo:2317:5*/		return param == name
+ /*line dynamic_metadata.mygo:2318:12*/	}), func(found *struct {
 		F0 int
 		F1 string
 	}) int {
- /*line dynamic_metadata.mygo:2233:51*/		return (*found).F0
- /*line zz_dynamic_metadata.gen.go:2318:1*/	})
+ /*line dynamic_metadata.mygo:2318:51*/		return (*found).F0
+ /*line zz_dynamic_metadata.gen.go:2390:1*/	})
 }
- /*line dynamic_metadata.mygo:2236:1*/func dynamicMetadataMethodByName(methods []ast2.FuncSig, name string) Option[ast2.FuncSig] {
+ /*line dynamic_metadata.mygo:2321:1*/func dynamicMetadataMethodByName(methods []ast2.FuncSig, name string) Option[ast2.FuncSig] {
 	found := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(methods, func(method ast2.FuncSig) bool {
- /*line dynamic_metadata.mygo:2237:63*/		return method.Name == name
- /*line zz_dynamic_metadata.gen.go:2323:1*/	})
- /*line dynamic_metadata.mygo:2238:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(found, func(match *ast2.FuncSig) ast2.FuncSig {
- /*line dynamic_metadata.mygo:2238:60*/		return *match
- /*line zz_dynamic_metadata.gen.go:2326:1*/	})
+ /*line dynamic_metadata.mygo:2322:63*/		return method.Name == name
+ /*line zz_dynamic_metadata.gen.go:2395:1*/	})
+ /*line dynamic_metadata.mygo:2323:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(found, func(match *ast2.FuncSig) ast2.FuncSig {
+ /*line dynamic_metadata.mygo:2323:60*/		return *match
+ /*line zz_dynamic_metadata.gen.go:2398:1*/	})
 }
- /*line dynamic_metadata.mygo:2241:1*/func dynamicMetadataMethods(methods []ast2.FuncSig, packagePath string, aliases map[string]string, outer []string, scope string) []metadata.Method {
- /*line dynamic_metadata.mygo:2248:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(methods, func(method ast2.FuncSig) metadata.Method {
- /*line dynamic_metadata.mygo:2249:5*/		return dynamicMetadataMethod(method, packagePath, aliases, outer, scope)
- /*line zz_dynamic_metadata.gen.go:2331:1*/	})
+ /*line dynamic_metadata.mygo:2326:1*/func dynamicMetadataMethods(methods []ast2.FuncSig, packagePath string, aliases map[string]string, outer []string, scope string) []metadata.Method {
+ /*line dynamic_metadata.mygo:2333:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(methods, func(method ast2.FuncSig) metadata.Method {
+ /*line dynamic_metadata.mygo:2334:5*/		return dynamicMetadataMethod(method, packagePath, aliases, outer, scope)
+ /*line zz_dynamic_metadata.gen.go:2403:1*/	})
 }
- /*line dynamic_metadata.mygo:2253:1*/func dynamicMetadataMethod(method ast2.FuncSig, packagePath string, aliases map[string]string, outer []string, scope string) metadata.Method {
+ /*line dynamic_metadata.mygo:2338:1*/func dynamicMetadataMethod(method ast2.FuncSig, packagePath string, aliases map[string]string, outer []string, scope string) metadata.Method {
 	params := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(outer, method.TypeParams)
 	methodScope := scope + ":" + method.Name
- /*line dynamic_metadata.mygo:2262:3*/	return metadata.Method{Name: method.Name, TypeParams: dynamicMetadataTypeParams(method.TypeParams, methodScope), Parameters: dynamicMetadataFields(method.Params, packagePath, aliases, params, methodScope), Results: dynamicMetadataResults(method.Ret, packagePath, aliases, params, methodScope), Using: dynamicMetadataConstraints(method.Using, packagePath, aliases, params, methodScope)}
- /*line zz_dynamic_metadata.gen.go:2337:1*/}
- /*line dynamic_metadata.mygo:2271:1*/func dynamicMetadataFields(fields []ast2.Param, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Field {
- /*line dynamic_metadata.mygo:2278:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(fields, func(field ast2.Param) metadata.Field {
- /*line dynamic_metadata.mygo:2279:5*/		return metadata.Field{Name: field.Name, Type: dynamicMetadataType(field.Type, packagePath, aliases, params, scope), Tag: ""}
- /*line zz_dynamic_metadata.gen.go:2341:1*/	})
+ /*line dynamic_metadata.mygo:2347:3*/	return metadata.Method{Name: method.Name, TypeParams: dynamicMetadataTypeParams(method.TypeParams, methodScope), Parameters: dynamicMetadataFields(method.Params, packagePath, aliases, params, methodScope), Results: dynamicMetadataResults(method.Ret, packagePath, aliases, params, methodScope), Using: dynamicMetadataConstraints(method.Using, packagePath, aliases, params, methodScope)}
+ /*line zz_dynamic_metadata.gen.go:2409:1*/}
+ /*line dynamic_metadata.mygo:2356:1*/func dynamicMetadataFields(fields []ast2.Param, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Field {
+ /*line dynamic_metadata.mygo:2363:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(fields, func(field ast2.Param) metadata.Field {
+ /*line dynamic_metadata.mygo:2364:5*/		return metadata.Field{Name: field.Name, Type: dynamicMetadataType(field.Type, packagePath, aliases, params, scope), Tag: ""}
+ /*line zz_dynamic_metadata.gen.go:2413:1*/	})
 }
- /*line dynamic_metadata.mygo:2287:1*/func dynamicMetadataStructFields(fields []ast2.Field, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Field {
- /*line dynamic_metadata.mygo:2294:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(fields, func(field ast2.Field) metadata.Field {
- /*line dynamic_metadata.mygo:2295:5*/		return metadata.Field{Name: field.Name, Type: dynamicMetadataType(field.Type, packagePath, aliases, params, scope), Tag: dynamicOptionString(field.Tag)}
- /*line zz_dynamic_metadata.gen.go:2346:1*/	})
+ /*line dynamic_metadata.mygo:2372:1*/func dynamicMetadataStructFields(fields []ast2.Field, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Field {
+ /*line dynamic_metadata.mygo:2379:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(fields, func(field ast2.Field) metadata.Field {
+ /*line dynamic_metadata.mygo:2380:5*/		return metadata.Field{Name: field.Name, Type: dynamicMetadataType(field.Type, packagePath, aliases, params, scope), Tag: dynamicOptionString(field.Tag)}
+ /*line zz_dynamic_metadata.gen.go:2418:1*/	})
 }
- /*line dynamic_metadata.mygo:2303:1*/func dynamicMetadataResults(ret Option[ast2.TypeExpr], packagePath string, aliases map[string]string, params []string, scope string) []metadata.Type {
- /*line dynamic_metadata.mygo:2310:3*/	var __mygo_expr_0 []metadata.Type
+ /*line dynamic_metadata.mygo:2388:1*/func dynamicMetadataResults(ret Option[ast2.TypeExpr], packagePath string, aliases map[string]string, params []string, scope string) []metadata.Type {
+ /*line dynamic_metadata.mygo:2395:3*/	var __mygo_expr_0 []metadata.Type
 	if _, ok := ret.(Option__None[ast2.TypeExpr]); ok {
 		__mygo_expr_0 = []metadata.Type{}
- /*line zz_dynamic_metadata.gen.go:2352:1*/	} else {
- /*line dynamic_metadata.mygo:2310:3*/		if __mygo_match___mygo_expr_1, ok := ret.(Option__Some[ast2.TypeExpr]); ok {
- /*line dynamic_metadata.mygo:2313:7*/			var __mygo_expr_3 []metadata.Type
- /*line dynamic_metadata.mygo:2313:10*/			if ast2.TypeIsTuple(__mygo_match___mygo_expr_1.F0) {
- /*line dynamic_metadata.mygo:2313:7*/				__mygo_expr_3 = dynamicMetadataTypes(ast2.TypeTupleItems(__mygo_match___mygo_expr_1.F0), packagePath, aliases, params, scope)
- /*line zz_dynamic_metadata.gen.go:2357:1*/			} else {
- /*line dynamic_metadata.mygo:2315:13*/				var __mygo_expr_2 []metadata.Type
- /*line dynamic_metadata.mygo:2315:13*/				if ast2.TypeIsUnit(__mygo_match___mygo_expr_1.F0) {
- /*line dynamic_metadata.mygo:2315:13*/					__mygo_expr_2 = []metadata.Type{}
- /*line zz_dynamic_metadata.gen.go:2361:1*/				} else {
- /*line dynamic_metadata.mygo:2315:13*/					__mygo_expr_2 = []metadata.Type{dynamicMetadataType(__mygo_match___mygo_expr_1.F0, packagePath, aliases, params, scope)}
- /*line zz_dynamic_metadata.gen.go:2363:1*/				}
- /*line dynamic_metadata.mygo:2313:7*/				__mygo_expr_3 = __mygo_expr_2
- /*line zz_dynamic_metadata.gen.go:2365:1*/			}
- /*line dynamic_metadata.mygo:2310:3*/			__mygo_expr_0 = __mygo_expr_3
+ /*line zz_dynamic_metadata.gen.go:2424:1*/	} else {
+ /*line dynamic_metadata.mygo:2395:3*/		if __mygo_match___mygo_expr_1, ok := ret.(Option__Some[ast2.TypeExpr]); ok {
+ /*line dynamic_metadata.mygo:2398:7*/			var __mygo_expr_3 []metadata.Type
+ /*line dynamic_metadata.mygo:2398:10*/			if ast2.TypeIsTuple(__mygo_match___mygo_expr_1.F0) {
+ /*line dynamic_metadata.mygo:2398:7*/				__mygo_expr_3 = dynamicMetadataTypes(ast2.TypeTupleItems(__mygo_match___mygo_expr_1.F0), packagePath, aliases, params, scope)
+ /*line zz_dynamic_metadata.gen.go:2429:1*/			} else {
+ /*line dynamic_metadata.mygo:2400:13*/				var __mygo_expr_2 []metadata.Type
+ /*line dynamic_metadata.mygo:2400:13*/				if ast2.TypeIsUnit(__mygo_match___mygo_expr_1.F0) {
+ /*line dynamic_metadata.mygo:2400:13*/					__mygo_expr_2 = []metadata.Type{}
+ /*line zz_dynamic_metadata.gen.go:2433:1*/				} else {
+ /*line dynamic_metadata.mygo:2400:13*/					__mygo_expr_2 = []metadata.Type{dynamicMetadataType(__mygo_match___mygo_expr_1.F0, packagePath, aliases, params, scope)}
+ /*line zz_dynamic_metadata.gen.go:2435:1*/				}
+ /*line dynamic_metadata.mygo:2398:7*/				__mygo_expr_3 = __mygo_expr_2
+ /*line zz_dynamic_metadata.gen.go:2437:1*/			}
+ /*line dynamic_metadata.mygo:2395:3*/			__mygo_expr_0 = __mygo_expr_3
 		} else {
- /*line zz_dynamic_metadata.gen.go:2368:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2440:1*/		}
 	}
- /*line dynamic_metadata.mygo:2310:3*/	return __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:2371:1*/}
- /*line dynamic_metadata.mygo:2324:1*/func dynamicMetadataConstraints(constraints []ast2.Constraint, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Constraint {
- /*line dynamic_metadata.mygo:2331:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(constraints, func(constraint ast2.Constraint) metadata.Constraint {
- /*line dynamic_metadata.mygo:2332:5*/		return metadata.Constraint{Interface: constraint.Name, Arguments: dynamicMetadataTypes(constraint.Args, packagePath, aliases, params, scope)}
- /*line zz_dynamic_metadata.gen.go:2375:1*/	})
+ /*line dynamic_metadata.mygo:2395:3*/	return __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:2443:1*/}
+ /*line dynamic_metadata.mygo:2409:1*/func dynamicMetadataConstraints(constraints []ast2.Constraint, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Constraint {
+ /*line dynamic_metadata.mygo:2416:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(constraints, func(constraint ast2.Constraint) metadata.Constraint {
+ /*line dynamic_metadata.mygo:2417:5*/		return metadata.Constraint{Interface: constraint.Name, Arguments: dynamicMetadataTypes(constraint.Args, packagePath, aliases, params, scope)}
+ /*line zz_dynamic_metadata.gen.go:2447:1*/	})
 }
- /*line dynamic_metadata.mygo:2339:1*/func dynamicMetadataTypes(types []ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Type {
- /*line dynamic_metadata.mygo:2346:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(types, func(typ ast2.TypeExpr) metadata.Type {
- /*line dynamic_metadata.mygo:2347:5*/		return dynamicMetadataType(typ, packagePath, aliases, params, scope)
- /*line zz_dynamic_metadata.gen.go:2380:1*/	})
+ /*line dynamic_metadata.mygo:2424:1*/func dynamicMetadataTypes(types []ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) []metadata.Type {
+ /*line dynamic_metadata.mygo:2431:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(types, func(typ ast2.TypeExpr) metadata.Type {
+ /*line dynamic_metadata.mygo:2432:5*/		return dynamicMetadataType(typ, packagePath, aliases, params, scope)
+ /*line zz_dynamic_metadata.gen.go:2452:1*/	})
 }
- /*line dynamic_metadata.mygo:2351:1*/func dynamicMetadataType(typ ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) metadata.Type {
- /*line zz_dynamic_metadata.gen.go:2383:1*/	for {
- /*line dynamic_metadata.mygo:2358:6*/		if ast2.TypeIsNamed(typ) {
- /*line dynamic_metadata.mygo:2358:3*/			name := ast2.TypeNamedName(typ)
+ /*line dynamic_metadata.mygo:2436:1*/func dynamicMetadataType(typ ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) metadata.Type {
+ /*line zz_dynamic_metadata.gen.go:2455:1*/	for {
+ /*line dynamic_metadata.mygo:2443:6*/		if ast2.TypeIsNamed(typ) {
+ /*line dynamic_metadata.mygo:2443:3*/			name := ast2.TypeNamedName(typ)
 			namedArgs := ast2.TypeNamedArgs(typ)
- /*line dynamic_metadata.mygo:2361:5*/			__mygo_expr_0 := dynamicParamIndexByName(params, name)
+ /*line dynamic_metadata.mygo:2446:5*/			__mygo_expr_0 := dynamicParamIndexByName(params, name)
 			var __mygo_expr_1 metadata.Type
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[int]); ok {
- /*line dynamic_metadata.mygo:2363:9*/				var __mygo_expr_3 metadata.Type
- /*line dynamic_metadata.mygo:2363:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
- /*line dynamic_metadata.mygo:2363:9*/					__mygo_expr_3 = dynamicTypeParamMeta(dynamicMetadataTypeParamName(name), scope, __mygo_match___mygo_expr_2.F0)
- /*line zz_dynamic_metadata.gen.go:2393:1*/				} else {
- /*line dynamic_metadata.mygo:2363:9*/					__mygo_expr_3 = dynamicAppliedMeta(dynamicMetadataTypeParamName(name), scope, __mygo_match___mygo_expr_2.F0, dynamicMetadataTypes(namedArgs, packagePath, aliases, params, scope))
- /*line zz_dynamic_metadata.gen.go:2395:1*/				}
- /*line dynamic_metadata.mygo:2361:5*/				__mygo_expr_1 = __mygo_expr_3
+ /*line dynamic_metadata.mygo:2448:9*/				var __mygo_expr_3 metadata.Type
+ /*line dynamic_metadata.mygo:2448:12*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
+ /*line dynamic_metadata.mygo:2448:9*/					__mygo_expr_3 = dynamicTypeParamMeta(dynamicMetadataTypeParamName(name), scope, __mygo_match___mygo_expr_2.F0)
+ /*line zz_dynamic_metadata.gen.go:2465:1*/				} else {
+ /*line dynamic_metadata.mygo:2448:9*/					__mygo_expr_3 = dynamicAppliedMeta(dynamicMetadataTypeParamName(name), scope, __mygo_match___mygo_expr_2.F0, dynamicMetadataTypes(namedArgs, packagePath, aliases, params, scope))
+ /*line zz_dynamic_metadata.gen.go:2467:1*/				}
+ /*line dynamic_metadata.mygo:2446:5*/				__mygo_expr_1 = __mygo_expr_3
 			} else {
 				if _, ok := __mygo_expr_0.(Option__None[int]); ok {
 					__mygo_expr_1 = dynamicMetadataNamedTypeValue(name, namedArgs, packagePath, aliases, params, scope)
 				} else {
- /*line zz_dynamic_metadata.gen.go:2401:1*/				}
+ /*line zz_dynamic_metadata.gen.go:2473:1*/				}
 			}
- /*line dynamic_metadata.mygo:2361:5*/			return __mygo_expr_1
- /*line dynamic_metadata.mygo:2358:3*/		} else {
- /*line dynamic_metadata.mygo:2378:9*/			if ast2.TypeIsFunc(typ) {
- /*line dynamic_metadata.mygo:2379:5*/				return dynamicFunctionMeta(dynamicMetadataTypes(ast2.TypeFuncParams(typ), packagePath, aliases, params, scope), []metadata.Type{dynamicMetadataType(ast2.TypeFuncRet(typ), packagePath, aliases, params, scope)})
- /*line dynamic_metadata.mygo:2378:9*/			} else {
- /*line dynamic_metadata.mygo:2383:9*/				if ast2.TypeIsTuple(typ) {
- /*line dynamic_metadata.mygo:2384:5*/					return dynamicFullType("tuple", "", "", 0, "", dynamicMetadataTypes(ast2.TypeTupleItems(typ), packagePath, aliases, params, scope), []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line dynamic_metadata.mygo:2383:9*/				} else {
- /*line dynamic_metadata.mygo:2398:9*/					if ast2.TypeIsUnit(typ) {
- /*line dynamic_metadata.mygo:2399:5*/						return dynamicSimpleType("tuple", "")
- /*line dynamic_metadata.mygo:2398:9*/					} else {
- /*line dynamic_metadata.mygo:2400:9*/						if ast2.TypeIsInlineGo(typ) {
- /*line dynamic_metadata.mygo:2401:5*/							__tail_0 := ast2.TypeInlineGoInner(typ)
+ /*line dynamic_metadata.mygo:2446:5*/			return __mygo_expr_1
+ /*line dynamic_metadata.mygo:2443:3*/		} else {
+ /*line dynamic_metadata.mygo:2463:9*/			if ast2.TypeIsFunc(typ) {
+ /*line dynamic_metadata.mygo:2464:5*/				return dynamicFunctionMeta(dynamicMetadataTypes(ast2.TypeFuncParams(typ), packagePath, aliases, params, scope), []metadata.Type{dynamicMetadataType(ast2.TypeFuncRet(typ), packagePath, aliases, params, scope)})
+ /*line dynamic_metadata.mygo:2463:9*/			} else {
+ /*line dynamic_metadata.mygo:2468:9*/				if ast2.TypeIsTuple(typ) {
+ /*line dynamic_metadata.mygo:2469:5*/					return dynamicFullType("tuple", "", "", 0, "", dynamicMetadataTypes(ast2.TypeTupleItems(typ), packagePath, aliases, params, scope), []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line dynamic_metadata.mygo:2468:9*/				} else {
+ /*line dynamic_metadata.mygo:2483:9*/					if ast2.TypeIsUnit(typ) {
+ /*line dynamic_metadata.mygo:2484:5*/						return dynamicSimpleType("tuple", "")
+ /*line dynamic_metadata.mygo:2483:9*/					} else {
+ /*line dynamic_metadata.mygo:2485:9*/						if ast2.TypeIsInlineGo(typ) {
+ /*line dynamic_metadata.mygo:2486:5*/							__tail_0 := ast2.TypeInlineGoInner(typ)
 							__tail_1 := packagePath
 							__tail_2 := aliases
 							__tail_3 := params
 							__tail_4 := scope
 							typ, packagePath, aliases, params, scope = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							continue
- /*line dynamic_metadata.mygo:2400:9*/						} else {
- /*line dynamic_metadata.mygo:2403:5*/							return dynamicSimpleType("builtin", "any")
- /*line zz_dynamic_metadata.gen.go:2424:1*/						}
+ /*line dynamic_metadata.mygo:2485:9*/						} else {
+ /*line dynamic_metadata.mygo:2488:5*/							return dynamicSimpleType("builtin", "any")
+ /*line zz_dynamic_metadata.gen.go:2496:1*/						}
 					}
 				}
 			}
 		}
 	}
 }
- /*line dynamic_metadata.mygo:2407:1*/func dynamicParamIndexByName(params []string, name string) Option[int] {
- /*line dynamic_metadata.mygo:2408:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(params), func(pair struct {
- /*line dynamic_metadata.mygo:2408:31*/		F0 int
+ /*line dynamic_metadata.mygo:2492:1*/func dynamicParamIndexByName(params []string, name string) Option[int] {
+ /*line dynamic_metadata.mygo:2493:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(dynamicIndexed(params), func(pair struct {
+ /*line dynamic_metadata.mygo:2493:31*/		F0 int
 		F1 string
 	}) bool {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 string
- /*line zz_dynamic_metadata.gen.go:2439:1*/		}
- /*line dynamic_metadata.mygo:2408:31*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:2511:1*/		}
+ /*line dynamic_metadata.mygo:2493:31*/		__mygo_expr_0 = pair
 		var param string
 		param = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:2410:5*/		return dynamicMetadataTypeParamName(param) == name
- /*line dynamic_metadata.mygo:2411:12*/	}), func(found *struct {
+ /*line dynamic_metadata.mygo:2495:5*/		return dynamicMetadataTypeParamName(param) == name
+ /*line dynamic_metadata.mygo:2496:12*/	}), func(found *struct {
 		F0 int
 		F1 string
 	}) int {
- /*line dynamic_metadata.mygo:2411:51*/		return (*found).F0
- /*line zz_dynamic_metadata.gen.go:2449:1*/	})
+ /*line dynamic_metadata.mygo:2496:51*/		return (*found).F0
+ /*line zz_dynamic_metadata.gen.go:2521:1*/	})
 }
- /*line dynamic_metadata.mygo:2414:1*/func dynamicMetadataNamedTypeValue(name string, namedArgs []ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) metadata.Type {
- /*line dynamic_metadata.mygo:2422:6*/	if name == "Ref" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 1 {
- /*line dynamic_metadata.mygo:2423:5*/		return dynamicElementMeta("reference", dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
- /*line zz_dynamic_metadata.gen.go:2454:1*/	} else {
- /*line dynamic_metadata.mygo:2433:9*/		if (name == "Slice" || name == "Set") && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 1 {
- /*line dynamic_metadata.mygo:2434:5*/			return dynamicElementMeta("slice", dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
- /*line zz_dynamic_metadata.gen.go:2457:1*/		} else {
- /*line dynamic_metadata.mygo:2444:9*/			if name == "Map" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 2 {
- /*line dynamic_metadata.mygo:2445:5*/				return dynamicMapMeta(dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope), dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 1), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
- /*line dynamic_metadata.mygo:2444:9*/			} else {
-				primitive := dynamicPrimitiveName(name)
- /*line dynamic_metadata.mygo:2463:5*/				if primitive != "" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
- /*line dynamic_metadata.mygo:2464:7*/					return dynamicSimpleType("builtin", primitive)
- /*line dynamic_metadata.mygo:2463:5*/				} else {
-					dot := strings.Index(name, ".")
-					var __mygo_expr_0 Option[string]
-					if dot >= 0 {
-						__mygo_expr_0 = MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(aliases, dynamicPrefix(name, dot))
-					} else {
-						__mygo_expr_0 = None[string]()
- /*line zz_dynamic_metadata.gen.go:2471:1*/					}
- /*line dynamic_metadata.mygo:2463:5*/					aliasPath := __mygo_expr_0
-					var __mygo_expr_1 string
-					if dynamicPreludeTypeName(name) {
-						__mygo_expr_1 = dynamicPreludeImportPath
-					} else {
-						__mygo_expr_1 = MygoIN6OptionM8UnwrapOr(aliasPath, packagePath)
- /*line zz_dynamic_metadata.gen.go:2478:1*/					}
- /*line dynamic_metadata.mygo:2463:5*/					typePackage := __mygo_expr_1
-					var __mygo_expr_2 string
-					if dot >= 0 && MygoIN6OptionM6IsSome[string](aliasPath) {
-						__mygo_expr_2 = dynamicSubstringFrom(name, dot+1)
-					} else {
-						__mygo_expr_2 = name
- /*line zz_dynamic_metadata.gen.go:2485:1*/					}
- /*line dynamic_metadata.mygo:2463:5*/					shortName := __mygo_expr_2
- /*line dynamic_metadata.mygo:2482:7*/					return dynamicNamedMeta(shortName, typePackage, dynamicMetadataTypes(namedArgs, packagePath, aliases, params, scope))
- /*line zz_dynamic_metadata.gen.go:2488:1*/				}
+ /*line dynamic_metadata.mygo:2499:1*/func dynamicMetadataNamedTypeValue(name string, namedArgs []ast2.TypeExpr, packagePath string, aliases map[string]string, params []string, scope string) metadata.Type {
+ /*line dynamic_metadata.mygo:2507:6*/	if name == "Ref" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 1 {
+ /*line dynamic_metadata.mygo:2508:5*/		return dynamicElementMeta("reference", dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
+ /*line zz_dynamic_metadata.gen.go:2526:1*/	} else {
+ /*line dynamic_metadata.mygo:2518:9*/		if name == "Slice" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 1 {
+ /*line dynamic_metadata.mygo:2519:5*/			return dynamicElementMeta("slice", dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
+ /*line zz_dynamic_metadata.gen.go:2529:1*/		} else {
+ /*line dynamic_metadata.mygo:2529:9*/			if name == "Set" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 1 {
+ /*line dynamic_metadata.mygo:2530:5*/				return dynamicElementMeta("set", dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
+ /*line zz_dynamic_metadata.gen.go:2532:1*/			} else {
+ /*line dynamic_metadata.mygo:2540:9*/				if name == "Map" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 2 {
+ /*line dynamic_metadata.mygo:2541:5*/					return dynamicMapMeta(dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 0), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope), dynamicMetadataType(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(namedArgs, 1), ast2.TypeExpr__UnitType__Ctor()), packagePath, aliases, params, scope))
+ /*line dynamic_metadata.mygo:2540:9*/				} else {
+					primitive := dynamicPrimitiveName(name)
+ /*line dynamic_metadata.mygo:2559:5*/					if primitive != "" && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(namedArgs) == 0 {
+ /*line dynamic_metadata.mygo:2560:7*/						return dynamicSimpleType("builtin", primitive)
+ /*line dynamic_metadata.mygo:2559:5*/					} else {
+						dot := strings.Index(name, ".")
+						var __mygo_expr_0 Option[string]
+						if dot >= 0 {
+							__mygo_expr_0 = MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(aliases, dynamicPrefix(name, dot))
+						} else {
+							__mygo_expr_0 = None[string]()
+ /*line zz_dynamic_metadata.gen.go:2546:1*/						}
+ /*line dynamic_metadata.mygo:2559:5*/						aliasPath := __mygo_expr_0
+						var __mygo_expr_1 string
+						if dynamicPreludeTypeName(name) {
+							__mygo_expr_1 = dynamicPreludeImportPath
+						} else {
+							__mygo_expr_1 = MygoIN6OptionM8UnwrapOr(aliasPath, packagePath)
+ /*line zz_dynamic_metadata.gen.go:2553:1*/						}
+ /*line dynamic_metadata.mygo:2559:5*/						typePackage := __mygo_expr_1
+						var __mygo_expr_2 string
+						if dot >= 0 && MygoIN6OptionM6IsSome[string](aliasPath) {
+							__mygo_expr_2 = dynamicSubstringFrom(name, dot+1)
+						} else {
+							__mygo_expr_2 = name
+ /*line zz_dynamic_metadata.gen.go:2560:1*/						}
+ /*line dynamic_metadata.mygo:2559:5*/						shortName := __mygo_expr_2
+ /*line dynamic_metadata.mygo:2578:7*/						return dynamicNamedMeta(shortName, typePackage, dynamicMetadataTypes(namedArgs, packagePath, aliases, params, scope))
+ /*line zz_dynamic_metadata.gen.go:2563:1*/					}
+				}
 			}
 		}
 	}
 }
- /*line dynamic_metadata.mygo:2491:1*/func dynamicPreludeTypeName(name string) bool {
- /*line dynamic_metadata.mygo:2492:3*/	return name == "Option" || name == "Result" || name == "Range"
- /*line zz_dynamic_metadata.gen.go:2495:1*/}
- /*line dynamic_metadata.mygo:2495:1*/func dynamicMetadataTypeParamName(param string) string {
+ /*line dynamic_metadata.mygo:2587:1*/func dynamicPreludeTypeName(name string) bool {
+ /*line dynamic_metadata.mygo:2588:3*/	return name == "Option" || name == "Result" || name == "Range"
+ /*line zz_dynamic_metadata.gen.go:2571:1*/}
+ /*line dynamic_metadata.mygo:2591:1*/func dynamicMetadataTypeParamName(param string) string {
 	index := strings.Index(param, "[")
- /*line dynamic_metadata.mygo:2497:3*/	if index >= 0 {
- /*line dynamic_metadata.mygo:2498:5*/		return strings.TrimSpace(dynamicPrefix(param, index))
- /*line dynamic_metadata.mygo:2497:3*/	} else {
- /*line dynamic_metadata.mygo:2500:5*/		return param
- /*line zz_dynamic_metadata.gen.go:2502:1*/	}
+ /*line dynamic_metadata.mygo:2593:3*/	if index >= 0 {
+ /*line dynamic_metadata.mygo:2594:5*/		return strings.TrimSpace(dynamicPrefix(param, index))
+ /*line dynamic_metadata.mygo:2593:3*/	} else {
+ /*line dynamic_metadata.mygo:2596:5*/		return param
+ /*line zz_dynamic_metadata.gen.go:2578:1*/	}
 }
- /*line dynamic_metadata.mygo:2504:1*/func dynamicPrimitiveName(name string) string {
- /*line dynamic_metadata.mygo:2505:3*/	if name == "Int" {
- /*line dynamic_metadata.mygo:2506:5*/		return "int"
- /*line dynamic_metadata.mygo:2505:3*/	} else {
- /*line dynamic_metadata.mygo:2507:9*/		if name == "Int8" {
- /*line dynamic_metadata.mygo:2508:5*/			return "int8"
- /*line dynamic_metadata.mygo:2507:9*/		} else {
- /*line dynamic_metadata.mygo:2509:9*/			if name == "Int16" {
- /*line dynamic_metadata.mygo:2510:5*/				return "int16"
- /*line dynamic_metadata.mygo:2509:9*/			} else {
- /*line dynamic_metadata.mygo:2511:9*/				if name == "Int32" || name == "rune" {
- /*line dynamic_metadata.mygo:2512:5*/					return "int32"
- /*line dynamic_metadata.mygo:2511:9*/				} else {
- /*line dynamic_metadata.mygo:2513:9*/					if name == "Int64" {
- /*line dynamic_metadata.mygo:2514:5*/						return "int64"
- /*line dynamic_metadata.mygo:2513:9*/					} else {
- /*line dynamic_metadata.mygo:2515:9*/						if name == "UInt" {
- /*line dynamic_metadata.mygo:2516:5*/							return "uint"
- /*line dynamic_metadata.mygo:2515:9*/						} else {
- /*line dynamic_metadata.mygo:2517:9*/							if name == "UInt8" || name == "byte" {
- /*line dynamic_metadata.mygo:2518:5*/								return "uint8"
- /*line dynamic_metadata.mygo:2517:9*/							} else {
- /*line dynamic_metadata.mygo:2519:9*/								if name == "UInt16" {
- /*line dynamic_metadata.mygo:2520:5*/									return "uint16"
- /*line dynamic_metadata.mygo:2519:9*/								} else {
- /*line dynamic_metadata.mygo:2521:9*/									if name == "UInt32" {
- /*line dynamic_metadata.mygo:2522:5*/										return "uint32"
- /*line dynamic_metadata.mygo:2521:9*/									} else {
- /*line dynamic_metadata.mygo:2523:9*/										if name == "UInt64" {
- /*line dynamic_metadata.mygo:2524:5*/											return "uint64"
- /*line dynamic_metadata.mygo:2523:9*/										} else {
- /*line dynamic_metadata.mygo:2525:9*/											if name == "Float32" {
- /*line dynamic_metadata.mygo:2526:5*/												return "float32"
- /*line dynamic_metadata.mygo:2525:9*/											} else {
- /*line dynamic_metadata.mygo:2527:9*/												if name == "Float64" {
- /*line dynamic_metadata.mygo:2528:5*/													return "float64"
- /*line dynamic_metadata.mygo:2527:9*/												} else {
- /*line dynamic_metadata.mygo:2529:9*/													if name == "Bool" {
- /*line dynamic_metadata.mygo:2530:5*/														return "bool"
- /*line dynamic_metadata.mygo:2529:9*/													} else {
- /*line dynamic_metadata.mygo:2531:9*/														if name == "String" {
- /*line dynamic_metadata.mygo:2532:5*/															return "string"
- /*line dynamic_metadata.mygo:2531:9*/														} else {
- /*line dynamic_metadata.mygo:2533:9*/															if name == "Any" {
- /*line dynamic_metadata.mygo:2534:5*/																return "any"
- /*line dynamic_metadata.mygo:2533:9*/															} else {
- /*line dynamic_metadata.mygo:2535:9*/																if name == "Error" {
- /*line dynamic_metadata.mygo:2536:5*/																	return "error"
- /*line dynamic_metadata.mygo:2535:9*/																} else {
- /*line dynamic_metadata.mygo:2538:5*/																	return ""
- /*line zz_dynamic_metadata.gen.go:2554:1*/																}
+ /*line dynamic_metadata.mygo:2600:1*/func dynamicPrimitiveName(name string) string {
+ /*line dynamic_metadata.mygo:2601:3*/	if name == "Int" {
+ /*line dynamic_metadata.mygo:2602:5*/		return "int"
+ /*line dynamic_metadata.mygo:2601:3*/	} else {
+ /*line dynamic_metadata.mygo:2603:9*/		if name == "Int8" {
+ /*line dynamic_metadata.mygo:2604:5*/			return "int8"
+ /*line dynamic_metadata.mygo:2603:9*/		} else {
+ /*line dynamic_metadata.mygo:2605:9*/			if name == "Int16" {
+ /*line dynamic_metadata.mygo:2606:5*/				return "int16"
+ /*line dynamic_metadata.mygo:2605:9*/			} else {
+ /*line dynamic_metadata.mygo:2607:9*/				if name == "Int32" || name == "rune" {
+ /*line dynamic_metadata.mygo:2608:5*/					return "int32"
+ /*line dynamic_metadata.mygo:2607:9*/				} else {
+ /*line dynamic_metadata.mygo:2609:9*/					if name == "Int64" {
+ /*line dynamic_metadata.mygo:2610:5*/						return "int64"
+ /*line dynamic_metadata.mygo:2609:9*/					} else {
+ /*line dynamic_metadata.mygo:2611:9*/						if name == "UInt" {
+ /*line dynamic_metadata.mygo:2612:5*/							return "uint"
+ /*line dynamic_metadata.mygo:2611:9*/						} else {
+ /*line dynamic_metadata.mygo:2613:9*/							if name == "UInt8" || name == "byte" {
+ /*line dynamic_metadata.mygo:2614:5*/								return "uint8"
+ /*line dynamic_metadata.mygo:2613:9*/							} else {
+ /*line dynamic_metadata.mygo:2615:9*/								if name == "UInt16" {
+ /*line dynamic_metadata.mygo:2616:5*/									return "uint16"
+ /*line dynamic_metadata.mygo:2615:9*/								} else {
+ /*line dynamic_metadata.mygo:2617:9*/									if name == "UInt32" {
+ /*line dynamic_metadata.mygo:2618:5*/										return "uint32"
+ /*line dynamic_metadata.mygo:2617:9*/									} else {
+ /*line dynamic_metadata.mygo:2619:9*/										if name == "UInt64" {
+ /*line dynamic_metadata.mygo:2620:5*/											return "uint64"
+ /*line dynamic_metadata.mygo:2619:9*/										} else {
+ /*line dynamic_metadata.mygo:2621:9*/											if name == "Float32" {
+ /*line dynamic_metadata.mygo:2622:5*/												return "float32"
+ /*line dynamic_metadata.mygo:2621:9*/											} else {
+ /*line dynamic_metadata.mygo:2623:9*/												if name == "Float64" {
+ /*line dynamic_metadata.mygo:2624:5*/													return "float64"
+ /*line dynamic_metadata.mygo:2623:9*/												} else {
+ /*line dynamic_metadata.mygo:2625:9*/													if name == "Bool" {
+ /*line dynamic_metadata.mygo:2626:5*/														return "bool"
+ /*line dynamic_metadata.mygo:2625:9*/													} else {
+ /*line dynamic_metadata.mygo:2627:9*/														if name == "String" {
+ /*line dynamic_metadata.mygo:2628:5*/															return "string"
+ /*line dynamic_metadata.mygo:2627:9*/														} else {
+ /*line dynamic_metadata.mygo:2629:9*/															if name == "Any" {
+ /*line dynamic_metadata.mygo:2630:5*/																return "any"
+ /*line dynamic_metadata.mygo:2629:9*/															} else {
+ /*line dynamic_metadata.mygo:2631:9*/																if name == "Error" {
+ /*line dynamic_metadata.mygo:2632:5*/																	return "error"
+ /*line dynamic_metadata.mygo:2631:9*/																} else {
+ /*line dynamic_metadata.mygo:2634:5*/																	return ""
+ /*line zz_dynamic_metadata.gen.go:2630:1*/																}
 															}
 														}
 													}
@@ -2568,117 +2644,117 @@ import . "github.com/mygo-lang/mygo/prelude"
 		}
 	}
 }
- /*line dynamic_metadata.mygo:2542:1*/func dynamicMetadataTypeParams(params []string, scope string) []metadata.TypeParam {
- /*line dynamic_metadata.mygo:2543:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(dynamicIndexed(params), func(pair struct {
- /*line dynamic_metadata.mygo:2543:30*/		F0 int
+ /*line dynamic_metadata.mygo:2638:1*/func dynamicMetadataTypeParams(params []string, scope string) []metadata.TypeParam {
+ /*line dynamic_metadata.mygo:2639:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(dynamicIndexed(params), func(pair struct {
+ /*line dynamic_metadata.mygo:2639:30*/		F0 int
 		F1 string
 	}) metadata.TypeParam {
 		var __mygo_expr_0 struct {
 			F0 int
 			F1 string
- /*line zz_dynamic_metadata.gen.go:2579:1*/		}
- /*line dynamic_metadata.mygo:2543:30*/		__mygo_expr_0 = pair
+ /*line zz_dynamic_metadata.gen.go:2655:1*/		}
+ /*line dynamic_metadata.mygo:2639:30*/		__mygo_expr_0 = pair
 		var index int
 		index = __mygo_expr_0.F0
 		var name string
 		name = __mygo_expr_0.F1
- /*line dynamic_metadata.mygo:2545:5*/		return metadata.TypeParam{Name: name, Scope: scope, Index: index}
- /*line zz_dynamic_metadata.gen.go:2586:1*/	})
+ /*line dynamic_metadata.mygo:2641:5*/		return metadata.TypeParam{Name: name, Scope: scope, Index: index}
+ /*line zz_dynamic_metadata.gen.go:2662:1*/	})
 }
- /*line dynamic_metadata.mygo:2553:1*/func dynamicNamedType(typ ast2.TypeExpr) Option[dynamicNamedTypeView] {
- /*line dynamic_metadata.mygo:2554:3*/	if !ast2.TypeIsNamed(typ) {
- /*line dynamic_metadata.mygo:2555:5*/		return None[dynamicNamedTypeView]()
- /*line dynamic_metadata.mygo:2554:3*/	} else {
+ /*line dynamic_metadata.mygo:2649:1*/func dynamicNamedType(typ ast2.TypeExpr) Option[dynamicNamedTypeView] {
+ /*line dynamic_metadata.mygo:2650:3*/	if !ast2.TypeIsNamed(typ) {
+ /*line dynamic_metadata.mygo:2651:5*/		return None[dynamicNamedTypeView]()
+ /*line dynamic_metadata.mygo:2650:3*/	} else {
 		name := ast2.TypeNamedName(typ)
 		args := ast2.TypeNamedArgs(typ)
 		dot := strings.Index(name, ".")
- /*line dynamic_metadata.mygo:2560:5*/		if dot >= 0 {
- /*line dynamic_metadata.mygo:2561:7*/			return Some[dynamicNamedTypeView](dynamicNamedTypeView{Name: dynamicSubstringFrom(name, dot+1), Args: args, Alias: dynamicPrefix(name, dot)})
- /*line dynamic_metadata.mygo:2560:5*/		} else {
- /*line dynamic_metadata.mygo:2567:7*/			return Some[dynamicNamedTypeView](dynamicNamedTypeView{Name: name, Args: args, Alias: ""})
- /*line zz_dynamic_metadata.gen.go:2599:1*/		}
+ /*line dynamic_metadata.mygo:2656:5*/		if dot >= 0 {
+ /*line dynamic_metadata.mygo:2657:7*/			return Some[dynamicNamedTypeView](dynamicNamedTypeView{Name: dynamicSubstringFrom(name, dot+1), Args: args, Alias: dynamicPrefix(name, dot)})
+ /*line dynamic_metadata.mygo:2656:5*/		} else {
+ /*line dynamic_metadata.mygo:2663:7*/			return Some[dynamicNamedTypeView](dynamicNamedTypeView{Name: name, Args: args, Alias: ""})
+ /*line zz_dynamic_metadata.gen.go:2675:1*/		}
 	}
 }
- /*line dynamic_metadata.mygo:2572:1*/func dynamicMetadataNamedType(typ ast2.TypeExpr) Option[dynamicNamedTypeView] {
- /*line dynamic_metadata.mygo:2573:3*/	return dynamicNamedType(typ)
- /*line zz_dynamic_metadata.gen.go:2604:1*/}
- /*line dynamic_metadata.mygo:2576:1*/func dynamicNamedTypeKind(typ ast2.TypeExpr) string {
- /*line dynamic_metadata.mygo:2577:3*/	if ast2.TypeIsNamed(typ) {
- /*line dynamic_metadata.mygo:2578:5*/		return "named"
- /*line dynamic_metadata.mygo:2577:3*/	} else {
- /*line dynamic_metadata.mygo:2580:5*/		return "defined"
- /*line zz_dynamic_metadata.gen.go:2610:1*/	}
+ /*line dynamic_metadata.mygo:2668:1*/func dynamicMetadataNamedType(typ ast2.TypeExpr) Option[dynamicNamedTypeView] {
+ /*line dynamic_metadata.mygo:2669:3*/	return dynamicNamedType(typ)
+ /*line zz_dynamic_metadata.gen.go:2680:1*/}
+ /*line dynamic_metadata.mygo:2672:1*/func dynamicNamedTypeKind(typ ast2.TypeExpr) string {
+ /*line dynamic_metadata.mygo:2673:3*/	if ast2.TypeIsNamed(typ) {
+ /*line dynamic_metadata.mygo:2674:5*/		return "named"
+ /*line dynamic_metadata.mygo:2673:3*/	} else {
+ /*line dynamic_metadata.mygo:2676:5*/		return "defined"
+ /*line zz_dynamic_metadata.gen.go:2686:1*/	}
 }
- /*line dynamic_metadata.mygo:2584:1*/func dynamicMetadataName(typ ast2.TypeExpr) string {
- /*line dynamic_metadata.mygo:2585:3*/	if ast2.TypeIsNamed(typ) {
- /*line dynamic_metadata.mygo:2586:5*/		return ast2.TypeNamedName(typ)
- /*line dynamic_metadata.mygo:2585:3*/	} else {
- /*line dynamic_metadata.mygo:2588:5*/		return ""
- /*line zz_dynamic_metadata.gen.go:2617:1*/	}
+ /*line dynamic_metadata.mygo:2680:1*/func dynamicMetadataName(typ ast2.TypeExpr) string {
+ /*line dynamic_metadata.mygo:2681:3*/	if ast2.TypeIsNamed(typ) {
+ /*line dynamic_metadata.mygo:2682:5*/		return ast2.TypeNamedName(typ)
+ /*line dynamic_metadata.mygo:2681:3*/	} else {
+ /*line dynamic_metadata.mygo:2684:5*/		return ""
+ /*line zz_dynamic_metadata.gen.go:2693:1*/	}
 }
- /*line dynamic_metadata.mygo:2594:1*/func dynamicEmittedInterfaces(files []SourceFileInput, localImportPath string, implementations []dynamicImplementationRef, byPath map[string]dynamicDependency) map[string]bool {
+ /*line dynamic_metadata.mygo:2690:1*/func dynamicEmittedInterfaces(files []SourceFileInput, localImportPath string, implementations []dynamicImplementationRef, byPath map[string]dynamicDependency) map[string]bool {
 	requested := dynamicReferencedIdentifiers(files)
 	bare := dynamicBareTypeNames(files)
 	dispatchable := dynamicDispatchableInterfaces(implementations, byPath)
 	groups := dynamicGroupImplementations(implementations)
 	var emitted map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2605:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicSortedKeys(groups), func(key string) {
- /*line dynamic_metadata.mygo:2605:34*/		refs := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{})
- /*line dynamic_metadata.mygo:2607:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
+ /*line dynamic_metadata.mygo:2701:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicSortedKeys(groups), func(key string) {
+ /*line dynamic_metadata.mygo:2701:34*/		refs := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{})
+ /*line dynamic_metadata.mygo:2703:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
 		if _, ok := __mygo_expr_0.(Option__None[dynamicImplementationRef]); ok {
- /*line zz_dynamic_metadata.gen.go:2629:1*/		} else {
- /*line dynamic_metadata.mygo:2607:5*/			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
+ /*line zz_dynamic_metadata.gen.go:2705:1*/		} else {
+ /*line dynamic_metadata.mygo:2703:5*/			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
 				interfaceID := __mygo_match___mygo_expr_1.F0.Value.Interface
 				if MygoIN3MapM11ContainsKey(dispatchable, key) || dynamicInterfaceRequested(requested, interfaceID.Name) || interfaceID.Package == localImportPath && MygoIN3MapM11ContainsKey(bare, interfaceID.Name) {
- /*line dynamic_metadata.mygo:2614:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(emitted, key, true)
- /*line dynamic_metadata.mygo:2607:5*/				} else {
- /*line zz_dynamic_metadata.gen.go:2635:1*/				}
- /*line dynamic_metadata.mygo:2607:5*/			} else {
- /*line zz_dynamic_metadata.gen.go:2637:1*/			}
+ /*line dynamic_metadata.mygo:2710:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(emitted, key, true)
+ /*line dynamic_metadata.mygo:2703:5*/				} else {
+ /*line zz_dynamic_metadata.gen.go:2711:1*/				}
+ /*line dynamic_metadata.mygo:2703:5*/			} else {
+ /*line zz_dynamic_metadata.gen.go:2713:1*/			}
 		}
- /*line dynamic_metadata.mygo:2607:5*/		return
- /*line zz_dynamic_metadata.gen.go:2640:1*/	})
- /*line dynamic_metadata.mygo:2618:3*/	return emitted
- /*line zz_dynamic_metadata.gen.go:2642:1*/}
- /*line dynamic_metadata.mygo:2621:1*/func dynamicDispatchableInterfaces(implementations []dynamicImplementationRef, byPath map[string]dynamicDependency) map[string]bool {
+ /*line dynamic_metadata.mygo:2703:5*/		return
+ /*line zz_dynamic_metadata.gen.go:2716:1*/	})
+ /*line dynamic_metadata.mygo:2714:3*/	return emitted
+ /*line zz_dynamic_metadata.gen.go:2718:1*/}
+ /*line dynamic_metadata.mygo:2717:1*/func dynamicDispatchableInterfaces(implementations []dynamicImplementationRef, byPath map[string]dynamicDependency) map[string]bool {
 	groups := dynamicGroupImplementations(implementations)
 	var dispatchable map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2627:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicSortedKeys(groups), func(key string) {
- /*line dynamic_metadata.mygo:2627:34*/		refs := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{})
- /*line dynamic_metadata.mygo:2629:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
+ /*line dynamic_metadata.mygo:2723:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicSortedKeys(groups), func(key string) {
+ /*line dynamic_metadata.mygo:2723:34*/		refs := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(groups, key), []dynamicImplementationRef{})
+ /*line dynamic_metadata.mygo:2725:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(refs, 0)
 		if _, ok := __mygo_expr_0.(Option__None[dynamicImplementationRef]); ok {
- /*line zz_dynamic_metadata.gen.go:2650:1*/		} else {
- /*line dynamic_metadata.mygo:2629:5*/			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
- /*line dynamic_metadata.mygo:2632:9*/				__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, __mygo_match___mygo_expr_1.F0.Value.Interface.Package)
+ /*line zz_dynamic_metadata.gen.go:2726:1*/		} else {
+ /*line dynamic_metadata.mygo:2725:5*/			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[dynamicImplementationRef]); ok {
+ /*line dynamic_metadata.mygo:2728:9*/				__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(byPath, __mygo_match___mygo_expr_1.F0.Value.Interface.Package)
 				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[dynamicDependency]); ok {
- /*line dynamic_metadata.mygo:2634:13*/					__mygo_expr_4 := dynamicFindMetadataInterface(__mygo_match___mygo_expr_3.F0.Meta, __mygo_match___mygo_expr_1.F0.Value.Interface.Name)
+ /*line dynamic_metadata.mygo:2730:13*/					__mygo_expr_4 := dynamicFindMetadataInterface(__mygo_match___mygo_expr_3.F0.Meta, __mygo_match___mygo_expr_1.F0.Value.Interface.Name)
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[metadata.InterfaceExport]); ok {
- /*line dynamic_metadata.mygo:2636:20*/						if MygoIN6OptionM6IsSome[*metadata.Method](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_5.F0.Methods, func(method metadata.Method) bool {
- /*line dynamic_metadata.mygo:2637:19*/							return dynamicGroupSupportsMethod(refs, method.Name)
- /*line dynamic_metadata.mygo:2634:13*/						})) {
- /*line dynamic_metadata.mygo:2639:19*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(dispatchable, key, true)
- /*line dynamic_metadata.mygo:2634:13*/						} else {
- /*line zz_dynamic_metadata.gen.go:2661:1*/						}
- /*line dynamic_metadata.mygo:2634:13*/					} else {
+ /*line dynamic_metadata.mygo:2732:20*/						if MygoIN6OptionM6IsSome[*metadata.Method](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(__mygo_match___mygo_expr_5.F0.Methods, func(method metadata.Method) bool {
+ /*line dynamic_metadata.mygo:2733:19*/							return dynamicGroupSupportsMethod(refs, method.Name)
+ /*line dynamic_metadata.mygo:2730:13*/						})) {
+ /*line dynamic_metadata.mygo:2735:19*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(dispatchable, key, true)
+ /*line dynamic_metadata.mygo:2730:13*/						} else {
+ /*line zz_dynamic_metadata.gen.go:2737:1*/						}
+ /*line dynamic_metadata.mygo:2730:13*/					} else {
 						if _, ok := __mygo_expr_4.(Option__None[metadata.InterfaceExport]); ok {
 						} else {
- /*line zz_dynamic_metadata.gen.go:2665:1*/						}
+ /*line zz_dynamic_metadata.gen.go:2741:1*/						}
 					}
- /*line dynamic_metadata.mygo:2632:9*/				} else {
+ /*line dynamic_metadata.mygo:2728:9*/				} else {
 					if _, ok := __mygo_expr_2.(Option__None[dynamicDependency]); ok {
 					} else {
- /*line zz_dynamic_metadata.gen.go:2670:1*/					}
+ /*line zz_dynamic_metadata.gen.go:2746:1*/					}
 				}
- /*line dynamic_metadata.mygo:2629:5*/			} else {
- /*line zz_dynamic_metadata.gen.go:2673:1*/			}
+ /*line dynamic_metadata.mygo:2725:5*/			} else {
+ /*line zz_dynamic_metadata.gen.go:2749:1*/			}
 		}
- /*line dynamic_metadata.mygo:2629:5*/		return
- /*line zz_dynamic_metadata.gen.go:2676:1*/	})
- /*line dynamic_metadata.mygo:2647:3*/	return dispatchable
- /*line zz_dynamic_metadata.gen.go:2678:1*/}
- /*line dynamic_metadata.mygo:2650:1*/func dynamicGroupSupportsMethod(refs []dynamicImplementationRef, method string) bool {
- /*line dynamic_metadata.mygo:2651:3*/	return MygoIN5SliceM3All(refs, func(ref dynamicImplementationRef) bool {
- /*line dynamic_metadata.mygo:2652:5*/		__mygo_expr_0 := dynamicFindMetadataAdapter(ref.Value, method)
+ /*line dynamic_metadata.mygo:2725:5*/		return
+ /*line zz_dynamic_metadata.gen.go:2752:1*/	})
+ /*line dynamic_metadata.mygo:2743:3*/	return dispatchable
+ /*line zz_dynamic_metadata.gen.go:2754:1*/}
+ /*line dynamic_metadata.mygo:2746:1*/func dynamicGroupSupportsMethod(refs []dynamicImplementationRef, method string) bool {
+ /*line dynamic_metadata.mygo:2747:3*/	return MygoIN5SliceM3All(refs, func(ref dynamicImplementationRef) bool {
+ /*line dynamic_metadata.mygo:2748:5*/		__mygo_expr_0 := dynamicFindMetadataAdapter(ref.Value, method)
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[metadata.Adapter]); ok {
 			__mygo_expr_1 = __mygo_match___mygo_expr_2.F0.Supported
@@ -2686,15 +2762,15 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[metadata.Adapter]); ok {
 				__mygo_expr_1 = false
 			} else {
- /*line zz_dynamic_metadata.gen.go:2689:1*/			}
+ /*line zz_dynamic_metadata.gen.go:2765:1*/			}
 		}
- /*line dynamic_metadata.mygo:2652:5*/		return __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:2692:1*/	})
+ /*line dynamic_metadata.mygo:2748:5*/		return __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2768:1*/	})
 }
- /*line dynamic_metadata.mygo:2659:1*/func dynamicInterfaceRequested(requested map[string]bool, ifaceName string) bool {
+ /*line dynamic_metadata.mygo:2755:1*/func dynamicInterfaceRequested(requested map[string]bool, ifaceName string) bool {
 	prefix := "MygoDynamic" + sanitizeGoIdent(ifaceName)
- /*line dynamic_metadata.mygo:2661:3*/	return MygoIN6OptionM6IsSome[*string](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(MygoIN3MapM4Keys(requested), func(name string) bool {
- /*line dynamic_metadata.mygo:2663:7*/		__mygo_expr_0 := dynamicStringAfterPrefix(name, prefix)
+ /*line dynamic_metadata.mygo:2757:3*/	return MygoIN6OptionM6IsSome[*string](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(MygoIN3MapM4Keys(requested), func(name string) bool {
+ /*line dynamic_metadata.mygo:2759:7*/		__mygo_expr_0 := dynamicStringAfterPrefix(name, prefix)
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "Call") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "From")
@@ -2702,123 +2778,123 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				__mygo_expr_1 = false
 			} else {
- /*line zz_dynamic_metadata.gen.go:2705:1*/			}
+ /*line zz_dynamic_metadata.gen.go:2781:1*/			}
 		}
- /*line dynamic_metadata.mygo:2662:5*/		return name == prefix || __mygo_expr_1
- /*line zz_dynamic_metadata.gen.go:2708:1*/	}))
+ /*line dynamic_metadata.mygo:2758:5*/		return name == prefix || __mygo_expr_1
+ /*line zz_dynamic_metadata.gen.go:2784:1*/	}))
 }
- /*line dynamic_metadata.mygo:2671:1*/func dynamicStringAfterPrefix(value string, prefix string) Option[string] {
- /*line dynamic_metadata.mygo:2672:3*/	if strings.HasPrefix(value, prefix) {
- /*line dynamic_metadata.mygo:2673:5*/		return Some[string](dynamicSubstringFrom(value, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix)))
- /*line dynamic_metadata.mygo:2672:3*/	} else {
- /*line dynamic_metadata.mygo:2675:5*/		return None[string]()
- /*line zz_dynamic_metadata.gen.go:2715:1*/	}
+ /*line dynamic_metadata.mygo:2767:1*/func dynamicStringAfterPrefix(value string, prefix string) Option[string] {
+ /*line dynamic_metadata.mygo:2768:3*/	if strings.HasPrefix(value, prefix) {
+ /*line dynamic_metadata.mygo:2769:5*/		return Some[string](dynamicSubstringFrom(value, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix)))
+ /*line dynamic_metadata.mygo:2768:3*/	} else {
+ /*line dynamic_metadata.mygo:2771:5*/		return None[string]()
+ /*line zz_dynamic_metadata.gen.go:2791:1*/	}
 }
- /*line dynamic_metadata.mygo:2679:1*/func dynamicFindMetadataInterface(value metadata.PackageMetadata, name string) Option[metadata.InterfaceExport] {
- /*line dynamic_metadata.mygo:2683:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(value.Exports.Interfaces, func(iface metadata.InterfaceExport) bool {
- /*line dynamic_metadata.mygo:2684:5*/		return iface.Name == name
- /*line dynamic_metadata.mygo:2685:12*/	}), func(found *metadata.InterfaceExport) metadata.InterfaceExport {
- /*line dynamic_metadata.mygo:2685:83*/		return *found
- /*line zz_dynamic_metadata.gen.go:2722:1*/	})
+ /*line dynamic_metadata.mygo:2775:1*/func dynamicFindMetadataInterface(value metadata.PackageMetadata, name string) Option[metadata.InterfaceExport] {
+ /*line dynamic_metadata.mygo:2779:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(value.Exports.Interfaces, func(iface metadata.InterfaceExport) bool {
+ /*line dynamic_metadata.mygo:2780:5*/		return iface.Name == name
+ /*line dynamic_metadata.mygo:2781:12*/	}), func(found *metadata.InterfaceExport) metadata.InterfaceExport {
+ /*line dynamic_metadata.mygo:2781:83*/		return *found
+ /*line zz_dynamic_metadata.gen.go:2798:1*/	})
 }
- /*line dynamic_metadata.mygo:2688:1*/func dynamicFindMetadataAdapter(value metadata.Implementation, name string) Option[metadata.Adapter] {
- /*line dynamic_metadata.mygo:2692:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(value.Methods, func(adapter metadata.Adapter) bool {
- /*line dynamic_metadata.mygo:2693:5*/		return adapter.Method == name
- /*line dynamic_metadata.mygo:2694:12*/	}), func(found *metadata.Adapter) metadata.Adapter {
- /*line dynamic_metadata.mygo:2694:67*/		return *found
- /*line zz_dynamic_metadata.gen.go:2729:1*/	})
+ /*line dynamic_metadata.mygo:2784:1*/func dynamicFindMetadataAdapter(value metadata.Implementation, name string) Option[metadata.Adapter] {
+ /*line dynamic_metadata.mygo:2788:3*/	return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(value.Methods, func(adapter metadata.Adapter) bool {
+ /*line dynamic_metadata.mygo:2789:5*/		return adapter.Method == name
+ /*line dynamic_metadata.mygo:2790:12*/	}), func(found *metadata.Adapter) metadata.Adapter {
+ /*line dynamic_metadata.mygo:2790:67*/		return *found
+ /*line zz_dynamic_metadata.gen.go:2805:1*/	})
 }
- /*line dynamic_metadata.mygo:2697:1*/func dynamicPackagesUsePrelude(packages []dynamicDependency) bool {
- /*line dynamic_metadata.mygo:2698:3*/	return MygoIN6OptionM6IsSome[*dynamicDependency](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(packages, func(pkg dynamicDependency) bool {
- /*line dynamic_metadata.mygo:2699:5*/		return MygoIN6OptionM6IsSome[*metadata.InterfaceExport](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(pkg.Meta.Exports.Interfaces, func(iface metadata.InterfaceExport) bool {
- /*line dynamic_metadata.mygo:2700:7*/			return MygoIN6OptionM6IsSome[*metadata.Method](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(iface.Methods, func(method metadata.Method) bool {
- /*line dynamic_metadata.mygo:2701:9*/				return dynamicFieldListUsesPackage(method.Parameters, dynamicPreludeImportPath) || dynamicTypeListUsesPackage(method.Results, dynamicPreludeImportPath)
- /*line zz_dynamic_metadata.gen.go:2736:1*/			}))
+ /*line dynamic_metadata.mygo:2793:1*/func dynamicPackagesUsePrelude(packages []dynamicDependency) bool {
+ /*line dynamic_metadata.mygo:2794:3*/	return MygoIN6OptionM6IsSome[*dynamicDependency](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(packages, func(pkg dynamicDependency) bool {
+ /*line dynamic_metadata.mygo:2795:5*/		return MygoIN6OptionM6IsSome[*metadata.InterfaceExport](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(pkg.Meta.Exports.Interfaces, func(iface metadata.InterfaceExport) bool {
+ /*line dynamic_metadata.mygo:2796:7*/			return MygoIN6OptionM6IsSome[*metadata.Method](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(iface.Methods, func(method metadata.Method) bool {
+ /*line dynamic_metadata.mygo:2797:9*/				return dynamicFieldListUsesPackage(method.Parameters, dynamicPreludeImportPath) || dynamicTypeListUsesPackage(method.Results, dynamicPreludeImportPath)
+ /*line zz_dynamic_metadata.gen.go:2812:1*/			}))
 		}))
 	}))
 }
- /*line dynamic_metadata.mygo:2708:1*/func dynamicTypeListUsesPackage(values []metadata.Type, packagePath string) bool {
- /*line dynamic_metadata.mygo:2709:3*/	return MygoIN6OptionM6IsSome[*metadata.Type](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(values, func(value metadata.Type) bool {
- /*line dynamic_metadata.mygo:2710:5*/		return dynamicTypeUsesPackage(value, packagePath)
- /*line zz_dynamic_metadata.gen.go:2743:1*/	}))
+ /*line dynamic_metadata.mygo:2804:1*/func dynamicTypeListUsesPackage(values []metadata.Type, packagePath string) bool {
+ /*line dynamic_metadata.mygo:2805:3*/	return MygoIN6OptionM6IsSome[*metadata.Type](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(values, func(value metadata.Type) bool {
+ /*line dynamic_metadata.mygo:2806:5*/		return dynamicTypeUsesPackage(value, packagePath)
+ /*line zz_dynamic_metadata.gen.go:2819:1*/	}))
 }
- /*line dynamic_metadata.mygo:2714:1*/func dynamicFieldListUsesPackage(fields []metadata.Field, packagePath string) bool {
- /*line dynamic_metadata.mygo:2715:3*/	return MygoIN6OptionM6IsSome[*metadata.Field](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(fields, func(field metadata.Field) bool {
- /*line dynamic_metadata.mygo:2716:5*/		return dynamicTypeUsesPackage(field.Type, packagePath)
- /*line zz_dynamic_metadata.gen.go:2748:1*/	}))
+ /*line dynamic_metadata.mygo:2810:1*/func dynamicFieldListUsesPackage(fields []metadata.Field, packagePath string) bool {
+ /*line dynamic_metadata.mygo:2811:3*/	return MygoIN6OptionM6IsSome[*metadata.Field](MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Find(fields, func(field metadata.Field) bool {
+ /*line dynamic_metadata.mygo:2812:5*/		return dynamicTypeUsesPackage(field.Type, packagePath)
+ /*line zz_dynamic_metadata.gen.go:2824:1*/	}))
 }
- /*line dynamic_metadata.mygo:2720:1*/func dynamicTypeUsesPackage(value metadata.Type, packagePath string) bool {
- /*line dynamic_metadata.mygo:2721:3*/	return value.Package == packagePath || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Element), func(element metadata.Type) bool {
- /*line dynamic_metadata.mygo:2723:7*/		return dynamicTypeUsesPackage(element, packagePath)
- /*line dynamic_metadata.mygo:2724:19*/	}), false) || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Key), func(key metadata.Type) bool {
- /*line dynamic_metadata.mygo:2726:7*/		return dynamicTypeUsesPackage(key, packagePath)
- /*line dynamic_metadata.mygo:2727:19*/	}), false) || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Value), func(item metadata.Type) bool {
- /*line dynamic_metadata.mygo:2729:7*/		return dynamicTypeUsesPackage(item, packagePath)
- /*line dynamic_metadata.mygo:2730:19*/	}), false) || dynamicTypeListUsesPackage(value.Arguments, packagePath) || dynamicTypeListUsesPackage(value.Parameters, packagePath) || dynamicTypeListUsesPackage(value.Results, packagePath)
- /*line zz_dynamic_metadata.gen.go:2758:1*/}
- /*line dynamic_metadata.mygo:2736:1*/func dynamicBareTypeNames(files []SourceFileInput) map[string]bool {
+ /*line dynamic_metadata.mygo:2816:1*/func dynamicTypeUsesPackage(value metadata.Type, packagePath string) bool {
+ /*line dynamic_metadata.mygo:2817:3*/	return value.Package == packagePath || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Element), func(element metadata.Type) bool {
+ /*line dynamic_metadata.mygo:2819:7*/		return dynamicTypeUsesPackage(element, packagePath)
+ /*line dynamic_metadata.mygo:2820:19*/	}), false) || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Key), func(key metadata.Type) bool {
+ /*line dynamic_metadata.mygo:2822:7*/		return dynamicTypeUsesPackage(key, packagePath)
+ /*line dynamic_metadata.mygo:2823:19*/	}), false) || MygoIN6OptionM8UnwrapOr(MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicRefOption(value.Value), func(item metadata.Type) bool {
+ /*line dynamic_metadata.mygo:2825:7*/		return dynamicTypeUsesPackage(item, packagePath)
+ /*line dynamic_metadata.mygo:2826:19*/	}), false) || dynamicTypeListUsesPackage(value.Arguments, packagePath) || dynamicTypeListUsesPackage(value.Parameters, packagePath) || dynamicTypeListUsesPackage(value.Results, packagePath)
+ /*line zz_dynamic_metadata.gen.go:2834:1*/}
+ /*line dynamic_metadata.mygo:2832:1*/func dynamicBareTypeNames(files []SourceFileInput) map[string]bool {
 	var names map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2738:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
- /*line dynamic_metadata.mygo:2739:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(ast2.CollectBareTypeNames(file.File), func(name string) {
- /*line dynamic_metadata.mygo:2740:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(names, name, true)
+ /*line dynamic_metadata.mygo:2834:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
+ /*line dynamic_metadata.mygo:2835:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(ast2.CollectBareTypeNames(file.File), func(name string) {
+ /*line dynamic_metadata.mygo:2836:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(names, name, true)
 			return
- /*line zz_dynamic_metadata.gen.go:2765:1*/		})
- /*line dynamic_metadata.mygo:2739:5*/		return
- /*line zz_dynamic_metadata.gen.go:2767:1*/	})
- /*line dynamic_metadata.mygo:2743:3*/	return names
- /*line zz_dynamic_metadata.gen.go:2769:1*/}
- /*line dynamic_metadata.mygo:2746:1*/func dynamicReferencedIdentifiers(files []SourceFileInput) map[string]bool {
+ /*line zz_dynamic_metadata.gen.go:2841:1*/		})
+ /*line dynamic_metadata.mygo:2835:5*/		return
+ /*line zz_dynamic_metadata.gen.go:2843:1*/	})
+ /*line dynamic_metadata.mygo:2839:3*/	return names
+ /*line zz_dynamic_metadata.gen.go:2845:1*/}
+ /*line dynamic_metadata.mygo:2842:1*/func dynamicReferencedIdentifiers(files []SourceFileInput) map[string]bool {
 	var requested map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2748:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
- /*line dynamic_metadata.mygo:2748:14*/		names := ast2.CollectIdentNames(file.File)
+ /*line dynamic_metadata.mygo:2844:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(files, func(file SourceFileInput) {
+ /*line dynamic_metadata.mygo:2844:14*/		names := ast2.CollectIdentNames(file.File)
 		dynamicNames := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(names, func(name string) bool {
- /*line dynamic_metadata.mygo:2750:64*/			return strings.HasPrefix(name, "MygoDynamic")
- /*line zz_dynamic_metadata.gen.go:2776:1*/		})
- /*line dynamic_metadata.mygo:2751:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicNames, func(name_1 string) {
- /*line dynamic_metadata.mygo:2752:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(requested, name_1, true)
+ /*line dynamic_metadata.mygo:2846:64*/			return strings.HasPrefix(name, "MygoDynamic")
+ /*line zz_dynamic_metadata.gen.go:2852:1*/		})
+ /*line dynamic_metadata.mygo:2847:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(dynamicNames, func(name_1 string) {
+ /*line dynamic_metadata.mygo:2848:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(requested, name_1, true)
 			return
- /*line zz_dynamic_metadata.gen.go:2780:1*/		})
- /*line dynamic_metadata.mygo:2751:5*/		return
- /*line zz_dynamic_metadata.gen.go:2782:1*/	})
- /*line dynamic_metadata.mygo:2755:3*/	return requested
- /*line zz_dynamic_metadata.gen.go:2784:1*/}
- /*line dynamic_metadata.mygo:2758:1*/func dynamicUsedLocalInterfaces(files []SourceFileInput, packageImportPath string, interfaces []metadata.InterfaceExport) map[string]bool {
+ /*line zz_dynamic_metadata.gen.go:2856:1*/		})
+ /*line dynamic_metadata.mygo:2847:5*/		return
+ /*line zz_dynamic_metadata.gen.go:2858:1*/	})
+ /*line dynamic_metadata.mygo:2851:3*/	return requested
+ /*line zz_dynamic_metadata.gen.go:2860:1*/}
+ /*line dynamic_metadata.mygo:2854:1*/func dynamicUsedLocalInterfaces(files []SourceFileInput, packageImportPath string, interfaces []metadata.InterfaceExport) map[string]bool {
 	var localNames map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2764:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(interfaces, func(iface metadata.InterfaceExport) {
- /*line dynamic_metadata.mygo:2765:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(localNames, iface.Name, true)
+ /*line dynamic_metadata.mygo:2860:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(interfaces, func(iface metadata.InterfaceExport) {
+ /*line dynamic_metadata.mygo:2861:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(localNames, iface.Name, true)
 		return
- /*line zz_dynamic_metadata.gen.go:2790:1*/	})
- /*line dynamic_metadata.mygo:2758:1*/	bare := dynamicBareTypeNames(files)
+ /*line zz_dynamic_metadata.gen.go:2866:1*/	})
+ /*line dynamic_metadata.mygo:2854:1*/	bare := dynamicBareTypeNames(files)
 	var used map[string]bool = map[string]bool{}
- /*line dynamic_metadata.mygo:2769:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(MygoIN3MapM4Keys(bare), func(name string) {
- /*line dynamic_metadata.mygo:2770:5*/		if MygoIN3MapM11ContainsKey(localNames, name) {
- /*line dynamic_metadata.mygo:2771:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(used, name, true)
+ /*line dynamic_metadata.mygo:2865:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(MygoIN3MapM4Keys(bare), func(name string) {
+ /*line dynamic_metadata.mygo:2866:5*/		if MygoIN3MapM11ContainsKey(localNames, name) {
+ /*line dynamic_metadata.mygo:2867:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(used, name, true)
 			return
- /*line dynamic_metadata.mygo:2770:5*/		} else {
+ /*line dynamic_metadata.mygo:2866:5*/		} else {
 			return
- /*line zz_dynamic_metadata.gen.go:2799:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2875:1*/		}
 	})
- /*line dynamic_metadata.mygo:2774:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(MygoIN3MapM4Keys(dynamicReferencedIdentifiers(files)), func(name_1 string) {
- /*line dynamic_metadata.mygo:2775:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(interfaces, func(iface_1 metadata.InterfaceExport) {
- /*line dynamic_metadata.mygo:2775:21*/			prefix := "MygoDynamic" + sanitizeGoIdent(iface_1.Name)
- /*line dynamic_metadata.mygo:2777:7*/			__mygo_expr_0 := dynamicStringAfterPrefix(name_1, prefix)
+ /*line dynamic_metadata.mygo:2870:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(MygoIN3MapM4Keys(dynamicReferencedIdentifiers(files)), func(name_1 string) {
+ /*line dynamic_metadata.mygo:2871:5*/		MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(interfaces, func(iface_1 metadata.InterfaceExport) {
+ /*line dynamic_metadata.mygo:2871:21*/			prefix := "MygoDynamic" + sanitizeGoIdent(iface_1.Name)
+ /*line dynamic_metadata.mygo:2873:7*/			__mygo_expr_0 := dynamicStringAfterPrefix(name_1, prefix)
 			if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line dynamic_metadata.mygo:2779:14*/				if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, "Call") || strings.HasPrefix(__mygo_match___mygo_expr_1.F0, "From") {
- /*line dynamic_metadata.mygo:2780:13*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(used, iface_1.Name, true)
- /*line dynamic_metadata.mygo:2777:7*/				} else {
- /*line zz_dynamic_metadata.gen.go:2809:1*/				}
- /*line dynamic_metadata.mygo:2777:7*/			} else {
+ /*line dynamic_metadata.mygo:2875:14*/				if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, "Call") || strings.HasPrefix(__mygo_match___mygo_expr_1.F0, "From") {
+ /*line dynamic_metadata.mygo:2876:13*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(used, iface_1.Name, true)
+ /*line dynamic_metadata.mygo:2873:7*/				} else {
+ /*line zz_dynamic_metadata.gen.go:2885:1*/				}
+ /*line dynamic_metadata.mygo:2873:7*/			} else {
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				} else {
- /*line zz_dynamic_metadata.gen.go:2813:1*/				}
+ /*line zz_dynamic_metadata.gen.go:2889:1*/				}
 			}
- /*line dynamic_metadata.mygo:2777:7*/			return
- /*line zz_dynamic_metadata.gen.go:2816:1*/		})
- /*line dynamic_metadata.mygo:2775:5*/		return
- /*line zz_dynamic_metadata.gen.go:2818:1*/	})
- /*line dynamic_metadata.mygo:2786:3*/	return used
- /*line zz_dynamic_metadata.gen.go:2820:1*/}
- /*line dynamic_metadata.mygo:2791:1*/func dynamicWrapDispatchSource(packageName string, declarations []string, imports dynamicImportTable) Result[string, error] {
+ /*line dynamic_metadata.mygo:2873:7*/			return
+ /*line zz_dynamic_metadata.gen.go:2892:1*/		})
+ /*line dynamic_metadata.mygo:2871:5*/		return
+ /*line zz_dynamic_metadata.gen.go:2894:1*/	})
+ /*line dynamic_metadata.mygo:2882:3*/	return used
+ /*line zz_dynamic_metadata.gen.go:2896:1*/}
+ /*line dynamic_metadata.mygo:2887:1*/func dynamicWrapDispatchSource(packageName string, declarations []string, imports dynamicImportTable) Result[string, error] {
 	body := strings.Join(declarations, "\n")
 	importList := dynamicUsedImports(packageName, body, dynamicImportTableList(imports))
 	header := "// Code generated by MyGO; DO NOT EDIT.\npackage " + packageName + "\n"
@@ -2827,121 +2903,121 @@ import . "github.com/mygo-lang/mygo/prelude"
 		__mygo_expr_0 = ""
 	} else {
 		__mygo_expr_0 = "import (\n" + strings.Join(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(importList, func(item dynamicImport) string {
- /*line dynamic_metadata.mygo:2805:11*/			return item.Alias + " " + strconv.Quote(item.Path)
- /*line dynamic_metadata.mygo:2807:9*/		}), "\n") + "\n)\n"
- /*line zz_dynamic_metadata.gen.go:2832:1*/	}
- /*line dynamic_metadata.mygo:2791:1*/	importsText := __mygo_expr_0
+ /*line dynamic_metadata.mygo:2901:11*/			return item.Alias + " " + strconv.Quote(item.Path)
+ /*line dynamic_metadata.mygo:2903:9*/		}), "\n") + "\n)\n"
+ /*line zz_dynamic_metadata.gen.go:2908:1*/	}
+ /*line dynamic_metadata.mygo:2887:1*/	importsText := __mygo_expr_0
 	source := header + importsText + body + "\n"
- /*line dynamic_metadata.mygo:2812:3*/	var __mygo_expr_2 Result[*ast.File, error]
+ /*line dynamic_metadata.mygo:2908:3*/	var __mygo_expr_2 Result[*ast.File, error]
 	__mygo_expr_3, __mygo_expr_1 := parser.ParseFile(token.NewFileSet(), "zz_mygo_dynamic.gen.go", source, parser.AllErrors)
 	if __mygo_expr_1 != nil {
 		__mygo_expr_2 = Err[*ast.File, error](__mygo_expr_1)
 	} else {
 		__mygo_expr_2 = Ok[*ast.File, error](__mygo_expr_3)
- /*line zz_dynamic_metadata.gen.go:2841:1*/	}
- /*line dynamic_metadata.mygo:2812:3*/	__mygo_expr_4 := __mygo_expr_2
+ /*line zz_dynamic_metadata.gen.go:2917:1*/	}
+ /*line dynamic_metadata.mygo:2908:3*/	__mygo_expr_4 := __mygo_expr_2
 	var __mygo_expr_5 Result[string, error]
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[*ast.File, error]); ok {
- /*line dynamic_metadata.mygo:2819:11*/		var __mygo_expr_8 Result[struct{}, error]
+ /*line dynamic_metadata.mygo:2915:11*/		var __mygo_expr_8 Result[struct{}, error]
 		__mygo_expr_7 := errors.New("dynamic dispatch generated invalid Go: " + __mygo_match___mygo_expr_6.F0.Error() + "\n" + source)
 		if __mygo_expr_7 != nil {
 			__mygo_expr_8 = Err[struct{}, error](__mygo_expr_7)
 		} else {
 			__mygo_expr_8 = Ok[struct{}, error](struct {
- /*line zz_dynamic_metadata.gen.go:2851:1*/			}{})
+ /*line zz_dynamic_metadata.gen.go:2927:1*/			}{})
 		}
- /*line dynamic_metadata.mygo:2812:3*/		__mygo_expr_5 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_8))
+ /*line dynamic_metadata.mygo:2908:3*/		__mygo_expr_5 = Err[string, error](MygoIN6ResultM9UnwrapErr[struct{}, error](__mygo_expr_8))
 	} else {
 		if _, ok := __mygo_expr_4.(Result__Ok[*ast.File, error]); ok {
 			__mygo_expr_5 = Ok[string, error](source)
 		} else {
- /*line zz_dynamic_metadata.gen.go:2858:1*/		}
+ /*line zz_dynamic_metadata.gen.go:2934:1*/		}
 	}
- /*line dynamic_metadata.mygo:2812:3*/	return __mygo_expr_5
- /*line zz_dynamic_metadata.gen.go:2861:1*/}
- /*line dynamic_metadata.mygo:2825:1*/func dynamicUsedImports(packageName string, declarations string, candidates []dynamicImport) []dynamicImport {
- /*line dynamic_metadata.mygo:2830:3*/	return func() []dynamicImport {
+ /*line dynamic_metadata.mygo:2908:3*/	return __mygo_expr_5
+ /*line zz_dynamic_metadata.gen.go:2937:1*/}
+ /*line dynamic_metadata.mygo:2921:1*/func dynamicUsedImports(packageName string, declarations string, candidates []dynamicImport) []dynamicImport {
+ /*line dynamic_metadata.mygo:2926:3*/	return func() []dynamicImport {
 		file, err := parser.ParseFile(token.NewFileSet(), "dynamic_declarations.go", "package "+packageName+"\n"+declarations, parser.AllErrors)
 		if err != nil {
 			return candidates
- /*line zz_dynamic_metadata.gen.go:2867:1*/		}
- /*line dynamic_metadata.mygo:2830:3*/		used := map[string]bool{}
+ /*line zz_dynamic_metadata.gen.go:2943:1*/		}
+ /*line dynamic_metadata.mygo:2926:3*/		used := map[string]bool{}
 		ast.Inspect(file, func(node ast.Node) bool {
 			selector, ok := node.(*ast.SelectorExpr)
 			if !ok {
 				return true
- /*line zz_dynamic_metadata.gen.go:2873:1*/			}
- /*line dynamic_metadata.mygo:2830:3*/			if alias, ok := selector.X.(*ast.Ident); ok {
+ /*line zz_dynamic_metadata.gen.go:2949:1*/			}
+ /*line dynamic_metadata.mygo:2926:3*/			if alias, ok := selector.X.(*ast.Ident); ok {
 				used[alias.Name] = true
- /*line zz_dynamic_metadata.gen.go:2876:1*/			}
- /*line dynamic_metadata.mygo:2830:3*/			return true
- /*line zz_dynamic_metadata.gen.go:2878:1*/		})
- /*line dynamic_metadata.mygo:2830:3*/		filtered := make([]dynamicImport, 0, len(candidates))
+ /*line zz_dynamic_metadata.gen.go:2952:1*/			}
+ /*line dynamic_metadata.mygo:2926:3*/			return true
+ /*line zz_dynamic_metadata.gen.go:2954:1*/		})
+ /*line dynamic_metadata.mygo:2926:3*/		filtered := make([]dynamicImport, 0, len(candidates))
 		for _, candidate := range candidates {
 			if used[candidate.Alias] {
 				filtered = append(filtered, candidate)
- /*line zz_dynamic_metadata.gen.go:2883:1*/			}
+ /*line zz_dynamic_metadata.gen.go:2959:1*/			}
 		}
- /*line dynamic_metadata.mygo:2830:3*/		return filtered
- /*line zz_dynamic_metadata.gen.go:2886:1*/	}()
+ /*line dynamic_metadata.mygo:2926:3*/		return filtered
+ /*line zz_dynamic_metadata.gen.go:2962:1*/	}()
 }
- /*line dynamic_metadata.mygo:2865:1*/func dynamicNoTypeRef() *metadata.Type {
- /*line dynamic_metadata.mygo:2866:3*/	return Zero[*metadata.Type]()
- /*line zz_dynamic_metadata.gen.go:2890:1*/}
- /*line dynamic_metadata.mygo:2869:1*/func dynamicRefOption(value *metadata.Type) Option[metadata.Type] {
- /*line dynamic_metadata.mygo:2870:3*/	var __mygo_expr_0 Option[metadata.Type]
+ /*line dynamic_metadata.mygo:2961:1*/func dynamicNoTypeRef() *metadata.Type {
+ /*line dynamic_metadata.mygo:2962:3*/	return Zero[*metadata.Type]()
+ /*line zz_dynamic_metadata.gen.go:2966:1*/}
+ /*line dynamic_metadata.mygo:2965:1*/func dynamicRefOption(value *metadata.Type) Option[metadata.Type] {
+ /*line dynamic_metadata.mygo:2966:3*/	var __mygo_expr_0 Option[metadata.Type]
 	__mygo_expr_1, __mygo_expr_2 := (func() (metadata.Type, bool) {
 		if value == nil {
 			return metadata.Type{}, false
- /*line zz_dynamic_metadata.gen.go:2896:1*/		}
- /*line dynamic_metadata.mygo:2870:3*/		return *value, true
- /*line zz_dynamic_metadata.gen.go:2898:1*/	}())
- /*line dynamic_metadata.mygo:2870:3*/	if __mygo_expr_2 {
+ /*line zz_dynamic_metadata.gen.go:2972:1*/		}
+ /*line dynamic_metadata.mygo:2966:3*/		return *value, true
+ /*line zz_dynamic_metadata.gen.go:2974:1*/	}())
+ /*line dynamic_metadata.mygo:2966:3*/	if __mygo_expr_2 {
 		__mygo_expr_0 = Some[metadata.Type](__mygo_expr_1)
 	} else {
 		__mygo_expr_0 = None[metadata.Type]()
- /*line zz_dynamic_metadata.gen.go:2903:1*/	}
- /*line dynamic_metadata.mygo:2870:3*/	return __mygo_expr_0
- /*line zz_dynamic_metadata.gen.go:2905:1*/}
- /*line dynamic_metadata.mygo:2884:1*/func dynamicFullType(kind string, name string, scope string, index int, packagePath string, args []metadata.Type, parameters []metadata.Type, results []metadata.Type, element *metadata.Type, key *metadata.Type, value *metadata.Type, tag string) metadata.Type {
- /*line dynamic_metadata.mygo:2898:3*/	return metadata.Type{Kind: kind, Name: name, Scope: scope, Index: index, Package: packagePath, Arguments: args, Parameters: parameters, Results: results, Element: element, Key: key, Value: value, Tag: tag}
- /*line zz_dynamic_metadata.gen.go:2908:1*/}
- /*line dynamic_metadata.mygo:2914:1*/func dynamicSimpleType(kind string, name string) metadata.Type {
- /*line dynamic_metadata.mygo:2915:3*/	return dynamicFullType(kind, name, "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2911:1*/}
- /*line dynamic_metadata.mygo:2931:1*/func dynamicNamedMeta(name string, packagePath string, args []metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:2936:3*/	return dynamicFullType("named", name, "", 0, packagePath, args, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2914:1*/}
- /*line dynamic_metadata.mygo:2952:1*/func dynamicTypeParamMeta(name string, scope string, index int) metadata.Type {
- /*line dynamic_metadata.mygo:2953:3*/	return dynamicFullType("typeParam", name, scope, index, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2917:1*/}
- /*line dynamic_metadata.mygo:2969:1*/func dynamicAppliedMeta(name string, scope string, index int, args []metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:2975:3*/	return dynamicFullType("applied", name, scope, index, "", args, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2920:1*/}
- /*line dynamic_metadata.mygo:2991:1*/func dynamicFunctionMeta(params []metadata.Type, results []metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:2995:3*/	return dynamicFullType("function", "", "", 0, "", []metadata.Type{}, params, results, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2923:1*/}
- /*line dynamic_metadata.mygo:3011:1*/func dynamicElementMeta(kind string, element metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:3012:3*/	return dynamicFullType(kind, "", "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, &element, dynamicNoTypeRef(), dynamicNoTypeRef(), "")
- /*line zz_dynamic_metadata.gen.go:2926:1*/}
- /*line dynamic_metadata.mygo:3028:1*/func dynamicMapMeta(key metadata.Type, value metadata.Type) metadata.Type {
- /*line dynamic_metadata.mygo:3029:3*/	return dynamicFullType("map", "", "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), &key, &value, "")
- /*line zz_dynamic_metadata.gen.go:2929:1*/}
+ /*line zz_dynamic_metadata.gen.go:2979:1*/	}
+ /*line dynamic_metadata.mygo:2966:3*/	return __mygo_expr_0
+ /*line zz_dynamic_metadata.gen.go:2981:1*/}
+ /*line dynamic_metadata.mygo:2980:1*/func dynamicFullType(kind string, name string, scope string, index int, packagePath string, args []metadata.Type, parameters []metadata.Type, results []metadata.Type, element *metadata.Type, key *metadata.Type, value *metadata.Type, tag string) metadata.Type {
+ /*line dynamic_metadata.mygo:2994:3*/	return metadata.Type{Kind: kind, Name: name, Scope: scope, Index: index, Package: packagePath, Arguments: args, Parameters: parameters, Results: results, Element: element, Key: key, Value: value, Tag: tag}
+ /*line zz_dynamic_metadata.gen.go:2984:1*/}
+ /*line dynamic_metadata.mygo:3010:1*/func dynamicSimpleType(kind string, name string) metadata.Type {
+ /*line dynamic_metadata.mygo:3011:3*/	return dynamicFullType(kind, name, "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:2987:1*/}
+ /*line dynamic_metadata.mygo:3027:1*/func dynamicNamedMeta(name string, packagePath string, args []metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:3032:3*/	return dynamicFullType("named", name, "", 0, packagePath, args, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:2990:1*/}
+ /*line dynamic_metadata.mygo:3048:1*/func dynamicTypeParamMeta(name string, scope string, index int) metadata.Type {
+ /*line dynamic_metadata.mygo:3049:3*/	return dynamicFullType("typeParam", name, scope, index, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:2993:1*/}
+ /*line dynamic_metadata.mygo:3065:1*/func dynamicAppliedMeta(name string, scope string, index int, args []metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:3071:3*/	return dynamicFullType("applied", name, scope, index, "", args, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:2996:1*/}
+ /*line dynamic_metadata.mygo:3087:1*/func dynamicFunctionMeta(params []metadata.Type, results []metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:3091:3*/	return dynamicFullType("function", "", "", 0, "", []metadata.Type{}, params, results, dynamicNoTypeRef(), dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:2999:1*/}
+ /*line dynamic_metadata.mygo:3107:1*/func dynamicElementMeta(kind string, element metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:3108:3*/	return dynamicFullType(kind, "", "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, &element, dynamicNoTypeRef(), dynamicNoTypeRef(), "")
+ /*line zz_dynamic_metadata.gen.go:3002:1*/}
+ /*line dynamic_metadata.mygo:3124:1*/func dynamicMapMeta(key metadata.Type, value metadata.Type) metadata.Type {
+ /*line dynamic_metadata.mygo:3125:3*/	return dynamicFullType("map", "", "", 0, "", []metadata.Type{}, []metadata.Type{}, []metadata.Type{}, dynamicNoTypeRef(), &key, &value, "")
+ /*line zz_dynamic_metadata.gen.go:3005:1*/}
 func __mygo_mt_codegen2_dynamicUniqueAliasFrom(__mygo_mt_p0 string, __mygo_mt_p1 int, __mygo_mt_p2 map[string]bool, __mygo_state int) string {
 	for {
 		switch __mygo_state {
 		case 0:
 			candidate := __mygo_mt_p0 + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p1)
- /*line dynamic_metadata.mygo:1339:3*/			if MygoIN3MapM11ContainsKey(__mygo_mt_p2, candidate) {
- /*line dynamic_metadata.mygo:1340:5*/				__tail_0 := __mygo_mt_p0
+ /*line dynamic_metadata.mygo:1350:3*/			if MygoIN3MapM11ContainsKey(__mygo_mt_p2, candidate) {
+ /*line dynamic_metadata.mygo:1351:5*/				__tail_0 := __mygo_mt_p0
 				__tail_1 := __mygo_mt_p1 + 1
 				__tail_2 := __mygo_mt_p2
 				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 				__mygo_state = 0
 				continue
- /*line dynamic_metadata.mygo:1339:3*/			} else {
- /*line dynamic_metadata.mygo:1342:5*/				return candidate
- /*line zz_dynamic_metadata.gen.go:2944:1*/			}
+ /*line dynamic_metadata.mygo:1350:3*/			} else {
+ /*line dynamic_metadata.mygo:1353:5*/				return candidate
+ /*line zz_dynamic_metadata.gen.go:3020:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}

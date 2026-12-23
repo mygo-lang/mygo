@@ -25,6 +25,7 @@
 - Changing dynamic boxing syntax, selection rules, evaluation order, or the dynamic adapter ABI.
 - Changing cache key composition or the layout of codegen3 cache entries beyond the metadata payload and schema version.
 - Runtime dispatch to implementations whose package was never generated to Go.
+- Completing codegen3 Go emission for cross-package dynamic boxing and dispatch calls. Codegen3 already lacks the consumer wrappers and qualification for that path; this change covers inference, packaging metadata, and generated declaration evidence.
 - Reworking editor analysis beyond retaining the existing disk metadata fallback.
 
 ## Decisions
@@ -62,9 +63,9 @@ Alternatives considered:
 
 ### Record importer-facing impl declarations in metadata
 
-Extend `metadata.PackageMetadata` with a list of importer-facing impl records emitted by `codegen2` alongside the dynamic implementations. Each record keeps the source form (inherent, named interface impl, or anonymous default impl), optional impl name, impl type parameters, target type expression, optional interface type and arguments, constraints, and method signatures: name, method type parameters, parameters, results, and `using` constraints. Method bodies are omitted.
+Extend `metadata.PackageMetadata` with a list of importer-facing impl records emitted by `codegen2` alongside the dynamic implementations. Each record keeps the impl type parameters, target type expression as written, optional interface type and arguments (absent for inherent and anonymous default impls), and method signatures: name, method type parameters, parameters, results, and `using` constraints. Method bodies are omitted.
 
-`metadata.ExportedDecls()` reconstructs `ast2.Decl.ImplDecl` entries from these records, using the existing `metadata.Type` to `ast2.TypeExpr` conversion and the package's import alias table. Bodies use the same placeholder convention as reconstructed function declarations, since reconstructed declarations feed inference only. Reconstruction order is deterministic (kind, target, optional interface, name).
+`metadata.ExportedDecls()` reconstructs `ast2.Decl.ImplDecl` entries from these records, using the existing `metadata.Type` to `ast2.TypeExpr` conversion and the package's import alias table. Reconstructed function and impl method bodies use the same inline-Go placeholder convention as synthesized dynamic API declarations so inference checks signatures without bodies. Reconstruction order is deterministic. Type reconstruction treats Prelude types as implicitly in scope and keeps a distinct `set` descriptor so `Set` and `Slice` rebuild as written instead of collapsing to the same name.
 
 Bump `SchemaVersion` so metadata from an older compiler fails the existing compatibility validation and the dependency is reported instead of silently missing methods. `AdapterABI` stays unchanged because dynamic wrapper and adapter calling conventions do not change.
 
@@ -100,7 +101,7 @@ The current message asserts that no unique implementation exists when the implem
 
 ## Migration Plan
 
-No source changes are required. Rebuild the compiler, then regenerate the checked-in `.gen.go` files affected by compiler changes and by the metadata format (compiler, Prelude, libraries, LSP). Codegen3 cache entries are invalidated by compiler identity and the metadata schema change. Projects that fail on a clean sync or codegen3 build rebuild with the new compiler. Existing metadata artifacts that fail the schema check produce the standard compatibility diagnostic and must be regenerated.
+No source changes are required. Rebuild the compiler, then regenerate the checked-in `.gen.go` files affected by compiler changes and by the metadata format (compiler, Prelude, libraries, LSP). Codegen3 cache entries are invalidated by compiler identity and the metadata schema change. Projects that fail on a clean sync or codegen3 run rebuild with the new compiler. Existing metadata artifacts that fail the schema check produce the standard compatibility diagnostic and must be regenerated.
 
 ## Open Questions
 

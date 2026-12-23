@@ -1,5 +1,22 @@
 ## Recent Work
 
+- **Bootstrap dependency metadata and cross-package impl resolution**: A clean
+  multi-package `sync`/`build` now generates imported workspace MyGO packages
+  before inferring their importers, so dynamic boxing no longer depends on
+  directory name order. Package metadata is carried in `BootstrapState` from
+  codegen2 completion, codegen3 completion, and verified codegen3 cache hits,
+  and is consulted before the source-directory metadata fallback. Package
+  metadata schema 2 records importer-facing `impl` declarations (inherent,
+  named typeclass, and anonymous default forms) and distinguishes `Set` from
+  `Slice`; `metadata.ExportedDecls` rebuilds those impls with typed placeholder
+  bodies and resolves prelude types without an explicit import. Dynamic boxing
+  diagnostics now distinguish missing or incompatible constructor metadata from
+  missing or ambiguous implementations. Regression tests cover importer-first
+  directory order, subdirectory sync/build, metadata-only dependencies, cold
+  and warm codegen3 runs, and stale metadata rejection. codegen3 Go emission
+  for cross-package dynamic boxing and dispatch remains a separate pre-existing
+  gap.
+
 - **codegen3: large-payload representations and performance**: Codegen3 now
   stores non-recursive enum variant payloads indirectly when a variant directly
   contains another declared value type. In the compiler AST this reduced

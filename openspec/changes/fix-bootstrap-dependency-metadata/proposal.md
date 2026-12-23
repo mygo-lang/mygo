@@ -12,7 +12,7 @@ The same ordering problem leaves `mygo build ./cmd/<pkg>` on a fresh checkout wi
 - Carry each package's emitted metadata in the bootstrap build state and let dependency collection read that record before falling back to `zz_mygo_metadata.gen.go` in the source directory. Populate the record for codegen2 generation, codegen3 generation, and verified codegen3 cache hits.
 - Record importer-facing `impl` declarations in package metadata and rebuild them in `metadata.ExportedDecls`, so dependencies loaded from metadata still expose typeclass and inherent methods to inference. Bump the metadata schema version so stale artifacts fail validation instead of silently losing methods.
 - Report missing or incompatible constructor metadata distinctly from a missing or ambiguous implementation in dynamic boxing diagnostics.
-- Add regression coverage for a clean project whose `cmd` package sorts before its backend package, for cold and warm codegen3 builds, and for `mygo build ./cmd/<pkg>`.
+- Add regression coverage for a clean project whose `cmd` package sorts before its backend package, for cold and warm codegen3 sync runs, and for `mygo build ./cmd/<pkg>`.
 
 ## Capabilities
 

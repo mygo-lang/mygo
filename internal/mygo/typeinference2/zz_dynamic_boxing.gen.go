@@ -8,17 +8,34 @@ import "strings"
 import . "github.com/mygo-lang/mygo/prelude"
 
  /*line dynamic_boxing.mygo:7:1*/func dynamicBoxExpression(value ast2.Expr, sourceType ast2.MonoType, interfaceType ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Option[ast2.Expr] {
- /*line dynamic_boxing.mygo:15:3*/	__mygo_expr_0 := struct {
- /*line dynamic_boxing.mygo:15:10*/		F0 Option[struct {
+ /*line dynamic_boxing.mygo:15:6*/	if !isDynamicInterfaceType(expected) {
+ /*line dynamic_boxing.mygo:16:5*/		return None[ast2.Expr]()
+ /*line zz_dynamic_boxing.gen.go:13:1*/	} else {
+ /*line dynamic_boxing.mygo:18:5*/		__mygo_expr_0 := dynamicBoxExpressionResult(value, sourceType, interfaceType, expected, env, state)
+		var __mygo_expr_1 Option[ast2.Expr]
+		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ast2.Expr, string]); ok {
+			__mygo_expr_1 = Some[ast2.Expr](__mygo_match___mygo_expr_2.F0)
+		} else {
+			if _, ok := __mygo_expr_0.(Result__Err[ast2.Expr, string]); ok {
+				__mygo_expr_1 = None[ast2.Expr]()
+			} else {
+ /*line zz_dynamic_boxing.gen.go:22:1*/			}
+		}
+ /*line dynamic_boxing.mygo:18:5*/		return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:25:1*/	}
+}
+ /*line dynamic_boxing.mygo:25:1*/func dynamicBoxExpressionResult(value ast2.Expr, sourceType ast2.MonoType, interfaceType ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Result[ast2.Expr, string] {
+ /*line dynamic_boxing.mygo:33:3*/	__mygo_expr_0 := struct {
+ /*line dynamic_boxing.mygo:33:10*/		F0 Option[struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:15:1*/		}]
- /*line dynamic_boxing.mygo:15:10*/		F1 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:32:1*/		}]
+ /*line dynamic_boxing.mygo:33:10*/		F1 Option[struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:19:1*/		}]
- /*line dynamic_boxing.mygo:15:10*/	}{F0: dynamicInterfaceIdentity(interfaceType, state.MyGoPackages), F1: dynamicSourceIdentity(sourceType)}
- /*line dynamic_boxing.mygo:15:3*/	var __mygo_expr_1 Option[ast2.Expr]
+ /*line zz_dynamic_boxing.gen.go:36:1*/		}]
+ /*line dynamic_boxing.mygo:33:10*/	}{F0: dynamicInterfaceIdentity(interfaceType, state.MyGoPackages), F1: dynamicSourceIdentity(sourceType)}
+ /*line dynamic_boxing.mygo:33:3*/	var __mygo_expr_1 Result[ast2.Expr, string]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.F0.(Option__Some[struct {
 		F0 string
 		F1 string
@@ -27,423 +44,534 @@ import . "github.com/mygo-lang/mygo/prelude"
 			F0 string
 			F1 string
 		}]); ok {
-			__mygo_expr_1 = dynamicBoxExpressionWithIdentity(value, __mygo_match___mygo_expr_2.F0.F0, __mygo_match___mygo_expr_2.F0.F1, __mygo_match___mygo_expr_3.F0.F0, __mygo_match___mygo_expr_3.F0.F1, expected, env, state)
+			__mygo_expr_1 = dynamicBoxExpressionWithIdentityResult(value, __mygo_match___mygo_expr_2.F0.F0, __mygo_match___mygo_expr_2.F0.F1, __mygo_match___mygo_expr_3.F0.F0, __mygo_match___mygo_expr_3.F0.F1, expected, env, state)
 		} else {
+			__mygo_expr_1 = Err[ast2.Expr, string]("no compatible implementation")
+ /*line zz_dynamic_boxing.gen.go:50:1*/		}
+ /*line dynamic_boxing.mygo:33:3*/	} else {
+		__mygo_expr_1 = Err[ast2.Expr, string]("no compatible implementation")
+ /*line zz_dynamic_boxing.gen.go:53:1*/	}
+ /*line dynamic_boxing.mygo:33:3*/	return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:55:1*/}
+ /*line dynamic_boxing.mygo:53:1*/func dynamicBoxExpressionWithIdentity(value ast2.Expr, interfacePath string, interfaceName string, sourcePath string, sourceName string, expected ast2.MonoType, env Env, state InferState) Option[ast2.Expr] {
+ /*line dynamic_boxing.mygo:63:3*/	__mygo_expr_0 := dynamicBoxExpressionWithIdentityResult(value, interfacePath, interfaceName, sourcePath, sourceName, expected, env, state)
+	var __mygo_expr_1 Option[ast2.Expr]
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ast2.Expr, string]); ok {
+		__mygo_expr_1 = Some[ast2.Expr](__mygo_match___mygo_expr_2.F0)
+	} else {
+		if _, ok := __mygo_expr_0.(Result__Err[ast2.Expr, string]); ok {
 			__mygo_expr_1 = None[ast2.Expr]()
- /*line zz_dynamic_boxing.gen.go:33:1*/		}
- /*line dynamic_boxing.mygo:15:3*/	} else {
-		__mygo_expr_1 = None[ast2.Expr]()
- /*line zz_dynamic_boxing.gen.go:36:1*/	}
- /*line dynamic_boxing.mygo:15:3*/	return __mygo_expr_1
- /*line zz_dynamic_boxing.gen.go:38:1*/}
- /*line dynamic_boxing.mygo:35:1*/func dynamicBoxExpressionWithIdentity(value ast2.Expr, interfacePath string, interfaceName string, sourcePath string, sourceName string, expected ast2.MonoType, env Env, state InferState) Option[ast2.Expr] {
- /*line dynamic_boxing.mygo:45:6*/	if !isDynamicInterfaceType(expected) {
- /*line dynamic_boxing.mygo:46:5*/		return None[ast2.Expr]()
- /*line zz_dynamic_boxing.gen.go:42:1*/	} else {
- /*line dynamic_boxing.mygo:48:5*/		__mygo_expr_0 := resolveDynamicBoxingImpl(interfacePath, interfaceName, sourcePath, sourceName, state)
-		var __mygo_expr_1 Option[ast2.Expr]
-		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[struct {
+		} else {
+ /*line zz_dynamic_boxing.gen.go:65:1*/		}
+	}
+ /*line dynamic_boxing.mygo:63:3*/	return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:68:1*/}
+ /*line dynamic_boxing.mygo:78:1*/func dynamicBoxExpressionWithIdentityResult(value ast2.Expr, interfacePath string, interfaceName string, sourcePath string, sourceName string, expected ast2.MonoType, env Env, state InferState) Result[ast2.Expr, string] {
+ /*line dynamic_boxing.mygo:88:6*/	if !isDynamicInterfaceType(expected) {
+ /*line dynamic_boxing.mygo:89:5*/		return Err[ast2.Expr, string]("target is not a dynamic interface")
+ /*line zz_dynamic_boxing.gen.go:72:1*/	} else {
+ /*line dynamic_boxing.mygo:91:5*/		__mygo_expr_0 := resolveDynamicBoxingImplDetail(interfacePath, interfaceName, sourcePath, sourceName, state)
+		var __mygo_expr_1 Result[ast2.Expr, string]
+		if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(Result__Err[struct {
 			F0 string
 			F1 string
-		}]); ok {
-			__mygo_expr_1 = Some[ast2.Expr](ast2.Expr{ID: value.ID, Pos: value.Pos, Span: value.Span, Kind: ast2.ExprKind__DynamicBoxExpr__Ctor(value, interfacePath, interfaceName, __mygo_match___mygo_expr_2.F0.F0, __mygo_match___mygo_expr_2.F0.F1), Type: Some[ast2.MonoType](expected)})
-		} else {
-			if _, ok := __mygo_expr_0.(Option__None[struct {
+		}, string]); ok {
+			__mygo_expr_1 = Err[ast2.Expr, string](__mygo_match___mygo_expr_4.F0)
+ /*line zz_dynamic_boxing.gen.go:80:1*/		} else {
+ /*line dynamic_boxing.mygo:91:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[struct {
 				F0 string
 				F1 string
-			}]); ok {
-				__mygo_expr_1 = None[ast2.Expr]()
+			}, string]); ok {
+ /*line dynamic_boxing.mygo:94:9*/				var __mygo_expr_3 struct {
+					F0 string
+					F1 string
+ /*line zz_dynamic_boxing.gen.go:88:1*/				}
+ /*line dynamic_boxing.mygo:94:9*/				__mygo_expr_3 = __mygo_match___mygo_expr_2.F0
+				var implementationID string
+				implementationID = __mygo_expr_3.F0
+				var constructorName string
+				constructorName = __mygo_expr_3.F1
+ /*line dynamic_boxing.mygo:91:5*/				__mygo_expr_1 = Ok[ast2.Expr, string](ast2.Expr{ID: value.ID, Pos: value.Pos, Span: value.Span, Kind: ast2.ExprKind__DynamicBoxExpr__Ctor(value, interfacePath, interfaceName, implementationID, constructorName), Type: Some[ast2.MonoType](expected)})
 			} else {
- /*line zz_dynamic_boxing.gen.go:57:1*/			}
+ /*line zz_dynamic_boxing.gen.go:96:1*/			}
 		}
- /*line dynamic_boxing.mygo:48:5*/		return __mygo_expr_1
- /*line zz_dynamic_boxing.gen.go:60:1*/	}
+ /*line dynamic_boxing.mygo:91:5*/		return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:99:1*/	}
 }
- /*line dynamic_boxing.mygo:63:1*/func dynamicInterfaceIdentityFromMono(typ ast2.MonoType) Option[struct {
+ /*line dynamic_boxing.mygo:107:1*/func dynamicInterfaceIdentityFromMono(typ ast2.MonoType) Option[struct {
 	F0 string
 	F1 string
- /*line zz_dynamic_boxing.gen.go:65:1*/}] {
+ /*line zz_dynamic_boxing.gen.go:104:1*/}] {
 	for {
- /*line dynamic_boxing.mygo:64:3*/		var __mygo_expr_0 Option[struct {
+ /*line dynamic_boxing.mygo:108:3*/		var __mygo_expr_0 Option[struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:70:1*/		}]
- /*line dynamic_boxing.mygo:64:3*/		if __mygo_match___mygo_expr_7, ok := typ.(ast2.MonoType__TQualifiedName); ok {
- /*line dynamic_boxing.mygo:66:7*/			__mygo_expr_8 := dynamicInterfaceIdentityFromMono(*__mygo_match___mygo_expr_7.F1)
+ /*line zz_dynamic_boxing.gen.go:109:1*/		}]
+ /*line dynamic_boxing.mygo:108:3*/		if __mygo_match___mygo_expr_7, ok := typ.(ast2.MonoType__TQualifiedName); ok {
+ /*line dynamic_boxing.mygo:110:7*/			__mygo_expr_8 := dynamicInterfaceIdentityFromMono(*__mygo_match___mygo_expr_7.F1)
 			var __mygo_expr_9 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:76:1*/			}]
- /*line dynamic_boxing.mygo:66:7*/			if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[struct {
+ /*line zz_dynamic_boxing.gen.go:115:1*/			}]
+ /*line dynamic_boxing.mygo:110:7*/			if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[struct {
 				F0 string
 				F1 string
 			}]); ok {
 				__mygo_expr_9 = Some[struct {
- /*line dynamic_boxing.mygo:67:42*/					F0 string
+ /*line dynamic_boxing.mygo:111:42*/					F0 string
 					F1 string
- /*line dynamic_boxing.mygo:67:47*/				}](struct {
+ /*line dynamic_boxing.mygo:111:47*/				}](struct {
 					F0 string
 					F1 string
- /*line dynamic_boxing.mygo:80:9*/				}{F0: __mygo_match___mygo_expr_7.F0, F1: __mygo_match___mygo_expr_10.F0.F1})
- /*line dynamic_boxing.mygo:66:7*/			} else {
+ /*line dynamic_boxing.mygo:127:15*/				}{F0: __mygo_match___mygo_expr_7.F0, F1: __mygo_match___mygo_expr_10.F0.F1})
+ /*line dynamic_boxing.mygo:110:7*/			} else {
 				if _, ok := __mygo_expr_8.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
 					__mygo_expr_9 = None[struct {
- /*line dynamic_boxing.mygo:68:22*/						F0 string
+ /*line dynamic_boxing.mygo:112:22*/						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:96:1*/					}]()
- /*line dynamic_boxing.mygo:66:7*/				} else {
- /*line zz_dynamic_boxing.gen.go:98:1*/				}
+ /*line zz_dynamic_boxing.gen.go:135:1*/					}]()
+ /*line dynamic_boxing.mygo:110:7*/				} else {
+ /*line zz_dynamic_boxing.gen.go:137:1*/				}
 			}
- /*line dynamic_boxing.mygo:64:3*/			__mygo_expr_0 = __mygo_expr_9
- /*line zz_dynamic_boxing.gen.go:101:1*/		} else {
- /*line dynamic_boxing.mygo:64:3*/			if __mygo_match___mygo_expr_6, ok := typ.(ast2.MonoType__TApp); ok {
+ /*line dynamic_boxing.mygo:108:3*/			__mygo_expr_0 = __mygo_expr_9
+ /*line zz_dynamic_boxing.gen.go:140:1*/		} else {
+ /*line dynamic_boxing.mygo:108:3*/			if __mygo_match___mygo_expr_6, ok := typ.(ast2.MonoType__TApp); ok {
 				__mygo_expr_0 = dynamicInterfaceIdentityFromMono(*__mygo_match___mygo_expr_6.F0)
- /*line zz_dynamic_boxing.gen.go:104:1*/			} else {
- /*line dynamic_boxing.mygo:64:3*/				if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TCon); ok {
- /*line dynamic_boxing.mygo:73:7*/					prefix := "MygoDynamic"
- /*line dynamic_boxing.mygo:74:7*/					var __mygo_expr_5 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:143:1*/			} else {
+ /*line dynamic_boxing.mygo:108:3*/				if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TCon); ok {
+ /*line dynamic_boxing.mygo:117:7*/					prefix := "MygoDynamic"
+ /*line dynamic_boxing.mygo:118:7*/					var __mygo_expr_5 Option[struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:110:1*/					}]
- /*line dynamic_boxing.mygo:74:10*/					if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, prefix) {
- /*line dynamic_boxing.mygo:75:9*/						__mygo_expr_2 := substring(__mygo_match___mygo_expr_1.F0, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix), MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))
+ /*line zz_dynamic_boxing.gen.go:149:1*/					}]
+ /*line dynamic_boxing.mygo:118:10*/					if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, prefix) {
+ /*line dynamic_boxing.mygo:119:9*/						__mygo_expr_2 := substring(__mygo_match___mygo_expr_1.F0, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix), MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))
 						var __mygo_expr_3 Option[struct {
 							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:116:1*/						}]
- /*line dynamic_boxing.mygo:75:9*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[string]); ok {
+ /*line zz_dynamic_boxing.gen.go:155:1*/						}]
+ /*line dynamic_boxing.mygo:119:9*/						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[string]); ok {
 							__mygo_expr_3 = Some[struct {
- /*line dynamic_boxing.mygo:76:39*/								F0 string
+ /*line dynamic_boxing.mygo:120:39*/								F0 string
 								F1 string
- /*line dynamic_boxing.mygo:76:44*/							}](struct {
+ /*line dynamic_boxing.mygo:120:44*/							}](struct {
 								F0 string
 								F1 string
 							}{F0: "", F1: __mygo_match___mygo_expr_4.F0})
- /*line dynamic_boxing.mygo:75:9*/						} else {
+ /*line dynamic_boxing.mygo:119:9*/						} else {
 							if _, ok := __mygo_expr_2.(Option__None[string]); ok {
 								__mygo_expr_3 = None[struct {
- /*line dynamic_boxing.mygo:77:24*/									F0 string
+ /*line dynamic_boxing.mygo:121:24*/									F0 string
 									F1 string
- /*line zz_dynamic_boxing.gen.go:130:1*/								}]()
- /*line dynamic_boxing.mygo:75:9*/							} else {
- /*line zz_dynamic_boxing.gen.go:132:1*/							}
+ /*line zz_dynamic_boxing.gen.go:169:1*/								}]()
+ /*line dynamic_boxing.mygo:119:9*/							} else {
+ /*line zz_dynamic_boxing.gen.go:171:1*/							}
 						}
- /*line dynamic_boxing.mygo:74:7*/						__mygo_expr_5 = __mygo_expr_3
+ /*line dynamic_boxing.mygo:118:7*/						__mygo_expr_5 = __mygo_expr_3
 					} else {
 						__mygo_expr_5 = None[struct {
- /*line dynamic_boxing.mygo:80:9*/							F0 string
+ /*line dynamic_boxing.mygo:124:9*/							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:139:1*/						}]()
+ /*line zz_dynamic_boxing.gen.go:178:1*/						}]()
 					}
- /*line dynamic_boxing.mygo:64:3*/					__mygo_expr_0 = __mygo_expr_5
+ /*line dynamic_boxing.mygo:108:3*/					__mygo_expr_0 = __mygo_expr_5
 				} else {
 					__mygo_expr_0 = None[struct {
- /*line dynamic_boxing.mygo:83:15*/						F0 string
+ /*line dynamic_boxing.mygo:127:15*/						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:146:1*/					}]()
+ /*line zz_dynamic_boxing.gen.go:185:1*/					}]()
 				}
 			}
 		}
- /*line dynamic_boxing.mygo:64:3*/		return __mygo_expr_0
- /*line zz_dynamic_boxing.gen.go:151:1*/	}
+ /*line dynamic_boxing.mygo:108:3*/		return __mygo_expr_0
+ /*line zz_dynamic_boxing.gen.go:190:1*/	}
 }
- /*line dynamic_boxing.mygo:87:1*/func dynamicInterfaceIdentity(typ ast2.TypeExpr, packages []MyGoPackageInfo) Option[struct {
+ /*line dynamic_boxing.mygo:131:1*/func dynamicInterfaceIdentity(typ ast2.TypeExpr, packages []MyGoPackageInfo) Option[struct {
 	F0 string
 	F1 string
- /*line zz_dynamic_boxing.gen.go:156:1*/}] {
- /*line dynamic_boxing.mygo:91:3*/	var __mygo_expr_0 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:195:1*/}] {
+ /*line dynamic_boxing.mygo:135:3*/	var __mygo_expr_0 Option[struct {
 		F0 string
 		F1 string
- /*line zz_dynamic_boxing.gen.go:160:1*/	}]
- /*line dynamic_boxing.mygo:91:3*/	if __mygo_match___mygo_expr_1, ok := typ.(ast2.TypeExpr__NamedType); ok {
- /*line dynamic_boxing.mygo:93:7*/		dot := strings.Index(__mygo_match___mygo_expr_1.F0, ".")
- /*line dynamic_boxing.mygo:94:7*/		var __mygo_expr_10 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:199:1*/	}]
+ /*line dynamic_boxing.mygo:135:3*/	if __mygo_match___mygo_expr_1, ok := typ.(ast2.TypeExpr__NamedType); ok {
+ /*line dynamic_boxing.mygo:137:7*/		dot := strings.Index(__mygo_match___mygo_expr_1.F0, ".")
+ /*line dynamic_boxing.mygo:138:7*/		var __mygo_expr_10 Option[struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:166:1*/		}]
- /*line dynamic_boxing.mygo:94:10*/		if dot > 0 {
- /*line dynamic_boxing.mygo:95:9*/			__mygo_expr_2 := struct {
- /*line dynamic_boxing.mygo:95:16*/				F0 Option[string]
+ /*line zz_dynamic_boxing.gen.go:205:1*/		}]
+ /*line dynamic_boxing.mygo:138:10*/		if dot > 0 {
+ /*line dynamic_boxing.mygo:139:9*/			__mygo_expr_2 := struct {
+ /*line dynamic_boxing.mygo:139:16*/				F0 Option[string]
 				F1 Option[string]
- /*line dynamic_boxing.mygo:148:1*/			}{F0: substring(__mygo_match___mygo_expr_1.F0, 0, dot), F1: substring(__mygo_match___mygo_expr_1.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))}
- /*line dynamic_boxing.mygo:95:9*/			var __mygo_expr_3 Option[struct {
+ /*line dynamic_boxing.mygo:319:1*/			}{F0: substring(__mygo_match___mygo_expr_1.F0, 0, dot), F1: substring(__mygo_match___mygo_expr_1.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))}
+ /*line dynamic_boxing.mygo:139:9*/			var __mygo_expr_3 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:175:1*/			}]
- /*line dynamic_boxing.mygo:95:9*/			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
+ /*line zz_dynamic_boxing.gen.go:214:1*/			}]
+ /*line dynamic_boxing.mygo:139:9*/			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_2.F1.(Option__Some[string]); ok {
 					__mygo_expr_3 = dynamicInterfaceIdentityByAlias(packages, __mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_5.F0, 0)
 				} else {
 					__mygo_expr_3 = None[struct {
- /*line dynamic_boxing.mygo:99:21*/						F0 string
+ /*line dynamic_boxing.mygo:143:21*/						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:183:1*/					}]()
+ /*line zz_dynamic_boxing.gen.go:222:1*/					}]()
 				}
- /*line dynamic_boxing.mygo:95:9*/			} else {
+ /*line dynamic_boxing.mygo:139:9*/			} else {
 				__mygo_expr_3 = None[struct {
- /*line dynamic_boxing.mygo:99:21*/					F0 string
+ /*line dynamic_boxing.mygo:143:21*/					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:189:1*/				}]()
+ /*line zz_dynamic_boxing.gen.go:228:1*/				}]()
 			}
- /*line dynamic_boxing.mygo:94:7*/			__mygo_expr_10 = __mygo_expr_3
- /*line zz_dynamic_boxing.gen.go:192:1*/		} else {
- /*line dynamic_boxing.mygo:102:9*/			prefix := "MygoDynamic"
- /*line dynamic_boxing.mygo:103:9*/			var __mygo_expr_9 Option[struct {
+ /*line dynamic_boxing.mygo:138:7*/			__mygo_expr_10 = __mygo_expr_3
+ /*line zz_dynamic_boxing.gen.go:231:1*/		} else {
+ /*line dynamic_boxing.mygo:146:9*/			prefix := "MygoDynamic"
+ /*line dynamic_boxing.mygo:147:9*/			var __mygo_expr_9 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:197:1*/			}]
- /*line dynamic_boxing.mygo:103:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, prefix) {
- /*line dynamic_boxing.mygo:104:11*/				__mygo_expr_6 := substring(__mygo_match___mygo_expr_1.F0, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix), MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))
+ /*line zz_dynamic_boxing.gen.go:236:1*/			}]
+ /*line dynamic_boxing.mygo:147:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, prefix) {
+ /*line dynamic_boxing.mygo:148:11*/				__mygo_expr_6 := substring(__mygo_match___mygo_expr_1.F0, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(prefix), MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))
 				var __mygo_expr_7 Option[struct {
 					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:203:1*/				}]
- /*line dynamic_boxing.mygo:104:11*/				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[string]); ok {
+ /*line zz_dynamic_boxing.gen.go:242:1*/				}]
+ /*line dynamic_boxing.mygo:148:11*/				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[string]); ok {
 					__mygo_expr_7 = Some[struct {
- /*line dynamic_boxing.mygo:105:41*/						F0 string
+ /*line dynamic_boxing.mygo:149:41*/						F0 string
 						F1 string
- /*line dynamic_boxing.mygo:105:46*/					}](struct {
+ /*line dynamic_boxing.mygo:149:46*/					}](struct {
 						F0 string
 						F1 string
 					}{F0: "", F1: __mygo_match___mygo_expr_8.F0})
- /*line dynamic_boxing.mygo:104:11*/				} else {
+ /*line dynamic_boxing.mygo:148:11*/				} else {
 					if _, ok := __mygo_expr_6.(Option__None[string]); ok {
 						__mygo_expr_7 = None[struct {
- /*line dynamic_boxing.mygo:106:26*/							F0 string
+ /*line dynamic_boxing.mygo:150:26*/							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:217:1*/						}]()
- /*line dynamic_boxing.mygo:104:11*/					} else {
- /*line zz_dynamic_boxing.gen.go:219:1*/					}
+ /*line zz_dynamic_boxing.gen.go:256:1*/						}]()
+ /*line dynamic_boxing.mygo:148:11*/					} else {
+ /*line zz_dynamic_boxing.gen.go:258:1*/					}
 				}
- /*line dynamic_boxing.mygo:103:9*/				__mygo_expr_9 = __mygo_expr_7
- /*line zz_dynamic_boxing.gen.go:222:1*/			} else {
- /*line dynamic_boxing.mygo:103:9*/				__mygo_expr_9 = Some[struct {
- /*line dynamic_boxing.mygo:109:11*/					F0 string
+ /*line dynamic_boxing.mygo:147:9*/				__mygo_expr_9 = __mygo_expr_7
+ /*line zz_dynamic_boxing.gen.go:261:1*/			} else {
+ /*line dynamic_boxing.mygo:147:9*/				__mygo_expr_9 = Some[struct {
+ /*line dynamic_boxing.mygo:153:11*/					F0 string
 					F1 string
- /*line dynamic_boxing.mygo:109:16*/				}](struct {
+ /*line dynamic_boxing.mygo:153:16*/				}](struct {
 					F0 string
 					F1 string
 				}{F0: "", F1: __mygo_match___mygo_expr_1.F0})
- /*line zz_dynamic_boxing.gen.go:230:1*/			}
- /*line dynamic_boxing.mygo:94:7*/			__mygo_expr_10 = __mygo_expr_9
- /*line zz_dynamic_boxing.gen.go:232:1*/		}
- /*line dynamic_boxing.mygo:91:3*/		__mygo_expr_0 = __mygo_expr_10
+ /*line zz_dynamic_boxing.gen.go:269:1*/			}
+ /*line dynamic_boxing.mygo:138:7*/			__mygo_expr_10 = __mygo_expr_9
+ /*line zz_dynamic_boxing.gen.go:271:1*/		}
+ /*line dynamic_boxing.mygo:135:3*/		__mygo_expr_0 = __mygo_expr_10
 	} else {
 		__mygo_expr_0 = None[struct {
- /*line dynamic_boxing.mygo:113:15*/			F0 string
+ /*line dynamic_boxing.mygo:157:15*/			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:238:1*/		}]()
+ /*line zz_dynamic_boxing.gen.go:277:1*/		}]()
 	}
- /*line dynamic_boxing.mygo:91:3*/	return __mygo_expr_0
- /*line zz_dynamic_boxing.gen.go:241:1*/}
- /*line dynamic_boxing.mygo:117:1*/func dynamicInterfaceIdentityByAlias(packages []MyGoPackageInfo, alias string, interfaceName string, index int) Option[struct {
+ /*line dynamic_boxing.mygo:135:3*/	return __mygo_expr_0
+ /*line zz_dynamic_boxing.gen.go:280:1*/}
+ /*line dynamic_boxing.mygo:161:1*/func dynamicInterfaceIdentityByAlias(packages []MyGoPackageInfo, alias string, interfaceName string, index int) Option[struct {
 	F0 string
 	F1 string
 }] {
 	return __mygo_mt_typeinference2_dynamicInterfaceIdentityByAlias(packages, alias, interfaceName, index, 0)
- /*line zz_dynamic_boxing.gen.go:247:1*/}
- /*line dynamic_boxing.mygo:139:1*/func dynamicSourceIdentity(typ ast2.MonoType) Option[struct {
+ /*line zz_dynamic_boxing.gen.go:286:1*/}
+ /*line dynamic_boxing.mygo:183:1*/func dynamicSourceIdentity(typ ast2.MonoType) Option[struct {
 	F0 string
 	F1 string
 }] {
 	return __mygo_mt_typeinference2_dynamicSourceIdentity(typ, 0)
- /*line zz_dynamic_boxing.gen.go:253:1*/}
- /*line dynamic_boxing.mygo:148:1*/func dynamicSourceIdentityWithPath(path string, typ ast2.MonoType) Option[struct {
+ /*line zz_dynamic_boxing.gen.go:292:1*/}
+ /*line dynamic_boxing.mygo:192:1*/func dynamicSourceIdentityWithPath(path string, typ ast2.MonoType) Option[struct {
 	F0 string
 	F1 string
 }] {
 	return __mygo_mt_typeinference2_dynamicSourceIdentityWithPath(path, typ, 0)
- /*line zz_dynamic_boxing.gen.go:259:1*/}
- /*line dynamic_boxing.mygo:156:1*/func inferExprAtExpectedDynamicDiagnostic(value ast2.Expr, target ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Result[ExprInferResult, ast2.Diagnostic] {
- /*line dynamic_boxing.mygo:163:6*/	if !isDynamicInterfaceType(expected) {
- /*line dynamic_boxing.mygo:164:5*/		return inferExprExpected(value, expected, env, state)
- /*line zz_dynamic_boxing.gen.go:263:1*/	} else {
- /*line dynamic_boxing.mygo:166:20*/		__mygo_expr_0 := value.Kind
+ /*line zz_dynamic_boxing.gen.go:298:1*/}
+ /*line dynamic_boxing.mygo:200:1*/func inferExprAtExpectedDynamicDiagnostic(value ast2.Expr, target ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Result[ExprInferResult, ast2.Diagnostic] {
+ /*line dynamic_boxing.mygo:207:6*/	if !isDynamicInterfaceType(expected) {
+ /*line dynamic_boxing.mygo:208:5*/		return inferExprExpected(value, expected, env, state)
+ /*line zz_dynamic_boxing.gen.go:302:1*/	} else {
+ /*line dynamic_boxing.mygo:210:20*/		__mygo_expr_0 := value.Kind
 		var __mygo_expr_1 Result[ExprInferResult, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ast2.ExprKind__IfExpr); ok {
 			__mygo_expr_1 = inferIfAtExpectedDynamic(value, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, target, expected, env, state)
 		} else {
 			__mygo_expr_1 = inferExprDiagnostic(value, env, state)
- /*line zz_dynamic_boxing.gen.go:270:1*/		}
- /*line dynamic_boxing.mygo:163:3*/		inferred := __mygo_expr_1
- /*line dynamic_boxing.mygo:172:5*/		var __mygo_expr_3 Result[ExprInferResult, ast2.Diagnostic]
-		if __mygo_match___mygo_expr_11, ok := inferred.(Result__Err[ExprInferResult, ast2.Diagnostic]); ok {
-			__mygo_expr_3 = Err[ExprInferResult, ast2.Diagnostic](__mygo_match___mygo_expr_11.F0)
- /*line zz_dynamic_boxing.gen.go:275:1*/		} else {
- /*line dynamic_boxing.mygo:172:5*/			if __mygo_match___mygo_expr_4, ok := inferred.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:175:9*/				__mygo_expr_5 := unifyDiagnostic(__mygo_match___mygo_expr_4.F0.Result.Type, expected, __mygo_match___mygo_expr_4.F0.Result.Subst)
+ /*line zz_dynamic_boxing.gen.go:309:1*/		}
+ /*line dynamic_boxing.mygo:207:3*/		inferred := __mygo_expr_1
+ /*line dynamic_boxing.mygo:216:5*/		var __mygo_expr_3 Result[ExprInferResult, ast2.Diagnostic]
+		if __mygo_match___mygo_expr_12, ok := inferred.(Result__Err[ExprInferResult, ast2.Diagnostic]); ok {
+			__mygo_expr_3 = Err[ExprInferResult, ast2.Diagnostic](__mygo_match___mygo_expr_12.F0)
+ /*line zz_dynamic_boxing.gen.go:314:1*/		} else {
+ /*line dynamic_boxing.mygo:216:5*/			if __mygo_match___mygo_expr_4, ok := inferred.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:219:9*/				__mygo_expr_5 := unifyDiagnostic(__mygo_match___mygo_expr_4.F0.Result.Type, expected, __mygo_match___mygo_expr_4.F0.Result.Subst)
 				var __mygo_expr_6 Result[ExprInferResult, ast2.Diagnostic]
-				if __mygo_match___mygo_expr_10, ok := __mygo_expr_5.(Result__Ok[Subst, ast2.Diagnostic]); ok {
-					__mygo_expr_6 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: applyTypedExprSubst(__mygo_match___mygo_expr_10.F0, __mygo_match___mygo_expr_4.F0.Expr), Result: InferResult{Type: applySubst(__mygo_match___mygo_expr_10.F0, expected), Predicates: __mygo_match___mygo_expr_4.F0.Result.Predicates, Subst: __mygo_match___mygo_expr_10.F0, State: __mygo_match___mygo_expr_4.F0.Result.State}})
- /*line zz_dynamic_boxing.gen.go:281:1*/				} else {
- /*line dynamic_boxing.mygo:175:9*/					if _, ok := __mygo_expr_5.(Result__Err[Subst, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:188:13*/						__mygo_expr_7 := dynamicBoxExpression(__mygo_match___mygo_expr_4.F0.Expr, __mygo_match___mygo_expr_4.F0.Result.Type, target, expected, env, __mygo_match___mygo_expr_4.F0.Result.State)
+				if __mygo_match___mygo_expr_11, ok := __mygo_expr_5.(Result__Ok[Subst, ast2.Diagnostic]); ok {
+					__mygo_expr_6 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: applyTypedExprSubst(__mygo_match___mygo_expr_11.F0, __mygo_match___mygo_expr_4.F0.Expr), Result: InferResult{Type: applySubst(__mygo_match___mygo_expr_11.F0, expected), Predicates: __mygo_match___mygo_expr_4.F0.Result.Predicates, Subst: __mygo_match___mygo_expr_11.F0, State: __mygo_match___mygo_expr_4.F0.Result.State}})
+ /*line zz_dynamic_boxing.gen.go:320:1*/				} else {
+ /*line dynamic_boxing.mygo:219:9*/					if _, ok := __mygo_expr_5.(Result__Err[Subst, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:232:13*/						__mygo_expr_7 := dynamicBoxExpressionResult(__mygo_match___mygo_expr_4.F0.Expr, __mygo_match___mygo_expr_4.F0.Result.Type, target, expected, env, __mygo_match___mygo_expr_4.F0.Result.State)
 						var __mygo_expr_8 Result[ExprInferResult, ast2.Diagnostic]
-						if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[ast2.Expr]); ok {
-							__mygo_expr_8 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: __mygo_match___mygo_expr_9.F0, Result: InferResult{Type: expected, Predicates: __mygo_match___mygo_expr_4.F0.Result.Predicates, Subst: __mygo_match___mygo_expr_4.F0.Result.Subst, State: __mygo_match___mygo_expr_4.F0.Result.State}})
- /*line zz_dynamic_boxing.gen.go:287:1*/						} else {
- /*line dynamic_boxing.mygo:188:13*/							if _, ok := __mygo_expr_7.(Option__None[ast2.Expr]); ok {
-								__mygo_expr_8 = Err[ExprInferResult, ast2.Diagnostic](inferenceDiagnostic("cannot dynamically box " + MonoStringFull(__mygo_match___mygo_expr_4.F0.Result.Type) + " as " + typeExprString(target) + ": no unique compatible implementation with constructor metadata"))
+						if __mygo_match___mygo_expr_10, ok := __mygo_expr_7.(Result__Ok[ast2.Expr, string]); ok {
+							__mygo_expr_8 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: __mygo_match___mygo_expr_10.F0, Result: InferResult{Type: expected, Predicates: __mygo_match___mygo_expr_4.F0.Result.Predicates, Subst: __mygo_match___mygo_expr_4.F0.Result.Subst, State: __mygo_match___mygo_expr_4.F0.Result.State}})
+ /*line zz_dynamic_boxing.gen.go:326:1*/						} else {
+ /*line dynamic_boxing.mygo:232:13*/							if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Err[ast2.Expr, string]); ok {
+								__mygo_expr_8 = Err[ExprInferResult, ast2.Diagnostic](inferenceDiagnostic("cannot dynamically box " + MonoStringFull(__mygo_match___mygo_expr_4.F0.Result.Type) + " as " + typeExprString(target) + ": " + __mygo_match___mygo_expr_9.F0))
 							} else {
- /*line zz_dynamic_boxing.gen.go:291:1*/							}
+ /*line zz_dynamic_boxing.gen.go:330:1*/							}
 						}
- /*line dynamic_boxing.mygo:175:9*/						__mygo_expr_6 = __mygo_expr_8
+ /*line dynamic_boxing.mygo:219:9*/						__mygo_expr_6 = __mygo_expr_8
 					} else {
- /*line zz_dynamic_boxing.gen.go:295:1*/					}
+ /*line zz_dynamic_boxing.gen.go:334:1*/					}
 				}
- /*line dynamic_boxing.mygo:172:5*/				__mygo_expr_3 = __mygo_expr_6
+ /*line dynamic_boxing.mygo:216:5*/				__mygo_expr_3 = __mygo_expr_6
 			} else {
- /*line zz_dynamic_boxing.gen.go:299:1*/			}
+ /*line zz_dynamic_boxing.gen.go:338:1*/			}
 		}
- /*line dynamic_boxing.mygo:172:5*/		return __mygo_expr_3
- /*line zz_dynamic_boxing.gen.go:302:1*/	}
+ /*line dynamic_boxing.mygo:216:5*/		return __mygo_expr_3
+ /*line zz_dynamic_boxing.gen.go:341:1*/	}
 }
- /*line dynamic_boxing.mygo:211:1*/func inferIfAtExpectedDynamic(expr ast2.Expr, condition ast2.Expr, thenExpr ast2.Expr, elseExpr ast2.Expr, target ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Result[ExprInferResult, ast2.Diagnostic] {
- /*line dynamic_boxing.mygo:221:3*/	__mygo_expr_0 := inferExprDiagnostic(condition, env, state)
+ /*line dynamic_boxing.mygo:255:1*/func inferIfAtExpectedDynamic(expr ast2.Expr, condition ast2.Expr, thenExpr ast2.Expr, elseExpr ast2.Expr, target ast2.TypeExpr, expected ast2.MonoType, env Env, state InferState) Result[ExprInferResult, ast2.Diagnostic] {
+ /*line dynamic_boxing.mygo:265:3*/	__mygo_expr_0 := inferExprDiagnostic(condition, env, state)
 	var __mygo_expr_1 Result[ExprInferResult, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_15, ok := __mygo_expr_0.(Result__Err[ExprInferResult, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[ExprInferResult, ast2.Diagnostic](__mygo_match___mygo_expr_15.F0)
- /*line zz_dynamic_boxing.gen.go:309:1*/	} else {
- /*line dynamic_boxing.mygo:221:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:224:7*/			__mygo_expr_3 := unifyDiagnostic(__mygo_match___mygo_expr_2.F0.Result.Type, ast2.MonoType__TCon__Ctor("Bool"), __mygo_match___mygo_expr_2.F0.Result.Subst)
+ /*line zz_dynamic_boxing.gen.go:348:1*/	} else {
+ /*line dynamic_boxing.mygo:265:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:268:7*/			__mygo_expr_3 := unifyDiagnostic(__mygo_match___mygo_expr_2.F0.Result.Type, ast2.MonoType__TCon__Ctor("Bool"), __mygo_match___mygo_expr_2.F0.Result.Subst)
 			var __mygo_expr_4 Result[ExprInferResult, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_14, ok := __mygo_expr_3.(Result__Err[Subst, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[ExprInferResult, ast2.Diagnostic](ast2.MessageDiagnostic(__mygo_match___mygo_expr_14.F0, "if condition must be Bool: "+__mygo_match___mygo_expr_14.F0.Message))
- /*line zz_dynamic_boxing.gen.go:315:1*/			} else {
- /*line dynamic_boxing.mygo:224:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Subst, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:227:11*/					expectedAfterCond := applySubst(__mygo_match___mygo_expr_5.F0, expected)
- /*line dynamic_boxing.mygo:228:11*/					__mygo_expr_6 := inferExprAtExpectedDynamicDiagnostic(thenExpr, target, expectedAfterCond, env, __mygo_match___mygo_expr_2.F0.Result.State)
+ /*line zz_dynamic_boxing.gen.go:354:1*/			} else {
+ /*line dynamic_boxing.mygo:268:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Subst, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:271:11*/					expectedAfterCond := applySubst(__mygo_match___mygo_expr_5.F0, expected)
+ /*line dynamic_boxing.mygo:272:11*/					__mygo_expr_6 := inferExprAtExpectedDynamicDiagnostic(thenExpr, target, expectedAfterCond, env, __mygo_match___mygo_expr_2.F0.Result.State)
 					var __mygo_expr_7 Result[ExprInferResult, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_13, ok := __mygo_expr_6.(Result__Err[ExprInferResult, ast2.Diagnostic]); ok {
 						__mygo_expr_7 = Err[ExprInferResult, ast2.Diagnostic](__mygo_match___mygo_expr_13.F0)
- /*line zz_dynamic_boxing.gen.go:322:1*/					} else {
- /*line dynamic_boxing.mygo:228:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:231:15*/							branchState := __mygo_match___mygo_expr_8.F0.Result.State
- /*line dynamic_boxing.mygo:232:15*/							__mygo_expr_9 := inferExprAtExpectedDynamicDiagnostic(elseExpr, target, applySubst(__mygo_match___mygo_expr_8.F0.Result.Subst, expectedAfterCond), env, branchState)
+ /*line zz_dynamic_boxing.gen.go:361:1*/					} else {
+ /*line dynamic_boxing.mygo:272:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:275:15*/							branchState := __mygo_match___mygo_expr_8.F0.Result.State
+ /*line dynamic_boxing.mygo:276:15*/							__mygo_expr_9 := inferExprAtExpectedDynamicDiagnostic(elseExpr, target, applySubst(__mygo_match___mygo_expr_8.F0.Result.Subst, expectedAfterCond), env, branchState)
 							var __mygo_expr_10 Result[ExprInferResult, ast2.Diagnostic]
 							if __mygo_match___mygo_expr_12, ok := __mygo_expr_9.(Result__Err[ExprInferResult, ast2.Diagnostic]); ok {
 								__mygo_expr_10 = Err[ExprInferResult, ast2.Diagnostic](__mygo_match___mygo_expr_12.F0)
- /*line zz_dynamic_boxing.gen.go:329:1*/							} else {
- /*line dynamic_boxing.mygo:232:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
- /*line dynamic_boxing.mygo:241:19*/									subst := composeSubst(__mygo_match___mygo_expr_11.F0.Result.Subst, composeSubst(__mygo_match___mygo_expr_8.F0.Result.Subst, __mygo_match___mygo_expr_5.F0))
+ /*line zz_dynamic_boxing.gen.go:368:1*/							} else {
+ /*line dynamic_boxing.mygo:276:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Ok[ExprInferResult, ast2.Diagnostic]); ok {
+ /*line dynamic_boxing.mygo:285:19*/									subst := composeSubst(__mygo_match___mygo_expr_11.F0.Result.Subst, composeSubst(__mygo_match___mygo_expr_8.F0.Result.Subst, __mygo_match___mygo_expr_5.F0))
 									typed := ast2.Expr{ID: expr.ID, Pos: expr.Pos, Span: expr.Span, Kind: ast2.ExprKind__IfExpr__Ctor(applyTypedExprSubst(subst, __mygo_match___mygo_expr_2.F0.Expr), applyTypedExprSubst(subst, __mygo_match___mygo_expr_8.F0.Expr), applyTypedExprSubst(subst, __mygo_match___mygo_expr_11.F0.Expr)), Type: Some[ast2.MonoType](applySubst(subst, expectedAfterCond))}
- /*line dynamic_boxing.mygo:232:15*/									__mygo_expr_10 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: typed, Result: InferResult{Type: applySubst(subst, expectedAfterCond), Predicates: appendPredicates(__mygo_match___mygo_expr_2.F0.Result.Predicates, appendPredicates(__mygo_match___mygo_expr_8.F0.Result.Predicates, __mygo_match___mygo_expr_11.F0.Result.Predicates)), Subst: subst, State: __mygo_match___mygo_expr_11.F0.Result.State}})
+ /*line dynamic_boxing.mygo:276:15*/									__mygo_expr_10 = Ok[ExprInferResult, ast2.Diagnostic](ExprInferResult{Expr: typed, Result: InferResult{Type: applySubst(subst, expectedAfterCond), Predicates: appendPredicates(__mygo_match___mygo_expr_2.F0.Result.Predicates, appendPredicates(__mygo_match___mygo_expr_8.F0.Result.Predicates, __mygo_match___mygo_expr_11.F0.Result.Predicates)), Subst: subst, State: __mygo_match___mygo_expr_11.F0.Result.State}})
 								} else {
- /*line zz_dynamic_boxing.gen.go:335:1*/								}
+ /*line zz_dynamic_boxing.gen.go:374:1*/								}
 							}
- /*line dynamic_boxing.mygo:228:11*/							__mygo_expr_7 = __mygo_expr_10
+ /*line dynamic_boxing.mygo:272:11*/							__mygo_expr_7 = __mygo_expr_10
 						} else {
- /*line zz_dynamic_boxing.gen.go:339:1*/						}
+ /*line zz_dynamic_boxing.gen.go:378:1*/						}
 					}
- /*line dynamic_boxing.mygo:224:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line dynamic_boxing.mygo:268:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_dynamic_boxing.gen.go:343:1*/				}
+ /*line zz_dynamic_boxing.gen.go:382:1*/				}
 			}
- /*line dynamic_boxing.mygo:221:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line dynamic_boxing.mygo:265:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_dynamic_boxing.gen.go:347:1*/		}
+ /*line zz_dynamic_boxing.gen.go:386:1*/		}
 	}
- /*line dynamic_boxing.mygo:221:3*/	return __mygo_expr_1
- /*line zz_dynamic_boxing.gen.go:350:1*/}
- /*line dynamic_boxing.mygo:275:1*/func resolveDynamicBoxingImpl(interfacePath string, interfaceName string, sourcePath string, sourceName string, state InferState) Option[struct {
+ /*line dynamic_boxing.mygo:265:3*/	return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:389:1*/}
+ /*line dynamic_boxing.mygo:319:1*/func resolveDynamicBoxingImpl(interfacePath string, interfaceName string, sourcePath string, sourceName string, state InferState) Option[struct {
 	F0 string
 	F1 string
- /*line zz_dynamic_boxing.gen.go:354:1*/}] {
- /*line dynamic_boxing.mygo:282:25*/	__mygo_expr_0 := state.PkgInfo
+ /*line zz_dynamic_boxing.gen.go:393:1*/}] {
+ /*line dynamic_boxing.mygo:326:3*/	__mygo_expr_0 := resolveDynamicBoxingImplDetail(interfacePath, interfaceName, sourcePath, sourceName, state)
+	var __mygo_expr_1 Option[struct {
+		F0 string
+		F1 string
+ /*line zz_dynamic_boxing.gen.go:398:1*/	}]
+ /*line dynamic_boxing.mygo:326:3*/	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[struct {
+		F0 string
+		F1 string
+	}, string]); ok {
+		__mygo_expr_1 = Some[struct {
+ /*line dynamic_boxing.mygo:327:23*/			F0 string
+			F1 string
+ /*line dynamic_boxing.mygo:789:22*/		}](__mygo_match___mygo_expr_2.F0)
+ /*line dynamic_boxing.mygo:326:3*/	} else {
+		if _, ok := __mygo_expr_0.(Result__Err[struct {
+			F0 string
+			F1 string
+		}, string]); ok {
+			__mygo_expr_1 = None[struct {
+ /*line dynamic_boxing.mygo:328:20*/				F0 string
+				F1 string
+ /*line zz_dynamic_boxing.gen.go:415:1*/			}]()
+ /*line dynamic_boxing.mygo:326:3*/		} else {
+ /*line zz_dynamic_boxing.gen.go:417:1*/		}
+	}
+ /*line dynamic_boxing.mygo:326:3*/	return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:420:1*/}
+ /*line dynamic_boxing.mygo:332:1*/func resolveDynamicBoxingImplDetail(interfacePath string, interfaceName string, sourcePath string, sourceName string, state InferState) Result[struct {
+	F0 string
+	F1 string
+}, string] {
+ /*line dynamic_boxing.mygo:339:25*/	__mygo_expr_0 := state.PkgInfo
 	var __mygo_expr_1 []struct {
 		F0 string
 		F1 string
- /*line zz_dynamic_boxing.gen.go:359:1*/	}
- /*line dynamic_boxing.mygo:282:25*/	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[PkgInfo]); ok {
+ /*line zz_dynamic_boxing.gen.go:429:1*/	}
+ /*line dynamic_boxing.mygo:339:25*/	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[PkgInfo]); ok {
 		__mygo_expr_1 = collectDynamicBoxCandidates(__mygo_match___mygo_expr_2.F0.Decls, __mygo_match___mygo_expr_2.F0.ImportPath, interfacePath, interfaceName, sourcePath, sourceName, []struct {
- /*line dynamic_boxing.mygo:291:9*/			F0 string
+ /*line dynamic_boxing.mygo:348:9*/			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:364:1*/		}{})
- /*line dynamic_boxing.mygo:282:25*/	} else {
+ /*line zz_dynamic_boxing.gen.go:434:1*/		}{})
+ /*line dynamic_boxing.mygo:339:25*/	} else {
 		if _, ok := __mygo_expr_0.(Option__None[PkgInfo]); ok {
 			__mygo_expr_1 = []struct {
- /*line dynamic_boxing.mygo:294:18*/				F0 string
+ /*line dynamic_boxing.mygo:351:18*/				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:370:1*/			}{}
- /*line dynamic_boxing.mygo:282:25*/		} else {
- /*line zz_dynamic_boxing.gen.go:372:1*/		}
+ /*line zz_dynamic_boxing.gen.go:440:1*/			}{}
+ /*line dynamic_boxing.mygo:339:25*/		} else {
+ /*line zz_dynamic_boxing.gen.go:442:1*/		}
 	}
- /*line dynamic_boxing.mygo:275:1*/	localCandidates := __mygo_expr_1
- /*line dynamic_boxing.mygo:296:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(localCandidates) == 1 {
- /*line dynamic_boxing.mygo:297:5*/		return MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(localCandidates, 0)
- /*line zz_dynamic_boxing.gen.go:377:1*/	} else {
- /*line dynamic_boxing.mygo:299:8*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(localCandidates) > 1 {
- /*line dynamic_boxing.mygo:300:7*/			return None[struct {
+ /*line dynamic_boxing.mygo:332:1*/	localCandidates := __mygo_expr_1
+ /*line dynamic_boxing.mygo:353:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(localCandidates) == 1 {
+ /*line dynamic_boxing.mygo:354:5*/		__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(localCandidates, 0)
+		var __mygo_expr_4 Result[struct {
+			F0 string
+			F1 string
+		}, string]
+		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[struct {
+			F0 string
+			F1 string
+		}]); ok {
+			__mygo_expr_4 = Ok[struct {
+ /*line dynamic_boxing.mygo:355:31*/				F0 string
+				F1 string
+			}, string](__mygo_match___mygo_expr_5.F0)
+ /*line dynamic_boxing.mygo:354:5*/		} else {
+			if _, ok := __mygo_expr_3.(Option__None[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:382:1*/			}]()
-		} else {
- /*line dynamic_boxing.mygo:299:5*/			imported := collectDynamicBoxCandidatesInPackages(state.MyGoPackages, interfacePath, interfaceName, sourcePath, sourceName, 0, []struct {
- /*line dynamic_boxing.mygo:309:9*/				F0 string
+			}]); ok {
+				__mygo_expr_4 = Err[struct {
+ /*line dynamic_boxing.mygo:356:20*/					F0 string
+					F1 string
+				}, string]("malformed local implementation candidates")
+ /*line dynamic_boxing.mygo:354:5*/			} else {
+ /*line zz_dynamic_boxing.gen.go:469:1*/			}
+		}
+ /*line dynamic_boxing.mygo:354:5*/		return __mygo_expr_4
+ /*line zz_dynamic_boxing.gen.go:472:1*/	} else {
+ /*line dynamic_boxing.mygo:358:9*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(localCandidates) > 1 {
+ /*line dynamic_boxing.mygo:359:5*/			return Err[struct {
+				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:387:1*/			}{})
- /*line dynamic_boxing.mygo:311:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(imported) == 1 {
- /*line dynamic_boxing.mygo:312:9*/				__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(imported, 0)
-				var __mygo_expr_4 Option[struct {
+			}, string]("multiple compatible implementations (" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(localCandidates)) + ") for " + dynamicImplementationLabel(sourcePath, sourceName))
+ /*line zz_dynamic_boxing.gen.go:478:1*/		} else {
+ /*line dynamic_boxing.mygo:358:9*/			imported := collectDynamicBoxCandidatesInPackages(state.MyGoPackages, interfacePath, interfaceName, sourcePath, sourceName, 0, []struct {
+ /*line dynamic_boxing.mygo:373:7*/				F0 string
+				F1 string
+ /*line zz_dynamic_boxing.gen.go:482:1*/			}{})
+ /*line dynamic_boxing.mygo:375:8*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(imported) == 1 {
+ /*line dynamic_boxing.mygo:376:7*/				__mygo_expr_6 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(imported, 0)
+				var __mygo_expr_7 Result[struct {
 					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:393:1*/				}]
- /*line dynamic_boxing.mygo:312:9*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[struct {
+				}, string]
+				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[struct {
 					F0 string
 					F1 string
 				}]); ok {
- /*line dynamic_boxing.mygo:314:13*/					__mygo_expr_6 := dynamicImportedImplementationID(__mygo_match___mygo_expr_5.F0.F0, interfacePath, interfaceName, sourcePath, sourceName, state)
-					var __mygo_expr_7 Option[struct {
+ /*line dynamic_boxing.mygo:378:11*/					__mygo_expr_9 := dynamicImportedImplementationIDDetail(__mygo_match___mygo_expr_8.F0.F0, interfacePath, interfaceName, sourcePath, sourceName, state)
+					var __mygo_expr_10 Result[struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:402:1*/					}]
- /*line dynamic_boxing.mygo:314:13*/					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[string]); ok {
-						__mygo_expr_7 = Some[struct {
- /*line dynamic_boxing.mygo:322:46*/							F0 string
+					}, string]
+					if __mygo_match___mygo_expr_12, ok := __mygo_expr_9.(Result__Ok[string, string]); ok {
+						__mygo_expr_10 = Ok[struct {
+ /*line dynamic_boxing.mygo:386:42*/							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:322:51*/						}](struct {
-							F0 string
+						}, string](struct {
+ /*line dynamic_boxing.mygo:386:45*/							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:432:9*/						}{F0: __mygo_match___mygo_expr_8.F0, F1: __mygo_match___mygo_expr_5.F0.F1})
- /*line dynamic_boxing.mygo:314:13*/					} else {
-						if _, ok := __mygo_expr_6.(Option__None[string]); ok {
-							__mygo_expr_7 = None[struct {
- /*line dynamic_boxing.mygo:323:28*/								F0 string
+ /*line zz_dynamic_boxing.gen.go:505:1*/						}{F0: __mygo_match___mygo_expr_12.F0, F1: __mygo_match___mygo_expr_8.F0.F1})
+					} else {
+ /*line dynamic_boxing.mygo:378:11*/						if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Err[string, string]); ok {
+							__mygo_expr_10 = Err[struct {
+ /*line dynamic_boxing.mygo:387:33*/								F0 string
 								F1 string
- /*line zz_dynamic_boxing.gen.go:416:1*/							}]()
- /*line dynamic_boxing.mygo:314:13*/						} else {
- /*line zz_dynamic_boxing.gen.go:418:1*/						}
+							}, string](__mygo_match___mygo_expr_11.F0)
+ /*line dynamic_boxing.mygo:378:11*/						} else {
+ /*line zz_dynamic_boxing.gen.go:513:1*/						}
 					}
- /*line dynamic_boxing.mygo:312:9*/					__mygo_expr_4 = __mygo_expr_7
+ /*line dynamic_boxing.mygo:376:7*/					__mygo_expr_7 = __mygo_expr_10
 				} else {
-					if _, ok := __mygo_expr_3.(Option__None[struct {
+					if _, ok := __mygo_expr_6.(Option__None[struct {
 						F0 string
 						F1 string
 					}]); ok {
-						__mygo_expr_4 = None[struct {
- /*line dynamic_boxing.mygo:326:24*/							F0 string
+						__mygo_expr_7 = Err[struct {
+ /*line dynamic_boxing.mygo:390:22*/							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:429:1*/						}]()
- /*line dynamic_boxing.mygo:312:9*/					} else {
- /*line zz_dynamic_boxing.gen.go:431:1*/					}
+						}, string]("malformed imported implementation candidates")
+ /*line dynamic_boxing.mygo:376:7*/					} else {
+ /*line zz_dynamic_boxing.gen.go:526:1*/					}
 				}
- /*line dynamic_boxing.mygo:312:9*/				return __mygo_expr_4
- /*line dynamic_boxing.mygo:311:7*/			} else {
- /*line dynamic_boxing.mygo:329:9*/				return None[struct {
-					F0 string
-					F1 string
- /*line zz_dynamic_boxing.gen.go:438:1*/				}]()
+ /*line dynamic_boxing.mygo:376:7*/				return __mygo_expr_7
+ /*line zz_dynamic_boxing.gen.go:529:1*/			} else {
+ /*line dynamic_boxing.mygo:392:11*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(imported) > 1 {
+ /*line dynamic_boxing.mygo:393:7*/					return Err[struct {
+						F0 string
+						F1 string
+					}, string]("multiple compatible implementations (" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(imported)) + ") for " + dynamicImplementationLabel(sourcePath, sourceName))
+ /*line zz_dynamic_boxing.gen.go:535:1*/				} else {
+ /*line dynamic_boxing.mygo:400:7*/					__mygo_expr_13 := dynamicMetadataFailureForPackages(state.MyGoPackages, 0, "")
+					var __mygo_expr_14 Result[struct {
+						F0 string
+						F1 string
+					}, string]
+					if __mygo_match___mygo_expr_15, ok := __mygo_expr_13.(Option__Some[string]); ok {
+						__mygo_expr_14 = Err[struct {
+ /*line dynamic_boxing.mygo:401:30*/							F0 string
+							F1 string
+						}, string](__mygo_match___mygo_expr_15.F0)
+ /*line dynamic_boxing.mygo:400:7*/					} else {
+						if _, ok := __mygo_expr_13.(Option__None[string]); ok {
+							__mygo_expr_14 = Err[struct {
+ /*line dynamic_boxing.mygo:402:22*/								F0 string
+								F1 string
+							}, string]("no compatible implementation for " + dynamicImplementationLabel(sourcePath, sourceName))
+ /*line dynamic_boxing.mygo:400:7*/						} else {
+ /*line zz_dynamic_boxing.gen.go:553:1*/						}
+					}
+ /*line dynamic_boxing.mygo:400:7*/					return __mygo_expr_14
+ /*line zz_dynamic_boxing.gen.go:556:1*/				}
 			}
 		}
 	}
 }
- /*line dynamic_boxing.mygo:335:1*/func dynamicImportedImplementationID(selectedID string, interfacePath string, interfaceName string, targetPath string, targetName string, state InferState) Option[string] {
- /*line dynamic_boxing.mygo:343:3*/	if strings.HasPrefix(selectedID, "sha256:") {
- /*line dynamic_boxing.mygo:344:5*/		return Some[string](selectedID)
- /*line dynamic_boxing.mygo:343:3*/	} else {
+ /*line dynamic_boxing.mygo:408:1*/func dynamicImplementationLabel(sourcePath string, sourceName string) string {
+ /*line dynamic_boxing.mygo:409:3*/	if sourcePath == "" {
+ /*line dynamic_boxing.mygo:410:5*/		return sourceName
+ /*line dynamic_boxing.mygo:409:3*/	} else {
+ /*line dynamic_boxing.mygo:412:5*/		return sourcePath + "." + sourceName
+ /*line zz_dynamic_boxing.gen.go:566:1*/	}
+}
+ /*line dynamic_boxing.mygo:416:1*/func dynamicMetadataFailureForPackages(packages []MyGoPackageInfo, index int, first string) Option[string] {
+	return __mygo_mt_typeinference2_dynamicMetadataFailureForPackages(packages, index, first, 0)
+ /*line zz_dynamic_boxing.gen.go:570:1*/}
+ /*line dynamic_boxing.mygo:445:1*/func dynamicImportedImplementationIDDetail(selectedID string, interfacePath string, interfaceName string, targetPath string, targetName string, state InferState) Result[string, string] {
+ /*line dynamic_boxing.mygo:453:3*/	if strings.HasPrefix(selectedID, "sha256:") {
+ /*line dynamic_boxing.mygo:454:5*/		return Ok[string, string](selectedID)
+ /*line dynamic_boxing.mygo:453:3*/	} else {
 		suffix := ":" + interfaceName + ":" + targetName
 		ownerPath := strings.TrimSuffix(selectedID, suffix)
 		var __mygo_expr_0 string
@@ -451,15 +579,15 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_0 = ownerPath
 		} else {
 			__mygo_expr_0 = targetPath
- /*line zz_dynamic_boxing.gen.go:454:1*/		}
- /*line dynamic_boxing.mygo:343:3*/		canonicalTargetPath := __mygo_expr_0
- /*line dynamic_boxing.mygo:353:5*/		return dynamicImportedImplementationIDAt(state.MyGoPackages, ownerPath, canonicalTargetPath, interfacePath, interfaceName, targetName, 0)
- /*line zz_dynamic_boxing.gen.go:457:1*/	}
+ /*line zz_dynamic_boxing.gen.go:582:1*/		}
+ /*line dynamic_boxing.mygo:453:3*/		canonicalTargetPath := __mygo_expr_0
+ /*line dynamic_boxing.mygo:463:5*/		return dynamicImportedImplementationIDAtDetail(state.MyGoPackages, ownerPath, canonicalTargetPath, interfacePath, interfaceName, targetName, 0)
+ /*line zz_dynamic_boxing.gen.go:585:1*/	}
 }
- /*line dynamic_boxing.mygo:365:1*/func dynamicImportedImplementationIDAt(packages []MyGoPackageInfo, ownerPath string, targetPath string, interfacePath string, interfaceName string, targetName string, index int) Option[string] {
-	return __mygo_mt_typeinference2_dynamicImportedImplementationIDAt(packages, ownerPath, targetPath, interfacePath, interfaceName, targetName, index, 0)
- /*line zz_dynamic_boxing.gen.go:461:1*/}
- /*line dynamic_boxing.mygo:418:1*/func collectDynamicBoxCandidatesInPackages(packages []MyGoPackageInfo, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
+ /*line dynamic_boxing.mygo:475:1*/func dynamicImportedImplementationIDAtDetail(packages []MyGoPackageInfo, ownerPath string, targetPath string, interfacePath string, interfaceName string, targetName string, index int) Result[string, string] {
+	return __mygo_mt_typeinference2_dynamicImportedImplementationIDAtDetail(packages, ownerPath, targetPath, interfacePath, interfaceName, targetName, index, 0)
+ /*line zz_dynamic_boxing.gen.go:589:1*/}
+ /*line dynamic_boxing.mygo:533:1*/func collectDynamicBoxCandidatesInPackages(packages []MyGoPackageInfo, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
 	F0 string
 	F1 string
 }) []struct {
@@ -467,37 +595,37 @@ import . "github.com/mygo-lang/mygo/prelude"
 	F1 string
 } {
 	return __mygo_mt_typeinference2_collectDynamicBoxCandidatesInPackages(packages, interfacePath, interfaceName, sourcePath, sourceName, index, out, 0)
- /*line zz_dynamic_boxing.gen.go:470:1*/}
- /*line dynamic_boxing.mygo:471:1*/func collectDynamicMetadataCandidates(pkg MyGoPackageInfo, interfacePath string, interfaceName string, sourcePath string, sourceName string, out []struct {
+ /*line zz_dynamic_boxing.gen.go:598:1*/}
+ /*line dynamic_boxing.mygo:586:1*/func collectDynamicMetadataCandidates(pkg MyGoPackageInfo, interfacePath string, interfaceName string, sourcePath string, sourceName string, out []struct {
 	F0 string
 	F1 string
 }) []struct {
 	F0 string
 	F1 string
- /*line zz_dynamic_boxing.gen.go:477:1*/} {
- /*line dynamic_boxing.mygo:479:3*/	var __mygo_expr_1 Result[[]metadata.DynamicBoxingImplementation, error]
+ /*line zz_dynamic_boxing.gen.go:605:1*/} {
+ /*line dynamic_boxing.mygo:594:3*/	var __mygo_expr_1 Result[[]metadata.DynamicBoxingImplementation, error]
 	__mygo_expr_2, __mygo_expr_0 := metadata.DynamicBoxingImplementations(pkg.DynamicMetadataJSON, pkg.Path)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[[]metadata.DynamicBoxingImplementation, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[[]metadata.DynamicBoxingImplementation, error](__mygo_expr_2)
- /*line zz_dynamic_boxing.gen.go:484:1*/	}
- /*line dynamic_boxing.mygo:479:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:612:1*/	}
+ /*line dynamic_boxing.mygo:594:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 []struct {
 		F0 string
 		F1 string
- /*line zz_dynamic_boxing.gen.go:489:1*/	}
- /*line dynamic_boxing.mygo:479:3*/	if _, ok := __mygo_expr_3.(Result__Err[[]metadata.DynamicBoxingImplementation, error]); ok {
+ /*line zz_dynamic_boxing.gen.go:617:1*/	}
+ /*line dynamic_boxing.mygo:594:3*/	if _, ok := __mygo_expr_3.(Result__Err[[]metadata.DynamicBoxingImplementation, error]); ok {
 		__mygo_expr_4 = out
- /*line zz_dynamic_boxing.gen.go:492:1*/	} else {
- /*line dynamic_boxing.mygo:479:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]metadata.DynamicBoxingImplementation, error]); ok {
+ /*line zz_dynamic_boxing.gen.go:620:1*/	} else {
+ /*line dynamic_boxing.mygo:594:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]metadata.DynamicBoxingImplementation, error]); ok {
 			__mygo_expr_4 = collectDynamicMetadataCandidatesAt(__mygo_match___mygo_expr_5.F0, pkg.Path, interfacePath, interfaceName, sourcePath, sourceName, 0, out)
 		} else {
- /*line zz_dynamic_boxing.gen.go:496:1*/		}
+ /*line zz_dynamic_boxing.gen.go:624:1*/		}
 	}
- /*line dynamic_boxing.mygo:479:3*/	return __mygo_expr_4
- /*line zz_dynamic_boxing.gen.go:499:1*/}
- /*line dynamic_boxing.mygo:496:1*/func collectDynamicMetadataCandidatesAt(implementations []metadata.DynamicBoxingImplementation, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
+ /*line dynamic_boxing.mygo:594:3*/	return __mygo_expr_4
+ /*line zz_dynamic_boxing.gen.go:627:1*/}
+ /*line dynamic_boxing.mygo:611:1*/func collectDynamicMetadataCandidatesAt(implementations []metadata.DynamicBoxingImplementation, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
 	F0 string
 	F1 string
 }) []struct {
@@ -505,17 +633,17 @@ import . "github.com/mygo-lang/mygo/prelude"
 	F1 string
 } {
 	return __mygo_mt_typeinference2_collectDynamicMetadataCandidatesAt(implementations, ownerPath, interfacePath, interfaceName, sourcePath, sourceName, index, out, 0)
- /*line zz_dynamic_boxing.gen.go:508:1*/}
- /*line dynamic_boxing.mygo:544:1*/func collectDynamicBoxCandidates(decls []ast2.Decl, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, out []struct {
+ /*line zz_dynamic_boxing.gen.go:636:1*/}
+ /*line dynamic_boxing.mygo:659:1*/func collectDynamicBoxCandidates(decls []ast2.Decl, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, out []struct {
 	F0 string
 	F1 string
 }) []struct {
 	F0 string
 	F1 string
 } {
- /*line dynamic_boxing.mygo:553:3*/	return collectDynamicBoxCandidatesAt(decls, ownerPath, interfacePath, interfaceName, sourcePath, sourceName, 0, out)
- /*line zz_dynamic_boxing.gen.go:517:1*/}
- /*line dynamic_boxing.mygo:565:1*/func collectDynamicBoxCandidatesAt(decls []ast2.Decl, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
+ /*line dynamic_boxing.mygo:668:3*/	return collectDynamicBoxCandidatesAt(decls, ownerPath, interfacePath, interfaceName, sourcePath, sourceName, 0, out)
+ /*line zz_dynamic_boxing.gen.go:645:1*/}
+ /*line dynamic_boxing.mygo:680:1*/func collectDynamicBoxCandidatesAt(decls []ast2.Decl, ownerPath string, interfacePath string, interfaceName string, sourcePath string, sourceName string, index int, out []struct {
 	F0 string
 	F1 string
 }) []struct {
@@ -523,16 +651,16 @@ import . "github.com/mygo-lang/mygo/prelude"
 	F1 string
 } {
 	return __mygo_mt_typeinference2_collectDynamicBoxCandidatesAt(decls, ownerPath, interfacePath, interfaceName, sourcePath, sourceName, index, out, 0)
- /*line zz_dynamic_boxing.gen.go:526:1*/}
- /*line dynamic_boxing.mygo:624:1*/func dynamicBoxCandidateSeen(candidates []struct {
+ /*line zz_dynamic_boxing.gen.go:654:1*/}
+ /*line dynamic_boxing.mygo:739:1*/func dynamicBoxCandidateSeen(candidates []struct {
 	F0 string
 	F1 string
 }, implementationID string, index int) bool {
- /*line zz_dynamic_boxing.gen.go:531:1*/	for {
- /*line dynamic_boxing.mygo:629:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(candidates) {
- /*line dynamic_boxing.mygo:630:5*/			return false
- /*line zz_dynamic_boxing.gen.go:534:1*/		} else {
- /*line dynamic_boxing.mygo:632:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(candidates, index)
+ /*line zz_dynamic_boxing.gen.go:659:1*/	for {
+ /*line dynamic_boxing.mygo:744:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(candidates) {
+ /*line dynamic_boxing.mygo:745:5*/			return false
+ /*line zz_dynamic_boxing.gen.go:662:1*/		} else {
+ /*line dynamic_boxing.mygo:747:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(candidates, index)
 			var __mygo_expr_1 bool
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[struct {
 				F0 string
@@ -546,49 +674,49 @@ import . "github.com/mygo-lang/mygo/prelude"
 				}]); ok {
 					__mygo_expr_1 = dynamicBoxCandidateSeen(candidates, implementationID, index+1)
 				} else {
- /*line zz_dynamic_boxing.gen.go:549:1*/				}
+ /*line zz_dynamic_boxing.gen.go:677:1*/				}
 			}
- /*line dynamic_boxing.mygo:632:5*/			return __mygo_expr_1
- /*line zz_dynamic_boxing.gen.go:552:1*/		}
+ /*line dynamic_boxing.mygo:747:5*/			return __mygo_expr_1
+ /*line zz_dynamic_boxing.gen.go:680:1*/		}
 	}
 }
- /*line dynamic_boxing.mygo:641:1*/func dynamicImplInterface(iface Option[ast2.TypeExpr], target ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
+ /*line dynamic_boxing.mygo:756:1*/func dynamicImplInterface(iface Option[ast2.TypeExpr], target ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
 	F0 string
 	F1 string
 	F2 string
 	F3 string
 	F4 string
- /*line zz_dynamic_boxing.gen.go:561:1*/}] {
- /*line dynamic_boxing.mygo:647:3*/	var __mygo_expr_0 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:689:1*/}] {
+ /*line dynamic_boxing.mygo:762:3*/	var __mygo_expr_0 Option[struct {
 		F0 string
 		F1 string
 		F2 string
 		F3 string
 		F4 string
- /*line zz_dynamic_boxing.gen.go:568:1*/	}]
- /*line dynamic_boxing.mygo:647:3*/	if __mygo_match___mygo_expr_7, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
- /*line dynamic_boxing.mygo:649:7*/		__mygo_expr_8 := struct {
- /*line dynamic_boxing.mygo:649:14*/			F0 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:696:1*/	}]
+ /*line dynamic_boxing.mygo:762:3*/	if __mygo_match___mygo_expr_7, ok := iface.(Option__Some[ast2.TypeExpr]); ok {
+ /*line dynamic_boxing.mygo:764:7*/		__mygo_expr_8 := struct {
+ /*line dynamic_boxing.mygo:764:14*/			F0 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:574:1*/			}]
- /*line dynamic_boxing.mygo:649:14*/			F1 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:702:1*/			}]
+ /*line dynamic_boxing.mygo:764:14*/			F1 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:578:1*/			}]
- /*line dynamic_boxing.mygo:649:14*/			F2 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:706:1*/			}]
+ /*line dynamic_boxing.mygo:764:14*/			F2 Option[struct {
 				F0 string
 				F1 string
- /*line zz_dynamic_boxing.gen.go:582:1*/			}]
- /*line dynamic_boxing.mygo:693:101*/		}{F0: dynamicTypeIdentity(__mygo_match___mygo_expr_7.F0, ownerPath, ownerDecls), F1: dynamicTypeFirstArgument(__mygo_match___mygo_expr_7.F0, ownerPath, ownerDecls), F2: dynamicTypeIdentity(target, ownerPath, ownerDecls)}
- /*line dynamic_boxing.mygo:649:7*/		var __mygo_expr_9 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:710:1*/			}]
+ /*line dynamic_boxing.mygo:765:9*/		}{F0: dynamicTypeIdentity(__mygo_match___mygo_expr_7.F0, ownerPath, ownerDecls), F1: dynamicTypeFirstArgument(__mygo_match___mygo_expr_7.F0, ownerPath, ownerDecls), F2: dynamicTypeIdentity(target, ownerPath, ownerDecls)}
+ /*line dynamic_boxing.mygo:764:7*/		var __mygo_expr_9 Option[struct {
 			F0 string
 			F1 string
 			F2 string
 			F3 string
 			F4 string
- /*line zz_dynamic_boxing.gen.go:590:1*/		}]
- /*line dynamic_boxing.mygo:649:7*/		if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.F0.(Option__Some[struct {
+ /*line zz_dynamic_boxing.gen.go:718:1*/		}]
+ /*line dynamic_boxing.mygo:764:7*/		if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.F0.(Option__Some[struct {
 			F0 string
 			F1 string
 		}]); ok {
@@ -601,168 +729,168 @@ import . "github.com/mygo-lang/mygo/prelude"
 					F1 string
 				}]); ok {
 					__mygo_expr_9 = Some[struct {
- /*line dynamic_boxing.mygo:659:11*/						F0 string
+ /*line dynamic_boxing.mygo:774:11*/						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line dynamic_boxing.mygo:659:16*/					}](struct {
+ /*line dynamic_boxing.mygo:774:16*/					}](struct {
 						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line dynamic_boxing.mygo:667:11*/					}{F0: __mygo_match___mygo_expr_10.F0.F0, F1: __mygo_match___mygo_expr_10.F0.F1, F2: __mygo_match___mygo_expr_11.F0.F0, F3: __mygo_match___mygo_expr_11.F0.F1, F4: __mygo_match___mygo_expr_12.F0.F1})
- /*line dynamic_boxing.mygo:649:7*/				} else {
+ /*line dynamic_boxing.mygo:782:11*/					}{F0: __mygo_match___mygo_expr_10.F0.F0, F1: __mygo_match___mygo_expr_10.F0.F1, F2: __mygo_match___mygo_expr_11.F0.F0, F3: __mygo_match___mygo_expr_11.F0.F1, F4: __mygo_match___mygo_expr_12.F0.F1})
+ /*line dynamic_boxing.mygo:764:7*/				} else {
 					__mygo_expr_9 = None[struct {
- /*line dynamic_boxing.mygo:661:19*/						F0 string
+ /*line dynamic_boxing.mygo:776:19*/						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line zz_dynamic_boxing.gen.go:623:1*/					}]()
+ /*line zz_dynamic_boxing.gen.go:751:1*/					}]()
 				}
- /*line dynamic_boxing.mygo:649:7*/			} else {
+ /*line dynamic_boxing.mygo:764:7*/			} else {
 				__mygo_expr_9 = None[struct {
- /*line dynamic_boxing.mygo:661:19*/					F0 string
+ /*line dynamic_boxing.mygo:776:19*/					F0 string
 					F1 string
 					F2 string
 					F3 string
 					F4 string
- /*line zz_dynamic_boxing.gen.go:632:1*/				}]()
+ /*line zz_dynamic_boxing.gen.go:760:1*/				}]()
 			}
- /*line dynamic_boxing.mygo:649:7*/		} else {
+ /*line dynamic_boxing.mygo:764:7*/		} else {
 			__mygo_expr_9 = None[struct {
- /*line dynamic_boxing.mygo:661:19*/				F0 string
+ /*line dynamic_boxing.mygo:776:19*/				F0 string
 				F1 string
 				F2 string
 				F3 string
 				F4 string
- /*line zz_dynamic_boxing.gen.go:641:1*/			}]()
+ /*line zz_dynamic_boxing.gen.go:769:1*/			}]()
 		}
- /*line dynamic_boxing.mygo:647:3*/		__mygo_expr_0 = __mygo_expr_9
- /*line zz_dynamic_boxing.gen.go:644:1*/	} else {
- /*line dynamic_boxing.mygo:647:3*/		if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
- /*line dynamic_boxing.mygo:665:7*/			__mygo_expr_1 := dynamicTypeIdentity(target, ownerPath, ownerDecls)
+ /*line dynamic_boxing.mygo:762:3*/		__mygo_expr_0 = __mygo_expr_9
+ /*line zz_dynamic_boxing.gen.go:772:1*/	} else {
+ /*line dynamic_boxing.mygo:762:3*/		if _, ok := iface.(Option__None[ast2.TypeExpr]); ok {
+ /*line dynamic_boxing.mygo:780:7*/			__mygo_expr_1 := dynamicTypeIdentity(target, ownerPath, ownerDecls)
 			var __mygo_expr_2 Option[struct {
 				F0 string
 				F1 string
 				F2 string
 				F3 string
 				F4 string
- /*line zz_dynamic_boxing.gen.go:653:1*/			}]
- /*line dynamic_boxing.mygo:665:7*/			if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Option__Some[struct {
+ /*line zz_dynamic_boxing.gen.go:781:1*/			}]
+ /*line dynamic_boxing.mygo:780:7*/			if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Option__Some[struct {
 				F0 string
 				F1 string
 			}]); ok {
- /*line dynamic_boxing.mygo:667:11*/				__mygo_expr_4 := dynamicTypeFirstArgument(target, ownerPath, ownerDecls)
+ /*line dynamic_boxing.mygo:782:11*/				__mygo_expr_4 := dynamicTypeFirstArgument(target, ownerPath, ownerDecls)
 				var __mygo_expr_5 Option[struct {
 					F0 string
 					F1 string
 					F2 string
 					F3 string
 					F4 string
- /*line zz_dynamic_boxing.gen.go:665:1*/				}]
- /*line dynamic_boxing.mygo:667:11*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[struct {
+ /*line zz_dynamic_boxing.gen.go:793:1*/				}]
+ /*line dynamic_boxing.mygo:782:11*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[struct {
 					F0 string
 					F1 string
 				}]); ok {
 					__mygo_expr_5 = Some[struct {
- /*line dynamic_boxing.mygo:669:15*/						F0 string
+ /*line dynamic_boxing.mygo:784:15*/						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line dynamic_boxing.mygo:669:20*/					}](struct {
+ /*line dynamic_boxing.mygo:784:20*/					}](struct {
 						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line dynamic_boxing.mygo:716:15*/					}{F0: __mygo_match___mygo_expr_3.F0.F0, F1: __mygo_match___mygo_expr_3.F0.F1, F2: __mygo_match___mygo_expr_6.F0.F0, F3: __mygo_match___mygo_expr_6.F0.F1, F4: __mygo_match___mygo_expr_6.F0.F1})
- /*line dynamic_boxing.mygo:667:11*/				} else {
+ /*line dynamic_boxing.mygo:828:22*/					}{F0: __mygo_match___mygo_expr_3.F0.F0, F1: __mygo_match___mygo_expr_3.F0.F1, F2: __mygo_match___mygo_expr_6.F0.F0, F3: __mygo_match___mygo_expr_6.F0.F1, F4: __mygo_match___mygo_expr_6.F0.F1})
+ /*line dynamic_boxing.mygo:782:11*/				} else {
 					if _, ok := __mygo_expr_4.(Option__None[struct {
 						F0 string
 						F1 string
 					}]); ok {
 						__mygo_expr_5 = None[struct {
- /*line dynamic_boxing.mygo:671:26*/							F0 string
+ /*line dynamic_boxing.mygo:786:26*/							F0 string
 							F1 string
 							F2 string
 							F3 string
 							F4 string
- /*line zz_dynamic_boxing.gen.go:694:1*/						}]()
- /*line dynamic_boxing.mygo:667:11*/					} else {
- /*line zz_dynamic_boxing.gen.go:696:1*/					}
+ /*line zz_dynamic_boxing.gen.go:822:1*/						}]()
+ /*line dynamic_boxing.mygo:782:11*/					} else {
+ /*line zz_dynamic_boxing.gen.go:824:1*/					}
 				}
- /*line dynamic_boxing.mygo:665:7*/				__mygo_expr_2 = __mygo_expr_5
+ /*line dynamic_boxing.mygo:780:7*/				__mygo_expr_2 = __mygo_expr_5
 			} else {
 				if _, ok := __mygo_expr_1.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
 					__mygo_expr_2 = None[struct {
- /*line dynamic_boxing.mygo:674:22*/						F0 string
+ /*line dynamic_boxing.mygo:789:22*/						F0 string
 						F1 string
 						F2 string
 						F3 string
 						F4 string
- /*line zz_dynamic_boxing.gen.go:710:1*/					}]()
- /*line dynamic_boxing.mygo:665:7*/				} else {
- /*line zz_dynamic_boxing.gen.go:712:1*/				}
+ /*line zz_dynamic_boxing.gen.go:838:1*/					}]()
+ /*line dynamic_boxing.mygo:780:7*/				} else {
+ /*line zz_dynamic_boxing.gen.go:840:1*/				}
 			}
- /*line dynamic_boxing.mygo:647:3*/			__mygo_expr_0 = __mygo_expr_2
+ /*line dynamic_boxing.mygo:762:3*/			__mygo_expr_0 = __mygo_expr_2
 		} else {
- /*line zz_dynamic_boxing.gen.go:716:1*/		}
+ /*line zz_dynamic_boxing.gen.go:844:1*/		}
 	}
- /*line dynamic_boxing.mygo:647:3*/	return __mygo_expr_0
- /*line zz_dynamic_boxing.gen.go:719:1*/}
- /*line dynamic_boxing.mygo:680:1*/func dynamicTypeIdentity(typ ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
+ /*line dynamic_boxing.mygo:762:3*/	return __mygo_expr_0
+ /*line zz_dynamic_boxing.gen.go:847:1*/}
+ /*line dynamic_boxing.mygo:795:1*/func dynamicTypeIdentity(typ ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
 	F0 string
 	F1 string
 }] {
 	return __mygo_mt_typeinference2_dynamicTypeIdentity(typ, ownerPath, ownerDecls, 0)
- /*line zz_dynamic_boxing.gen.go:725:1*/}
- /*line dynamic_boxing.mygo:704:1*/func dynamicTypeFirstArgument(typ ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
+ /*line zz_dynamic_boxing.gen.go:853:1*/}
+ /*line dynamic_boxing.mygo:819:1*/func dynamicTypeFirstArgument(typ ast2.TypeExpr, ownerPath string, ownerDecls []ast2.Decl) Option[struct {
 	F0 string
 	F1 string
- /*line zz_dynamic_boxing.gen.go:729:1*/}] {
- /*line dynamic_boxing.mygo:709:3*/	var __mygo_expr_0 Option[struct {
+ /*line zz_dynamic_boxing.gen.go:857:1*/}] {
+ /*line dynamic_boxing.mygo:824:3*/	var __mygo_expr_0 Option[struct {
 		F0 string
 		F1 string
- /*line zz_dynamic_boxing.gen.go:733:1*/	}]
- /*line dynamic_boxing.mygo:709:3*/	if __mygo_match___mygo_expr_1, ok := typ.(ast2.TypeExpr__NamedType); ok {
- /*line dynamic_boxing.mygo:711:7*/		__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 0)
+ /*line zz_dynamic_boxing.gen.go:861:1*/	}]
+ /*line dynamic_boxing.mygo:824:3*/	if __mygo_match___mygo_expr_1, ok := typ.(ast2.TypeExpr__NamedType); ok {
+ /*line dynamic_boxing.mygo:826:7*/		__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 0)
 		var __mygo_expr_3 Option[struct {
 			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:739:1*/		}]
- /*line dynamic_boxing.mygo:711:7*/		if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[ast2.TypeExpr]); ok {
+ /*line zz_dynamic_boxing.gen.go:867:1*/		}]
+ /*line dynamic_boxing.mygo:826:7*/		if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[ast2.TypeExpr]); ok {
 			__mygo_expr_3 = dynamicTypeIdentity(__mygo_match___mygo_expr_4.F0, ownerPath, ownerDecls)
 		} else {
 			if _, ok := __mygo_expr_2.(Option__None[ast2.TypeExpr]); ok {
 				__mygo_expr_3 = None[struct {
- /*line dynamic_boxing.mygo:713:22*/					F0 string
+ /*line dynamic_boxing.mygo:828:22*/					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:747:1*/				}]()
- /*line dynamic_boxing.mygo:711:7*/			} else {
- /*line zz_dynamic_boxing.gen.go:749:1*/			}
+ /*line zz_dynamic_boxing.gen.go:875:1*/				}]()
+ /*line dynamic_boxing.mygo:826:7*/			} else {
+ /*line zz_dynamic_boxing.gen.go:877:1*/			}
 		}
- /*line dynamic_boxing.mygo:709:3*/		__mygo_expr_0 = __mygo_expr_3
+ /*line dynamic_boxing.mygo:824:3*/		__mygo_expr_0 = __mygo_expr_3
 	} else {
 		__mygo_expr_0 = None[struct {
- /*line dynamic_boxing.mygo:716:15*/			F0 string
+ /*line dynamic_boxing.mygo:831:15*/			F0 string
 			F1 string
- /*line zz_dynamic_boxing.gen.go:756:1*/		}]()
+ /*line zz_dynamic_boxing.gen.go:884:1*/		}]()
 	}
- /*line dynamic_boxing.mygo:709:3*/	return __mygo_expr_0
- /*line zz_dynamic_boxing.gen.go:759:1*/}
- /*line dynamic_boxing.mygo:720:1*/func dynamicOwnerImportPath(decls []ast2.Decl, alias string, index int) Option[string] {
+ /*line dynamic_boxing.mygo:824:3*/	return __mygo_expr_0
+ /*line zz_dynamic_boxing.gen.go:887:1*/}
+ /*line dynamic_boxing.mygo:835:1*/func dynamicOwnerImportPath(decls []ast2.Decl, alias string, index int) Option[string] {
 	return __mygo_mt_typeinference2_dynamicOwnerImportPath(decls, alias, index, 0)
- /*line zz_dynamic_boxing.gen.go:762:1*/}
- /*line dynamic_boxing.mygo:742:1*/func dynamicPackageName(path string) string {
+ /*line zz_dynamic_boxing.gen.go:890:1*/}
+ /*line dynamic_boxing.mygo:857:1*/func dynamicPackageName(path string) string {
 	slash := strings.LastIndex(path, "/")
- /*line dynamic_boxing.mygo:744:14*/	__mygo_expr_0 := substring(path, slash+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(path))
+ /*line dynamic_boxing.mygo:859:14*/	__mygo_expr_0 := substring(path, slash+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(path))
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -770,91 +898,91 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 			__mygo_expr_1 = path
 		} else {
- /*line zz_dynamic_boxing.gen.go:773:1*/		}
+ /*line zz_dynamic_boxing.gen.go:901:1*/		}
 	}
- /*line dynamic_boxing.mygo:742:1*/	base := __mygo_expr_1
+ /*line dynamic_boxing.mygo:857:1*/	base := __mygo_expr_1
 	sanitized := strings.ReplaceAll(base, "-", "")
- /*line dynamic_boxing.mygo:749:6*/	if MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(sanitized) == 0 {
- /*line dynamic_boxing.mygo:750:5*/		return sanitized
- /*line zz_dynamic_boxing.gen.go:779:1*/	} else {
- /*line dynamic_boxing.mygo:752:5*/		__mygo_expr_3 := struct {
- /*line dynamic_boxing.mygo:752:12*/			F0 Option[string]
+ /*line dynamic_boxing.mygo:864:6*/	if MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(sanitized) == 0 {
+ /*line dynamic_boxing.mygo:865:5*/		return sanitized
+ /*line zz_dynamic_boxing.gen.go:907:1*/	} else {
+ /*line dynamic_boxing.mygo:867:5*/		__mygo_expr_3 := struct {
+ /*line dynamic_boxing.mygo:867:12*/			F0 Option[string]
 			F1 Option[string]
 		}{F0: substring(sanitized, 0, 1), F1: substring(sanitized, 1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(sanitized))}
- /*line dynamic_boxing.mygo:752:5*/		var __mygo_expr_4 string
+ /*line dynamic_boxing.mygo:867:5*/		var __mygo_expr_4 string
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.F0.(Option__Some[string]); ok {
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.F1.(Option__Some[string]); ok {
 				__mygo_expr_4 = MygoIN6StringM7ToUpper(__mygo_match___mygo_expr_5.F0) + __mygo_match___mygo_expr_6.F0
 			} else {
 				__mygo_expr_4 = sanitized
- /*line zz_dynamic_boxing.gen.go:790:1*/			}
- /*line dynamic_boxing.mygo:752:5*/		} else {
+ /*line zz_dynamic_boxing.gen.go:918:1*/			}
+ /*line dynamic_boxing.mygo:867:5*/		} else {
 			__mygo_expr_4 = sanitized
- /*line zz_dynamic_boxing.gen.go:793:1*/		}
- /*line dynamic_boxing.mygo:752:5*/		return __mygo_expr_4
- /*line zz_dynamic_boxing.gen.go:795:1*/	}
+ /*line zz_dynamic_boxing.gen.go:921:1*/		}
+ /*line dynamic_boxing.mygo:867:5*/		return __mygo_expr_4
+ /*line zz_dynamic_boxing.gen.go:923:1*/	}
 }
 func __mygo_mt_typeinference2_collectDynamicBoxCandidatesAt(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 string, __mygo_mt_p6 int, __mygo_mt_p7 []struct {
 	F0 string
-	F1 string
-}, __mygo_state int) []struct {
+ /*line dynamic_boxing.mygo:547:9*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:928:1*/}, __mygo_state int) []struct {
 	F0 string
 	F1 string
 } {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:575:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:576:5*/				return __mygo_mt_p7
- /*line zz_dynamic_boxing.gen.go:809:1*/			} else {
- /*line dynamic_boxing.mygo:578:16*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
+ /*line dynamic_boxing.mygo:690:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:691:5*/				return __mygo_mt_p7
+ /*line zz_dynamic_boxing.gen.go:937:1*/			} else {
+ /*line dynamic_boxing.mygo:693:16*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
 				var __mygo_expr_1 []struct {
 					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:814:1*/				}
- /*line dynamic_boxing.mygo:578:16*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line dynamic_boxing.mygo:580:9*/					var __mygo_expr_3 []struct {
+ /*line zz_dynamic_boxing.gen.go:942:1*/				}
+ /*line dynamic_boxing.mygo:693:16*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line dynamic_boxing.mygo:695:9*/					var __mygo_expr_3 []struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:819:1*/					}
- /*line dynamic_boxing.mygo:580:9*/					if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
- /*line dynamic_boxing.mygo:582:13*/						__mygo_expr_5 := dynamicImplInterface(__mygo_match___mygo_expr_4.F2, __mygo_match___mygo_expr_4.F1, __mygo_mt_p1, __mygo_mt_p0)
+ /*line zz_dynamic_boxing.gen.go:947:1*/					}
+ /*line dynamic_boxing.mygo:695:9*/					if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
+ /*line dynamic_boxing.mygo:697:13*/						__mygo_expr_5 := dynamicImplInterface(__mygo_match___mygo_expr_4.F2, __mygo_match___mygo_expr_4.F1, __mygo_mt_p1, __mygo_mt_p0)
 						var __mygo_expr_6 []struct {
 							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:825:1*/						}
- /*line dynamic_boxing.mygo:582:13*/						if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[struct {
+ /*line zz_dynamic_boxing.gen.go:953:1*/						}
+ /*line dynamic_boxing.mygo:697:13*/						if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[struct {
 							F0 string
 							F1 string
 							F2 string
 							F3 string
 							F4 string
 						}]); ok {
- /*line dynamic_boxing.mygo:590:17*/							matches := (__mygo_mt_p2 == "" || __mygo_match___mygo_expr_7.F0.F0 == __mygo_mt_p2) && __mygo_match___mygo_expr_7.F0.F1 == __mygo_mt_p3 && (__mygo_match___mygo_expr_7.F0.F2 == __mygo_mt_p4 || __mygo_mt_p4 == "" && __mygo_match___mygo_expr_7.F0.F2 == __mygo_mt_p1) && __mygo_match___mygo_expr_7.F0.F3 == __mygo_mt_p5
- /*line dynamic_boxing.mygo:591:17*/							var __mygo_expr_9 []struct {
+ /*line dynamic_boxing.mygo:705:17*/							matches := (__mygo_mt_p2 == "" || __mygo_match___mygo_expr_7.F0.F0 == __mygo_mt_p2) && __mygo_match___mygo_expr_7.F0.F1 == __mygo_mt_p3 && (__mygo_match___mygo_expr_7.F0.F2 == __mygo_mt_p4 || __mygo_mt_p4 == "" && __mygo_match___mygo_expr_7.F0.F2 == __mygo_mt_p1) && __mygo_match___mygo_expr_7.F0.F3 == __mygo_mt_p5
+ /*line dynamic_boxing.mygo:706:17*/							var __mygo_expr_9 []struct {
 								F0 string
 								F1 string
- /*line zz_dynamic_boxing.gen.go:837:1*/							}
- /*line dynamic_boxing.mygo:591:20*/							if matches {
- /*line dynamic_boxing.mygo:592:19*/								implementationID := __mygo_mt_p1 + ":" + __mygo_mt_p3 + ":" + __mygo_mt_p5
+ /*line zz_dynamic_boxing.gen.go:965:1*/							}
+ /*line dynamic_boxing.mygo:706:20*/							if matches {
+ /*line dynamic_boxing.mygo:707:19*/								implementationID := __mygo_mt_p1 + ":" + __mygo_mt_p3 + ":" + __mygo_mt_p5
 								constructorName := "MygoDynamic" + __mygo_mt_p3 + "From" + dynamicPackageName(__mygo_mt_p1) + __mygo_match___mygo_expr_7.F0.F4
- /*line dynamic_boxing.mygo:594:19*/								var __mygo_expr_8 []struct {
+ /*line dynamic_boxing.mygo:709:19*/								var __mygo_expr_8 []struct {
 									F0 string
 									F1 string
- /*line zz_dynamic_boxing.gen.go:844:1*/								}
- /*line dynamic_boxing.mygo:594:19*/								if dynamicBoxCandidateSeen(__mygo_mt_p7, implementationID, 0) {
+ /*line zz_dynamic_boxing.gen.go:972:1*/								}
+ /*line dynamic_boxing.mygo:709:19*/								if dynamicBoxCandidateSeen(__mygo_mt_p7, implementationID, 0) {
 									__mygo_expr_8 = __mygo_mt_p7
 								} else {
 									__mygo_expr_8 = MygoIN5SliceM6Append(__mygo_mt_p7, struct {
- /*line dynamic_boxing.mygo:597:32*/										F0 string
+ /*line dynamic_boxing.mygo:712:32*/										F0 string
 										F1 string
 									}{F0: implementationID, F1: constructorName})
- /*line zz_dynamic_boxing.gen.go:852:1*/								}
- /*line dynamic_boxing.mygo:591:17*/								__mygo_expr_9 = __mygo_expr_8
+ /*line zz_dynamic_boxing.gen.go:980:1*/								}
+ /*line dynamic_boxing.mygo:706:17*/								__mygo_expr_9 = __mygo_expr_8
 							} else {
 								__mygo_expr_9 = __mygo_mt_p7
- /*line zz_dynamic_boxing.gen.go:856:1*/							}
- /*line dynamic_boxing.mygo:582:13*/							__mygo_expr_6 = __mygo_expr_9
+ /*line zz_dynamic_boxing.gen.go:984:1*/							}
+ /*line dynamic_boxing.mygo:697:13*/							__mygo_expr_6 = __mygo_expr_9
 						} else {
 							if _, ok := __mygo_expr_5.(Option__None[struct {
 								F0 string
@@ -865,21 +993,21 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesAt(__mygo_mt_p0 []ast2.
 							}]); ok {
 								__mygo_expr_6 = __mygo_mt_p7
 							} else {
- /*line zz_dynamic_boxing.gen.go:868:1*/							}
+ /*line zz_dynamic_boxing.gen.go:996:1*/							}
 						}
- /*line dynamic_boxing.mygo:580:9*/						__mygo_expr_3 = __mygo_expr_6
+ /*line dynamic_boxing.mygo:695:9*/						__mygo_expr_3 = __mygo_expr_6
 					} else {
 						__mygo_expr_3 = __mygo_mt_p7
- /*line zz_dynamic_boxing.gen.go:873:1*/					}
- /*line dynamic_boxing.mygo:578:16*/					__mygo_expr_1 = __mygo_expr_3
+ /*line zz_dynamic_boxing.gen.go:1001:1*/					}
+ /*line dynamic_boxing.mygo:693:16*/					__mygo_expr_1 = __mygo_expr_3
 				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
 						__mygo_expr_1 = __mygo_mt_p7
 					} else {
- /*line zz_dynamic_boxing.gen.go:879:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1007:1*/					}
 				}
- /*line dynamic_boxing.mygo:575:3*/				next := __mygo_expr_1
- /*line dynamic_boxing.mygo:611:5*/				__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:690:3*/				next := __mygo_expr_1
+ /*line dynamic_boxing.mygo:726:5*/				__tail_0 := __mygo_mt_p0
 				__tail_1 := __mygo_mt_p1
 				__tail_2 := __mygo_mt_p2
 				__tail_3 := __mygo_mt_p3
@@ -890,7 +1018,7 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesAt(__mygo_mt_p0 []ast2.
 				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 				__mygo_state = 0
 				continue
- /*line zz_dynamic_boxing.gen.go:893:1*/			}
+ /*line zz_dynamic_boxing.gen.go:1021:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -898,31 +1026,31 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesAt(__mygo_mt_p0 []ast2.
 }
 func __mygo_mt_typeinference2_collectDynamicBoxCandidatesInPackages(__mygo_mt_p0 []MyGoPackageInfo, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 int, __mygo_mt_p6 []struct {
 	F0 string
- /*line dynamic_boxing.mygo:143:29*/	F1 string
- /*line zz_dynamic_boxing.gen.go:902:1*/}, __mygo_state int) []struct {
+ /*line dynamic_boxing.mygo:187:29*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:1030:1*/}, __mygo_state int) []struct {
 	F0 string
- /*line dynamic_boxing.mygo:144:15*/	F1 string
- /*line zz_dynamic_boxing.gen.go:905:1*/} {
+ /*line dynamic_boxing.mygo:187:29*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:1033:1*/} {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:427:6*/			if __mygo_mt_p5 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:428:5*/				return __mygo_mt_p6
- /*line zz_dynamic_boxing.gen.go:911:1*/			} else {
- /*line dynamic_boxing.mygo:430:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p5)
+ /*line dynamic_boxing.mygo:542:6*/			if __mygo_mt_p5 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:543:5*/				return __mygo_mt_p6
+ /*line zz_dynamic_boxing.gen.go:1039:1*/			} else {
+ /*line dynamic_boxing.mygo:545:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p5)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:432:9*/					sourceCandidates := collectDynamicBoxCandidates(__mygo_match___mygo_expr_1.F0.Decls, __mygo_match___mygo_expr_1.F0.Path, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p6)
+ /*line dynamic_boxing.mygo:547:9*/					sourceCandidates := collectDynamicBoxCandidates(__mygo_match___mygo_expr_1.F0.Decls, __mygo_match___mygo_expr_1.F0.Path, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p6)
 					var __mygo_expr_2 []struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:918:1*/					}
- /*line dynamic_boxing.mygo:441:36*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(sourceCandidates) == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p6) {
- /*line dynamic_boxing.mygo:432:9*/						__mygo_expr_2 = collectDynamicMetadataCandidates(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p6)
+ /*line zz_dynamic_boxing.gen.go:1046:1*/					}
+ /*line dynamic_boxing.mygo:556:36*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(sourceCandidates) == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p6) {
+ /*line dynamic_boxing.mygo:547:9*/						__mygo_expr_2 = collectDynamicMetadataCandidates(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p6)
 					} else {
 						__mygo_expr_2 = sourceCandidates
- /*line zz_dynamic_boxing.gen.go:923:1*/					}
- /*line dynamic_boxing.mygo:432:9*/					packageCandidates := __mygo_expr_2
- /*line dynamic_boxing.mygo:446:9*/					__tail_0 := __mygo_mt_p0
+ /*line zz_dynamic_boxing.gen.go:1051:1*/					}
+ /*line dynamic_boxing.mygo:547:9*/					packageCandidates := __mygo_expr_2
+ /*line dynamic_boxing.mygo:561:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
@@ -932,9 +1060,9 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesInPackages(__mygo_mt_p0
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 					__mygo_state = 0
 					continue
- /*line dynamic_boxing.mygo:430:5*/				} else {
+ /*line dynamic_boxing.mygo:545:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:457:9*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:572:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -944,9 +1072,9 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesInPackages(__mygo_mt_p0
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line dynamic_boxing.mygo:430:5*/					} else {
+ /*line dynamic_boxing.mygo:545:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:949:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1077:1*/					}
 				}
 			}
 		default:
@@ -956,34 +1084,34 @@ func __mygo_mt_typeinference2_collectDynamicBoxCandidatesInPackages(__mygo_mt_p0
 }
 func __mygo_mt_typeinference2_collectDynamicMetadataCandidatesAt(__mygo_mt_p0 []metadata.DynamicBoxingImplementation, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 string, __mygo_mt_p6 int, __mygo_mt_p7 []struct {
 	F0 string
- /*line dynamic_boxing.mygo:150:24*/	F1 string
- /*line zz_dynamic_boxing.gen.go:960:1*/}, __mygo_state int) []struct {
+	F1 string
+}, __mygo_state int) []struct {
 	F0 string
- /*line dynamic_boxing.mygo:150:29*/	F1 string
- /*line zz_dynamic_boxing.gen.go:963:1*/} {
+ /*line dynamic_boxing.mygo:194:24*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:1091:1*/} {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:506:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:507:5*/				return __mygo_mt_p7
- /*line zz_dynamic_boxing.gen.go:969:1*/			} else {
- /*line dynamic_boxing.mygo:509:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
+ /*line dynamic_boxing.mygo:621:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:622:5*/				return __mygo_mt_p7
+ /*line zz_dynamic_boxing.gen.go:1097:1*/			} else {
+ /*line dynamic_boxing.mygo:624:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[metadata.DynamicBoxingImplementation]); ok {
- /*line dynamic_boxing.mygo:511:9*/					matches := (__mygo_mt_p2 == "" || __mygo_match___mygo_expr_1.F0.InterfacePackage == __mygo_mt_p2) && __mygo_match___mygo_expr_1.F0.InterfaceName == __mygo_mt_p3 && __mygo_match___mygo_expr_1.F0.TargetKind == "named" && (__mygo_match___mygo_expr_1.F0.TargetPackage == __mygo_mt_p4 || __mygo_mt_p4 == "" && __mygo_match___mygo_expr_1.F0.TargetPackage == __mygo_mt_p1) && __mygo_match___mygo_expr_1.F0.TargetName == __mygo_mt_p5
+ /*line dynamic_boxing.mygo:626:9*/					matches := (__mygo_mt_p2 == "" || __mygo_match___mygo_expr_1.F0.InterfacePackage == __mygo_mt_p2) && __mygo_match___mygo_expr_1.F0.InterfaceName == __mygo_mt_p3 && __mygo_match___mygo_expr_1.F0.TargetKind == "named" && (__mygo_match___mygo_expr_1.F0.TargetPackage == __mygo_mt_p4 || __mygo_mt_p4 == "" && __mygo_match___mygo_expr_1.F0.TargetPackage == __mygo_mt_p1) && __mygo_match___mygo_expr_1.F0.TargetName == __mygo_mt_p5
 					var __mygo_expr_2 []struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:976:1*/					}
- /*line dynamic_boxing.mygo:512:23*/					if matches && !dynamicBoxCandidateSeen(__mygo_mt_p7, __mygo_match___mygo_expr_1.F0.ID, 0) {
- /*line dynamic_boxing.mygo:511:9*/						__mygo_expr_2 = MygoIN5SliceM6Append(__mygo_mt_p7, struct {
- /*line dynamic_boxing.mygo:513:22*/							F0 string
+ /*line zz_dynamic_boxing.gen.go:1104:1*/					}
+ /*line dynamic_boxing.mygo:627:23*/					if matches && !dynamicBoxCandidateSeen(__mygo_mt_p7, __mygo_match___mygo_expr_1.F0.ID, 0) {
+ /*line dynamic_boxing.mygo:626:9*/						__mygo_expr_2 = MygoIN5SliceM6Append(__mygo_mt_p7, struct {
+ /*line dynamic_boxing.mygo:628:22*/							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:513:23*/						}{F0: __mygo_match___mygo_expr_1.F0.ID, F1: __mygo_match___mygo_expr_1.F0.ConstructorName})
- /*line dynamic_boxing.mygo:511:9*/					} else {
+ /*line dynamic_boxing.mygo:628:23*/						}{F0: __mygo_match___mygo_expr_1.F0.ID, F1: __mygo_match___mygo_expr_1.F0.ConstructorName})
+ /*line dynamic_boxing.mygo:626:9*/					} else {
 						__mygo_expr_2 = __mygo_mt_p7
- /*line zz_dynamic_boxing.gen.go:984:1*/					}
- /*line dynamic_boxing.mygo:511:9*/					next := __mygo_expr_2
- /*line dynamic_boxing.mygo:517:9*/					__tail_0 := __mygo_mt_p0
+ /*line zz_dynamic_boxing.gen.go:1112:1*/					}
+ /*line dynamic_boxing.mygo:626:9*/					next := __mygo_expr_2
+ /*line dynamic_boxing.mygo:632:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
@@ -994,9 +1122,9 @@ func __mygo_mt_typeinference2_collectDynamicMetadataCandidatesAt(__mygo_mt_p0 []
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 					__mygo_state = 0
 					continue
- /*line dynamic_boxing.mygo:509:5*/				} else {
+ /*line dynamic_boxing.mygo:624:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[metadata.DynamicBoxingImplementation]); ok {
- /*line dynamic_boxing.mygo:529:9*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:644:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -1007,9 +1135,9 @@ func __mygo_mt_typeinference2_collectDynamicMetadataCandidatesAt(__mygo_mt_p0 []
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 						__mygo_state = 0
 						continue
- /*line dynamic_boxing.mygo:509:5*/					} else {
+ /*line dynamic_boxing.mygo:624:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:1012:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1140:1*/					}
 				}
 			}
 		default:
@@ -1017,17 +1145,17 @@ func __mygo_mt_typeinference2_collectDynamicMetadataCandidatesAt(__mygo_mt_p0 []
 		}
 	}
 }
-func __mygo_mt_typeinference2_dynamicImportedImplementationIDAt(__mygo_mt_p0 []MyGoPackageInfo, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 string, __mygo_mt_p6 int, __mygo_state int) Option[string] {
+func __mygo_mt_typeinference2_dynamicImportedImplementationIDAtDetail(__mygo_mt_p0 []MyGoPackageInfo, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 string, __mygo_mt_p5 string, __mygo_mt_p6 int, __mygo_state int) Result[string, string] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:374:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:375:5*/				return None[string]()
- /*line zz_dynamic_boxing.gen.go:1026:1*/			} else {
- /*line dynamic_boxing.mygo:377:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
+ /*line dynamic_boxing.mygo:484:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:485:5*/				return Err[string, string]("missing constructor metadata for " + __mygo_mt_p1)
+ /*line zz_dynamic_boxing.gen.go:1154:1*/			} else {
+ /*line dynamic_boxing.mygo:487:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p6)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:379:12*/					if __mygo_match___mygo_expr_1.F0.Path != __mygo_mt_p1 {
- /*line dynamic_boxing.mygo:380:11*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:489:12*/					if __mygo_match___mygo_expr_1.F0.Path != __mygo_mt_p1 {
+ /*line dynamic_boxing.mygo:490:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -1037,28 +1165,32 @@ func __mygo_mt_typeinference2_dynamicImportedImplementationIDAt(__mygo_mt_p0 []M
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line zz_dynamic_boxing.gen.go:1040:1*/					} else {
- /*line dynamic_boxing.mygo:390:11*/						var __mygo_expr_3 Result[string, error]
-						__mygo_expr_4, __mygo_expr_2 := metadata.LookupDynamicImplementationID(__mygo_match___mygo_expr_1.F0.DynamicMetadataJSON, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5)
-						if __mygo_expr_2 != nil {
-							__mygo_expr_3 = Err[string, error](__mygo_expr_2)
-						} else {
-							__mygo_expr_3 = Ok[string, error](__mygo_expr_4)
- /*line zz_dynamic_boxing.gen.go:1047:1*/						}
- /*line dynamic_boxing.mygo:390:11*/						__mygo_expr_5 := __mygo_expr_3
-						if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Ok[string, error]); ok {
- /*line dynamic_boxing.mygo:398:28*/							return Some[string](__mygo_match___mygo_expr_6.F0)
- /*line dynamic_boxing.mygo:390:11*/						} else {
-							if _, ok := __mygo_expr_5.(Result__Err[string, error]); ok {
- /*line dynamic_boxing.mygo:399:28*/								return None[string]()
- /*line dynamic_boxing.mygo:390:11*/							} else {
-								panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:1056:1*/							}
+ /*line zz_dynamic_boxing.gen.go:1168:1*/					} else {
+ /*line dynamic_boxing.mygo:500:14*/						if __mygo_match___mygo_expr_1.F0.DynamicMetadataJSON == "" {
+ /*line dynamic_boxing.mygo:501:13*/							return Err[string, string]("missing constructor metadata for " + __mygo_mt_p1)
+ /*line zz_dynamic_boxing.gen.go:1171:1*/						} else {
+ /*line dynamic_boxing.mygo:503:13*/							var __mygo_expr_3 Result[string, error]
+							__mygo_expr_4, __mygo_expr_2 := metadata.LookupDynamicImplementationID(__mygo_match___mygo_expr_1.F0.DynamicMetadataJSON, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5)
+							if __mygo_expr_2 != nil {
+								__mygo_expr_3 = Err[string, error](__mygo_expr_2)
+							} else {
+								__mygo_expr_3 = Ok[string, error](__mygo_expr_4)
+ /*line zz_dynamic_boxing.gen.go:1178:1*/							}
+ /*line dynamic_boxing.mygo:503:13*/							__mygo_expr_5 := __mygo_expr_3
+							if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[string, error]); ok {
+ /*line dynamic_boxing.mygo:511:30*/								return Ok[string, string](__mygo_match___mygo_expr_7.F0)
+ /*line zz_dynamic_boxing.gen.go:1182:1*/							} else {
+ /*line dynamic_boxing.mygo:503:13*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Err[string, error]); ok {
+ /*line dynamic_boxing.mygo:513:17*/									return Err[string, string]("incompatible constructor metadata for " + __mygo_mt_p1 + ": " + __mygo_match___mygo_expr_6.F0.Error())
+ /*line dynamic_boxing.mygo:503:13*/								} else {
+									panic("non-exhaustive switch")
+ /*line zz_dynamic_boxing.gen.go:1187:1*/								}
+							}
 						}
 					}
- /*line dynamic_boxing.mygo:377:5*/				} else {
+ /*line dynamic_boxing.mygo:487:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:404:9*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:519:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -1068,9 +1200,9 @@ func __mygo_mt_typeinference2_dynamicImportedImplementationIDAt(__mygo_mt_p0 []M
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line dynamic_boxing.mygo:377:5*/					} else {
+ /*line dynamic_boxing.mygo:487:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:1073:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1205:1*/					}
 				}
 			}
 		default:
@@ -1080,48 +1212,115 @@ func __mygo_mt_typeinference2_dynamicImportedImplementationIDAt(__mygo_mt_p0 []M
 }
 func __mygo_mt_typeinference2_dynamicInterfaceIdentityByAlias(__mygo_mt_p0 []MyGoPackageInfo, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 int, __mygo_state int) Option[struct {
 	F0 string
- /*line dynamic_boxing.mygo:689:9*/	F1 string
- /*line zz_dynamic_boxing.gen.go:1084:1*/}] {
+	F1 string
+}] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:123:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:124:5*/				return None[struct {
+ /*line dynamic_boxing.mygo:167:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:168:5*/				return None[struct {
 					F0 string
 					F1 string
- /*line zz_dynamic_boxing.gen.go:1092:1*/				}]()
+ /*line zz_dynamic_boxing.gen.go:1224:1*/				}]()
 			} else {
- /*line dynamic_boxing.mygo:126:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line dynamic_boxing.mygo:170:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:128:12*/					if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
- /*line dynamic_boxing.mygo:129:11*/						return Some[struct {
+ /*line dynamic_boxing.mygo:172:12*/					if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
+ /*line dynamic_boxing.mygo:173:11*/						return Some[struct {
 							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:129:16*/						}](struct {
+ /*line dynamic_boxing.mygo:173:16*/						}](struct {
 							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:129:17*/						}{F0: __mygo_match___mygo_expr_1.F0.Path, F1: __mygo_mt_p2})
- /*line dynamic_boxing.mygo:128:9*/					} else {
- /*line dynamic_boxing.mygo:131:11*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:173:17*/						}{F0: __mygo_match___mygo_expr_1.F0.Path, F1: __mygo_mt_p2})
+ /*line dynamic_boxing.mygo:172:9*/					} else {
+ /*line dynamic_boxing.mygo:175:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_dynamic_boxing.gen.go:1112:1*/					}
- /*line dynamic_boxing.mygo:126:5*/				} else {
+ /*line zz_dynamic_boxing.gen.go:1244:1*/					}
+ /*line dynamic_boxing.mygo:170:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line dynamic_boxing.mygo:134:20*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:178:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line dynamic_boxing.mygo:126:5*/					} else {
+ /*line dynamic_boxing.mygo:170:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:1124:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1256:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_typeinference2_dynamicMetadataFailureForPackages(__mygo_mt_p0 []MyGoPackageInfo, __mygo_mt_p1 int, __mygo_mt_p2 string, __mygo_state int) Option[string] {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line dynamic_boxing.mygo:421:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:422:5*/				if __mygo_mt_p2 == "" {
+ /*line dynamic_boxing.mygo:422:25*/					return None[string]()
+ /*line dynamic_boxing.mygo:422:5*/				} else {
+ /*line dynamic_boxing.mygo:422:35*/					return Some[string](__mygo_mt_p2)
+ /*line zz_dynamic_boxing.gen.go:1273:1*/				}
+			} else {
+ /*line dynamic_boxing.mygo:424:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
+ /*line dynamic_boxing.mygo:425:20*/					__tail_0 := __mygo_mt_p0
+					__tail_1 := __mygo_mt_p1 + 1
+					__tail_2 := __mygo_mt_p2
+					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+					__mygo_state = 0
+					continue
+ /*line zz_dynamic_boxing.gen.go:1283:1*/				} else {
+ /*line dynamic_boxing.mygo:424:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line dynamic_boxing.mygo:427:12*/						if __mygo_mt_p2 != "" || __mygo_match___mygo_expr_1.F0.DynamicMetadataJSON == "" {
+ /*line dynamic_boxing.mygo:428:11*/							__tail_0 := __mygo_mt_p0
+							__tail_1 := __mygo_mt_p1 + 1
+							__tail_2 := __mygo_mt_p2
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+							__mygo_state = 0
+							continue
+ /*line zz_dynamic_boxing.gen.go:1292:1*/						} else {
+ /*line dynamic_boxing.mygo:430:11*/							var __mygo_expr_3 Result[[]metadata.DynamicBoxingImplementation, error]
+							__mygo_expr_4, __mygo_expr_2 := metadata.DynamicBoxingImplementations(__mygo_match___mygo_expr_1.F0.DynamicMetadataJSON, __mygo_match___mygo_expr_1.F0.Path)
+							if __mygo_expr_2 != nil {
+								__mygo_expr_3 = Err[[]metadata.DynamicBoxingImplementation, error](__mygo_expr_2)
+							} else {
+								__mygo_expr_3 = Ok[[]metadata.DynamicBoxingImplementation, error](__mygo_expr_4)
+ /*line zz_dynamic_boxing.gen.go:1299:1*/							}
+ /*line dynamic_boxing.mygo:430:11*/							__mygo_expr_5 := __mygo_expr_3
+							if _, ok := __mygo_expr_5.(Result__Ok[[]metadata.DynamicBoxingImplementation, error]); ok {
+ /*line dynamic_boxing.mygo:431:27*/								__tail_0 := __mygo_mt_p0
+								__tail_1 := __mygo_mt_p1 + 1
+								__tail_2 := __mygo_mt_p2
+								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+								__mygo_state = 0
+								continue
+ /*line zz_dynamic_boxing.gen.go:1308:1*/							} else {
+ /*line dynamic_boxing.mygo:430:11*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Err[[]metadata.DynamicBoxingImplementation, error]); ok {
+ /*line dynamic_boxing.mygo:433:15*/									__tail_0 := __mygo_mt_p0
+									__tail_1 := __mygo_mt_p1 + 1
+									__tail_2 := "missing or incompatible constructor metadata from " + __mygo_match___mygo_expr_1.F0.Path + ": " + __mygo_match___mygo_expr_6.F0.Error()
+									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+									__mygo_state = 0
+									continue
+ /*line dynamic_boxing.mygo:430:11*/								} else {
+									panic("non-exhaustive switch")
+ /*line zz_dynamic_boxing.gen.go:1318:1*/								}
+							}
+						}
+ /*line dynamic_boxing.mygo:424:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_dynamic_boxing.gen.go:1323:1*/					}
 				}
 			}
 		default:
@@ -1133,41 +1332,41 @@ func __mygo_mt_typeinference2_dynamicOwnerImportPath(__mygo_mt_p0 []ast2.Decl, _
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:721:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line dynamic_boxing.mygo:722:5*/				return None[string]()
- /*line zz_dynamic_boxing.gen.go:1138:1*/			} else {
- /*line dynamic_boxing.mygo:724:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line dynamic_boxing.mygo:836:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line dynamic_boxing.mygo:837:5*/				return None[string]()
+ /*line zz_dynamic_boxing.gen.go:1337:1*/			} else {
+ /*line dynamic_boxing.mygo:839:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line dynamic_boxing.mygo:726:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line dynamic_boxing.mygo:728:34*/						if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 {
- /*line dynamic_boxing.mygo:729:15*/							return Some[string](__mygo_match___mygo_expr_2.F1)
- /*line dynamic_boxing.mygo:728:13*/						} else {
- /*line dynamic_boxing.mygo:731:15*/							__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:841:9*/					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line dynamic_boxing.mygo:843:34*/						if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 {
+ /*line dynamic_boxing.mygo:844:15*/							return Some[string](__mygo_match___mygo_expr_2.F1)
+ /*line dynamic_boxing.mygo:843:13*/						} else {
+ /*line dynamic_boxing.mygo:846:15*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_dynamic_boxing.gen.go:1151:1*/						}
- /*line dynamic_boxing.mygo:726:9*/					} else {
- /*line dynamic_boxing.mygo:734:21*/						__tail_0 := __mygo_mt_p0
+ /*line zz_dynamic_boxing.gen.go:1350:1*/						}
+ /*line dynamic_boxing.mygo:841:9*/					} else {
+ /*line dynamic_boxing.mygo:849:21*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_dynamic_boxing.gen.go:1159:1*/					}
- /*line dynamic_boxing.mygo:724:5*/				} else {
+ /*line zz_dynamic_boxing.gen.go:1358:1*/					}
+ /*line dynamic_boxing.mygo:839:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line dynamic_boxing.mygo:737:20*/						__tail_0 := __mygo_mt_p0
+ /*line dynamic_boxing.mygo:852:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line dynamic_boxing.mygo:724:5*/					} else {
+ /*line dynamic_boxing.mygo:839:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_dynamic_boxing.gen.go:1170:1*/					}
+ /*line zz_dynamic_boxing.gen.go:1369:1*/					}
 				}
 			}
 		default:
@@ -1177,33 +1376,33 @@ func __mygo_mt_typeinference2_dynamicOwnerImportPath(__mygo_mt_p0 []ast2.Decl, _
 }
 func __mygo_mt_typeinference2_dynamicSourceIdentity(__mygo_mt_p0 ast2.MonoType, __mygo_state int) Option[struct {
 	F0 string
- /*line dynamic_boxing.mygo:693:62*/	F1 string
- /*line zz_dynamic_boxing.gen.go:1181:1*/}] {
+ /*line dynamic_boxing.mygo:806:9*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:1380:1*/}] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:140:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_mt_p0.(ast2.MonoType__TQualifiedName); ok {
- /*line dynamic_boxing.mygo:141:41*/				return dynamicSourceIdentityWithPath(__mygo_match___mygo_expr_2.F0, *__mygo_match___mygo_expr_2.F1)
- /*line zz_dynamic_boxing.gen.go:1187:1*/			} else {
- /*line dynamic_boxing.mygo:140:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_mt_p0.(ast2.MonoType__TApp); ok {
- /*line dynamic_boxing.mygo:142:27*/					__tail_0 := *__mygo_match___mygo_expr_1.F0
+ /*line dynamic_boxing.mygo:184:3*/			if __mygo_match___mygo_expr_2, ok := __mygo_mt_p0.(ast2.MonoType__TQualifiedName); ok {
+ /*line dynamic_boxing.mygo:185:41*/				return dynamicSourceIdentityWithPath(__mygo_match___mygo_expr_2.F0, *__mygo_match___mygo_expr_2.F1)
+ /*line zz_dynamic_boxing.gen.go:1386:1*/			} else {
+ /*line dynamic_boxing.mygo:184:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_mt_p0.(ast2.MonoType__TApp); ok {
+ /*line dynamic_boxing.mygo:186:27*/					__tail_0 := *__mygo_match___mygo_expr_1.F0
 					__mygo_mt_p0 = __tail_0
 					__mygo_state = 0
 					continue
- /*line zz_dynamic_boxing.gen.go:1193:1*/				} else {
- /*line dynamic_boxing.mygo:140:3*/					if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.MonoType__TCon); ok {
- /*line dynamic_boxing.mygo:143:24*/						return Some[struct {
+ /*line zz_dynamic_boxing.gen.go:1392:1*/				} else {
+ /*line dynamic_boxing.mygo:184:3*/					if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.MonoType__TCon); ok {
+ /*line dynamic_boxing.mygo:187:24*/						return Some[struct {
 							F0 string
 							F1 string
- /*line dynamic_boxing.mygo:143:29*/						}](struct {
+ /*line dynamic_boxing.mygo:187:29*/						}](struct {
 							F0 string
 							F1 string
 						}{F0: "", F1: __mygo_match___mygo_expr_0.F0})
- /*line dynamic_boxing.mygo:140:3*/					} else {
- /*line dynamic_boxing.mygo:144:15*/						return None[struct {
+ /*line dynamic_boxing.mygo:184:3*/					} else {
+ /*line dynamic_boxing.mygo:188:15*/						return None[struct {
 							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:1206:1*/						}]()
+ /*line zz_dynamic_boxing.gen.go:1405:1*/						}]()
 					}
 				}
 			}
@@ -1214,31 +1413,31 @@ func __mygo_mt_typeinference2_dynamicSourceIdentity(__mygo_mt_p0 ast2.MonoType, 
 }
 func __mygo_mt_typeinference2_dynamicSourceIdentityWithPath(__mygo_mt_p0 string, __mygo_mt_p1 ast2.MonoType, __mygo_state int) Option[struct {
 	F0 string
-	F1 string
-}] {
+ /*line dynamic_boxing.mygo:815:15*/	F1 string
+ /*line zz_dynamic_boxing.gen.go:1417:1*/}] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:149:3*/			if __mygo_match___mygo_expr_1, ok := __mygo_mt_p1.(ast2.MonoType__TCon); ok {
- /*line dynamic_boxing.mygo:150:24*/				return Some[struct {
+ /*line dynamic_boxing.mygo:193:3*/			if __mygo_match___mygo_expr_1, ok := __mygo_mt_p1.(ast2.MonoType__TCon); ok {
+ /*line dynamic_boxing.mygo:194:24*/				return Some[struct {
 					F0 string
 					F1 string
- /*line dynamic_boxing.mygo:150:29*/				}](struct {
+ /*line dynamic_boxing.mygo:194:29*/				}](struct {
 					F0 string
 					F1 string
 				}{F0: __mygo_mt_p0, F1: __mygo_match___mygo_expr_1.F0})
- /*line zz_dynamic_boxing.gen.go:1230:1*/			} else {
- /*line dynamic_boxing.mygo:149:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p1.(ast2.MonoType__TApp); ok {
- /*line dynamic_boxing.mygo:151:27*/					__tail_0 := __mygo_mt_p0
+ /*line zz_dynamic_boxing.gen.go:1429:1*/			} else {
+ /*line dynamic_boxing.mygo:193:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p1.(ast2.MonoType__TApp); ok {
+ /*line dynamic_boxing.mygo:195:27*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := *__mygo_match___mygo_expr_0.F0
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line dynamic_boxing.mygo:149:3*/				} else {
- /*line dynamic_boxing.mygo:152:15*/					return None[struct {
+ /*line dynamic_boxing.mygo:193:3*/				} else {
+ /*line dynamic_boxing.mygo:196:15*/					return None[struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:1241:1*/					}]()
+ /*line zz_dynamic_boxing.gen.go:1440:1*/					}]()
 				}
 			}
 		default:
@@ -1253,58 +1452,58 @@ func __mygo_mt_typeinference2_dynamicTypeIdentity(__mygo_mt_p0 ast2.TypeExpr, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line dynamic_boxing.mygo:685:3*/			if __mygo_match___mygo_expr_1, ok := __mygo_mt_p0.(ast2.TypeExpr__NamedType); ok {
- /*line dynamic_boxing.mygo:687:7*/				dot := strings.Index(__mygo_match___mygo_expr_1.F0, ".")
- /*line dynamic_boxing.mygo:688:10*/				if dot < 0 {
- /*line dynamic_boxing.mygo:689:9*/					return Some[struct {
+ /*line dynamic_boxing.mygo:800:3*/			if __mygo_match___mygo_expr_1, ok := __mygo_mt_p0.(ast2.TypeExpr__NamedType); ok {
+ /*line dynamic_boxing.mygo:802:7*/				dot := strings.Index(__mygo_match___mygo_expr_1.F0, ".")
+ /*line dynamic_boxing.mygo:803:10*/				if dot < 0 {
+ /*line dynamic_boxing.mygo:804:9*/					return Some[struct {
 						F0 string
 						F1 string
- /*line dynamic_boxing.mygo:689:14*/					}](struct {
+ /*line dynamic_boxing.mygo:804:14*/					}](struct {
 						F0 string
 						F1 string
 					}{F0: __mygo_mt_p1, F1: __mygo_match___mygo_expr_1.F0})
- /*line zz_dynamic_boxing.gen.go:1266:1*/				} else {
- /*line dynamic_boxing.mygo:691:9*/					__mygo_expr_2 := struct {
- /*line dynamic_boxing.mygo:691:16*/						F0 Option[string]
+ /*line zz_dynamic_boxing.gen.go:1465:1*/				} else {
+ /*line dynamic_boxing.mygo:806:9*/					__mygo_expr_2 := struct {
+ /*line dynamic_boxing.mygo:806:16*/						F0 Option[string]
 						F1 Option[string]
- /*line dynamic_boxing.mygo:691:17*/					}{F0: substring(__mygo_match___mygo_expr_1.F0, 0, dot), F1: substring(__mygo_match___mygo_expr_1.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))}
- /*line dynamic_boxing.mygo:691:9*/					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
+ /*line dynamic_boxing.mygo:806:17*/					}{F0: substring(__mygo_match___mygo_expr_1.F0, 0, dot), F1: substring(__mygo_match___mygo_expr_1.F0, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_1.F0))}
+ /*line dynamic_boxing.mygo:806:9*/					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.F0.(Option__Some[string]); ok {
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.F1.(Option__Some[string]); ok {
- /*line dynamic_boxing.mygo:693:13*/							return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicOwnerImportPath(__mygo_mt_p2, __mygo_match___mygo_expr_3.F0, 0), func(path string) struct {
- /*line dynamic_boxing.mygo:693:62*/								F0 string
+ /*line dynamic_boxing.mygo:808:13*/							return MygoIT11IEnumerableFN17OptionIEnumerableGN1AEGN6OptionGN1AEN1AEM3Map(dynamicOwnerImportPath(__mygo_mt_p2, __mygo_match___mygo_expr_3.F0, 0), func(path string) struct {
+ /*line dynamic_boxing.mygo:808:62*/								F0 string
 								F1 string
- /*line zz_dynamic_boxing.gen.go:1276:1*/							} {
- /*line dynamic_boxing.mygo:693:101*/								return struct {
+ /*line zz_dynamic_boxing.gen.go:1475:1*/							} {
+ /*line dynamic_boxing.mygo:808:101*/								return struct {
 									F0 string
 									F1 string
 								}{F0: path, F1: __mygo_match___mygo_expr_4.F0}
- /*line zz_dynamic_boxing.gen.go:1281:1*/							})
- /*line dynamic_boxing.mygo:691:9*/						} else {
- /*line dynamic_boxing.mygo:695:21*/							return None[struct {
+ /*line zz_dynamic_boxing.gen.go:1480:1*/							})
+ /*line dynamic_boxing.mygo:806:9*/						} else {
+ /*line dynamic_boxing.mygo:810:21*/							return None[struct {
 								F0 string
 								F1 string
- /*line zz_dynamic_boxing.gen.go:1286:1*/							}]()
+ /*line zz_dynamic_boxing.gen.go:1485:1*/							}]()
 						}
- /*line dynamic_boxing.mygo:691:9*/					} else {
- /*line dynamic_boxing.mygo:695:21*/						return None[struct {
+ /*line dynamic_boxing.mygo:806:9*/					} else {
+ /*line dynamic_boxing.mygo:810:21*/						return None[struct {
 							F0 string
 							F1 string
- /*line zz_dynamic_boxing.gen.go:1292:1*/						}]()
+ /*line zz_dynamic_boxing.gen.go:1491:1*/						}]()
 					}
 				}
 			} else {
- /*line dynamic_boxing.mygo:685:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.TypeExpr__InlineGo); ok {
- /*line dynamic_boxing.mygo:699:32*/					__tail_0 := *__mygo_match___mygo_expr_0.F0
+ /*line dynamic_boxing.mygo:800:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(ast2.TypeExpr__InlineGo); ok {
+ /*line dynamic_boxing.mygo:814:32*/					__tail_0 := *__mygo_match___mygo_expr_0.F0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line dynamic_boxing.mygo:685:3*/				} else {
- /*line dynamic_boxing.mygo:700:15*/					return None[struct {
+ /*line dynamic_boxing.mygo:800:3*/				} else {
+ /*line dynamic_boxing.mygo:815:15*/					return None[struct {
 						F0 string
 						F1 string
- /*line zz_dynamic_boxing.gen.go:1307:1*/					}]()
+ /*line zz_dynamic_boxing.gen.go:1506:1*/					}]()
 				}
 			}
 		default:

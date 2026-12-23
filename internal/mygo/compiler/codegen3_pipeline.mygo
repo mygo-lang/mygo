@@ -37,6 +37,7 @@ func newBootstrapCodegen3State(
     Compiled: {},
     SourcesCache: {},
     TypedSourcesCache: {},
+    MetadataJSON: {},
     # Dependencies must be emitted before their importers so ABI selection
     # uses the same canonical representations as the final overlay.
     GenerateImportFiles: true,
@@ -987,6 +988,11 @@ func bootstrapFinishCodegen3Package(
               state.Compiling.Delete(dir)
               Err(err)
             case Ok(metadataSource) then
+              bootstrapRecordPackageMetadata(
+                state,
+                dir,
+                bootstrapMetadataJSONFromSource(metadataSource)
+              )
               var generatedWithMetadata = generated
               generatedWithMetadata.Set("zz_mygo_metadata.gen.go", metadataSource)
               bootstrapTimingLog(state, "codegen3", dir, started)
@@ -1365,6 +1371,7 @@ func bootstrapFinishCodegen3CacheHitAtOutput(
   outputDir: String
 ) -> Result[Slice[String], Error]
   let started = bootstrapTimingStart()
+  bootstrapRecordPackageMetadata(state, dir, bootstrapCacheEntryMetadataJSON(entry))
   let files = codegen3CacheEntryFiles(entry)
   let staged = if bootstrapCodegen3IsExternal(state, dir) then
     codegen3CacheEmit(entry, outputDir)
