@@ -138,6 +138,14 @@ codegen3 SHALL generate the adapters required by Go FFI calls and dynamic-typecl
 - **WHEN** a dynamic typeclass value wraps a concrete implementation and a method is invoked
 - **THEN** the generated dispatch calls the wrapped implementation
 
+#### Scenario: Go FFI receiver impl call uses its mangled helper
+- **WHEN** codegen3 compiles a package that declares and calls a static impl method on a Go FFI receiver type (for example `http.Client.New(...)`)
+- **THEN** generated Go SHALL call the mangled impl helper (`MygoIN11http_ClientM3New(...)`) and the package SHALL build
+
+#### Scenario: Go FFI callback struct field is adapted
+- **WHEN** codegen3 compiles a Go FFI struct literal that assigns `Zero()` or a `Result`-returning callback to a Go callback field (for example `http.Client { CheckRedirect: ... }`)
+- **THEN** generated Go SHALL use the raw Go callback field type, preserve nil for zero values, wrap non-zero MyGO callbacks through the error boundary, and build
+
 ### Requirement: Generated output builds outside the source tree
 
 The complete set of generated Go files for a package SHALL compile with the project's supported Go toolchain and SHALL not depend on generated files being checked into the repository. When `codegen3` is enabled the compiler SHALL write generated Go only under the active per-build output root in `MYGO_CACHE` (or the system temporary directory when caching is disabled) and SHALL invoke the Go toolchain directly (`go build` / `go test`), using temporary overlays for in-module packages and staged module copies for external MyGO packages. The compiler SHALL NOT create `zz_*.gen.go`, `zz_*.gen_test.go`, or a persistent project-local generated directory inside the repository. Project module inputs (`go.mod`, and `go.sum` when present) SHALL remain unchanged; Go dependencies SHALL be downloaded through `GOPROXY`. Output paths for packages outside the current module SHALL use deterministic import-path-based directories. Before writing or copying, the compiler SHALL verify that the resolved destination is contained within the active output root; it SHALL fail with a diagnostic without writing if containment cannot be established.
@@ -290,3 +298,27 @@ The compiler SHALL allow code generation to be selected per compilation and SHAL
 #### Scenario: Rollback
 - **WHEN** the user selects the established backend
 - **THEN** every file in the package is generated without codegen3 and remains buildable through the legacy ABI
+
+### Requirement: Cross-package dynamic typeclass boxing and dispatch
+
+codegen3 SHALL generate complete Go for dynamic typeclass values whose interface, implementation, and consuming package are in different MyGO packages. Producer packages SHALL emit the same dynamic adapter functions and symbols as codegen2 using the interface's first type argument as the dynamic target and the shared adapter ABI. Consumer packages SHALL emit the dynamic typeclass API (interface alias, implementation constructor wrappers, and method dispatch functions) from dependency metadata, include it in codegen3 output and cache entries, and lower dynamic boxing and dynamic method calls to that API with exact imports and generic method type arguments. Generated code SHALL build with the Go toolchain and dispatch to the selected implementation with the same observable results as codegen2.
+
+#### Scenario: Cross-package dynamic boxing builds and dispatches
+- **WHEN** codegen3 compiles a clean multi-package module with interface `Show` in `contracts`, `impl WidgetShow: contracts.Show[Widget]` in `backend`, and a consumer that boxes a `Widget` as `contracts.Show` and calls `Show()` on it
+- **THEN** `mygo --codegen3 build` succeeds, generated Go contains the consumer constructor and dispatch calls plus the producer adapter referenced by dispatch, and running the program produces the codegen2 result
+
+#### Scenario: Producer adapter names match codegen2
+- **WHEN** a backend package declares an implementation whose interface is imported under an alias
+- **THEN** codegen3 emits the same adapter symbol names and helper references as codegen2, so generated consumer dispatch references resolve
+
+#### Scenario: Generic dynamic methods dispatch with type arguments
+- **WHEN** a dynamically dispatched interface method has its own type parameters supported by the adapter ABI and a generic impl is packaged
+- **THEN** codegen3 emits adapter and call-site type arguments consistent with codegen2 and generated Go builds and runs
+
+#### Scenario: Warm codegen3 build preserves dynamic dispatch
+- **WHEN** a warm codegen3 build reuses cached dependency entries and re-infers a consumer that dynamically boxes and dispatches a dependency implementation
+- **THEN** generated Go matches a cold build and includes the consumer dynamic API and producer adapter references
+
+#### Scenario: Unsupported dynamic method shapes remain diagnosed
+- **WHEN** an interface method cannot be exposed by the dynamic adapter ABI (for example a callback containing the hidden type)
+- **THEN** codegen3 reports the same unsupported-method behavior as codegen2 and does not emit invalid Go
