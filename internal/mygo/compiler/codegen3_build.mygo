@@ -498,7 +498,7 @@ func codegen3RunGo(dir: String, argv: Slice[String], capture: String) -> Result[
   }
   cmd.Dir = dir
   cmd.Stderr = os.Stderr as io.Writer
-  cmd.Env = os.Environ()
+  cmd.Env = codegen3GoEnv(dir)
   if capture == "" then
     cmd.Stdout = os.Stdout as io.Writer
     cmd.Stdin = os.Stdin as io.Reader
@@ -514,4 +514,16 @@ func codegen3RunGo(dir: String, argv: Slice[String], capture: String) -> Result[
       end
     end
   end
+end
+
+# The Go toolchain resolves its working directory from PWD when it matches the
+# process directory, and the paths it reports (and matches overlay keys
+# against) use that spelling. Set PWD to the directory the build runs in so an
+# overlay keyed under the caller's spelling always matches, even when the
+# parent process was started with a different PWD, such as from a test binary.
+func codegen3GoEnv(dir: String) -> Slice[String]
+  let cwd = codegen3AbsPath(dir)
+  os.Environ().Filter(func(entry: String) -> Bool
+    !strings.HasPrefix(entry, "PWD=")
+  end).Append("PWD=" + cwd)
 end

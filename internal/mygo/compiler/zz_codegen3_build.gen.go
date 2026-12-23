@@ -423,7 +423,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 	cmd := exec.Command("go", argv...)
 	cmd.Dir = dir
 	cmd.Stderr = io.Writer(os.Stderr)
-	cmd.Env = os.Environ()
+	cmd.Env = codegen3GoEnv(dir)
  /*line codegen3_build.mygo:502:6*/	if capture == "" {
  /*line codegen3_build.mygo:502:3*/		cmd.Stdout = io.Writer(os.Stdout)
 		cmd.Stdin = io.Reader(os.Stdin)
@@ -468,6 +468,12 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_build.mygo:507:5*/		return __mygo_expr_6
  /*line zz_codegen3_build.gen.go:469:1*/	}
 }
+ /*line codegen3_build.mygo:524:1*/func codegen3GoEnv(dir string) []string {
+	cwd := codegen3AbsPath(dir)
+ /*line codegen3_build.mygo:526:3*/	return MygoIN5SliceM6Append(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(os.Environ(), func(entry string) bool {
+ /*line codegen3_build.mygo:527:5*/		return !strings.HasPrefix(entry, "PWD=")
+ /*line codegen3_build.mygo:528:15*/	}), "PWD="+cwd)
+ /*line zz_codegen3_build.gen.go:476:1*/}
 func __mygo_mt_compiler_codegen3FindModuleRoot(__mygo_mt_p0 string, __mygo_state int) string {
 	for {
 		switch __mygo_state {
@@ -483,7 +489,7 @@ func __mygo_mt_compiler_codegen3FindModuleRoot(__mygo_mt_p0 string, __mygo_state
 					__mygo_mt_p0 = __tail_0
 					__mygo_state = 0
 					continue
- /*line zz_codegen3_build.gen.go:486:1*/				}
+ /*line zz_codegen3_build.gen.go:492:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -496,40 +502,40 @@ func __mygo_mt_compiler_codegen3GenerateRounds(__mygo_mt_p0 string, __mygo_mt_p1
 		case 0:
  /*line codegen3_build.mygo:123:6*/			if __mygo_mt_p8 >= 3 {
  /*line codegen3_build.mygo:124:5*/				return Ok[struct{}, error](struct {
- /*line zz_codegen3_build.gen.go:499:1*/				}{})
+ /*line zz_codegen3_build.gen.go:505:1*/				}{})
 			} else {
  /*line codegen3_build.mygo:123:3*/				pending := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM6Filter(__mygo_mt_p6, func(dir string) bool {
  /*line codegen3_build.mygo:127:7*/					return !MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p7, dir), false)
- /*line zz_codegen3_build.gen.go:503:1*/				})
+ /*line zz_codegen3_build.gen.go:509:1*/				})
  /*line codegen3_build.mygo:129:8*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(pending) == 0 {
  /*line codegen3_build.mygo:130:7*/					return Ok[struct{}, error](struct {
- /*line zz_codegen3_build.gen.go:506:1*/					}{})
+ /*line zz_codegen3_build.gen.go:512:1*/					}{})
 				} else {
  /*line codegen3_build.mygo:132:7*/					__mygo_expr_0 := syncBootstrapMyGO3Dirs(__mygo_mt_p0, __mygo_mt_p1.OptimizationLevel, __mygo_mt_p1.NoPrelude, pending, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p1.EmitDir)
 					if __mygo_match___mygo_expr_7, ok := __mygo_expr_0.(Result__Err[[]string, error]); ok {
  /*line codegen3_build.mygo:141:26*/						return Err[struct{}, error](__mygo_match___mygo_expr_7.F0)
- /*line zz_codegen3_build.gen.go:511:1*/					} else {
+ /*line zz_codegen3_build.gen.go:517:1*/					} else {
  /*line codegen3_build.mygo:132:7*/						if _, ok := __mygo_expr_0.(Result__Ok[[]string, error]); ok {
  /*line codegen3_build.mygo:143:11*/							nextGenerated := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pending, __mygo_mt_p7, func(acc map[string]bool, dir_1 string) map[string]bool {
  /*line codegen3_build.mygo:146:15*/								MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(acc, dir_1, true)
  /*line codegen3_build.mygo:147:15*/								return acc
- /*line zz_codegen3_build.gen.go:516:1*/							})
+ /*line zz_codegen3_build.gen.go:522:1*/							})
  /*line codegen3_build.mygo:143:11*/							overlay := filepath.Join(__mygo_mt_p4, "overlay.json")
  /*line codegen3_build.mygo:151:11*/							__mygo_expr_1 := codegen3OverlayResult(codegen3ModuleRootFor(__mygo_mt_p0), __mygo_mt_p5, overlay)
 							if _, ok := __mygo_expr_1.(Result__Err[bool, error]); ok {
  /*line codegen3_build.mygo:152:28*/								return Ok[struct{}, error](struct {
- /*line zz_codegen3_build.gen.go:521:1*/								}{})
+ /*line zz_codegen3_build.gen.go:527:1*/								}{})
 							} else {
  /*line codegen3_build.mygo:151:11*/								if _, ok := __mygo_expr_1.(Result__Ok[bool, error]); ok {
  /*line codegen3_build.mygo:154:15*/									__mygo_expr_2 := codegen3TemporaryModFile(codegen3ModuleRootFor(__mygo_mt_p0), __mygo_mt_p4)
 									if __mygo_match___mygo_expr_6, ok := __mygo_expr_2.(Result__Err[string, error]); ok {
  /*line codegen3_build.mygo:155:34*/										return Err[struct{}, error](__mygo_match___mygo_expr_6.F0)
- /*line zz_codegen3_build.gen.go:527:1*/									} else {
+ /*line zz_codegen3_build.gen.go:533:1*/									} else {
  /*line codegen3_build.mygo:154:15*/										if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, error]); ok {
  /*line codegen3_build.mygo:157:19*/											__mygo_expr_4 := codegen3TargetDirs(__mygo_mt_p0, __mygo_mt_p2, __mygo_mt_p3, overlay, __mygo_mt_p4, __mygo_match___mygo_expr_3.F0)
 											if _, ok := __mygo_expr_4.(Result__Err[[]string, error]); ok {
  /*line codegen3_build.mygo:158:36*/												return Ok[struct{}, error](struct {
- /*line zz_codegen3_build.gen.go:532:1*/												}{})
+ /*line zz_codegen3_build.gen.go:538:1*/												}{})
 											} else {
  /*line codegen3_build.mygo:157:19*/												if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Ok[[]string, error]); ok {
  /*line codegen3_build.mygo:160:23*/													__tail_0 := __mygo_mt_p0
@@ -546,19 +552,19 @@ func __mygo_mt_compiler_codegen3GenerateRounds(__mygo_mt_p0 string, __mygo_mt_p1
 													continue
  /*line codegen3_build.mygo:157:19*/												} else {
 													panic("non-exhaustive switch")
- /*line zz_codegen3_build.gen.go:549:1*/												}
+ /*line zz_codegen3_build.gen.go:555:1*/												}
 											}
  /*line codegen3_build.mygo:154:15*/										} else {
 											panic("non-exhaustive switch")
- /*line zz_codegen3_build.gen.go:553:1*/										}
+ /*line zz_codegen3_build.gen.go:559:1*/										}
 									}
  /*line codegen3_build.mygo:151:11*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_codegen3_build.gen.go:557:1*/								}
+ /*line zz_codegen3_build.gen.go:563:1*/								}
 							}
  /*line codegen3_build.mygo:132:7*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_codegen3_build.gen.go:561:1*/						}
+ /*line zz_codegen3_build.gen.go:567:1*/						}
 					}
 				}
 			}
@@ -573,11 +579,11 @@ func __mygo_mt_compiler_codegen3PatternsAt(__mygo_mt_p0 []string, __mygo_mt_p1 [
 		case 0:
  /*line codegen3_build.mygo:350:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_build.mygo:351:5*/				return __mygo_mt_p3
- /*line zz_codegen3_build.gen.go:576:1*/			} else {
+ /*line zz_codegen3_build.gen.go:582:1*/			} else {
  /*line codegen3_build.mygo:353:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
  /*line codegen3_build.mygo:354:20*/					return __mygo_mt_p3
- /*line zz_codegen3_build.gen.go:580:1*/				} else {
+ /*line zz_codegen3_build.gen.go:586:1*/				} else {
  /*line codegen3_build.mygo:353:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
  /*line codegen3_build.mygo:356:12*/						if strings.HasPrefix(__mygo_match___mygo_expr_1.F0, "-") {
  /*line codegen3_build.mygo:356:9*/							skipNext := !strings.Contains(__mygo_match___mygo_expr_1.F0, "=") && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM8Contains(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0, MygoIT2EqFN6StringGN6StringEM6Equals)
@@ -588,13 +594,13 @@ func __mygo_mt_compiler_codegen3PatternsAt(__mygo_mt_p0 []string, __mygo_mt_p1 [
 								__mygo_expr_2 = 2
 							} else {
 								__mygo_expr_2 = 1
- /*line zz_codegen3_build.gen.go:591:1*/							}
+ /*line zz_codegen3_build.gen.go:597:1*/							}
  /*line codegen3_build.mygo:358:11*/							__tail_2 := __mygo_mt_p2 + __mygo_expr_2
 							__tail_3 := __mygo_mt_p3
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_codegen3_build.gen.go:597:1*/						} else {
+ /*line zz_codegen3_build.gen.go:603:1*/						} else {
  /*line codegen3_build.mygo:371:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
@@ -602,10 +608,10 @@ func __mygo_mt_compiler_codegen3PatternsAt(__mygo_mt_p0 []string, __mygo_mt_p1 [
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_codegen3_build.gen.go:605:1*/						}
+ /*line zz_codegen3_build.gen.go:611:1*/						}
  /*line codegen3_build.mygo:353:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_build.gen.go:608:1*/					}
+ /*line zz_codegen3_build.gen.go:614:1*/					}
 				}
 			}
 		default:

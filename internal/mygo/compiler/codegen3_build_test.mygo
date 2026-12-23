@@ -109,6 +109,133 @@ func TestCodegen3OverlaySkipsExternalModuleTargets(t: Ref[testing.T]) -> ()
   end
 end
 
+func TestCodegen3OverlaySymlinkModuleRoot(t: Ref[testing.T]) -> ()
+  let workspace = t.TempDir()
+  let module = filepath.Join(workspace, "physical", "module")
+  let link = filepath.Join(workspace, "linked")
+  let pkg = filepath.Join(module, "cmd", "app")
+  [pkg].Each(func(path: String) -> ()
+    switch os.MkdirAll(path, 0o755 as os.FileMode)
+      case Err(err) => t.Fatal(err)
+      case Ok(_) => ()
+    end
+  end)
+  switch os.Symlink(module, link)
+    case Err(err) => t.Fatal(err)
+    case Ok(_) => ()
+  end
+  let generated = filepath.Join(workspace, "build", "zz_main.gen.go")
+  writeFixture(t, filepath.Dir(generated), "zz_main.gen.go", "package main\n")
+  # Manifest records the canonical (symlink-resolved) package directory, as the
+  # codegen3 pipeline records it.
+  let manifest = filepath.Join(workspace, "manifest.jsonl")
+  switch codegen3ManifestAppend(manifest, pkg, [generated])
+    case Err(err) => t.Fatalf("append manifest: %v", err)
+    case Ok(_) => ()
+  end
+  let overlay = filepath.Join(workspace, "overlay.json")
+  switch codegen3OverlayResult(link, manifest, overlay)
+    case Err(err) => t.Fatalf("overlay: %v", err)
+    case Ok(_) => ()
+  end
+  let want = filepath.Join(link, "cmd", "app", "zz_main.gen.go")
+  switch os.ReadFile(overlay)
+    case Err(err) => t.Fatal(err)
+    case Ok(raw) then
+      var decoded = codegen3OverlayDecoded { Replace: {} }
+      switch json.Unmarshal(raw, Ref.new(decoded))
+        case Err(err) => t.Fatal(err)
+        case Ok(_) then
+          if decoded.Replace.Get(want).UnwrapOr("") != generated then
+            t.Fatalf("symlinked module overlay = %v, want key %q", decoded.Replace, want)
+          end
+        end
+      end
+    end
+  end
+end
+
+func TestCodegen3OverlaySkipsSymlinkEscapePackage(t: Ref[testing.T]) -> ()
+  let workspace = t.TempDir()
+  let module = filepath.Join(workspace, "module")
+  let outside = filepath.Join(workspace, "outside")
+  switch os.MkdirAll(module, 0o755 as os.FileMode)
+    case Err(err) => t.Fatal(err)
+    case Ok(_) => ()
+  end
+  switch os.MkdirAll(outside, 0o755 as os.FileMode)
+    case Err(err) => t.Fatal(err)
+    case Ok(_) => ()
+  end
+  let escape = filepath.Join(module, "pkg")
+  switch os.Symlink(outside, escape)
+    case Err(err) => t.Fatal(err)
+    case Ok(_) => ()
+  end
+  let generated = filepath.Join(workspace, "build", "zz_pkg.gen.go")
+  writeFixture(t, filepath.Dir(generated), "zz_pkg.gen.go", "package pkg\n")
+  let manifest = filepath.Join(workspace, "manifest.jsonl")
+  switch codegen3ManifestAppend(manifest, escape, [generated])
+    case Err(err) => t.Fatalf("append manifest: %v", err)
+    case Ok(_) => ()
+  end
+  let overlay = filepath.Join(workspace, "overlay.json")
+  switch codegen3OverlayResult(module, manifest, overlay)
+    case Err(err) => t.Fatalf("overlay: %v", err)
+    case Ok(_) => ()
+  end
+  switch os.ReadFile(overlay)
+    case Err(err) => t.Fatal(err)
+    case Ok(raw) then
+      var decoded = codegen3OverlayDecoded { Replace: {} }
+      switch json.Unmarshal(raw, Ref.new(decoded))
+        case Err(err) => t.Fatal(err)
+        case Ok(_) then
+          if decoded.Replace.Len() != 0 then
+            t.Fatalf("symlink escape package produced overlay targets: %v", decoded.Replace)
+          end
+        end
+      end
+    end
+  end
+end
+
+func TestCodegen3BuildFromSymlinkedModuleRoot(t: Ref[testing.T]) -> ()
+  let workspace = t.TempDir()
+  let module = filepath.Join(workspace, "physical", "module")
+  let link = filepath.Join(workspace, "linked")
+  writeFixture(t, module, "go.mod", "module example.invalid/symlink\n\ngo 1.24\n")
+  writeFixture(
+    t,
+    filepath.Join(module, "cmd", "app"),
+    "main.mygo",
+    "package main\n\nfunc main() -> ()\n  ()\nend\n"
+  )
+  switch os.Symlink(module, link)
+    case Err(err) => t.Fatal(err)
+    case Ok(_) => ()
+  end
+  t.Setenv("MYGO_CACHE", filepath.Join(workspace, "cache"))
+  switch buildCodegen3(
+    link,
+    PipelineOptions {
+      Codegen3: true,
+      OptimizationLevel: 0,
+      IR3Dump: "",
+      EmitDir: "",
+      NoPrelude: true,
+    },
+    false,
+    ["-buildvcs=false", "-o", filepath.Join(workspace, "app"), "./cmd/app"]
+  )
+    case Err(err) => t.Fatalf("build from symlinked module root: %v", err)
+    case Ok(_) => ()
+  end
+  if !codegen3FileExists(filepath.Join(workspace, "app")) then
+    t.Fatal("symlinked module build did not produce a binary")
+  end
+end
+
 func codegen3TestPackageOutputDir(
   outputRoot: String,
   moduleRoot: String,

@@ -28,6 +28,10 @@ Alternative considered: record the logical path in the manifest instead of resol
 
 The test creates a module under a temporary directory, adds a symbolic link to that directory, runs a codegen3 build from the link path, and checks both that the package builds and that the overlay generated for it is non-empty. A second case points an in-module package directory at a directory outside the module and asserts the package is still excluded from the overlay. This matches the reported failure more closely than unit-testing the helper in isolation.
 
+### Pin the child process PWD to the build directory
+
+The Go toolchain resolves its working directory from the inherited `PWD` when that variable points at the process directory, and it uses that spelling for overlay matching. A parent process whose `PWD` does not match the directory passed to the build (a Go test binary, for example) would make the toolchain fall back to the physical path and miss every overlay entry again. `codegen3RunGo` therefore replaces `PWD` with the absolute directory it sets on the child command. The alternative, translating overlay keys back to the physical path, conflicts with the toolchain's own path spelling and cannot satisfy both callers.
+
 ## Risks / Trade-offs
 
 - A module path with a symlink in only some of its parent segments still resolves consistently because both sides use `filepath.EvalSymlinks` before `filepath.Rel`. If either path cannot be resolved, the existing behavior applies and the entry is skipped.

@@ -866,10 +866,16 @@ func codegen3OverlayFromManifest(
       end
     end
     case Ok(records) then
+      let resolvedModule = codegen3ResolveSymlinks(moduleRoot)
       let replace = records.Fold(
         {} as Map[String, String],
         func(acc: Map[String, String], record: codegen3ManifestRecord) -> Map[String, String]
-          let relative = filepath.Rel(moduleRoot, record.Dir).UnwrapOr("")
+          # Manifest directories are canonical (symlinks resolved), while the
+          # module root keeps the spelling the build was invoked with. Resolve
+          # both sides for containment, then key the overlay under the original
+          # module root so `go build -overlay` matches the paths it sees.
+          let resolvedDir = codegen3ResolveSymlinks(record.Dir)
+          let relative = filepath.Rel(resolvedModule, resolvedDir).UnwrapOr("")
           let normalized = filepath.ToSlash(relative)
           if relative == "" || relative == ".." || strings.HasPrefix(normalized, "../") then
             # External packages compile from their staged module tree. Never
@@ -888,6 +894,16 @@ func codegen3OverlayFromManifest(
       )
       codegen3WriteOverlay(replace, outPath)
     end
+  end
+end
+
+# codegen3ResolveSymlinks returns the canonical spelling of an existing path,
+# or the input unchanged when it cannot be resolved. Containment checks use it
+# on both sides so a differently spelled module root still compares equal.
+func codegen3ResolveSymlinks(path: String) -> String
+  switch filepath.EvalSymlinks(path)
+    case Err(_) => path
+    case Ok(resolved) => resolved
   end
 end
 

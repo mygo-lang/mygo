@@ -929,176 +929,198 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_cache.mygo:860:3*/		__mygo_expr_1 = __mygo_expr_7
  /*line zz_codegen3_cache.gen.go:930:1*/	} else {
  /*line codegen3_cache.mygo:860:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]codegen3ManifestRecord, error]); ok {
- /*line codegen3_cache.mygo:869:7*/			replace := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_match___mygo_expr_2.F0, map[string]string(map[string]string{}), func(acc map[string]string, record codegen3ManifestRecord) map[string]string {
- /*line codegen3_cache.mygo:872:26*/				var __mygo_expr_4 Result[string, error]
-				__mygo_expr_5, __mygo_expr_3 := filepath.Rel(moduleRoot, record.Dir)
+ /*line codegen3_cache.mygo:869:7*/			resolvedModule := codegen3ResolveSymlinks(moduleRoot)
+			replace := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_match___mygo_expr_2.F0, map[string]string(map[string]string{}), func(acc map[string]string, record codegen3ManifestRecord) map[string]string {
+ /*line codegen3_cache.mygo:872:9*/				resolvedDir := codegen3ResolveSymlinks(record.Dir)
+ /*line codegen3_cache.mygo:878:26*/				var __mygo_expr_4 Result[string, error]
+				__mygo_expr_5, __mygo_expr_3 := filepath.Rel(resolvedModule, resolvedDir)
 				if __mygo_expr_3 != nil {
 					__mygo_expr_4 = Err[string, error](__mygo_expr_3)
 				} else {
 					__mygo_expr_4 = Ok[string, error](__mygo_expr_5)
- /*line zz_codegen3_cache.gen.go:939:1*/				}
- /*line codegen3_cache.mygo:871:9*/				relative := MygoIN6ResultM8UnwrapOr[string, error](__mygo_expr_4, "")
+ /*line zz_codegen3_cache.gen.go:941:1*/				}
+ /*line codegen3_cache.mygo:872:9*/				relative := MygoIN6ResultM8UnwrapOr[string, error](__mygo_expr_4, "")
 				normalized := filepath.ToSlash(relative)
- /*line codegen3_cache.mygo:874:11*/				if relative == "" || relative == ".." || strings.HasPrefix(normalized, "../") {
- /*line codegen3_cache.mygo:877:13*/					return acc
- /*line codegen3_cache.mygo:874:11*/				} else {
- /*line codegen3_cache.mygo:879:13*/					return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(record.Files, acc, func(inner map[string]string, file string) map[string]string {
- /*line codegen3_cache.mygo:882:17*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(inner, filepath.Join(moduleRoot, relative, filepath.Base(file)), file)
- /*line codegen3_cache.mygo:883:17*/						return inner
- /*line zz_codegen3_cache.gen.go:948:1*/					})
+ /*line codegen3_cache.mygo:880:11*/				if relative == "" || relative == ".." || strings.HasPrefix(normalized, "../") {
+ /*line codegen3_cache.mygo:883:13*/					return acc
+ /*line codegen3_cache.mygo:880:11*/				} else {
+ /*line codegen3_cache.mygo:885:13*/					return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(record.Files, acc, func(inner map[string]string, file string) map[string]string {
+ /*line codegen3_cache.mygo:888:17*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(inner, filepath.Join(moduleRoot, relative, filepath.Base(file)), file)
+ /*line codegen3_cache.mygo:889:17*/						return inner
+ /*line zz_codegen3_cache.gen.go:950:1*/					})
 				}
 			})
  /*line codegen3_cache.mygo:860:3*/			__mygo_expr_1 = codegen3WriteOverlay(replace, outPath)
 		} else {
- /*line zz_codegen3_cache.gen.go:953:1*/		}
+ /*line zz_codegen3_cache.gen.go:955:1*/		}
 	}
  /*line codegen3_cache.mygo:860:3*/	return __mygo_expr_1
- /*line zz_codegen3_cache.gen.go:956:1*/}
- /*line codegen3_cache.mygo:894:1*/func codegen3OverlayResult(moduleRoot string, manifestPath string, outPath string) Result[bool, error] {
- /*line codegen3_cache.mygo:899:3*/	__mygo_expr_0 := codegen3OverlayFromManifest(moduleRoot, manifestPath, outPath)
+ /*line zz_codegen3_cache.gen.go:958:1*/}
+ /*line codegen3_cache.mygo:903:1*/func codegen3ResolveSymlinks(path string) string {
+ /*line codegen3_cache.mygo:904:3*/	var __mygo_expr_1 Result[string, error]
+	__mygo_expr_2, __mygo_expr_0 := filepath.EvalSymlinks(path)
+	if __mygo_expr_0 != nil {
+		__mygo_expr_1 = Err[string, error](__mygo_expr_0)
+	} else {
+		__mygo_expr_1 = Ok[string, error](__mygo_expr_2)
+ /*line zz_codegen3_cache.gen.go:966:1*/	}
+ /*line codegen3_cache.mygo:904:3*/	__mygo_expr_3 := __mygo_expr_1
+	var __mygo_expr_4 string
+	if _, ok := __mygo_expr_3.(Result__Err[string, error]); ok {
+		__mygo_expr_4 = path
+ /*line zz_codegen3_cache.gen.go:971:1*/	} else {
+ /*line codegen3_cache.mygo:904:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[string, error]); ok {
+			__mygo_expr_4 = __mygo_match___mygo_expr_5.F0
+		} else {
+ /*line zz_codegen3_cache.gen.go:975:1*/		}
+	}
+ /*line codegen3_cache.mygo:904:3*/	return __mygo_expr_4
+ /*line zz_codegen3_cache.gen.go:978:1*/}
+ /*line codegen3_cache.mygo:910:1*/func codegen3OverlayResult(moduleRoot string, manifestPath string, outPath string) Result[bool, error] {
+ /*line codegen3_cache.mygo:915:3*/	__mygo_expr_0 := codegen3OverlayFromManifest(moduleRoot, manifestPath, outPath)
 	var __mygo_expr_1 Result[bool, error]
 	if _, ok := __mygo_expr_0.(Result__Ok[struct{}, error]); ok {
 		__mygo_expr_1 = Ok[bool, error](true)
- /*line zz_codegen3_cache.gen.go:962:1*/	} else {
- /*line codegen3_cache.mygo:899:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, error]); ok {
+ /*line zz_codegen3_cache.gen.go:984:1*/	} else {
+ /*line codegen3_cache.mygo:915:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, error]); ok {
 			__mygo_expr_1 = Err[bool, error](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_codegen3_cache.gen.go:966:1*/		}
+ /*line zz_codegen3_cache.gen.go:988:1*/		}
 	}
- /*line codegen3_cache.mygo:899:3*/	return __mygo_expr_1
- /*line zz_codegen3_cache.gen.go:969:1*/}
- /*line codegen3_cache.mygo:905:1*/func codegen3WriteOverlay(replace map[string]string, outPath string) Result[struct {
+ /*line codegen3_cache.mygo:915:3*/	return __mygo_expr_1
+ /*line zz_codegen3_cache.gen.go:991:1*/}
+ /*line codegen3_cache.mygo:921:1*/func codegen3WriteOverlay(replace map[string]string, outPath string) Result[struct {
 }, error] {
- /*line codegen3_cache.mygo:906:3*/	var __mygo_expr_1 Result[[]byte, error]
+ /*line codegen3_cache.mygo:922:3*/	var __mygo_expr_1 Result[[]byte, error]
 	__mygo_expr_2, __mygo_expr_0 := json.MarshalIndent(codegen3OverlayPayload{Replace: replace}, "", "  ")
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[[]byte, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[[]byte, error](__mygo_expr_2)
- /*line zz_codegen3_cache.gen.go:978:1*/	}
- /*line codegen3_cache.mygo:906:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_codegen3_cache.gen.go:1000:1*/	}
+ /*line codegen3_cache.mygo:922:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 Result[struct{}, error]
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[[]byte, error]); ok {
 		__mygo_expr_4 = Err[struct{}, error](bootstrapContext("cache-overlay", outPath, __mygo_match___mygo_expr_6.F0))
- /*line zz_codegen3_cache.gen.go:983:1*/	} else {
- /*line codegen3_cache.mygo:906:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]byte, error]); ok {
+ /*line zz_codegen3_cache.gen.go:1005:1*/	} else {
+ /*line codegen3_cache.mygo:922:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]byte, error]); ok {
 			__mygo_expr_4 = bootstrapAtomicWrite(outPath, string(__mygo_match___mygo_expr_5.F0))
 		} else {
- /*line zz_codegen3_cache.gen.go:987:1*/		}
+ /*line zz_codegen3_cache.gen.go:1009:1*/		}
 	}
- /*line codegen3_cache.mygo:906:3*/	return __mygo_expr_4
- /*line zz_codegen3_cache.gen.go:990:1*/}
- /*line codegen3_cache.mygo:912:1*/func codegen3CacheEmit(entryDir string, destDir string) Result[struct {
+ /*line codegen3_cache.mygo:922:3*/	return __mygo_expr_4
+ /*line zz_codegen3_cache.gen.go:1012:1*/}
+ /*line codegen3_cache.mygo:928:1*/func codegen3CacheEmit(entryDir string, destDir string) Result[struct {
 }, error] {
 	files := codegen3CacheEntryFiles(entryDir)
- /*line codegen3_cache.mygo:914:3*/	var __mygo_expr_1 Result[struct{}, error]
+ /*line codegen3_cache.mygo:930:3*/	var __mygo_expr_1 Result[struct{}, error]
 	__mygo_expr_0 := os.MkdirAll(destDir, os.FileMode(0o755))
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1000:1*/		}{})
+ /*line zz_codegen3_cache.gen.go:1022:1*/		}{})
 	}
- /*line codegen3_cache.mygo:914:3*/	__mygo_expr_2 := __mygo_expr_1
+ /*line codegen3_cache.mygo:930:3*/	__mygo_expr_2 := __mygo_expr_1
 	var __mygo_expr_3 Result[struct{}, error]
 	if __mygo_match___mygo_expr_13, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
 		__mygo_expr_3 = Err[struct{}, error](bootstrapContext("cache-emit", destDir, __mygo_match___mygo_expr_13.F0))
- /*line zz_codegen3_cache.gen.go:1006:1*/	} else {
- /*line codegen3_cache.mygo:914:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
+ /*line zz_codegen3_cache.gen.go:1028:1*/	} else {
+ /*line codegen3_cache.mygo:930:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
 			__mygo_expr_3 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(files, Result[struct{}, error](Ok[struct{}, error](struct {
- /*line codegen3_cache.mygo:919:9*/			}{})), func(acc Result[struct{}, error], file string) Result[struct{}, error] {
- /*line codegen3_cache.mygo:920:11*/				return MygoIN6ResultM7AndThen[struct{}, error, struct{}](acc, func(ignored struct{}) Result[struct{}, error] {
- /*line codegen3_cache.mygo:921:13*/					var __mygo_expr_5 Result[[]byte, error]
+ /*line codegen3_cache.mygo:935:9*/			}{})), func(acc Result[struct{}, error], file string) Result[struct{}, error] {
+ /*line codegen3_cache.mygo:936:11*/				return MygoIN6ResultM7AndThen[struct{}, error, struct{}](acc, func(ignored struct{}) Result[struct{}, error] {
+ /*line codegen3_cache.mygo:937:13*/					var __mygo_expr_5 Result[[]byte, error]
 					__mygo_expr_6, __mygo_expr_4 := os.ReadFile(file)
 					if __mygo_expr_4 != nil {
 						__mygo_expr_5 = Err[[]byte, error](__mygo_expr_4)
 					} else {
 						__mygo_expr_5 = Ok[[]byte, error](__mygo_expr_6)
- /*line zz_codegen3_cache.gen.go:1017:1*/					}
- /*line codegen3_cache.mygo:921:13*/					__mygo_expr_7 := __mygo_expr_5
+ /*line zz_codegen3_cache.gen.go:1039:1*/					}
+ /*line codegen3_cache.mygo:937:13*/					__mygo_expr_7 := __mygo_expr_5
 					var __mygo_expr_8 Result[struct{}, error]
 					if __mygo_match___mygo_expr_12, ok := __mygo_expr_7.(Result__Err[[]byte, error]); ok {
 						__mygo_expr_8 = Err[struct{}, error](bootstrapContext("cache-emit", file, __mygo_match___mygo_expr_12.F0))
- /*line zz_codegen3_cache.gen.go:1022:1*/					} else {
- /*line codegen3_cache.mygo:921:13*/						if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[[]byte, error]); ok {
- /*line codegen3_cache.mygo:924:17*/							var __mygo_expr_11 Result[struct{}, error]
+ /*line zz_codegen3_cache.gen.go:1044:1*/					} else {
+ /*line codegen3_cache.mygo:937:13*/						if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[[]byte, error]); ok {
+ /*line codegen3_cache.mygo:940:17*/							var __mygo_expr_11 Result[struct{}, error]
 							__mygo_expr_10 := os.WriteFile(filepath.Join(destDir, filepath.Base(file)), __mygo_match___mygo_expr_9.F0, os.FileMode(0o644))
 							if __mygo_expr_10 != nil {
 								__mygo_expr_11 = Err[struct{}, error](__mygo_expr_10)
 							} else {
 								__mygo_expr_11 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1030:1*/								}{})
+ /*line zz_codegen3_cache.gen.go:1052:1*/								}{})
 							}
- /*line codegen3_cache.mygo:921:13*/							__mygo_expr_8 = __mygo_expr_11
+ /*line codegen3_cache.mygo:937:13*/							__mygo_expr_8 = __mygo_expr_11
 						} else {
- /*line zz_codegen3_cache.gen.go:1034:1*/						}
+ /*line zz_codegen3_cache.gen.go:1056:1*/						}
 					}
- /*line codegen3_cache.mygo:921:13*/					return __mygo_expr_8
- /*line zz_codegen3_cache.gen.go:1037:1*/				})
+ /*line codegen3_cache.mygo:937:13*/					return __mygo_expr_8
+ /*line zz_codegen3_cache.gen.go:1059:1*/				})
 			})
- /*line codegen3_cache.mygo:914:3*/		} else {
- /*line zz_codegen3_cache.gen.go:1040:1*/		}
+ /*line codegen3_cache.mygo:930:3*/		} else {
+ /*line zz_codegen3_cache.gen.go:1062:1*/		}
 	}
- /*line codegen3_cache.mygo:914:3*/	return __mygo_expr_3
- /*line zz_codegen3_cache.gen.go:1043:1*/}
- /*line codegen3_cache.mygo:934:1*/func codegen3CountFiles(dir string) int64 {
- /*line codegen3_cache.mygo:935:3*/	var __mygo_expr_1 Result[[]os.DirEntry, error]
+ /*line codegen3_cache.mygo:930:3*/	return __mygo_expr_3
+ /*line zz_codegen3_cache.gen.go:1065:1*/}
+ /*line codegen3_cache.mygo:950:1*/func codegen3CountFiles(dir string) int64 {
+ /*line codegen3_cache.mygo:951:3*/	var __mygo_expr_1 Result[[]os.DirEntry, error]
 	__mygo_expr_2, __mygo_expr_0 := os.ReadDir(dir)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[[]os.DirEntry, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[[]os.DirEntry, error](__mygo_expr_2)
- /*line zz_codegen3_cache.gen.go:1051:1*/	}
- /*line codegen3_cache.mygo:935:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_codegen3_cache.gen.go:1073:1*/	}
+ /*line codegen3_cache.mygo:951:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 int64
 	if _, ok := __mygo_expr_3.(Result__Err[[]os.DirEntry, error]); ok {
 		__mygo_expr_4 = int64(0)
- /*line zz_codegen3_cache.gen.go:1056:1*/	} else {
- /*line codegen3_cache.mygo:935:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]os.DirEntry, error]); ok {
+ /*line zz_codegen3_cache.gen.go:1078:1*/	} else {
+ /*line codegen3_cache.mygo:951:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]os.DirEntry, error]); ok {
 			__mygo_expr_4 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_match___mygo_expr_5.F0, int64(0), func(total int64, entry os.DirEntry) int64 {
- /*line codegen3_cache.mygo:941:11*/				if entry.IsDir() {
- /*line codegen3_cache.mygo:942:13*/					return total + codegen3CountFiles(filepath.Join(dir, entry.Name()))
- /*line codegen3_cache.mygo:941:11*/				} else {
- /*line codegen3_cache.mygo:944:13*/					return total + int64(1)
- /*line zz_codegen3_cache.gen.go:1063:1*/				}
+ /*line codegen3_cache.mygo:957:11*/				if entry.IsDir() {
+ /*line codegen3_cache.mygo:958:13*/					return total + codegen3CountFiles(filepath.Join(dir, entry.Name()))
+ /*line codegen3_cache.mygo:957:11*/				} else {
+ /*line codegen3_cache.mygo:960:13*/					return total + int64(1)
+ /*line zz_codegen3_cache.gen.go:1085:1*/				}
 			})
- /*line codegen3_cache.mygo:935:3*/		} else {
- /*line zz_codegen3_cache.gen.go:1066:1*/		}
+ /*line codegen3_cache.mygo:951:3*/		} else {
+ /*line zz_codegen3_cache.gen.go:1088:1*/		}
 	}
- /*line codegen3_cache.mygo:935:3*/	return __mygo_expr_4
- /*line zz_codegen3_cache.gen.go:1069:1*/}
- /*line codegen3_cache.mygo:952:1*/func codegen3CacheClean() Result[int64, error] {
+ /*line codegen3_cache.mygo:951:3*/	return __mygo_expr_4
+ /*line zz_codegen3_cache.gen.go:1091:1*/}
+ /*line codegen3_cache.mygo:968:1*/func codegen3CacheClean() Result[int64, error] {
 	root := codegen3CacheRootPath()
- /*line codegen3_cache.mygo:954:6*/	if root == "" {
- /*line codegen3_cache.mygo:955:5*/		return Ok[int64, error](int64(0))
- /*line zz_codegen3_cache.gen.go:1074:1*/	} else {
- /*line codegen3_cache.mygo:957:5*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold([]string{"build", "tmp"}, Result[int64, error](Ok[int64, error](int64(0))), func(acc Result[int64, error], name string) Result[int64, error] {
- /*line codegen3_cache.mygo:960:9*/			return MygoIN6ResultM7AndThen[int64, error, int64](acc, func(total int64) Result[int64, error] {
- /*line codegen3_cache.mygo:960:21*/				dir := filepath.Join(root, name)
+ /*line codegen3_cache.mygo:970:6*/	if root == "" {
+ /*line codegen3_cache.mygo:971:5*/		return Ok[int64, error](int64(0))
+ /*line zz_codegen3_cache.gen.go:1096:1*/	} else {
+ /*line codegen3_cache.mygo:973:5*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold([]string{"build", "tmp"}, Result[int64, error](Ok[int64, error](int64(0))), func(acc Result[int64, error], name string) Result[int64, error] {
+ /*line codegen3_cache.mygo:976:9*/			return MygoIN6ResultM7AndThen[int64, error, int64](acc, func(total int64) Result[int64, error] {
+ /*line codegen3_cache.mygo:976:21*/				dir := filepath.Join(root, name)
 				removed := codegen3CountFiles(dir)
- /*line codegen3_cache.mygo:963:11*/				var __mygo_expr_1 Result[struct{}, error]
+ /*line codegen3_cache.mygo:979:11*/				var __mygo_expr_1 Result[struct{}, error]
 				__mygo_expr_0 := os.RemoveAll(dir)
 				if __mygo_expr_0 != nil {
 					__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
 				} else {
 					__mygo_expr_1 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1085:1*/					}{})
+ /*line zz_codegen3_cache.gen.go:1107:1*/					}{})
 				}
- /*line codegen3_cache.mygo:963:11*/				__mygo_expr_2 := __mygo_expr_1
+ /*line codegen3_cache.mygo:979:11*/				__mygo_expr_2 := __mygo_expr_1
 				var __mygo_expr_3 Result[int64, error]
 				if __mygo_match___mygo_expr_9, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
 					__mygo_expr_3 = Err[int64, error](bootstrapContext("cache-clean", dir, __mygo_match___mygo_expr_9.F0))
- /*line zz_codegen3_cache.gen.go:1091:1*/				} else {
- /*line codegen3_cache.mygo:963:11*/					if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_cache.mygo:966:15*/						var __mygo_expr_5 Result[struct{}, error]
+ /*line zz_codegen3_cache.gen.go:1113:1*/				} else {
+ /*line codegen3_cache.mygo:979:11*/					if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_cache.mygo:982:15*/						var __mygo_expr_5 Result[struct{}, error]
 						__mygo_expr_4 := os.MkdirAll(dir, os.FileMode(0o755))
 						if __mygo_expr_4 != nil {
 							__mygo_expr_5 = Err[struct{}, error](__mygo_expr_4)
 						} else {
 							__mygo_expr_5 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1099:1*/							}{})
+ /*line zz_codegen3_cache.gen.go:1121:1*/							}{})
 						}
- /*line codegen3_cache.mygo:966:15*/						__mygo_expr_6 := __mygo_expr_5
+ /*line codegen3_cache.mygo:982:15*/						__mygo_expr_6 := __mygo_expr_5
 						var __mygo_expr_7 Result[int64, error]
 						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Err[struct{}, error]); ok {
 							__mygo_expr_7 = Err[int64, error](bootstrapContext("cache-clean", dir, __mygo_match___mygo_expr_8.F0))
@@ -1106,135 +1128,135 @@ import . "github.com/mygo-lang/mygo/prelude"
 							if _, ok := __mygo_expr_6.(Result__Ok[struct{}, error]); ok {
 								__mygo_expr_7 = Ok[int64, error](total + removed)
 							} else {
- /*line zz_codegen3_cache.gen.go:1109:1*/							}
+ /*line zz_codegen3_cache.gen.go:1131:1*/							}
 						}
- /*line codegen3_cache.mygo:963:11*/						__mygo_expr_3 = __mygo_expr_7
+ /*line codegen3_cache.mygo:979:11*/						__mygo_expr_3 = __mygo_expr_7
 					} else {
- /*line zz_codegen3_cache.gen.go:1113:1*/					}
+ /*line zz_codegen3_cache.gen.go:1135:1*/					}
 				}
- /*line codegen3_cache.mygo:963:11*/				return __mygo_expr_3
- /*line zz_codegen3_cache.gen.go:1116:1*/			})
+ /*line codegen3_cache.mygo:979:11*/				return __mygo_expr_3
+ /*line zz_codegen3_cache.gen.go:1138:1*/			})
 		})
 	}
 }
- /*line codegen3_cache.mygo:979:1*/func codegen3LockCache(exclusive bool, waitMillis int) Result[bool, error] {
+ /*line codegen3_cache.mygo:995:1*/func codegen3LockCache(exclusive bool, waitMillis int) Result[bool, error] {
 	root := codegen3CacheRootPath()
- /*line codegen3_cache.mygo:981:3*/	if root == "" {
- /*line codegen3_cache.mygo:982:5*/		return Ok[bool, error](true)
- /*line codegen3_cache.mygo:981:3*/	} else {
- /*line codegen3_cache.mygo:984:5*/		return codegen3OpenLock(root, exclusive, waitMillis)
- /*line zz_codegen3_cache.gen.go:1126:1*/	}
+ /*line codegen3_cache.mygo:997:3*/	if root == "" {
+ /*line codegen3_cache.mygo:998:5*/		return Ok[bool, error](true)
+ /*line codegen3_cache.mygo:997:3*/	} else {
+ /*line codegen3_cache.mygo:1000:5*/		return codegen3OpenLock(root, exclusive, waitMillis)
+ /*line zz_codegen3_cache.gen.go:1148:1*/	}
 }
- /*line codegen3_cache.mygo:988:1*/func codegen3OpenLock(root string, exclusive bool, waitMillis int) Result[bool, error] {
- /*line codegen3_cache.mygo:989:3*/	var __mygo_expr_1 Result[struct{}, error]
+ /*line codegen3_cache.mygo:1004:1*/func codegen3OpenLock(root string, exclusive bool, waitMillis int) Result[bool, error] {
+ /*line codegen3_cache.mygo:1005:3*/	var __mygo_expr_1 Result[struct{}, error]
 	__mygo_expr_0 := os.MkdirAll(root, os.FileMode(0o755))
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1135:1*/		}{})
+ /*line zz_codegen3_cache.gen.go:1157:1*/		}{})
 	}
- /*line codegen3_cache.mygo:989:3*/	__mygo_expr_2 := __mygo_expr_1
+ /*line codegen3_cache.mygo:1005:3*/	__mygo_expr_2 := __mygo_expr_1
 	var __mygo_expr_3 Result[bool, error]
 	if __mygo_match___mygo_expr_7, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
 		__mygo_expr_3 = Err[bool, error](bootstrapContext("cache-lock", root, __mygo_match___mygo_expr_7.F0))
- /*line zz_codegen3_cache.gen.go:1141:1*/	} else {
- /*line codegen3_cache.mygo:989:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_cache.mygo:992:7*/			handle := flock.New(filepath.Join(root, "lock"))
+ /*line zz_codegen3_cache.gen.go:1163:1*/	} else {
+ /*line codegen3_cache.mygo:1005:3*/		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_cache.mygo:1008:7*/			handle := flock.New(filepath.Join(root, "lock"))
 			deadline := time.Now().UnixNano() + int64(waitMillis)*int64(1000000)
- /*line codegen3_cache.mygo:994:7*/			__mygo_expr_4 := codegen3WaitLock(handle, exclusive, deadline)
+ /*line codegen3_cache.mygo:1010:7*/			__mygo_expr_4 := codegen3WaitLock(handle, exclusive, deadline)
 			var __mygo_expr_5 Result[bool, error]
 			if _, ok := __mygo_expr_4.(Result__Ok[bool, error]); ok {
- /*line codegen3_cache.mygo:996:11*/				codegen3LockHandle = Some[*flock.Flock](handle)
- /*line codegen3_cache.mygo:994:7*/				__mygo_expr_5 = Ok[bool, error](true)
- /*line zz_codegen3_cache.gen.go:1150:1*/			} else {
- /*line codegen3_cache.mygo:994:7*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[bool, error]); ok {
+ /*line codegen3_cache.mygo:1012:11*/				codegen3LockHandle = Some[*flock.Flock](handle)
+ /*line codegen3_cache.mygo:1010:7*/				__mygo_expr_5 = Ok[bool, error](true)
+ /*line zz_codegen3_cache.gen.go:1172:1*/			} else {
+ /*line codegen3_cache.mygo:1010:7*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[bool, error]); ok {
 					__mygo_expr_5 = Err[bool, error](__mygo_match___mygo_expr_6.F0)
 				} else {
- /*line zz_codegen3_cache.gen.go:1154:1*/				}
+ /*line zz_codegen3_cache.gen.go:1176:1*/				}
 			}
- /*line codegen3_cache.mygo:989:3*/			__mygo_expr_3 = __mygo_expr_5
+ /*line codegen3_cache.mygo:1005:3*/			__mygo_expr_3 = __mygo_expr_5
 		} else {
- /*line zz_codegen3_cache.gen.go:1158:1*/		}
+ /*line zz_codegen3_cache.gen.go:1180:1*/		}
 	}
- /*line codegen3_cache.mygo:989:3*/	return __mygo_expr_3
- /*line zz_codegen3_cache.gen.go:1161:1*/}
- /*line codegen3_cache.mygo:1005:1*/func codegen3WaitLock(handle *flock.Flock, exclusive bool, deadline int64) Result[bool, error] {
+ /*line codegen3_cache.mygo:1005:3*/	return __mygo_expr_3
+ /*line zz_codegen3_cache.gen.go:1183:1*/}
+ /*line codegen3_cache.mygo:1021:1*/func codegen3WaitLock(handle *flock.Flock, exclusive bool, deadline int64) Result[bool, error] {
 	return __mygo_mt_compiler_codegen3WaitLock(handle, exclusive, deadline, 0)
- /*line zz_codegen3_cache.gen.go:1164:1*/}
- /*line codegen3_cache.mygo:1026:1*/func codegen3UnlockCache() bool {
- /*line codegen3_cache.mygo:1027:3*/	var __mygo_expr_0 bool
+ /*line zz_codegen3_cache.gen.go:1186:1*/}
+ /*line codegen3_cache.mygo:1042:1*/func codegen3UnlockCache() bool {
+ /*line codegen3_cache.mygo:1043:3*/	var __mygo_expr_0 bool
 	if __mygo_match___mygo_expr_1, ok := codegen3LockHandle.(Option__Some[*flock.Flock]); ok {
  /*line codegen3_cache.mygo:436:5*/		__mygo_match___mygo_expr_1.F0.Unlock()
- /*line codegen3_cache.mygo:1029:7*/		codegen3LockHandle = None[*flock.Flock]()
- /*line codegen3_cache.mygo:1027:3*/		__mygo_expr_0 = true
+ /*line codegen3_cache.mygo:1045:7*/		codegen3LockHandle = None[*flock.Flock]()
+ /*line codegen3_cache.mygo:1043:3*/		__mygo_expr_0 = true
 	} else {
 		if _, ok := codegen3LockHandle.(Option__None[*flock.Flock]); ok {
 			__mygo_expr_0 = true
 		} else {
- /*line zz_codegen3_cache.gen.go:1175:1*/		}
+ /*line zz_codegen3_cache.gen.go:1197:1*/		}
 	}
- /*line codegen3_cache.mygo:1027:3*/	return __mygo_expr_0
- /*line zz_codegen3_cache.gen.go:1178:1*/}
- /*line codegen3_cache.mygo:1037:1*/func codegen3NewBuildRoot() Result[string, error] {
+ /*line codegen3_cache.mygo:1043:3*/	return __mygo_expr_0
+ /*line zz_codegen3_cache.gen.go:1200:1*/}
+ /*line codegen3_cache.mygo:1053:1*/func codegen3NewBuildRoot() Result[string, error] {
 	var __mygo_expr_0 string
 	if codegen3CacheEnabled() {
 		__mygo_expr_0 = filepath.Join(codegen3CacheRootPath(), "tmp")
 	} else {
 		__mygo_expr_0 = os.TempDir()
- /*line zz_codegen3_cache.gen.go:1185:1*/	}
- /*line codegen3_cache.mygo:1037:1*/	base := __mygo_expr_0
- /*line codegen3_cache.mygo:1043:3*/	var __mygo_expr_2 Result[struct{}, error]
+ /*line zz_codegen3_cache.gen.go:1207:1*/	}
+ /*line codegen3_cache.mygo:1053:1*/	base := __mygo_expr_0
+ /*line codegen3_cache.mygo:1059:3*/	var __mygo_expr_2 Result[struct{}, error]
 	__mygo_expr_1 := os.MkdirAll(base, os.FileMode(0o755))
 	if __mygo_expr_1 != nil {
 		__mygo_expr_2 = Err[struct{}, error](__mygo_expr_1)
 	} else {
 		__mygo_expr_2 = Ok[struct{}, error](struct {
- /*line zz_codegen3_cache.gen.go:1193:1*/		}{})
+ /*line zz_codegen3_cache.gen.go:1215:1*/		}{})
 	}
- /*line codegen3_cache.mygo:1043:3*/	__mygo_expr_3 := __mygo_expr_2
+ /*line codegen3_cache.mygo:1059:3*/	__mygo_expr_3 := __mygo_expr_2
 	var __mygo_expr_4 Result[string, error]
 	if __mygo_match___mygo_expr_8, ok := __mygo_expr_3.(Result__Err[struct{}, error]); ok {
 		__mygo_expr_4 = Err[string, error](bootstrapContext("cache-build", base, __mygo_match___mygo_expr_8.F0))
 	} else {
 		if _, ok := __mygo_expr_3.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_cache.mygo:1045:19*/			var __mygo_expr_6 Result[string, error]
+ /*line codegen3_cache.mygo:1061:19*/			var __mygo_expr_6 Result[string, error]
 			__mygo_expr_7, __mygo_expr_5 := os.MkdirTemp(base, "build-*")
 			if __mygo_expr_5 != nil {
 				__mygo_expr_6 = Err[string, error](__mygo_expr_5)
 			} else {
 				__mygo_expr_6 = Ok[string, error](__mygo_expr_7)
- /*line zz_codegen3_cache.gen.go:1207:1*/			}
- /*line codegen3_cache.mygo:1043:3*/			__mygo_expr_4 = __mygo_expr_6
+ /*line zz_codegen3_cache.gen.go:1229:1*/			}
+ /*line codegen3_cache.mygo:1059:3*/			__mygo_expr_4 = __mygo_expr_6
 		} else {
- /*line zz_codegen3_cache.gen.go:1210:1*/		}
+ /*line zz_codegen3_cache.gen.go:1232:1*/		}
 	}
- /*line codegen3_cache.mygo:1043:3*/	return __mygo_expr_4
- /*line zz_codegen3_cache.gen.go:1213:1*/}
- /*line codegen3_cache.mygo:1049:1*/func codegen3ManifestFiles(path string) []string {
- /*line codegen3_cache.mygo:1050:3*/	__mygo_expr_0 := codegen3ManifestRecords(path)
+ /*line codegen3_cache.mygo:1059:3*/	return __mygo_expr_4
+ /*line zz_codegen3_cache.gen.go:1235:1*/}
+ /*line codegen3_cache.mygo:1065:1*/func codegen3ManifestFiles(path string) []string {
+ /*line codegen3_cache.mygo:1066:3*/	__mygo_expr_0 := codegen3ManifestRecords(path)
 	var __mygo_expr_1 []string
 	if _, ok := __mygo_expr_0.(Result__Err[[]codegen3ManifestRecord, error]); ok {
 		__mygo_expr_1 = []string{}
- /*line zz_codegen3_cache.gen.go:1219:1*/	} else {
- /*line codegen3_cache.mygo:1050:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]codegen3ManifestRecord, error]); ok {
+ /*line zz_codegen3_cache.gen.go:1241:1*/	} else {
+ /*line codegen3_cache.mygo:1066:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]codegen3ManifestRecord, error]); ok {
 			__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_match___mygo_expr_2.F0, []string{}, func(acc []string, record codegen3ManifestRecord) []string {
- /*line codegen3_cache.mygo:1056:11*/				return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(acc, record.Files)
- /*line zz_codegen3_cache.gen.go:1223:1*/			})
- /*line codegen3_cache.mygo:1050:3*/		} else {
- /*line zz_codegen3_cache.gen.go:1225:1*/		}
+ /*line codegen3_cache.mygo:1072:11*/				return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(acc, record.Files)
+ /*line zz_codegen3_cache.gen.go:1245:1*/			})
+ /*line codegen3_cache.mygo:1066:3*/		} else {
+ /*line zz_codegen3_cache.gen.go:1247:1*/		}
 	}
- /*line codegen3_cache.mygo:1050:3*/	return __mygo_expr_1
- /*line zz_codegen3_cache.gen.go:1228:1*/}
- /*line codegen3_cache.mygo:1063:1*/func codegen3FileExists(path string) bool {
- /*line codegen3_cache.mygo:1064:3*/	var __mygo_expr_1 Result[os.FileInfo, error]
+ /*line codegen3_cache.mygo:1066:3*/	return __mygo_expr_1
+ /*line zz_codegen3_cache.gen.go:1250:1*/}
+ /*line codegen3_cache.mygo:1079:1*/func codegen3FileExists(path string) bool {
+ /*line codegen3_cache.mygo:1080:3*/	var __mygo_expr_1 Result[os.FileInfo, error]
 	__mygo_expr_2, __mygo_expr_0 := os.Stat(path)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[os.FileInfo, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[os.FileInfo, error](__mygo_expr_2)
- /*line zz_codegen3_cache.gen.go:1236:1*/	}
- /*line codegen3_cache.mygo:1064:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_codegen3_cache.gen.go:1258:1*/	}
+ /*line codegen3_cache.mygo:1080:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 bool
 	if _, ok := __mygo_expr_3.(Result__Ok[os.FileInfo, error]); ok {
 		__mygo_expr_4 = true
@@ -1242,23 +1264,23 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_3.(Result__Err[os.FileInfo, error]); ok {
 			__mygo_expr_4 = false
 		} else {
- /*line zz_codegen3_cache.gen.go:1245:1*/		}
+ /*line zz_codegen3_cache.gen.go:1267:1*/		}
 	}
- /*line codegen3_cache.mygo:1064:3*/	return __mygo_expr_4
- /*line zz_codegen3_cache.gen.go:1248:1*/}
+ /*line codegen3_cache.mygo:1080:3*/	return __mygo_expr_4
+ /*line zz_codegen3_cache.gen.go:1270:1*/}
 func __mygo_mt_compiler_codegen3SummaryDependenciesAt(__mygo_mt_p0 []string, __mygo_mt_p1 int, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 BootstrapState, __mygo_mt_p5 []codegen3SummaryDependency, __mygo_state int) Result[[]codegen3SummaryDependency, error] {
 	for {
 		switch __mygo_state {
 		case 0:
  /*line codegen3_cache.mygo:433:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_cache.mygo:434:5*/				return Ok[[]codegen3SummaryDependency, error](__mygo_mt_p5)
- /*line zz_codegen3_cache.gen.go:1255:1*/			} else {
+ /*line zz_codegen3_cache.gen.go:1277:1*/			} else {
  /*line codegen3_cache.mygo:436:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
  /*line codegen3_cache.mygo:438:9*/					__mygo_expr_2 := bootstrapResolveImport(__mygo_mt_p2, __mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[string, error]); ok {
  /*line codegen3_cache.mygo:439:28*/						return Err[[]codegen3SummaryDependency, error](__mygo_match___mygo_expr_4.F0)
- /*line zz_codegen3_cache.gen.go:1261:1*/					} else {
+ /*line zz_codegen3_cache.gen.go:1283:1*/					} else {
  /*line codegen3_cache.mygo:438:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, error]); ok {
  /*line codegen3_cache.mygo:441:26*/							if __mygo_match___mygo_expr_3.F0 == __mygo_mt_p3 {
  /*line codegen3_cache.mygo:442:15*/								__tail_0 := __mygo_mt_p0
@@ -1270,11 +1292,11 @@ func __mygo_mt_compiler_codegen3SummaryDependenciesAt(__mygo_mt_p0 []string, __m
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 								__mygo_state = 0
 								continue
- /*line zz_codegen3_cache.gen.go:1273:1*/							} else {
+ /*line zz_codegen3_cache.gen.go:1295:1*/							} else {
  /*line codegen3_cache.mygo:441:13*/								inputKey := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p4.PackageInputKeys, __mygo_match___mygo_expr_3.F0), "")
  /*line codegen3_cache.mygo:445:18*/								if inputKey == "" {
  /*line codegen3_cache.mygo:446:17*/									return Err[[]codegen3SummaryDependency, error](bootstrapAsError(ast2.NewDiagnostic("cache-summary", "missing-dependency-key", "operation", "missing codegen3 input key for "+__mygo_match___mygo_expr_1.F0)))
- /*line zz_codegen3_cache.gen.go:1277:1*/								} else {
+ /*line zz_codegen3_cache.gen.go:1299:1*/								} else {
  /*line codegen3_cache.mygo:453:17*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := __mygo_mt_p2
@@ -1284,18 +1306,18 @@ func __mygo_mt_compiler_codegen3SummaryDependenciesAt(__mygo_mt_p0 []string, __m
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 									__mygo_state = 0
 									continue
- /*line zz_codegen3_cache.gen.go:1287:1*/								}
+ /*line zz_codegen3_cache.gen.go:1309:1*/								}
 							}
  /*line codegen3_cache.mygo:438:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1291:1*/						}
+ /*line zz_codegen3_cache.gen.go:1313:1*/						}
 					}
  /*line codegen3_cache.mygo:436:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
  /*line codegen3_cache.mygo:469:20*/						return Err[[]codegen3SummaryDependency, error](bootstrapAsError(ast2.NewDiagnostic("cache-summary", "dependency-index", "internal", "missing summary dependency at index "+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p1))))
  /*line codegen3_cache.mygo:436:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1298:1*/					}
+ /*line zz_codegen3_cache.gen.go:1320:1*/					}
 				}
 			}
 		default:
@@ -1309,24 +1331,24 @@ func __mygo_mt_compiler_codegen3ValidateSummaryDependencies(__mygo_mt_p0 string,
 		case 0:
  /*line codegen3_cache.mygo:567:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2) {
  /*line codegen3_cache.mygo:568:5*/				return true
- /*line zz_codegen3_cache.gen.go:1312:1*/			} else {
+ /*line zz_codegen3_cache.gen.go:1334:1*/			} else {
  /*line codegen3_cache.mygo:570:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[codegen3SummaryDependency]); ok {
  /*line codegen3_cache.mygo:572:9*/					workspace := bootstrapWorkspaceRoot(__mygo_mt_p0)
  /*line codegen3_cache.mygo:573:9*/					__mygo_expr_2 := bootstrapResolveImport(workspace, __mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Path)
 					if _, ok := __mygo_expr_2.(Result__Err[string, error]); ok {
  /*line codegen3_cache.mygo:574:26*/						return false
- /*line zz_codegen3_cache.gen.go:1319:1*/					} else {
+ /*line zz_codegen3_cache.gen.go:1341:1*/					} else {
  /*line codegen3_cache.mygo:573:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[string, error]); ok {
  /*line codegen3_cache.mygo:576:13*/							fingerprint := codegen3SourceFingerprint(__mygo_match___mygo_expr_3.F0, __mygo_mt_p1)
  /*line codegen3_cache.mygo:577:13*/							__mygo_expr_4 := codegen3ReadPackageSummary(fingerprint)
 							if _, ok := __mygo_expr_4.(Option__None[codegen3PackageSummary]); ok {
  /*line codegen3_cache.mygo:578:28*/								return false
- /*line zz_codegen3_cache.gen.go:1325:1*/							} else {
+ /*line zz_codegen3_cache.gen.go:1347:1*/							} else {
  /*line codegen3_cache.mygo:577:13*/								if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[codegen3PackageSummary]); ok {
  /*line codegen3_cache.mygo:580:20*/									if __mygo_match___mygo_expr_5.F0.InputKey != __mygo_match___mygo_expr_1.F0.InputKey {
  /*line codegen3_cache.mygo:581:19*/										return false
- /*line zz_codegen3_cache.gen.go:1329:1*/									} else {
+ /*line zz_codegen3_cache.gen.go:1351:1*/									} else {
  /*line codegen3_cache.mygo:582:24*/										if !codegen3ValidatePackageSummary(__mygo_match___mygo_expr_3.F0, __mygo_mt_p1, __mygo_match___mygo_expr_5.F0, __mygo_mt_p4) {
  /*line codegen3_cache.mygo:583:19*/											return false
  /*line codegen3_cache.mygo:582:23*/										} else {
@@ -1338,22 +1360,22 @@ func __mygo_mt_compiler_codegen3ValidateSummaryDependencies(__mygo_mt_p0 string,
 											__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 											__mygo_state = 0
 											continue
- /*line zz_codegen3_cache.gen.go:1341:1*/										}
+ /*line zz_codegen3_cache.gen.go:1363:1*/										}
 									}
  /*line codegen3_cache.mygo:577:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1345:1*/								}
+ /*line zz_codegen3_cache.gen.go:1367:1*/								}
 							}
  /*line codegen3_cache.mygo:573:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1349:1*/						}
+ /*line zz_codegen3_cache.gen.go:1371:1*/						}
 					}
  /*line codegen3_cache.mygo:570:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[codegen3SummaryDependency]); ok {
  /*line codegen3_cache.mygo:598:20*/						return false
  /*line codegen3_cache.mygo:570:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1356:1*/					}
+ /*line zz_codegen3_cache.gen.go:1378:1*/					}
 				}
 			}
 		default:
@@ -1367,47 +1389,47 @@ func __mygo_mt_compiler_codegen3WaitLock(__mygo_mt_p0 *flock.Flock, __mygo_mt_p1
 		case 0:
 			var __mygo_expr_6 Result[bool, error]
 			if __mygo_mt_p1 {
- /*line codegen3_cache.mygo:1007:5*/				var __mygo_expr_1 Result[bool, error]
+ /*line codegen3_cache.mygo:1023:5*/				var __mygo_expr_1 Result[bool, error]
 				__mygo_expr_2, __mygo_expr_0 := __mygo_mt_p0.TryLock()
 				if __mygo_expr_0 != nil {
 					__mygo_expr_1 = Err[bool, error](__mygo_expr_0)
 				} else {
 					__mygo_expr_1 = Ok[bool, error](__mygo_expr_2)
- /*line zz_codegen3_cache.gen.go:1376:1*/				}
+ /*line zz_codegen3_cache.gen.go:1398:1*/				}
 				__mygo_expr_6 = __mygo_expr_1
 			} else {
- /*line codegen3_cache.mygo:1009:5*/				var __mygo_expr_4 Result[bool, error]
+ /*line codegen3_cache.mygo:1025:5*/				var __mygo_expr_4 Result[bool, error]
 				__mygo_expr_5, __mygo_expr_3 := __mygo_mt_p0.TryRLock()
 				if __mygo_expr_3 != nil {
 					__mygo_expr_4 = Err[bool, error](__mygo_expr_3)
 				} else {
 					__mygo_expr_4 = Ok[bool, error](__mygo_expr_5)
- /*line zz_codegen3_cache.gen.go:1385:1*/				}
+ /*line zz_codegen3_cache.gen.go:1407:1*/				}
 				__mygo_expr_6 = __mygo_expr_4
 			}
 			attempt := __mygo_expr_6
- /*line codegen3_cache.mygo:1011:3*/			if __mygo_match___mygo_expr_8, ok := attempt.(Result__Ok[bool, error]); ok {
- /*line codegen3_cache.mygo:1013:7*/				if __mygo_match___mygo_expr_8.F0 {
- /*line codegen3_cache.mygo:1014:9*/					return Ok[bool, error](true)
- /*line codegen3_cache.mygo:1013:7*/				} else {
- /*line codegen3_cache.mygo:1015:13*/					if time.Now().UnixNano() >= __mygo_mt_p2 {
- /*line codegen3_cache.mygo:1016:9*/						return Err[bool, error](bootstrapAsError(ast2.NewDiagnostic("cache", "cache-lock", "operation", "codegen3 cache is busy")))
- /*line codegen3_cache.mygo:1015:13*/					} else {
- /*line codegen3_cache.mygo:1018:9*/						time.Sleep(time.Duration(20) * time.Millisecond)
- /*line codegen3_cache.mygo:1019:9*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_cache.mygo:1027:3*/			if __mygo_match___mygo_expr_8, ok := attempt.(Result__Ok[bool, error]); ok {
+ /*line codegen3_cache.mygo:1029:7*/				if __mygo_match___mygo_expr_8.F0 {
+ /*line codegen3_cache.mygo:1030:9*/					return Ok[bool, error](true)
+ /*line codegen3_cache.mygo:1029:7*/				} else {
+ /*line codegen3_cache.mygo:1031:13*/					if time.Now().UnixNano() >= __mygo_mt_p2 {
+ /*line codegen3_cache.mygo:1032:9*/						return Err[bool, error](bootstrapAsError(ast2.NewDiagnostic("cache", "cache-lock", "operation", "codegen3 cache is busy")))
+ /*line codegen3_cache.mygo:1031:13*/					} else {
+ /*line codegen3_cache.mygo:1034:9*/						time.Sleep(time.Duration(20) * time.Millisecond)
+ /*line codegen3_cache.mygo:1035:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_cache.gen.go:1403:1*/					}
+ /*line zz_codegen3_cache.gen.go:1425:1*/					}
 				}
 			} else {
- /*line codegen3_cache.mygo:1011:3*/				if __mygo_match___mygo_expr_7, ok := attempt.(Result__Err[bool, error]); ok {
- /*line codegen3_cache.mygo:1022:22*/					return Err[bool, error](bootstrapContext("cache-lock", __mygo_mt_p0.Path(), __mygo_match___mygo_expr_7.F0))
- /*line codegen3_cache.mygo:1011:3*/				} else {
+ /*line codegen3_cache.mygo:1027:3*/				if __mygo_match___mygo_expr_7, ok := attempt.(Result__Err[bool, error]); ok {
+ /*line codegen3_cache.mygo:1038:22*/					return Err[bool, error](bootstrapContext("cache-lock", __mygo_mt_p0.Path(), __mygo_match___mygo_expr_7.F0))
+ /*line codegen3_cache.mygo:1027:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_codegen3_cache.gen.go:1410:1*/				}
+ /*line zz_codegen3_cache.gen.go:1432:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
