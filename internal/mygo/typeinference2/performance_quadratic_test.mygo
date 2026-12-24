@@ -1,0 +1,142 @@
+package typeinference2
+
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import testing "go:testing"
+
+# Regression fixtures for the quadratic-path fixes: typed declaration position
+# assembly, declaration-name deduplication, and the single-batch predeclaration
+# fold. They lock order, filtering, dedup, shadowing, and sibling isolation.
+
+func quadTestPos(line: Int) -> ast2.SourcePos
+  ast2.SourcePos { SourceName: "quad.mygo", Line: line, Column: 1 }
+end
+
+func quadTestSpan() -> ast2.SourceSpan
+  let p = quadTestPos(1)
+  ast2.SourceSpan { Start: p, End: p }
+end
+
+func quadTestExpr() -> ast2.Expr
+  ast2.Expr { ID: 0, Pos: quadTestPos(1), Span: quadTestSpan(), Kind: ast2.ExprKind.UnitExpr, Type: None }
+end
+
+func quadTestNamed(name: String) -> ast2.TypeExpr
+  ast2.TypeExpr.NamedType(name, [])
+end
+
+func quadTestFunc(name: String) -> ast2.Decl
+  ast2.Decl.FuncDecl(name, [], [], None, quadTestExpr(), [])
+end
+
+func quadTestLet(name: String, typ: String) -> ast2.Decl
+  ast2.Decl.LetDecl(ast2.Bind {
+    Name: name,
+    Type: Some(quadTestNamed(typ)),
+    TypeSpan: None,
+    Value: quadTestExpr(),
+    Span: quadTestSpan(),
+  })
+end
+
+func TestTypedDeclarationPositionsOrderAndFiltering(t: Ref[testing.T]) -> ()
+  let decls: Slice[ast2.Decl] = [
+    ast2.Decl.ImportDecl("a", "path/a"),
+    quadTestFunc("f"),
+    ast2.Decl.ImportDecl("b", "path/b"),
+    ast2.Decl.TypeDecl("T", [], quadTestNamed("Int")),
+    quadTestFunc("g"),
+  ]
+  let positions: Slice[ast2.SourcePos] = [
+    quadTestPos(1), quadTestPos(2), quadTestPos(3), quadTestPos(4), quadTestPos(5),
+  ]
+  let got = typedDeclarationPositions(decls, positions)
+  if got.Len() != 3 then
+    t.Fatalf("position count = %d, want 3 (imports excluded)", got.Len())
+  end
+  switch (got.Get(0), got.Get(1), got.Get(2))
+    case (Some(p0), Some(p1), Some(p2)) then
+      if p0.Line != 2 || p1.Line != 4 || p2.Line != 5 then
+        t.Fatalf("positions = %d,%d,%d want 2,4,5 in source order", p0.Line, p1.Line, p2.Line)
+      end
+    end
+    case _ => t.Fatalf("missing positions")
+  end
+end
+
+func TestSourceDeclNamesDedup(t: Ref[testing.T]) -> ()
+  let decls: Slice[ast2.Decl] = [
+    quadTestFunc("alpha"),
+    ast2.Decl.TypeDecl("alpha", [], quadTestNamed("Int")),
+    ast2.Decl.StructDecl("beta", [], []),
+    ast2.Decl.ImportDecl("x", "path"),
+    quadTestFunc(""),
+    quadTestFunc("alpha"),
+    ast2.Decl.StructDecl("gamma", [], []),
+  ]
+  let names = sourceDeclNames(decls, 0, [], {})
+  if names.Len() != 3 then
+    t.Fatalf("name count = %d, want 3", names.Len())
+  end
+  switch (names.Get(0), names.Get(1), names.Get(2))
+    case (Some(a), Some(b), Some(c)) then
+      if a != "alpha" || b != "beta" || c != "gamma" then
+        t.Fatalf("names = %s,%s,%s want alpha,beta,gamma in first-occurrence order", a, b, c)
+      end
+    end
+    case _ => t.Fatalf("missing names")
+  end
+end
+
+func TestPredeclareShadowingAndOrder(t: Ref[testing.T]) -> ()
+  let decls: Slice[ast2.Decl] = [
+    quadTestLet("x", "Int"),
+    quadTestLet("x", "String"),
+    ast2.Decl.TypeDecl("T", [], quadTestNamed("Int")),
+    quadTestFunc("f"),
+  ]
+  switch predeclareFunctionsWithState(decls, Env.New(), NewInferState())
+    case None => t.Fatalf("predeclare failed")
+    case Some(env) then
+      switch envGet(env, "x")
+        case Some(s) then
+          if !schemeBodyEqual(s, ast2.MonoType.TCon("String")) then
+            t.Fatalf("shadowed x body changed, want String")
+          end
+        end
+        case None => t.Fatalf("x missing after predeclare")
+      end
+      let entries = env.ToSlice()
+      if entries.Len() != 4 then
+        t.Fatalf("ToSlice length = %d, want 4", entries.Len())
+      end
+      switch (entries.Get(0), entries.Get(1), entries.Get(2), entries.Get(3))
+        case (Some(e0), Some(e1), Some(e2), Some(e3)) then
+          if e0.Name != "f" || e1.Name != "T" || e2.Name != "x" || e3.Name != "x" then
+            t.Fatalf("ToSlice order = %s,%s,%s,%s want f,T,x,x newest-first", e0.Name, e1.Name, e2.Name, e3.Name)
+          end
+          if !schemeBodyEqual(e2.Scheme, ast2.MonoType.TCon("String")) then
+            t.Fatalf("newest x entry must be String")
+          end
+          if !schemeBodyEqual(e3.Scheme, ast2.MonoType.TCon("Int")) then
+            t.Fatalf("older x entry must be Int")
+          end
+        end
+        case _ => t.Fatalf("missing ToSlice entries")
+      end
+    end
+  end
+end
+
+func TestPredeclareSiblingIsolation(t: Ref[testing.T]) -> ()
+  let base = Env.New()
+  switch (predeclareFunctionsWithState([quadTestLet("a", "Int")], base, NewInferState()),
+          predeclareFunctionsWithState([quadTestLet("b", "Int")], base, NewInferState()))
+    case (Some(envA), Some(envB)) then
+      switch (envGet(envA, "b"), envGet(envB, "a"))
+        case (None, None) => ()
+        case _ => t.Fatalf("predeclare batches leaked across sibling folds")
+      end
+    end
+    case _ => t.Fatalf("sibling predeclare failed")
+  end
+end

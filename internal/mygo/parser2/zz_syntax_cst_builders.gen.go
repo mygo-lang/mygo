@@ -7,57 +7,22 @@ import "strings"
 import . "github.com/mygo-lang/mygo/prelude"
 
  /*line syntax_cst_builders.mygo:6:1*/func groupTopLevelDeclarations(items []CstElement) []CstElement {
-	startPos := nextDeclarationStart(items, 0)
- /*line syntax_cst_builders.mygo:8:6*/	if startPos < 0 {
- /*line syntax_cst_builders.mygo:9:5*/		return items
- /*line zz_syntax_cst_builders.gen.go:13:1*/	} else {
- /*line syntax_cst_builders.mygo:8:3*/		finish := nextDeclarationStart(items, startPos+1)
-		var __mygo_expr_0 int
-		if finish < 0 {
-			__mygo_expr_0 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)
-		} else {
-			__mygo_expr_0 = finish
- /*line zz_syntax_cst_builders.gen.go:20:1*/		}
- /*line syntax_cst_builders.mygo:8:3*/		endPos := __mygo_expr_0
- /*line syntax_cst_builders.mygo:13:5*/		__mygo_expr_1 := cstElementSlice(items, startPos, endPos)
-		var __mygo_expr_2 []CstElement
-		if _, ok := __mygo_expr_1.(Option__None[[]CstElement]); ok {
-			__mygo_expr_2 = items
- /*line zz_syntax_cst_builders.gen.go:26:1*/		} else {
- /*line syntax_cst_builders.mygo:13:5*/			if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Option__Some[[]CstElement]); ok {
- /*line syntax_cst_builders.mygo:16:9*/				__mygo_expr_4 := struct {
- /*line syntax_cst_builders.mygo:16:16*/					F0 Option[CstElement]
-					F1 Option[CstElement]
-				}{F0: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, 0), F1: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0)-1)}
- /*line syntax_cst_builders.mygo:16:9*/				var __mygo_expr_5 []CstElement
-				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.F0.(Option__Some[CstElement]); ok {
-					if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.F1.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:18:13*/						declaration := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Declaration__Ctor(), Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_6.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_7.F0).End}, Children: __mygo_match___mygo_expr_3.F0, HasError: false}}[0])
- /*line syntax_cst_builders.mygo:16:9*/						__mygo_expr_5 = joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, 0, startPos), []CstElement{declaration}), groupTopLevelDeclarations(cstElementSliceOrEmpty(items, endPos, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
-					} else {
-						__mygo_expr_5 = items
- /*line zz_syntax_cst_builders.gen.go:39:1*/					}
- /*line syntax_cst_builders.mygo:16:9*/				} else {
-					__mygo_expr_5 = items
- /*line zz_syntax_cst_builders.gen.go:42:1*/				}
- /*line syntax_cst_builders.mygo:13:5*/				__mygo_expr_2 = __mygo_expr_5
-			} else {
- /*line zz_syntax_cst_builders.gen.go:45:1*/			}
-		}
- /*line syntax_cst_builders.mygo:13:5*/		return __mygo_expr_2
- /*line zz_syntax_cst_builders.gen.go:48:1*/	}
-}
- /*line syntax_cst_builders.mygo:36:1*/func nextDeclarationStart(items []CstElement, index int) int {
+ /*line syntax_cst_builders.mygo:7:3*/	return groupTopLevelDeclarationsFrom(items, 0, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:11:1*/}
+ /*line syntax_cst_builders.mygo:16:1*/func groupTopLevelDeclarationsFrom(items []CstElement, index int, output []CstElement) []CstElement {
+	return __mygo_mt_parser2_groupTopLevelDeclarationsFrom(items, index, output, 0)
+ /*line zz_syntax_cst_builders.gen.go:14:1*/}
+ /*line syntax_cst_builders.mygo:51:1*/func nextDeclarationStart(items []CstElement, index int) int {
 	return __mygo_mt_parser2_nextDeclarationStart(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:52:1*/}
- /*line syntax_cst_builders.mygo:47:1*/func cstElementStartsDeclaration(item CstElement) bool {
- /*line syntax_cst_builders.mygo:48:3*/	return cstElementStartsDeclarationRaw(cstElementRaw(item))
- /*line zz_syntax_cst_builders.gen.go:55:1*/}
- /*line syntax_cst_builders.mygo:51:1*/func cstElementStartsDeclarationRaw(raw string) bool {
- /*line syntax_cst_builders.mygo:52:3*/	return raw == "func" || raw == "type" || raw == "struct" || raw == "enum" || raw == "interface" || raw == "impl" || raw == "let" || raw == "var" || raw == "import" || raw == "package"
- /*line zz_syntax_cst_builders.gen.go:58:1*/}
- /*line syntax_cst_builders.mygo:55:1*/func cstElementSlice(items []CstElement, start int, finish int) Option[[]CstElement] {
- /*line syntax_cst_builders.mygo:59:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:17:1*/}
+ /*line syntax_cst_builders.mygo:62:1*/func cstElementStartsDeclaration(item CstElement) bool {
+ /*line syntax_cst_builders.mygo:63:3*/	return cstElementStartsDeclarationRaw(cstElementRaw(item))
+ /*line zz_syntax_cst_builders.gen.go:20:1*/}
+ /*line syntax_cst_builders.mygo:66:1*/func cstElementStartsDeclarationRaw(raw string) bool {
+ /*line syntax_cst_builders.mygo:67:3*/	return raw == "func" || raw == "type" || raw == "struct" || raw == "enum" || raw == "interface" || raw == "impl" || raw == "let" || raw == "var" || raw == "import" || raw == "package"
+ /*line zz_syntax_cst_builders.gen.go:23:1*/}
+ /*line syntax_cst_builders.mygo:70:1*/func cstElementSlice(items []CstElement, start int, finish int) Option[[]CstElement] {
+ /*line syntax_cst_builders.mygo:74:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(items, start, finish)
 	var __mygo_expr_1 Option[[]CstElement]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]CstElement]); ok {
 		__mygo_expr_1 = Some[[]CstElement](cstListToSlice(cstSliceToList(__mygo_match___mygo_expr_2.F0, None[List[CstElement]]())))
@@ -65,12 +30,12 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[[]CstElement]); ok {
 			__mygo_expr_1 = None[[]CstElement]()
 		} else {
- /*line zz_syntax_cst_builders.gen.go:68:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:33:1*/		}
 	}
- /*line syntax_cst_builders.mygo:59:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:71:1*/}
- /*line syntax_cst_builders.mygo:65:1*/func cstElementSliceOrEmpty(items []CstElement, start int, finish int) []CstElement {
- /*line syntax_cst_builders.mygo:66:3*/	__mygo_expr_0 := cstElementSlice(items, start, finish)
+ /*line syntax_cst_builders.mygo:74:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:36:1*/}
+ /*line syntax_cst_builders.mygo:80:1*/func cstElementSliceOrEmpty(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:81:3*/	__mygo_expr_0 := cstElementSlice(items, start, finish)
 	var __mygo_expr_1 []CstElement
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]CstElement]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -78,16 +43,16 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[[]CstElement]); ok {
 			__mygo_expr_1 = []CstElement{}
 		} else {
- /*line zz_syntax_cst_builders.gen.go:81:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:46:1*/		}
 	}
- /*line syntax_cst_builders.mygo:66:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:84:1*/}
- /*line syntax_cst_builders.mygo:72:1*/func syntaxRootSpan(items []CstElement) ps.SourceSpan {
+ /*line syntax_cst_builders.mygo:81:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:49:1*/}
+ /*line syntax_cst_builders.mygo:87:1*/func syntaxRootSpan(items []CstElement) ps.SourceSpan {
 	start := ps.Position{Offset: 0, Line: 1, Column: 1}
- /*line syntax_cst_builders.mygo:74:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
- /*line syntax_cst_builders.mygo:75:5*/		return ps.SourceSpan{Start: start, End: start}
- /*line zz_syntax_cst_builders.gen.go:89:1*/	} else {
- /*line syntax_cst_builders.mygo:77:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)-1)
+ /*line syntax_cst_builders.mygo:89:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
+ /*line syntax_cst_builders.mygo:90:5*/		return ps.SourceSpan{Start: start, End: start}
+ /*line zz_syntax_cst_builders.gen.go:54:1*/	} else {
+ /*line syntax_cst_builders.mygo:92:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)-1)
 		var __mygo_expr_1 ps.SourceSpan
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 			__mygo_expr_1 = ps.SourceSpan{Start: start, End: cstElementSpan(__mygo_match___mygo_expr_2.F0).End}
@@ -95,204 +60,204 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 				__mygo_expr_1 = ps.SourceSpan{Start: start, End: start}
 			} else {
- /*line zz_syntax_cst_builders.gen.go:98:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:63:1*/			}
 		}
- /*line syntax_cst_builders.mygo:77:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:101:1*/	}
+ /*line syntax_cst_builders.mygo:92:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:66:1*/	}
 }
- /*line syntax_cst_builders.mygo:90:1*/func buildDelimitedChildren(items []CstElement, index int, close string, acc []CstElement) DelimitedBuildResult {
+ /*line syntax_cst_builders.mygo:105:1*/func buildDelimitedChildren(items []CstElement, index int, close string, acc []CstElement) DelimitedBuildResult {
 	return __mygo_mt_parser2_buildDelimitedChildren(items, index, close, acc, 0)
- /*line zz_syntax_cst_builders.gen.go:105:1*/}
- /*line syntax_cst_builders.mygo:147:1*/func buildNestedRegion(items []CstElement, index int, terminator string) DelimitedBuildResult {
- /*line syntax_cst_builders.mygo:148:3*/	return buildDelimitedChildren(items, index, terminator, []CstElement{})
- /*line zz_syntax_cst_builders.gen.go:108:1*/}
- /*line syntax_cst_builders.mygo:151:1*/func appendCstElements(target []CstElement, items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:152:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, target, func(acc []CstElement, item CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:153:5*/		return MygoIN5SliceM6Append(acc, item)
- /*line zz_syntax_cst_builders.gen.go:112:1*/	})
+ /*line zz_syntax_cst_builders.gen.go:70:1*/}
+ /*line syntax_cst_builders.mygo:162:1*/func buildNestedRegion(items []CstElement, index int, terminator string) DelimitedBuildResult {
+ /*line syntax_cst_builders.mygo:163:3*/	return buildDelimitedChildren(items, index, terminator, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:73:1*/}
+ /*line syntax_cst_builders.mygo:166:1*/func appendCstElements(target []CstElement, items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:167:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(items, target, func(acc []CstElement, item CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:168:5*/		return MygoIN5SliceM6Append(acc, item)
+ /*line zz_syntax_cst_builders.gen.go:77:1*/	})
 }
- /*line syntax_cst_builders.mygo:157:1*/func branchChildren(blockKind CstNodeKind, items []CstElement, index int, output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:172:1*/func branchChildren(blockKind CstNodeKind, items []CstElement, index int, output []CstElement) []CstElement {
 	return __mygo_mt_parser2_branchChildren(blockKind, items, index, output, 0)
- /*line zz_syntax_cst_builders.gen.go:116:1*/}
- /*line syntax_cst_builders.mygo:195:1*/func cstElementBranchKind(blockKind CstNodeKind, item CstElement) CstNodeKind {
- /*line syntax_cst_builders.mygo:196:3*/	__mygo_expr_0 := cstElementNode(item)
+ /*line zz_syntax_cst_builders.gen.go:81:1*/}
+ /*line syntax_cst_builders.mygo:210:1*/func cstElementBranchKind(blockKind CstNodeKind, item CstElement) CstNodeKind {
+ /*line syntax_cst_builders.mygo:211:3*/	__mygo_expr_0 := cstElementNode(item)
 	var __mygo_expr_1 CstNodeKind
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:198:7*/		kind := (*__mygo_match___mygo_expr_2.F0).Kind
- /*line syntax_cst_builders.mygo:199:7*/		var __mygo_expr_4 CstNodeKind
- /*line syntax_cst_builders.mygo:199:10*/		if blockKind == CstNodeKind__SwitchBlock__Ctor() && kind == CstNodeKind__CaseBranch__Ctor() {
- /*line syntax_cst_builders.mygo:199:7*/			__mygo_expr_4 = CstNodeKind__CaseBranch__Ctor()
- /*line zz_syntax_cst_builders.gen.go:125:1*/		} else {
- /*line syntax_cst_builders.mygo:201:13*/			var __mygo_expr_3 CstNodeKind
- /*line syntax_cst_builders.mygo:201:13*/			if blockKind == CstNodeKind__IfBlock__Ctor() && (kind == CstNodeKind__ElsifBranch__Ctor() || kind == CstNodeKind__ElseBranch__Ctor()) {
- /*line syntax_cst_builders.mygo:201:13*/				__mygo_expr_3 = kind
+ /*line syntax_cst_builders.mygo:213:7*/		kind := (*__mygo_match___mygo_expr_2.F0).Kind
+ /*line syntax_cst_builders.mygo:214:7*/		var __mygo_expr_4 CstNodeKind
+ /*line syntax_cst_builders.mygo:214:10*/		if blockKind == CstNodeKind__SwitchBlock__Ctor() && kind == CstNodeKind__CaseBranch__Ctor() {
+ /*line syntax_cst_builders.mygo:214:7*/			__mygo_expr_4 = CstNodeKind__CaseBranch__Ctor()
+ /*line zz_syntax_cst_builders.gen.go:90:1*/		} else {
+ /*line syntax_cst_builders.mygo:216:13*/			var __mygo_expr_3 CstNodeKind
+ /*line syntax_cst_builders.mygo:216:13*/			if blockKind == CstNodeKind__IfBlock__Ctor() && (kind == CstNodeKind__ElsifBranch__Ctor() || kind == CstNodeKind__ElseBranch__Ctor()) {
+ /*line syntax_cst_builders.mygo:216:13*/				__mygo_expr_3 = kind
 			} else {
 				__mygo_expr_3 = CstNodeKind__Error__Ctor()
- /*line zz_syntax_cst_builders.gen.go:131:1*/			}
- /*line syntax_cst_builders.mygo:199:7*/			__mygo_expr_4 = __mygo_expr_3
- /*line zz_syntax_cst_builders.gen.go:133:1*/		}
- /*line syntax_cst_builders.mygo:196:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:96:1*/			}
+ /*line syntax_cst_builders.mygo:214:7*/			__mygo_expr_4 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:98:1*/		}
+ /*line syntax_cst_builders.mygo:211:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 			__mygo_expr_1 = CstNodeKind__Error__Ctor()
 		} else {
- /*line zz_syntax_cst_builders.gen.go:139:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:104:1*/		}
 	}
- /*line syntax_cst_builders.mygo:196:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:142:1*/}
- /*line syntax_cst_builders.mygo:216:1*/func syntaxBranchBodyChildren(kind CstNodeKind, items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:217:3*/	if kind == CstNodeKind__ElseBranch__Ctor() {
- /*line syntax_cst_builders.mygo:218:5*/		return syntaxBranchBodyAfter(items, syntaxTopLevelKeywordIndex(items, 0, "else"))
- /*line syntax_cst_builders.mygo:217:3*/	} else {
- /*line syntax_cst_builders.mygo:219:9*/		if kind == CstNodeKind__ElsifBranch__Ctor() {
- /*line syntax_cst_builders.mygo:220:5*/			return syntaxBranchBodyAfter(items, syntaxTopLevelKeywordIndex(items, 0, "then"))
- /*line syntax_cst_builders.mygo:219:9*/		} else {
- /*line syntax_cst_builders.mygo:222:5*/			return syntaxBranchBodyAfter(items, syntaxCaseHeaderIndex(items))
- /*line zz_syntax_cst_builders.gen.go:151:1*/		}
+ /*line syntax_cst_builders.mygo:211:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:107:1*/}
+ /*line syntax_cst_builders.mygo:231:1*/func syntaxBranchBodyChildren(kind CstNodeKind, items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:232:3*/	if kind == CstNodeKind__ElseBranch__Ctor() {
+ /*line syntax_cst_builders.mygo:233:5*/		return syntaxBranchBodyAfter(items, syntaxTopLevelKeywordIndex(items, 0, "else"))
+ /*line syntax_cst_builders.mygo:232:3*/	} else {
+ /*line syntax_cst_builders.mygo:234:9*/		if kind == CstNodeKind__ElsifBranch__Ctor() {
+ /*line syntax_cst_builders.mygo:235:5*/			return syntaxBranchBodyAfter(items, syntaxTopLevelKeywordIndex(items, 0, "then"))
+ /*line syntax_cst_builders.mygo:234:9*/		} else {
+ /*line syntax_cst_builders.mygo:237:5*/			return syntaxBranchBodyAfter(items, syntaxCaseHeaderIndex(items))
+ /*line zz_syntax_cst_builders.gen.go:116:1*/		}
 	}
 }
- /*line syntax_cst_builders.mygo:229:1*/func syntaxCaseHeaderIndex(items []CstElement) int {
- /*line syntax_cst_builders.mygo:230:3*/	return syntaxCaseHeaderIndexFrom(items, 0)
- /*line zz_syntax_cst_builders.gen.go:156:1*/}
- /*line syntax_cst_builders.mygo:237:1*/func syntaxCaseHeaderIndexFrom(items []CstElement, start int) int {
- /*line syntax_cst_builders.mygo:238:3*/	return syntaxCaseHeaderScan(items, start, start, 0)
- /*line zz_syntax_cst_builders.gen.go:159:1*/}
- /*line syntax_cst_builders.mygo:241:1*/func syntaxCaseHeaderScan(items []CstElement, index int, start int, depth int) int {
+ /*line syntax_cst_builders.mygo:244:1*/func syntaxCaseHeaderIndex(items []CstElement) int {
+ /*line syntax_cst_builders.mygo:245:3*/	return syntaxCaseHeaderIndexFrom(items, 0)
+ /*line zz_syntax_cst_builders.gen.go:121:1*/}
+ /*line syntax_cst_builders.mygo:252:1*/func syntaxCaseHeaderIndexFrom(items []CstElement, start int) int {
+ /*line syntax_cst_builders.mygo:253:3*/	return syntaxCaseHeaderScan(items, start, start, 0)
+ /*line zz_syntax_cst_builders.gen.go:124:1*/}
+ /*line syntax_cst_builders.mygo:256:1*/func syntaxCaseHeaderScan(items []CstElement, index int, start int, depth int) int {
 	return __mygo_mt_parser2_syntaxCaseHeaderScan(items, index, start, depth, 0)
- /*line zz_syntax_cst_builders.gen.go:162:1*/}
- /*line syntax_cst_builders.mygo:280:1*/func syntaxBranchBodyAfter(items []CstElement, keywordIndex int) []CstElement {
- /*line syntax_cst_builders.mygo:281:3*/	if keywordIndex < 0 {
- /*line syntax_cst_builders.mygo:282:5*/		return syntaxTypeExpressionRuns(items)
- /*line syntax_cst_builders.mygo:281:3*/	} else {
+ /*line zz_syntax_cst_builders.gen.go:127:1*/}
+ /*line syntax_cst_builders.mygo:295:1*/func syntaxBranchBodyAfter(items []CstElement, keywordIndex int) []CstElement {
+ /*line syntax_cst_builders.mygo:296:3*/	if keywordIndex < 0 {
+ /*line syntax_cst_builders.mygo:297:5*/		return syntaxTypeExpressionRuns(items)
+ /*line syntax_cst_builders.mygo:296:3*/	} else {
 		bodyStart := keywordIndex + 1
 		bodyEnd := syntaxTrailingEndIndex(items, bodyStart)
- /*line syntax_cst_builders.mygo:286:5*/		return joinCstElements(joinCstElements(syntaxTypeExpressionRuns(cstElementSliceOrEmpty(items, 0, bodyStart)), syntaxBranchBodyBlock(cstElementSliceOrEmpty(items, bodyStart, bodyEnd))), cstElementSliceOrEmpty(items, bodyEnd, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))
- /*line zz_syntax_cst_builders.gen.go:170:1*/	}
+ /*line syntax_cst_builders.mygo:301:5*/		return joinCstElements(joinCstElements(syntaxTypeExpressionRuns(cstElementSliceOrEmpty(items, 0, bodyStart)), syntaxBranchBodyBlock(cstElementSliceOrEmpty(items, bodyStart, bodyEnd))), cstElementSliceOrEmpty(items, bodyEnd, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))
+ /*line zz_syntax_cst_builders.gen.go:135:1*/	}
 }
- /*line syntax_cst_builders.mygo:299:1*/func syntaxTopLevelKeywordIndex(items []CstElement, index int, keyword string) int {
+ /*line syntax_cst_builders.mygo:314:1*/func syntaxTopLevelKeywordIndex(items []CstElement, index int, keyword string) int {
 	return __mygo_mt_parser2_syntaxTopLevelKeywordIndex(items, index, keyword, 0)
- /*line zz_syntax_cst_builders.gen.go:174:1*/}
- /*line syntax_cst_builders.mygo:314:1*/func syntaxTrailingEndIndex(items []CstElement, from int) int {
+ /*line zz_syntax_cst_builders.gen.go:139:1*/}
+ /*line syntax_cst_builders.mygo:329:1*/func syntaxTrailingEndIndex(items []CstElement, from int) int {
 	last := syntaxLastTokenIndex(items, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)-1)
- /*line syntax_cst_builders.mygo:316:6*/	if last < from {
- /*line syntax_cst_builders.mygo:316:23*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)
- /*line zz_syntax_cst_builders.gen.go:179:1*/	} else {
- /*line syntax_cst_builders.mygo:317:5*/		__mygo_expr_0 := cstElementAt(items, last)
+ /*line syntax_cst_builders.mygo:331:6*/	if last < from {
+ /*line syntax_cst_builders.mygo:331:23*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)
+ /*line zz_syntax_cst_builders.gen.go:144:1*/	} else {
+ /*line syntax_cst_builders.mygo:332:5*/		__mygo_expr_0 := cstElementAt(items, last)
 		var __mygo_expr_1 int
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)
- /*line zz_syntax_cst_builders.gen.go:184:1*/		} else {
- /*line syntax_cst_builders.mygo:317:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:319:26*/				var __mygo_expr_3 int
- /*line syntax_cst_builders.mygo:319:29*/				if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "end" {
- /*line syntax_cst_builders.mygo:319:26*/					__mygo_expr_3 = last
+ /*line zz_syntax_cst_builders.gen.go:149:1*/		} else {
+ /*line syntax_cst_builders.mygo:332:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:334:26*/				var __mygo_expr_3 int
+ /*line syntax_cst_builders.mygo:334:29*/				if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "end" {
+ /*line syntax_cst_builders.mygo:334:26*/					__mygo_expr_3 = last
 				} else {
 					__mygo_expr_3 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)
- /*line zz_syntax_cst_builders.gen.go:191:1*/				}
- /*line syntax_cst_builders.mygo:317:5*/				__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:156:1*/				}
+ /*line syntax_cst_builders.mygo:332:5*/				__mygo_expr_1 = __mygo_expr_3
 			} else {
- /*line zz_syntax_cst_builders.gen.go:194:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:159:1*/			}
 		}
- /*line syntax_cst_builders.mygo:317:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:197:1*/	}
+ /*line syntax_cst_builders.mygo:332:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:162:1*/	}
 }
- /*line syntax_cst_builders.mygo:330:1*/func syntaxBranchBodyBlock(items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:331:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
- /*line syntax_cst_builders.mygo:332:5*/		return []CstElement{}
- /*line syntax_cst_builders.mygo:331:3*/	} else {
+ /*line syntax_cst_builders.mygo:345:1*/func syntaxBranchBodyBlock(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:346:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
+ /*line syntax_cst_builders.mygo:347:5*/		return []CstElement{}
+ /*line syntax_cst_builders.mygo:346:3*/	} else {
 		bodyStart := syntaxNextTokenIndex(items, 0)
- /*line syntax_cst_builders.mygo:335:5*/		if bodyStart <= 0 {
- /*line syntax_cst_builders.mygo:336:7*/			return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Block__Ctor(), Span: cstElementSliceSpan(items, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), Children: functionBodyStatements(items), HasError: false}}[0])}
- /*line syntax_cst_builders.mygo:335:5*/		} else {
- /*line syntax_cst_builders.mygo:343:7*/			return joinCstElements(cstElementSliceOrEmpty(items, 0, bodyStart), []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Block__Ctor(), Span: cstElementSliceSpan(items, bodyStart, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), Children: functionBodyStatements(cstElementSliceOrEmpty(items, bodyStart, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))), HasError: false}}[0])})
- /*line zz_syntax_cst_builders.gen.go:208:1*/		}
+ /*line syntax_cst_builders.mygo:350:5*/		if bodyStart <= 0 {
+ /*line syntax_cst_builders.mygo:351:7*/			return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Block__Ctor(), Span: cstElementSliceSpan(items, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), Children: functionBodyStatements(items), HasError: false}}[0])}
+ /*line syntax_cst_builders.mygo:350:5*/		} else {
+ /*line syntax_cst_builders.mygo:358:7*/			return joinCstElements(cstElementSliceOrEmpty(items, 0, bodyStart), []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Block__Ctor(), Span: cstElementSliceSpan(items, bodyStart, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), Children: functionBodyStatements(cstElementSliceOrEmpty(items, bodyStart, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))), HasError: false}}[0])})
+ /*line zz_syntax_cst_builders.gen.go:173:1*/		}
 	}
 }
- /*line syntax_cst_builders.mygo:353:1*/func nextBranchStart(blockKind CstNodeKind, items []CstElement, index int) int {
+ /*line syntax_cst_builders.mygo:368:1*/func nextBranchStart(blockKind CstNodeKind, items []CstElement, index int) int {
 	return __mygo_mt_parser2_nextBranchStart(blockKind, items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:213:1*/}
- /*line syntax_cst_builders.mygo:370:1*/func branchKind(blockKind CstNodeKind, raw string) CstNodeKind {
- /*line syntax_cst_builders.mygo:371:3*/	if blockKind == CstNodeKind__IfBlock__Ctor() && raw == "elsif" {
- /*line syntax_cst_builders.mygo:372:5*/		return CstNodeKind__ElsifBranch__Ctor()
- /*line syntax_cst_builders.mygo:371:3*/	} else {
- /*line syntax_cst_builders.mygo:373:9*/		if blockKind == CstNodeKind__IfBlock__Ctor() && raw == "else" {
- /*line syntax_cst_builders.mygo:374:5*/			return CstNodeKind__ElseBranch__Ctor()
- /*line syntax_cst_builders.mygo:373:9*/		} else {
- /*line syntax_cst_builders.mygo:375:9*/			if blockKind == CstNodeKind__SwitchBlock__Ctor() && raw == "case" {
- /*line syntax_cst_builders.mygo:376:5*/				return CstNodeKind__CaseBranch__Ctor()
- /*line syntax_cst_builders.mygo:375:9*/			} else {
- /*line syntax_cst_builders.mygo:378:5*/				return CstNodeKind__Error__Ctor()
- /*line zz_syntax_cst_builders.gen.go:225:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:178:1*/}
+ /*line syntax_cst_builders.mygo:385:1*/func branchKind(blockKind CstNodeKind, raw string) CstNodeKind {
+ /*line syntax_cst_builders.mygo:386:3*/	if blockKind == CstNodeKind__IfBlock__Ctor() && raw == "elsif" {
+ /*line syntax_cst_builders.mygo:387:5*/		return CstNodeKind__ElsifBranch__Ctor()
+ /*line syntax_cst_builders.mygo:386:3*/	} else {
+ /*line syntax_cst_builders.mygo:388:9*/		if blockKind == CstNodeKind__IfBlock__Ctor() && raw == "else" {
+ /*line syntax_cst_builders.mygo:389:5*/			return CstNodeKind__ElseBranch__Ctor()
+ /*line syntax_cst_builders.mygo:388:9*/		} else {
+ /*line syntax_cst_builders.mygo:390:9*/			if blockKind == CstNodeKind__SwitchBlock__Ctor() && raw == "case" {
+ /*line syntax_cst_builders.mygo:391:5*/				return CstNodeKind__CaseBranch__Ctor()
+ /*line syntax_cst_builders.mygo:390:9*/			} else {
+ /*line syntax_cst_builders.mygo:393:5*/				return CstNodeKind__Error__Ctor()
+ /*line zz_syntax_cst_builders.gen.go:190:1*/			}
 		}
 	}
 }
- /*line syntax_cst_builders.mygo:382:1*/func cstListToSlice(items Option[List[CstElement]]) []CstElement {
- /*line syntax_cst_builders.mygo:383:3*/	return cstListToSliceInto(items, []CstElement{})
- /*line zz_syntax_cst_builders.gen.go:231:1*/}
- /*line syntax_cst_builders.mygo:390:1*/func caseBranchChildren(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:397:1*/func cstListToSlice(items Option[List[CstElement]]) []CstElement {
+ /*line syntax_cst_builders.mygo:398:3*/	return cstListToSliceInto(items, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:196:1*/}
+ /*line syntax_cst_builders.mygo:405:1*/func caseBranchChildren(items []CstElement) []CstElement {
 	keyword := syntaxNextTokenIndex(items, 0)
- /*line syntax_cst_builders.mygo:392:6*/	if keyword < 0 {
- /*line syntax_cst_builders.mygo:393:5*/		return items
- /*line zz_syntax_cst_builders.gen.go:236:1*/	} else {
- /*line syntax_cst_builders.mygo:392:3*/		headerStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: keyword + 1})
+ /*line syntax_cst_builders.mygo:407:6*/	if keyword < 0 {
+ /*line syntax_cst_builders.mygo:408:5*/		return items
+ /*line zz_syntax_cst_builders.gen.go:201:1*/	} else {
+ /*line syntax_cst_builders.mygo:407:3*/		headerStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: keyword + 1})
 		parsed := parsePattern(headerStart)
- /*line syntax_cst_builders.mygo:397:5*/		__mygo_expr_0 := parsed.Node
+ /*line syntax_cst_builders.mygo:412:5*/		__mygo_expr_0 := parsed.Node
 		var __mygo_expr_1 []CstElement
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:399:9*/			headerIndex := syntaxCaseHeaderIndex(items)
- /*line syntax_cst_builders.mygo:400:9*/			__mygo_expr_3 := caseGuardIfIndex(items, parsed.Cursor.Index, headerIndex)
+ /*line syntax_cst_builders.mygo:414:9*/			headerIndex := syntaxCaseHeaderIndex(items)
+ /*line syntax_cst_builders.mygo:415:9*/			__mygo_expr_3 := caseGuardIfIndex(items, parsed.Cursor.Index, headerIndex)
 			var __mygo_expr_4 []CstElement
 			if _, ok := __mygo_expr_3.(Option__None[int]); ok {
 				__mygo_expr_4 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
- /*line zz_syntax_cst_builders.gen.go:247:1*/			} else {
- /*line syntax_cst_builders.mygo:400:9*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[int]); ok {
- /*line syntax_cst_builders.mygo:410:13*/					guardStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: __mygo_match___mygo_expr_5.F0 + 1})
- /*line syntax_cst_builders.mygo:411:13*/					var __mygo_expr_10 []CstElement
- /*line syntax_cst_builders.mygo:411:16*/					if MygoIN6OptionM6IsSome[int](caseGuardIfIndex(items, __mygo_match___mygo_expr_5.F0+1, headerIndex)) {
- /*line syntax_cst_builders.mygo:411:13*/						__mygo_expr_10 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
- /*line zz_syntax_cst_builders.gen.go:253:1*/					} else {
- /*line syntax_cst_builders.mygo:419:19*/						var __mygo_expr_9 []CstElement
- /*line syntax_cst_builders.mygo:419:19*/						if caseGuardStartIsTerminator(items, guardStart.Index, headerIndex) {
- /*line syntax_cst_builders.mygo:419:19*/							__mygo_expr_9 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
- /*line zz_syntax_cst_builders.gen.go:257:1*/						} else {
- /*line syntax_cst_builders.mygo:428:15*/							guardParsed := parseExpr(guardStart)
- /*line syntax_cst_builders.mygo:429:15*/							__mygo_expr_6 := guardParsed.Node
+ /*line zz_syntax_cst_builders.gen.go:212:1*/			} else {
+ /*line syntax_cst_builders.mygo:415:9*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[int]); ok {
+ /*line syntax_cst_builders.mygo:425:13*/					guardStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: __mygo_match___mygo_expr_5.F0 + 1})
+ /*line syntax_cst_builders.mygo:426:13*/					var __mygo_expr_10 []CstElement
+ /*line syntax_cst_builders.mygo:426:16*/					if MygoIN6OptionM6IsSome[int](caseGuardIfIndex(items, __mygo_match___mygo_expr_5.F0+1, headerIndex)) {
+ /*line syntax_cst_builders.mygo:426:13*/						__mygo_expr_10 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
+ /*line zz_syntax_cst_builders.gen.go:218:1*/					} else {
+ /*line syntax_cst_builders.mygo:434:19*/						var __mygo_expr_9 []CstElement
+ /*line syntax_cst_builders.mygo:434:19*/						if caseGuardStartIsTerminator(items, guardStart.Index, headerIndex) {
+ /*line syntax_cst_builders.mygo:434:19*/							__mygo_expr_9 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
+ /*line zz_syntax_cst_builders.gen.go:222:1*/						} else {
+ /*line syntax_cst_builders.mygo:443:15*/							guardParsed := parseExpr(guardStart)
+ /*line syntax_cst_builders.mygo:444:15*/							__mygo_expr_6 := guardParsed.Node
 							var __mygo_expr_7 []CstElement
 							if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:431:17*/								guardElement := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__CaseGuard__Ctor(), Span: cstElementSliceSpan(items, __mygo_match___mygo_expr_5.F0, guardParsed.Cursor.Index), Children: joinCstElements(cstElementSliceOrEmpty(items, __mygo_match___mygo_expr_5.F0, guardStart.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_8.F0)}), HasError: (*__mygo_match___mygo_expr_8.F0).HasError}}[0])
- /*line syntax_cst_builders.mygo:429:15*/								__mygo_expr_7 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, joinCstElements(cstElementSliceOrEmpty(items, parsed.Cursor.Index, __mygo_match___mygo_expr_5.F0), joinCstElements([]CstElement{guardElement}, joinCstElements(cstElementSliceOrEmpty(items, guardParsed.Cursor.Index, headerIndex), cstElementSliceOrEmpty(items, headerIndex, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))))))
- /*line zz_syntax_cst_builders.gen.go:264:1*/							} else {
- /*line syntax_cst_builders.mygo:429:15*/								if _, ok := __mygo_expr_6.(Option__None[*CstNode]); ok {
+ /*line syntax_cst_builders.mygo:446:17*/								guardElement := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__CaseGuard__Ctor(), Span: cstElementSliceSpan(items, __mygo_match___mygo_expr_5.F0, guardParsed.Cursor.Index), Children: joinCstElements(cstElementSliceOrEmpty(items, __mygo_match___mygo_expr_5.F0, guardStart.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_8.F0)}), HasError: (*__mygo_match___mygo_expr_8.F0).HasError}}[0])
+ /*line syntax_cst_builders.mygo:444:15*/								__mygo_expr_7 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, joinCstElements(cstElementSliceOrEmpty(items, parsed.Cursor.Index, __mygo_match___mygo_expr_5.F0), joinCstElements([]CstElement{guardElement}, joinCstElements(cstElementSliceOrEmpty(items, guardParsed.Cursor.Index, headerIndex), cstElementSliceOrEmpty(items, headerIndex, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))))))
+ /*line zz_syntax_cst_builders.gen.go:229:1*/							} else {
+ /*line syntax_cst_builders.mygo:444:15*/								if _, ok := __mygo_expr_6.(Option__None[*CstNode]); ok {
 									__mygo_expr_7 = joinCstElements(cstElementSliceOrEmpty(items, 0, headerStart.Index), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))))
 								} else {
- /*line zz_syntax_cst_builders.gen.go:268:1*/								}
+ /*line zz_syntax_cst_builders.gen.go:233:1*/								}
 							}
- /*line syntax_cst_builders.mygo:419:19*/							__mygo_expr_9 = __mygo_expr_7
- /*line zz_syntax_cst_builders.gen.go:271:1*/						}
- /*line syntax_cst_builders.mygo:411:13*/						__mygo_expr_10 = __mygo_expr_9
- /*line zz_syntax_cst_builders.gen.go:273:1*/					}
- /*line syntax_cst_builders.mygo:400:9*/					__mygo_expr_4 = __mygo_expr_10
+ /*line syntax_cst_builders.mygo:434:19*/							__mygo_expr_9 = __mygo_expr_7
+ /*line zz_syntax_cst_builders.gen.go:236:1*/						}
+ /*line syntax_cst_builders.mygo:426:13*/						__mygo_expr_10 = __mygo_expr_9
+ /*line zz_syntax_cst_builders.gen.go:238:1*/					}
+ /*line syntax_cst_builders.mygo:415:9*/					__mygo_expr_4 = __mygo_expr_10
 				} else {
- /*line zz_syntax_cst_builders.gen.go:276:1*/				}
+ /*line zz_syntax_cst_builders.gen.go:241:1*/				}
 			}
- /*line syntax_cst_builders.mygo:397:5*/			__mygo_expr_1 = __mygo_expr_4
+ /*line syntax_cst_builders.mygo:412:5*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 				__mygo_expr_1 = items
 			} else {
- /*line zz_syntax_cst_builders.gen.go:283:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:248:1*/			}
 		}
- /*line syntax_cst_builders.mygo:397:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:286:1*/	}
+ /*line syntax_cst_builders.mygo:412:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:251:1*/	}
 }
- /*line syntax_cst_builders.mygo:478:1*/func caseGuardIfIndex(items []CstElement, index int, headerIndex int) Option[int] {
+ /*line syntax_cst_builders.mygo:493:1*/func caseGuardIfIndex(items []CstElement, index int, headerIndex int) Option[int] {
 	return __mygo_mt_parser2_caseGuardIfIndex(items, index, headerIndex, 0)
- /*line zz_syntax_cst_builders.gen.go:290:1*/}
- /*line syntax_cst_builders.mygo:494:1*/func caseGuardStartIsTerminator(items []CstElement, index int, headerIndex int) bool {
- /*line syntax_cst_builders.mygo:495:6*/	if headerIndex < 0 || index >= headerIndex {
- /*line syntax_cst_builders.mygo:496:5*/		return true
- /*line zz_syntax_cst_builders.gen.go:294:1*/	} else {
- /*line syntax_cst_builders.mygo:498:5*/		__mygo_expr_0 := cstElementAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:255:1*/}
+ /*line syntax_cst_builders.mygo:509:1*/func caseGuardStartIsTerminator(items []CstElement, index int, headerIndex int) bool {
+ /*line syntax_cst_builders.mygo:510:6*/	if headerIndex < 0 || index >= headerIndex {
+ /*line syntax_cst_builders.mygo:511:5*/		return true
+ /*line zz_syntax_cst_builders.gen.go:259:1*/	} else {
+ /*line syntax_cst_builders.mygo:513:5*/		__mygo_expr_0 := cstElementAt(items, index)
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 			__mygo_expr_1 = cstElementRaw(__mygo_match___mygo_expr_2.F0) == "then" || cstElementRaw(__mygo_match___mygo_expr_2.F0) == "=>"
@@ -300,46 +265,46 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 				__mygo_expr_1 = true
 			} else {
- /*line zz_syntax_cst_builders.gen.go:303:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:268:1*/			}
 		}
- /*line syntax_cst_builders.mygo:498:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:306:1*/	}
+ /*line syntax_cst_builders.mygo:513:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:271:1*/	}
 }
- /*line syntax_cst_builders.mygo:508:1*/func declarationPatternItems(items []CstElement, index int) DeclarationPatternResult {
+ /*line syntax_cst_builders.mygo:523:1*/func declarationPatternItems(items []CstElement, index int) DeclarationPatternResult {
 	parsed := parsePattern(SyntaxCursor{Elements: items, Index: index})
- /*line syntax_cst_builders.mygo:510:3*/	__mygo_expr_0 := parsed.Node
+ /*line syntax_cst_builders.mygo:525:3*/	__mygo_expr_0 := parsed.Node
 	var __mygo_expr_1 DeclarationPatternResult
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
 		__mygo_expr_1 = DeclarationPatternResult{Element: Some[CstElement](CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_5.F0)), Next: parsed.Cursor.Index}
- /*line zz_syntax_cst_builders.gen.go:314:1*/	} else {
- /*line syntax_cst_builders.mygo:510:3*/		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:513:7*/			__mygo_expr_2 := cstElementAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:279:1*/	} else {
+ /*line syntax_cst_builders.mygo:525:3*/		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
+ /*line syntax_cst_builders.mygo:528:7*/			__mygo_expr_2 := cstElementAt(items, index)
 			var __mygo_expr_3 DeclarationPatternResult
 			if _, ok := __mygo_expr_2.(Option__None[CstElement]); ok {
 				__mygo_expr_3 = DeclarationPatternResult{Element: None[CstElement](), Next: index + 1}
- /*line zz_syntax_cst_builders.gen.go:320:1*/			} else {
- /*line syntax_cst_builders.mygo:513:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[CstElement]); ok {
+ /*line zz_syntax_cst_builders.gen.go:285:1*/			} else {
+ /*line syntax_cst_builders.mygo:528:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[CstElement]); ok {
 					__mygo_expr_3 = DeclarationPatternResult{Element: Some[CstElement](CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__BindPattern__Ctor(), Span: cstElementSpan(__mygo_match___mygo_expr_4.F0), Children: []CstElement{__mygo_match___mygo_expr_4.F0}, HasError: false}}[0])), Next: index + 1}
 				} else {
- /*line zz_syntax_cst_builders.gen.go:324:1*/				}
+ /*line zz_syntax_cst_builders.gen.go:289:1*/				}
 			}
- /*line syntax_cst_builders.mygo:510:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line syntax_cst_builders.mygo:525:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_syntax_cst_builders.gen.go:328:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:293:1*/		}
 	}
- /*line syntax_cst_builders.mygo:510:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:331:1*/}
- /*line syntax_cst_builders.mygo:523:1*/func cstListToSliceInto(items Option[List[CstElement]], output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:525:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:296:1*/}
+ /*line syntax_cst_builders.mygo:538:1*/func cstListToSliceInto(items Option[List[CstElement]], output []CstElement) []CstElement {
 	return __mygo_mt_parser2_cstListToSliceInto(items, output, 0)
- /*line zz_syntax_cst_builders.gen.go:334:1*/}
- /*line syntax_cst_builders.mygo:530:1*/func joinCstElements(left []CstElement, right []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:531:3*/	return cstListToSlice(cstSliceToList(left, cstSliceToList(right, None[List[CstElement]]())))
- /*line zz_syntax_cst_builders.gen.go:337:1*/}
- /*line syntax_cst_builders.mygo:534:1*/func cstSliceToList(items []CstElement, tail Option[List[CstElement]]) Option[List[CstElement]] {
- /*line syntax_cst_builders.mygo:535:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
- /*line syntax_cst_builders.mygo:536:5*/		return tail
- /*line zz_syntax_cst_builders.gen.go:341:1*/	} else {
- /*line syntax_cst_builders.mygo:538:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, 0)
+ /*line zz_syntax_cst_builders.gen.go:299:1*/}
+ /*line syntax_cst_builders.mygo:545:1*/func joinCstElements(left []CstElement, right []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:549:3*/	return appendCstElements(appendCstElements([]CstElement{}, left), right)
+ /*line zz_syntax_cst_builders.gen.go:302:1*/}
+ /*line syntax_cst_builders.mygo:552:1*/func cstSliceToList(items []CstElement, tail Option[List[CstElement]]) Option[List[CstElement]] {
+ /*line syntax_cst_builders.mygo:553:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) == 0 {
+ /*line syntax_cst_builders.mygo:554:5*/		return tail
+ /*line zz_syntax_cst_builders.gen.go:306:1*/	} else {
+ /*line syntax_cst_builders.mygo:556:5*/		__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(items, 0)
 		var __mygo_expr_1 Option[List[CstElement]]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 			__mygo_expr_1 = Some[List[CstElement]](MygoIN4ListM4Cons[CstElement](__mygo_match___mygo_expr_2.F0, cstSliceToList(cstElementTail(items), tail)))
@@ -347,13 +312,13 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 				__mygo_expr_1 = tail
 			} else {
- /*line zz_syntax_cst_builders.gen.go:350:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:315:1*/			}
 		}
- /*line syntax_cst_builders.mygo:538:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:353:1*/	}
+ /*line syntax_cst_builders.mygo:556:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:318:1*/	}
 }
- /*line syntax_cst_builders.mygo:545:1*/func cstElementTail(items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:546:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(items, 1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))
+ /*line syntax_cst_builders.mygo:563:1*/func cstElementTail(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:564:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(items, 1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items))
 	var __mygo_expr_1 []CstElement
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]CstElement]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -361,12 +326,12 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[[]CstElement]); ok {
 			__mygo_expr_1 = []CstElement{}
 		} else {
- /*line zz_syntax_cst_builders.gen.go:364:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:329:1*/		}
 	}
- /*line syntax_cst_builders.mygo:546:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:367:1*/}
- /*line syntax_cst_builders.mygo:552:1*/func sourceSliceOrEOF(input string, start int, finish int) string {
- /*line syntax_cst_builders.mygo:553:3*/	__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(input, start, finish)
+ /*line syntax_cst_builders.mygo:564:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:332:1*/}
+ /*line syntax_cst_builders.mygo:570:1*/func sourceSliceOrEOF(input string, start int, finish int) string {
+ /*line syntax_cst_builders.mygo:571:3*/	__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(input, start, finish)
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -374,289 +339,289 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 			__mygo_expr_1 = ""
 		} else {
- /*line zz_syntax_cst_builders.gen.go:377:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:342:1*/		}
 	}
- /*line syntax_cst_builders.mygo:553:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:380:1*/}
- /*line syntax_cst_builders.mygo:559:1*/func cstElementRaw(item CstElement) string {
- /*line syntax_cst_builders.mygo:560:3*/	var __mygo_expr_0 string
+ /*line syntax_cst_builders.mygo:571:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:345:1*/}
+ /*line syntax_cst_builders.mygo:577:1*/func cstElementRaw(item CstElement) string {
+ /*line syntax_cst_builders.mygo:578:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_2, ok := item.(CstElement__TokenElement); ok {
 		__mygo_expr_0 = __mygo_match___mygo_expr_2.F0.Raw
- /*line zz_syntax_cst_builders.gen.go:385:1*/	} else {
- /*line syntax_cst_builders.mygo:560:3*/		if __mygo_match___mygo_expr_1, ok := item.(CstElement__TriviaElement); ok {
+ /*line zz_syntax_cst_builders.gen.go:350:1*/	} else {
+ /*line syntax_cst_builders.mygo:578:3*/		if __mygo_match___mygo_expr_1, ok := item.(CstElement__TriviaElement); ok {
 			__mygo_expr_0 = __mygo_match___mygo_expr_1.F0.Raw
 		} else {
 			if _, ok := item.(CstElement__NodeElement); ok {
 				__mygo_expr_0 = ""
 			} else {
- /*line zz_syntax_cst_builders.gen.go:392:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:357:1*/			}
 		}
 	}
- /*line syntax_cst_builders.mygo:560:3*/	return __mygo_expr_0
- /*line zz_syntax_cst_builders.gen.go:396:1*/}
- /*line syntax_cst_builders.mygo:567:1*/func delimiterClose(raw string) string {
- /*line syntax_cst_builders.mygo:568:3*/	if raw == "(" {
- /*line syntax_cst_builders.mygo:569:5*/		return ")"
- /*line syntax_cst_builders.mygo:568:3*/	} else {
- /*line syntax_cst_builders.mygo:570:9*/		if raw == "[" {
- /*line syntax_cst_builders.mygo:571:5*/			return "]"
- /*line syntax_cst_builders.mygo:570:9*/		} else {
- /*line syntax_cst_builders.mygo:572:9*/			if raw == "{" {
- /*line syntax_cst_builders.mygo:573:5*/				return "}"
- /*line syntax_cst_builders.mygo:572:9*/			} else {
- /*line syntax_cst_builders.mygo:575:5*/				return ""
- /*line zz_syntax_cst_builders.gen.go:408:1*/			}
-		}
-	}
-}
- /*line syntax_cst_builders.mygo:579:1*/func delimiterKind(raw string) string {
- /*line syntax_cst_builders.mygo:580:3*/	if raw == "(" {
- /*line syntax_cst_builders.mygo:581:5*/		return "paren-group"
- /*line syntax_cst_builders.mygo:580:3*/	} else {
- /*line syntax_cst_builders.mygo:582:9*/		if raw == "[" {
- /*line syntax_cst_builders.mygo:583:5*/			return "bracket-group"
- /*line syntax_cst_builders.mygo:582:9*/		} else {
- /*line syntax_cst_builders.mygo:584:9*/			if raw == "{" {
- /*line syntax_cst_builders.mygo:585:5*/				return "brace-group"
- /*line syntax_cst_builders.mygo:584:9*/			} else {
- /*line syntax_cst_builders.mygo:587:5*/				return ""
- /*line zz_syntax_cst_builders.gen.go:423:1*/			}
+ /*line syntax_cst_builders.mygo:578:3*/	return __mygo_expr_0
+ /*line zz_syntax_cst_builders.gen.go:361:1*/}
+ /*line syntax_cst_builders.mygo:585:1*/func delimiterClose(raw string) string {
+ /*line syntax_cst_builders.mygo:586:3*/	if raw == "(" {
+ /*line syntax_cst_builders.mygo:587:5*/		return ")"
+ /*line syntax_cst_builders.mygo:586:3*/	} else {
+ /*line syntax_cst_builders.mygo:588:9*/		if raw == "[" {
+ /*line syntax_cst_builders.mygo:589:5*/			return "]"
+ /*line syntax_cst_builders.mygo:588:9*/		} else {
+ /*line syntax_cst_builders.mygo:590:9*/			if raw == "{" {
+ /*line syntax_cst_builders.mygo:591:5*/				return "}"
+ /*line syntax_cst_builders.mygo:590:9*/			} else {
+ /*line syntax_cst_builders.mygo:593:5*/				return ""
+ /*line zz_syntax_cst_builders.gen.go:373:1*/			}
 		}
 	}
 }
- /*line syntax_cst_builders.mygo:591:1*/func keywordBlockClose(raw string) string {
- /*line syntax_cst_builders.mygo:592:3*/	if raw == "if" || raw == "switch" || raw == "while" {
- /*line syntax_cst_builders.mygo:593:5*/		return "end"
- /*line syntax_cst_builders.mygo:592:3*/	} else {
- /*line syntax_cst_builders.mygo:595:5*/		return ""
- /*line zz_syntax_cst_builders.gen.go:432:1*/	}
+ /*line syntax_cst_builders.mygo:597:1*/func delimiterKind(raw string) string {
+ /*line syntax_cst_builders.mygo:598:3*/	if raw == "(" {
+ /*line syntax_cst_builders.mygo:599:5*/		return "paren-group"
+ /*line syntax_cst_builders.mygo:598:3*/	} else {
+ /*line syntax_cst_builders.mygo:600:9*/		if raw == "[" {
+ /*line syntax_cst_builders.mygo:601:5*/			return "bracket-group"
+ /*line syntax_cst_builders.mygo:600:9*/		} else {
+ /*line syntax_cst_builders.mygo:602:9*/			if raw == "{" {
+ /*line syntax_cst_builders.mygo:603:5*/				return "brace-group"
+ /*line syntax_cst_builders.mygo:602:9*/			} else {
+ /*line syntax_cst_builders.mygo:605:5*/				return ""
+ /*line zz_syntax_cst_builders.gen.go:388:1*/			}
+		}
+	}
 }
- /*line syntax_cst_builders.mygo:599:1*/func structuralClose(raw string) string {
+ /*line syntax_cst_builders.mygo:609:1*/func keywordBlockClose(raw string) string {
+ /*line syntax_cst_builders.mygo:610:3*/	if raw == "if" || raw == "switch" || raw == "while" {
+ /*line syntax_cst_builders.mygo:611:5*/		return "end"
+ /*line syntax_cst_builders.mygo:610:3*/	} else {
+ /*line syntax_cst_builders.mygo:613:5*/		return ""
+ /*line zz_syntax_cst_builders.gen.go:397:1*/	}
+}
+ /*line syntax_cst_builders.mygo:617:1*/func structuralClose(raw string) string {
 	delimiter := delimiterClose(raw)
- /*line syntax_cst_builders.mygo:601:3*/	if delimiter != "" {
- /*line syntax_cst_builders.mygo:601:25*/		return delimiter
- /*line syntax_cst_builders.mygo:601:3*/	} else {
- /*line syntax_cst_builders.mygo:601:40*/		return keywordBlockClose(raw)
- /*line zz_syntax_cst_builders.gen.go:440:1*/	}
+ /*line syntax_cst_builders.mygo:619:3*/	if delimiter != "" {
+ /*line syntax_cst_builders.mygo:619:25*/		return delimiter
+ /*line syntax_cst_builders.mygo:619:3*/	} else {
+ /*line syntax_cst_builders.mygo:619:40*/		return keywordBlockClose(raw)
+ /*line zz_syntax_cst_builders.gen.go:405:1*/	}
 }
- /*line syntax_cst_builders.mygo:604:1*/func structuralIsKeywordBlock(raw string) bool {
- /*line syntax_cst_builders.mygo:605:3*/	return raw == "if" || raw == "switch" || raw == "while"
- /*line zz_syntax_cst_builders.gen.go:444:1*/}
- /*line syntax_cst_builders.mygo:613:1*/func structuralOpaqueBlockOpen(items []CstElement, index int) bool {
- /*line syntax_cst_builders.mygo:614:3*/	__mygo_expr_0 := cstElementAt(items, index)
+ /*line syntax_cst_builders.mygo:622:1*/func structuralIsKeywordBlock(raw string) bool {
+ /*line syntax_cst_builders.mygo:623:3*/	return raw == "if" || raw == "switch" || raw == "while"
+ /*line zz_syntax_cst_builders.gen.go:409:1*/}
+ /*line syntax_cst_builders.mygo:631:1*/func structuralOpaqueBlockOpen(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:632:3*/	__mygo_expr_0 := cstElementAt(items, index)
 	var __mygo_expr_1 bool
 	if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 		__mygo_expr_1 = false
- /*line zz_syntax_cst_builders.gen.go:450:1*/	} else {
- /*line syntax_cst_builders.mygo:614:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:617:7*/			raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
- /*line syntax_cst_builders.mygo:618:7*/			var __mygo_expr_4 bool
+ /*line zz_syntax_cst_builders.gen.go:415:1*/	} else {
+ /*line syntax_cst_builders.mygo:632:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:635:7*/			raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
+ /*line syntax_cst_builders.mygo:636:7*/			var __mygo_expr_4 bool
 			if raw == "letrec" {
 				__mygo_expr_4 = true
 			} else {
- /*line syntax_cst_builders.mygo:620:13*/				var __mygo_expr_3 bool
+ /*line syntax_cst_builders.mygo:638:13*/				var __mygo_expr_3 bool
 				if raw == "func" {
 					__mygo_expr_3 = !syntaxFuncIsType(items, index) && syntaxFuncOpensBlock(items, index)
 				} else {
 					__mygo_expr_3 = false
- /*line zz_syntax_cst_builders.gen.go:462:1*/				}
- /*line syntax_cst_builders.mygo:618:7*/				__mygo_expr_4 = __mygo_expr_3
- /*line zz_syntax_cst_builders.gen.go:464:1*/			}
- /*line syntax_cst_builders.mygo:614:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:427:1*/				}
+ /*line syntax_cst_builders.mygo:636:7*/				__mygo_expr_4 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:429:1*/			}
+ /*line syntax_cst_builders.mygo:632:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_syntax_cst_builders.gen.go:467:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:432:1*/		}
 	}
- /*line syntax_cst_builders.mygo:614:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:470:1*/}
- /*line syntax_cst_builders.mygo:633:1*/func structuralCloseAt(items []CstElement, index int) string {
- /*line syntax_cst_builders.mygo:634:3*/	__mygo_expr_0 := cstElementAt(items, index)
+ /*line syntax_cst_builders.mygo:632:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:435:1*/}
+ /*line syntax_cst_builders.mygo:651:1*/func structuralCloseAt(items []CstElement, index int) string {
+ /*line syntax_cst_builders.mygo:652:3*/	__mygo_expr_0 := cstElementAt(items, index)
 	var __mygo_expr_1 string
 	if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 		__mygo_expr_1 = ""
- /*line zz_syntax_cst_builders.gen.go:476:1*/	} else {
- /*line syntax_cst_builders.mygo:634:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:637:7*/			raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
- /*line syntax_cst_builders.mygo:638:7*/			var __mygo_expr_9 string
+ /*line zz_syntax_cst_builders.gen.go:441:1*/	} else {
+ /*line syntax_cst_builders.mygo:652:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:655:7*/			raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
+ /*line syntax_cst_builders.mygo:656:7*/			var __mygo_expr_9 string
 			if raw == "if" {
- /*line syntax_cst_builders.mygo:639:9*/				var __mygo_expr_4 string
+ /*line syntax_cst_builders.mygo:657:9*/				var __mygo_expr_4 string
 				if syntaxIfIsCaseGuard(items, index) {
 					__mygo_expr_4 = ""
 				} else {
- /*line syntax_cst_builders.mygo:646:11*/					var __mygo_expr_3 string
+ /*line syntax_cst_builders.mygo:664:11*/					var __mygo_expr_3 string
 					if syntaxHeaderKeyword(items, index, "=>") {
 						__mygo_expr_3 = structuralStatementClose()
 					} else {
 						__mygo_expr_3 = "end"
- /*line zz_syntax_cst_builders.gen.go:490:1*/					}
- /*line syntax_cst_builders.mygo:639:9*/					__mygo_expr_4 = __mygo_expr_3
- /*line zz_syntax_cst_builders.gen.go:492:1*/				}
- /*line syntax_cst_builders.mygo:638:7*/				__mygo_expr_9 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:455:1*/					}
+ /*line syntax_cst_builders.mygo:657:9*/					__mygo_expr_4 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:457:1*/				}
+ /*line syntax_cst_builders.mygo:656:7*/				__mygo_expr_9 = __mygo_expr_4
 			} else {
- /*line syntax_cst_builders.mygo:648:13*/				var __mygo_expr_8 string
+ /*line syntax_cst_builders.mygo:666:13*/				var __mygo_expr_8 string
 				if raw == "switch" || raw == "while" {
 					__mygo_expr_8 = "end"
 				} else {
- /*line syntax_cst_builders.mygo:650:13*/					var __mygo_expr_7 string
+ /*line syntax_cst_builders.mygo:668:13*/					var __mygo_expr_7 string
 					if raw == "case" {
- /*line syntax_cst_builders.mygo:654:9*/						headerIndex := syntaxCaseHeaderIndexFrom(items, index+1)
+ /*line syntax_cst_builders.mygo:672:9*/						headerIndex := syntaxCaseHeaderIndexFrom(items, index+1)
 						guardIfs := syntaxTopLevelKeywordCount(items, index+1, headerIndex, "if")
- /*line syntax_cst_builders.mygo:656:9*/						var __mygo_expr_6 string
+ /*line syntax_cst_builders.mygo:674:9*/						var __mygo_expr_6 string
 						if guardIfs >= 2 {
 							__mygo_expr_6 = ""
 						} else {
- /*line syntax_cst_builders.mygo:660:15*/							var __mygo_expr_5 string
+ /*line syntax_cst_builders.mygo:678:15*/							var __mygo_expr_5 string
 							if syntaxHeaderKeyword(items, index, "=>") {
 								__mygo_expr_5 = ""
 							} else {
 								__mygo_expr_5 = "end"
- /*line zz_syntax_cst_builders.gen.go:512:1*/							}
- /*line syntax_cst_builders.mygo:656:9*/							__mygo_expr_6 = __mygo_expr_5
- /*line zz_syntax_cst_builders.gen.go:514:1*/						}
- /*line syntax_cst_builders.mygo:650:13*/						__mygo_expr_7 = __mygo_expr_6
+ /*line zz_syntax_cst_builders.gen.go:477:1*/							}
+ /*line syntax_cst_builders.mygo:674:9*/							__mygo_expr_6 = __mygo_expr_5
+ /*line zz_syntax_cst_builders.gen.go:479:1*/						}
+ /*line syntax_cst_builders.mygo:668:13*/						__mygo_expr_7 = __mygo_expr_6
 					} else {
 						__mygo_expr_7 = delimiterClose(raw)
- /*line zz_syntax_cst_builders.gen.go:518:1*/					}
- /*line syntax_cst_builders.mygo:648:13*/					__mygo_expr_8 = __mygo_expr_7
- /*line zz_syntax_cst_builders.gen.go:520:1*/				}
- /*line syntax_cst_builders.mygo:638:7*/				__mygo_expr_9 = __mygo_expr_8
- /*line zz_syntax_cst_builders.gen.go:522:1*/			}
- /*line syntax_cst_builders.mygo:634:3*/			__mygo_expr_1 = __mygo_expr_9
+ /*line zz_syntax_cst_builders.gen.go:483:1*/					}
+ /*line syntax_cst_builders.mygo:666:13*/					__mygo_expr_8 = __mygo_expr_7
+ /*line zz_syntax_cst_builders.gen.go:485:1*/				}
+ /*line syntax_cst_builders.mygo:656:7*/				__mygo_expr_9 = __mygo_expr_8
+ /*line zz_syntax_cst_builders.gen.go:487:1*/			}
+ /*line syntax_cst_builders.mygo:652:3*/			__mygo_expr_1 = __mygo_expr_9
 		} else {
- /*line zz_syntax_cst_builders.gen.go:525:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:490:1*/		}
 	}
- /*line syntax_cst_builders.mygo:634:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:528:1*/}
- /*line syntax_cst_builders.mygo:675:1*/func syntaxIfIsCaseGuard(items []CstElement, index int) bool {
- /*line syntax_cst_builders.mygo:676:3*/	return syntaxCaseHeaderBeforeIf(items, index-1, 0)
- /*line zz_syntax_cst_builders.gen.go:531:1*/}
- /*line syntax_cst_builders.mygo:679:1*/func syntaxTopLevelKeywordCount(items []CstElement, index int, finish int, keyword string) int {
- /*line syntax_cst_builders.mygo:685:3*/	return syntaxTopLevelKeywordCountScan(items, index, finish, keyword, 0)
- /*line zz_syntax_cst_builders.gen.go:534:1*/}
- /*line syntax_cst_builders.mygo:688:1*/func syntaxTopLevelKeywordCountScan(items []CstElement, index int, finish int, keyword string, depth int) int {
- /*line zz_syntax_cst_builders.gen.go:536:1*/	for {
- /*line syntax_cst_builders.mygo:695:6*/		if finish < 0 || index >= finish || index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) {
- /*line syntax_cst_builders.mygo:696:5*/			return 0
- /*line zz_syntax_cst_builders.gen.go:539:1*/		} else {
- /*line syntax_cst_builders.mygo:698:5*/			__mygo_expr_0 := cstElementAt(items, index)
+ /*line syntax_cst_builders.mygo:652:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:493:1*/}
+ /*line syntax_cst_builders.mygo:693:1*/func syntaxIfIsCaseGuard(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:694:3*/	return syntaxCaseHeaderBeforeIf(items, index-1, 0)
+ /*line zz_syntax_cst_builders.gen.go:496:1*/}
+ /*line syntax_cst_builders.mygo:697:1*/func syntaxTopLevelKeywordCount(items []CstElement, index int, finish int, keyword string) int {
+ /*line syntax_cst_builders.mygo:703:3*/	return syntaxTopLevelKeywordCountScan(items, index, finish, keyword, 0)
+ /*line zz_syntax_cst_builders.gen.go:499:1*/}
+ /*line syntax_cst_builders.mygo:706:1*/func syntaxTopLevelKeywordCountScan(items []CstElement, index int, finish int, keyword string, depth int) int {
+ /*line zz_syntax_cst_builders.gen.go:501:1*/	for {
+ /*line syntax_cst_builders.mygo:713:6*/		if finish < 0 || index >= finish || index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items) {
+ /*line syntax_cst_builders.mygo:714:5*/			return 0
+ /*line zz_syntax_cst_builders.gen.go:504:1*/		} else {
+ /*line syntax_cst_builders.mygo:716:5*/			__mygo_expr_0 := cstElementAt(items, index)
 			var __mygo_expr_1 int
 			if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 				__mygo_expr_1 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth)
- /*line zz_syntax_cst_builders.gen.go:544:1*/			} else {
- /*line syntax_cst_builders.mygo:698:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:701:9*/					var __mygo_expr_7 int
- /*line syntax_cst_builders.mygo:701:12*/					if cstElementIsTrivia(__mygo_match___mygo_expr_2.F0) {
- /*line syntax_cst_builders.mygo:701:9*/						__mygo_expr_7 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth)
- /*line zz_syntax_cst_builders.gen.go:549:1*/					} else {
- /*line syntax_cst_builders.mygo:704:11*/						raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
- /*line syntax_cst_builders.mygo:705:11*/						var __mygo_expr_6 int
+ /*line zz_syntax_cst_builders.gen.go:509:1*/			} else {
+ /*line syntax_cst_builders.mygo:716:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:719:9*/					var __mygo_expr_7 int
+ /*line syntax_cst_builders.mygo:719:12*/					if cstElementIsTrivia(__mygo_match___mygo_expr_2.F0) {
+ /*line syntax_cst_builders.mygo:719:9*/						__mygo_expr_7 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth)
+ /*line zz_syntax_cst_builders.gen.go:514:1*/					} else {
+ /*line syntax_cst_builders.mygo:722:11*/						raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
+ /*line syntax_cst_builders.mygo:723:11*/						var __mygo_expr_6 int
 						if raw == "(" || raw == "[" || raw == "{" {
 							__mygo_expr_6 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth+1)
 						} else {
- /*line syntax_cst_builders.mygo:707:17*/							var __mygo_expr_5 int
+ /*line syntax_cst_builders.mygo:725:17*/							var __mygo_expr_5 int
 							if raw == ")" || raw == "]" || raw == "}" {
- /*line syntax_cst_builders.mygo:708:13*/								var __mygo_expr_3 int
+ /*line syntax_cst_builders.mygo:726:13*/								var __mygo_expr_3 int
 								if depth == 0 {
 									__mygo_expr_3 = 0
 								} else {
 									__mygo_expr_3 = depth - 1
- /*line zz_syntax_cst_builders.gen.go:562:1*/								}
- /*line syntax_cst_builders.mygo:708:13*/								nextDepth := __mygo_expr_3
- /*line syntax_cst_builders.mygo:707:17*/								__mygo_expr_5 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, nextDepth)
+ /*line zz_syntax_cst_builders.gen.go:527:1*/								}
+ /*line syntax_cst_builders.mygo:726:13*/								nextDepth := __mygo_expr_3
+ /*line syntax_cst_builders.mygo:725:17*/								__mygo_expr_5 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, nextDepth)
 							} else {
- /*line syntax_cst_builders.mygo:710:17*/								var __mygo_expr_4 int
+ /*line syntax_cst_builders.mygo:728:17*/								var __mygo_expr_4 int
 								if depth == 0 && raw == keyword {
 									__mygo_expr_4 = 1 + syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth)
 								} else {
 									__mygo_expr_4 = syntaxTopLevelKeywordCountScan(items, index+1, finish, keyword, depth)
- /*line zz_syntax_cst_builders.gen.go:571:1*/								}
- /*line syntax_cst_builders.mygo:707:17*/								__mygo_expr_5 = __mygo_expr_4
- /*line zz_syntax_cst_builders.gen.go:573:1*/							}
- /*line syntax_cst_builders.mygo:705:11*/							__mygo_expr_6 = __mygo_expr_5
- /*line zz_syntax_cst_builders.gen.go:575:1*/						}
- /*line syntax_cst_builders.mygo:701:9*/						__mygo_expr_7 = __mygo_expr_6
- /*line zz_syntax_cst_builders.gen.go:577:1*/					}
- /*line syntax_cst_builders.mygo:698:5*/					__mygo_expr_1 = __mygo_expr_7
+ /*line zz_syntax_cst_builders.gen.go:536:1*/								}
+ /*line syntax_cst_builders.mygo:725:17*/								__mygo_expr_5 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:538:1*/							}
+ /*line syntax_cst_builders.mygo:723:11*/							__mygo_expr_6 = __mygo_expr_5
+ /*line zz_syntax_cst_builders.gen.go:540:1*/						}
+ /*line syntax_cst_builders.mygo:719:9*/						__mygo_expr_7 = __mygo_expr_6
+ /*line zz_syntax_cst_builders.gen.go:542:1*/					}
+ /*line syntax_cst_builders.mygo:716:5*/					__mygo_expr_1 = __mygo_expr_7
 				} else {
- /*line zz_syntax_cst_builders.gen.go:580:1*/				}
+ /*line zz_syntax_cst_builders.gen.go:545:1*/				}
 			}
- /*line syntax_cst_builders.mygo:698:5*/			return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:583:1*/		}
+ /*line syntax_cst_builders.mygo:716:5*/			return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:548:1*/		}
 	}
 }
- /*line syntax_cst_builders.mygo:720:1*/func syntaxCaseHeaderBeforeIf(items []CstElement, index int, depth int) bool {
+ /*line syntax_cst_builders.mygo:738:1*/func syntaxCaseHeaderBeforeIf(items []CstElement, index int, depth int) bool {
 	return __mygo_mt_parser2_syntaxCaseHeaderBeforeIf(items, index, depth, 0)
- /*line zz_syntax_cst_builders.gen.go:588:1*/}
- /*line syntax_cst_builders.mygo:760:1*/func structuralStatementClose() string {
- /*line syntax_cst_builders.mygo:761:3*/	return "@stmt@"
- /*line zz_syntax_cst_builders.gen.go:591:1*/}
- /*line syntax_cst_builders.mygo:764:1*/func structuralIsStatementClose(raw string) bool {
- /*line syntax_cst_builders.mygo:765:3*/	return raw == structuralStatementClose()
- /*line zz_syntax_cst_builders.gen.go:594:1*/}
- /*line syntax_cst_builders.mygo:772:1*/func structuralTerminatesStatement(item CstElement) bool {
- /*line syntax_cst_builders.mygo:773:3*/	if cstElementIsTrivia(item) {
- /*line syntax_cst_builders.mygo:774:5*/		return strings.Contains(cstElementRaw(item), "\n")
- /*line syntax_cst_builders.mygo:773:3*/	} else {
+ /*line zz_syntax_cst_builders.gen.go:553:1*/}
+ /*line syntax_cst_builders.mygo:778:1*/func structuralStatementClose() string {
+ /*line syntax_cst_builders.mygo:779:3*/	return "@stmt@"
+ /*line zz_syntax_cst_builders.gen.go:556:1*/}
+ /*line syntax_cst_builders.mygo:782:1*/func structuralIsStatementClose(raw string) bool {
+ /*line syntax_cst_builders.mygo:783:3*/	return raw == structuralStatementClose()
+ /*line zz_syntax_cst_builders.gen.go:559:1*/}
+ /*line syntax_cst_builders.mygo:790:1*/func structuralTerminatesStatement(item CstElement) bool {
+ /*line syntax_cst_builders.mygo:791:3*/	if cstElementIsTrivia(item) {
+ /*line syntax_cst_builders.mygo:792:5*/		return strings.Contains(cstElementRaw(item), "\n")
+ /*line syntax_cst_builders.mygo:791:3*/	} else {
 		raw := cstElementRaw(item)
- /*line syntax_cst_builders.mygo:777:5*/		return raw == "," || raw == ")" || raw == "]" || raw == "}"
- /*line zz_syntax_cst_builders.gen.go:601:1*/	}
+ /*line syntax_cst_builders.mygo:795:5*/		return raw == "," || raw == ")" || raw == "]" || raw == "}"
+ /*line zz_syntax_cst_builders.gen.go:566:1*/	}
 }
- /*line syntax_cst_builders.mygo:781:1*/func structuralKind(raw string) CstNodeKind {
- /*line syntax_cst_builders.mygo:782:3*/	if raw == "(" {
- /*line syntax_cst_builders.mygo:783:5*/		return CstNodeKind__ParenGroup__Ctor()
- /*line syntax_cst_builders.mygo:782:3*/	} else {
- /*line syntax_cst_builders.mygo:784:9*/		if raw == "[" {
- /*line syntax_cst_builders.mygo:785:5*/			return CstNodeKind__BracketGroup__Ctor()
- /*line syntax_cst_builders.mygo:784:9*/		} else {
- /*line syntax_cst_builders.mygo:786:9*/			if raw == "{" {
- /*line syntax_cst_builders.mygo:787:5*/				return CstNodeKind__BraceGroup__Ctor()
- /*line syntax_cst_builders.mygo:786:9*/			} else {
- /*line syntax_cst_builders.mygo:788:9*/				if raw == "if" {
- /*line syntax_cst_builders.mygo:789:5*/					return CstNodeKind__IfBlock__Ctor()
- /*line syntax_cst_builders.mygo:788:9*/				} else {
- /*line syntax_cst_builders.mygo:790:9*/					if raw == "switch" {
- /*line syntax_cst_builders.mygo:791:5*/						return CstNodeKind__SwitchBlock__Ctor()
- /*line syntax_cst_builders.mygo:790:9*/					} else {
- /*line syntax_cst_builders.mygo:792:9*/						if raw == "case" {
- /*line syntax_cst_builders.mygo:793:5*/							return CstNodeKind__CaseBranch__Ctor()
- /*line syntax_cst_builders.mygo:792:9*/						} else {
- /*line syntax_cst_builders.mygo:795:5*/							return CstNodeKind__WhileBlock__Ctor()
- /*line zz_syntax_cst_builders.gen.go:623:1*/						}
+ /*line syntax_cst_builders.mygo:799:1*/func structuralKind(raw string) CstNodeKind {
+ /*line syntax_cst_builders.mygo:800:3*/	if raw == "(" {
+ /*line syntax_cst_builders.mygo:801:5*/		return CstNodeKind__ParenGroup__Ctor()
+ /*line syntax_cst_builders.mygo:800:3*/	} else {
+ /*line syntax_cst_builders.mygo:802:9*/		if raw == "[" {
+ /*line syntax_cst_builders.mygo:803:5*/			return CstNodeKind__BracketGroup__Ctor()
+ /*line syntax_cst_builders.mygo:802:9*/		} else {
+ /*line syntax_cst_builders.mygo:804:9*/			if raw == "{" {
+ /*line syntax_cst_builders.mygo:805:5*/				return CstNodeKind__BraceGroup__Ctor()
+ /*line syntax_cst_builders.mygo:804:9*/			} else {
+ /*line syntax_cst_builders.mygo:806:9*/				if raw == "if" {
+ /*line syntax_cst_builders.mygo:807:5*/					return CstNodeKind__IfBlock__Ctor()
+ /*line syntax_cst_builders.mygo:806:9*/				} else {
+ /*line syntax_cst_builders.mygo:808:9*/					if raw == "switch" {
+ /*line syntax_cst_builders.mygo:809:5*/						return CstNodeKind__SwitchBlock__Ctor()
+ /*line syntax_cst_builders.mygo:808:9*/					} else {
+ /*line syntax_cst_builders.mygo:810:9*/						if raw == "case" {
+ /*line syntax_cst_builders.mygo:811:5*/							return CstNodeKind__CaseBranch__Ctor()
+ /*line syntax_cst_builders.mygo:810:9*/						} else {
+ /*line syntax_cst_builders.mygo:813:5*/							return CstNodeKind__WhileBlock__Ctor()
+ /*line zz_syntax_cst_builders.gen.go:588:1*/						}
 					}
 				}
 			}
 		}
 	}
 }
- /*line syntax_cst_builders.mygo:805:1*/func syntaxTypeExpressionRuns(items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:806:3*/	return syntaxTypeRunsFrom(items, 0, []CstElement{})
- /*line zz_syntax_cst_builders.gen.go:632:1*/}
- /*line syntax_cst_builders.mygo:809:1*/func syntaxTypeRunsFrom(items []CstElement, index int, output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:823:1*/func syntaxTypeExpressionRuns(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:824:3*/	return syntaxTypeRunsFrom(items, 0, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:597:1*/}
+ /*line syntax_cst_builders.mygo:827:1*/func syntaxTypeRunsFrom(items []CstElement, index int, output []CstElement) []CstElement {
 	return __mygo_mt_parser2_syntaxTypeRunsFrom(items, index, output, 0)
- /*line zz_syntax_cst_builders.gen.go:635:1*/}
- /*line syntax_cst_builders.mygo:826:1*/func syntaxRunEnd(items []CstElement, index int) int {
+ /*line zz_syntax_cst_builders.gen.go:600:1*/}
+ /*line syntax_cst_builders.mygo:844:1*/func syntaxRunEnd(items []CstElement, index int) int {
 	return __mygo_mt_parser2_syntaxRunEnd(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:638:1*/}
- /*line syntax_cst_builders.mygo:848:1*/func syntaxRunBoundaryAt(items []CstElement, index int) bool {
- /*line syntax_cst_builders.mygo:849:3*/	__mygo_expr_0 := cstElementAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:603:1*/}
+ /*line syntax_cst_builders.mygo:866:1*/func syntaxRunBoundaryAt(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:867:3*/	__mygo_expr_0 := cstElementAt(items, index)
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:851:7*/		var __mygo_expr_3 bool
- /*line syntax_cst_builders.mygo:851:10*/		if cstElementIsTrivia(__mygo_match___mygo_expr_2.F0) {
- /*line syntax_cst_builders.mygo:851:7*/			__mygo_expr_3 = strings.Contains(cstElementRaw(__mygo_match___mygo_expr_2.F0), "\n") && !syntaxLineContinues(items, index)
- /*line zz_syntax_cst_builders.gen.go:646:1*/		} else {
- /*line syntax_cst_builders.mygo:851:7*/			__mygo_expr_3 = syntaxElementBoundaryItem(__mygo_match___mygo_expr_2.F0)
- /*line zz_syntax_cst_builders.gen.go:648:1*/		}
- /*line syntax_cst_builders.mygo:849:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line syntax_cst_builders.mygo:869:7*/		var __mygo_expr_3 bool
+ /*line syntax_cst_builders.mygo:869:10*/		if cstElementIsTrivia(__mygo_match___mygo_expr_2.F0) {
+ /*line syntax_cst_builders.mygo:869:7*/			__mygo_expr_3 = strings.Contains(cstElementRaw(__mygo_match___mygo_expr_2.F0), "\n") && !syntaxLineContinues(items, index)
+ /*line zz_syntax_cst_builders.gen.go:611:1*/		} else {
+ /*line syntax_cst_builders.mygo:869:7*/			__mygo_expr_3 = syntaxElementBoundaryItem(__mygo_match___mygo_expr_2.F0)
+ /*line zz_syntax_cst_builders.gen.go:613:1*/		}
+ /*line syntax_cst_builders.mygo:867:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = false
 		} else {
- /*line zz_syntax_cst_builders.gen.go:654:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:619:1*/		}
 	}
- /*line syntax_cst_builders.mygo:849:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:657:1*/}
- /*line syntax_cst_builders.mygo:860:1*/func syntaxElementBoundaryItem(item CstElement) bool {
- /*line syntax_cst_builders.mygo:861:3*/	__mygo_expr_0 := cstElementNode(item)
+ /*line syntax_cst_builders.mygo:867:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:622:1*/}
+ /*line syntax_cst_builders.mygo:878:1*/func syntaxElementBoundaryItem(item CstElement) bool {
+ /*line syntax_cst_builders.mygo:879:3*/	__mygo_expr_0 := cstElementNode(item)
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
 		__mygo_expr_1 = syntaxNodeIsRunBoundary((*__mygo_match___mygo_expr_2.F0).Kind)
@@ -664,129 +629,129 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 			__mygo_expr_1 = syntaxRawIsBlockKeyword(cstElementRaw(item))
 		} else {
- /*line zz_syntax_cst_builders.gen.go:667:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:632:1*/		}
 	}
- /*line syntax_cst_builders.mygo:861:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:670:1*/}
- /*line syntax_cst_builders.mygo:872:1*/func syntaxElementIsRunBoundary(item CstElement) bool {
- /*line syntax_cst_builders.mygo:873:3*/	if cstElementIsTrivia(item) {
- /*line syntax_cst_builders.mygo:874:5*/		return strings.Contains(cstElementRaw(item), "\n")
- /*line syntax_cst_builders.mygo:873:3*/	} else {
- /*line syntax_cst_builders.mygo:876:5*/		return syntaxElementBoundaryItem(item)
- /*line zz_syntax_cst_builders.gen.go:676:1*/	}
+ /*line syntax_cst_builders.mygo:879:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:635:1*/}
+ /*line syntax_cst_builders.mygo:890:1*/func syntaxElementIsRunBoundary(item CstElement) bool {
+ /*line syntax_cst_builders.mygo:891:3*/	if cstElementIsTrivia(item) {
+ /*line syntax_cst_builders.mygo:892:5*/		return strings.Contains(cstElementRaw(item), "\n")
+ /*line syntax_cst_builders.mygo:891:3*/	} else {
+ /*line syntax_cst_builders.mygo:894:5*/		return syntaxElementBoundaryItem(item)
+ /*line zz_syntax_cst_builders.gen.go:641:1*/	}
 }
- /*line syntax_cst_builders.mygo:880:1*/func syntaxNodeIsRunBoundary(kind CstNodeKind) bool {
- /*line syntax_cst_builders.mygo:881:3*/	return cstNodeIsPatternKind(kind) || cstNodeIsTypeKind(kind) || kind == CstNodeKind__ElsifBranch__Ctor() || kind == CstNodeKind__ElseBranch__Ctor() || kind == CstNodeKind__CaseBranch__Ctor() || kind == CstNodeKind__CaseGuard__Ctor() || kind == CstNodeKind__IfBlock__Ctor() || kind == CstNodeKind__SwitchBlock__Ctor() || kind == CstNodeKind__WhileBlock__Ctor() || kind == CstNodeKind__Block__Ctor() || kind == CstNodeKind__ExprStatement__Ctor() || kind == CstNodeKind__LetStatement__Ctor() || kind == CstNodeKind__VarStatement__Ctor() || kind == CstNodeKind__TupleLetStatement__Ctor() || kind == CstNodeKind__AssignStatement__Ctor() || kind == CstNodeKind__ReturnStatement__Ctor() || kind == CstNodeKind__BreakStatement__Ctor() || kind == CstNodeKind__ContinueStatement__Ctor() || kind == CstNodeKind__LetRecStatement__Ctor() || kind == CstNodeKind__Error__Ctor() || kind == CstNodeKind__Declaration__Ctor()
- /*line zz_syntax_cst_builders.gen.go:680:1*/}
- /*line syntax_cst_builders.mygo:884:1*/func syntaxRawIsBlockKeyword(raw string) bool {
- /*line syntax_cst_builders.mygo:885:3*/	return raw == "if" || raw == "elsif" || raw == "else" || raw == "then" || raw == "=>" || raw == "case" || raw == "switch" || raw == "while" || raw == "end"
- /*line zz_syntax_cst_builders.gen.go:683:1*/}
- /*line syntax_cst_builders.mygo:891:1*/func syntaxRawIsStatementKeyword(raw string) bool {
- /*line syntax_cst_builders.mygo:892:3*/	return raw == "let" || raw == "var" || raw == "return" || raw == "break" || raw == "continue" || raw == "letrec"
- /*line zz_syntax_cst_builders.gen.go:686:1*/}
- /*line syntax_cst_builders.mygo:895:1*/func syntaxTypeOneRun(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:898:1*/func syntaxNodeIsRunBoundary(kind CstNodeKind) bool {
+ /*line syntax_cst_builders.mygo:899:3*/	return cstNodeIsPatternKind(kind) || cstNodeIsTypeKind(kind) || kind == CstNodeKind__ElsifBranch__Ctor() || kind == CstNodeKind__ElseBranch__Ctor() || kind == CstNodeKind__CaseBranch__Ctor() || kind == CstNodeKind__CaseGuard__Ctor() || kind == CstNodeKind__IfBlock__Ctor() || kind == CstNodeKind__SwitchBlock__Ctor() || kind == CstNodeKind__WhileBlock__Ctor() || kind == CstNodeKind__Block__Ctor() || kind == CstNodeKind__ExprStatement__Ctor() || kind == CstNodeKind__LetStatement__Ctor() || kind == CstNodeKind__VarStatement__Ctor() || kind == CstNodeKind__TupleLetStatement__Ctor() || kind == CstNodeKind__AssignStatement__Ctor() || kind == CstNodeKind__ReturnStatement__Ctor() || kind == CstNodeKind__BreakStatement__Ctor() || kind == CstNodeKind__ContinueStatement__Ctor() || kind == CstNodeKind__LetRecStatement__Ctor() || kind == CstNodeKind__Error__Ctor() || kind == CstNodeKind__Declaration__Ctor()
+ /*line zz_syntax_cst_builders.gen.go:645:1*/}
+ /*line syntax_cst_builders.mygo:902:1*/func syntaxRawIsBlockKeyword(raw string) bool {
+ /*line syntax_cst_builders.mygo:903:3*/	return raw == "if" || raw == "elsif" || raw == "else" || raw == "then" || raw == "=>" || raw == "case" || raw == "switch" || raw == "while" || raw == "end"
+ /*line zz_syntax_cst_builders.gen.go:648:1*/}
+ /*line syntax_cst_builders.mygo:909:1*/func syntaxRawIsStatementKeyword(raw string) bool {
+ /*line syntax_cst_builders.mygo:910:3*/	return raw == "let" || raw == "var" || raw == "return" || raw == "break" || raw == "continue" || raw == "letrec"
+ /*line zz_syntax_cst_builders.gen.go:651:1*/}
+ /*line syntax_cst_builders.mygo:913:1*/func syntaxTypeOneRun(items []CstElement, start int, finish int) []CstElement {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
- /*line syntax_cst_builders.mygo:897:6*/	if lead.Index >= finish {
- /*line syntax_cst_builders.mygo:898:5*/		return cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:691:1*/	} else {
- /*line syntax_cst_builders.mygo:900:5*/		__mygo_expr_0 := cstElementAt(items, lead.Index)
+ /*line syntax_cst_builders.mygo:915:6*/	if lead.Index >= finish {
+ /*line syntax_cst_builders.mygo:916:5*/		return cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:656:1*/	} else {
+ /*line syntax_cst_builders.mygo:918:5*/		__mygo_expr_0 := cstElementAt(items, lead.Index)
 		var __mygo_expr_1 []CstElement
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:696:1*/		} else {
- /*line syntax_cst_builders.mygo:900:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:903:9*/				var __mygo_expr_7 []CstElement
- /*line syntax_cst_builders.mygo:903:12*/				if syntaxRawIsStatementKeyword(cstElementRaw(__mygo_match___mygo_expr_2.F0)) {
- /*line syntax_cst_builders.mygo:903:9*/					__mygo_expr_7 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:701:1*/				} else {
- /*line syntax_cst_builders.mygo:910:11*/					parsed := parseExpr(lead)
- /*line syntax_cst_builders.mygo:911:11*/					__mygo_expr_3 := parsed.Node
+ /*line zz_syntax_cst_builders.gen.go:661:1*/		} else {
+ /*line syntax_cst_builders.mygo:918:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:921:9*/				var __mygo_expr_7 []CstElement
+ /*line syntax_cst_builders.mygo:921:12*/				if syntaxRawIsStatementKeyword(cstElementRaw(__mygo_match___mygo_expr_2.F0)) {
+ /*line syntax_cst_builders.mygo:921:9*/					__mygo_expr_7 = cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:666:1*/				} else {
+ /*line syntax_cst_builders.mygo:928:11*/					parsed := parseExpr(lead)
+ /*line syntax_cst_builders.mygo:929:11*/					__mygo_expr_3 := parsed.Node
 					var __mygo_expr_4 []CstElement
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:913:15*/						var __mygo_expr_6 []CstElement
- /*line syntax_cst_builders.mygo:913:18*/						if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
- /*line syntax_cst_builders.mygo:913:15*/							__mygo_expr_6 = joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_5.F0)}), cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish))
+ /*line syntax_cst_builders.mygo:931:15*/						var __mygo_expr_6 []CstElement
+ /*line syntax_cst_builders.mygo:931:18*/						if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
+ /*line syntax_cst_builders.mygo:931:15*/							__mygo_expr_6 = joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_5.F0)}), cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish))
 						} else {
 							__mygo_expr_6 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:711:1*/						}
- /*line syntax_cst_builders.mygo:911:11*/						__mygo_expr_4 = __mygo_expr_6
+ /*line zz_syntax_cst_builders.gen.go:676:1*/						}
+ /*line syntax_cst_builders.mygo:929:11*/						__mygo_expr_4 = __mygo_expr_6
 					} else {
 						if _, ok := __mygo_expr_3.(Option__None[*CstNode]); ok {
 							__mygo_expr_4 = cstElementSliceOrEmpty(items, start, finish)
 						} else {
- /*line zz_syntax_cst_builders.gen.go:717:1*/						}
+ /*line zz_syntax_cst_builders.gen.go:682:1*/						}
 					}
- /*line syntax_cst_builders.mygo:903:9*/					__mygo_expr_7 = __mygo_expr_4
- /*line zz_syntax_cst_builders.gen.go:720:1*/				}
- /*line syntax_cst_builders.mygo:900:5*/				__mygo_expr_1 = __mygo_expr_7
+ /*line syntax_cst_builders.mygo:921:9*/					__mygo_expr_7 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:685:1*/				}
+ /*line syntax_cst_builders.mygo:918:5*/				__mygo_expr_1 = __mygo_expr_7
 			} else {
- /*line zz_syntax_cst_builders.gen.go:723:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:688:1*/			}
 		}
- /*line syntax_cst_builders.mygo:900:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:726:1*/	}
+ /*line syntax_cst_builders.mygo:918:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:691:1*/	}
 }
- /*line syntax_cst_builders.mygo:929:1*/func syntaxElementsAllTrivia(items []CstElement, index int, finish int) bool {
- /*line syntax_cst_builders.mygo:930:6*/	if index >= finish {
- /*line syntax_cst_builders.mygo:931:5*/		return true
- /*line zz_syntax_cst_builders.gen.go:731:1*/	} else {
- /*line syntax_cst_builders.mygo:933:5*/		__mygo_expr_0 := cstElementAt(items, index)
+ /*line syntax_cst_builders.mygo:947:1*/func syntaxElementsAllTrivia(items []CstElement, index int, finish int) bool {
+ /*line syntax_cst_builders.mygo:948:6*/	if index >= finish {
+ /*line syntax_cst_builders.mygo:949:5*/		return true
+ /*line zz_syntax_cst_builders.gen.go:696:1*/	} else {
+ /*line syntax_cst_builders.mygo:951:5*/		__mygo_expr_0 := cstElementAt(items, index)
 		var __mygo_expr_1 bool
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = false
- /*line zz_syntax_cst_builders.gen.go:736:1*/		} else {
- /*line syntax_cst_builders.mygo:933:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line zz_syntax_cst_builders.gen.go:701:1*/		} else {
+ /*line syntax_cst_builders.mygo:951:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 				__mygo_expr_1 = cstElementIsTrivia(__mygo_match___mygo_expr_2.F0) && syntaxElementsAllTrivia(items, index+1, finish)
 			} else {
- /*line zz_syntax_cst_builders.gen.go:740:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:705:1*/			}
 		}
- /*line syntax_cst_builders.mygo:933:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:743:1*/	}
+ /*line syntax_cst_builders.mygo:951:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:708:1*/	}
 }
- /*line syntax_cst_builders.mygo:945:1*/func functionBodyChildren(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:963:1*/func functionBodyChildren(items []CstElement) []CstElement {
 	endIndex := syntaxLastTokenIndex(items, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)-1)
- /*line syntax_cst_builders.mygo:947:6*/	if endIndex < 0 {
- /*line syntax_cst_builders.mygo:947:24*/		return items
- /*line zz_syntax_cst_builders.gen.go:749:1*/	} else {
- /*line syntax_cst_builders.mygo:948:5*/		__mygo_expr_0 := cstElementAt(items, endIndex)
+ /*line syntax_cst_builders.mygo:965:6*/	if endIndex < 0 {
+ /*line syntax_cst_builders.mygo:965:24*/		return items
+ /*line zz_syntax_cst_builders.gen.go:714:1*/	} else {
+ /*line syntax_cst_builders.mygo:966:5*/		__mygo_expr_0 := cstElementAt(items, endIndex)
 		var __mygo_expr_1 []CstElement
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = items
- /*line zz_syntax_cst_builders.gen.go:754:1*/		} else {
- /*line syntax_cst_builders.mygo:948:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:950:27*/				var __mygo_expr_3 []CstElement
- /*line syntax_cst_builders.mygo:950:30*/				if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "end" {
- /*line syntax_cst_builders.mygo:950:27*/					__mygo_expr_3 = functionBodyChildrenWithEnd(items, endIndex)
+ /*line zz_syntax_cst_builders.gen.go:719:1*/		} else {
+ /*line syntax_cst_builders.mygo:966:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:968:27*/				var __mygo_expr_3 []CstElement
+ /*line syntax_cst_builders.mygo:968:30*/				if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "end" {
+ /*line syntax_cst_builders.mygo:968:27*/					__mygo_expr_3 = functionBodyChildrenWithEnd(items, endIndex)
 				} else {
 					__mygo_expr_3 = items
- /*line zz_syntax_cst_builders.gen.go:761:1*/				}
- /*line syntax_cst_builders.mygo:948:5*/				__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:726:1*/				}
+ /*line syntax_cst_builders.mygo:966:5*/				__mygo_expr_1 = __mygo_expr_3
 			} else {
- /*line zz_syntax_cst_builders.gen.go:764:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:729:1*/			}
 		}
- /*line syntax_cst_builders.mygo:948:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:767:1*/	}
+ /*line syntax_cst_builders.mygo:966:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:732:1*/	}
 }
- /*line syntax_cst_builders.mygo:955:1*/func functionBodyChildrenWithEnd(items []CstElement, endIndex int) []CstElement {
+ /*line syntax_cst_builders.mygo:973:1*/func functionBodyChildrenWithEnd(items []CstElement, endIndex int) []CstElement {
 	signatureEnd := functionSignatureEnd(items, 0, 0)
 	var __mygo_expr_0 int
 	if signatureEnd >= endIndex {
 		__mygo_expr_0 = endIndex
 	} else {
 		__mygo_expr_0 = syntaxNextTokenIndex(items, signatureEnd)
- /*line zz_syntax_cst_builders.gen.go:776:1*/	}
- /*line syntax_cst_builders.mygo:955:1*/	start := __mygo_expr_0
- /*line syntax_cst_builders.mygo:958:5*/	if start < 0 || start >= endIndex {
- /*line syntax_cst_builders.mygo:959:7*/		return items
- /*line syntax_cst_builders.mygo:958:5*/	} else {
+ /*line zz_syntax_cst_builders.gen.go:741:1*/	}
+ /*line syntax_cst_builders.mygo:973:1*/	start := __mygo_expr_0
+ /*line syntax_cst_builders.mygo:976:5*/	if start < 0 || start >= endIndex {
+ /*line syntax_cst_builders.mygo:977:7*/		return items
+ /*line syntax_cst_builders.mygo:976:5*/	} else {
 		block := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Block__Ctor(), Span: cstElementSliceSpan(items, start, endIndex), Children: functionBodyStatements(cstElementSliceOrEmpty(items, start, endIndex)), HasError: false}}[0])
- /*line syntax_cst_builders.mygo:967:7*/		return joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, 0, start), []CstElement{block}), cstElementSliceOrEmpty(items, endIndex, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))
- /*line zz_syntax_cst_builders.gen.go:783:1*/	}
+ /*line syntax_cst_builders.mygo:985:7*/		return joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, 0, start), []CstElement{block}), cstElementSliceOrEmpty(items, endIndex, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)))
+ /*line zz_syntax_cst_builders.gen.go:748:1*/	}
 }
- /*line syntax_cst_builders.mygo:980:1*/func functionSignatureEnd(items []CstElement, index int, seen int) int {
+ /*line syntax_cst_builders.mygo:998:1*/func functionSignatureEnd(items []CstElement, index int, seen int) int {
 	return __mygo_mt_parser2_functionSignatureEnd(items, index, seen, 0)
- /*line zz_syntax_cst_builders.gen.go:787:1*/}
- /*line syntax_cst_builders.mygo:998:1*/func functionElementIsSignature(item CstElement) bool {
- /*line syntax_cst_builders.mygo:999:3*/	__mygo_expr_0 := cstElementNode(item)
+ /*line zz_syntax_cst_builders.gen.go:752:1*/}
+ /*line syntax_cst_builders.mygo:1016:1*/func functionElementIsSignature(item CstElement) bool {
+ /*line syntax_cst_builders.mygo:1017:3*/	__mygo_expr_0 := cstElementNode(item)
 	var __mygo_expr_1 bool
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
 		__mygo_expr_1 = functionKindIsSignature((*__mygo_match___mygo_expr_2.F0).Kind)
@@ -794,318 +759,318 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 			__mygo_expr_1 = false
 		} else {
- /*line zz_syntax_cst_builders.gen.go:797:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:762:1*/		}
 	}
- /*line syntax_cst_builders.mygo:999:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:800:1*/}
- /*line syntax_cst_builders.mygo:1005:1*/func functionKindIsSignature(kind CstNodeKind) bool {
- /*line syntax_cst_builders.mygo:1006:3*/	return kind == CstNodeKind__FunctionParameters__Ctor() || kind == CstNodeKind__FunctionReturnType__Ctor() || kind == CstNodeKind__Constraints__Ctor() || kind == CstNodeKind__TypeParameters__Ctor()
- /*line zz_syntax_cst_builders.gen.go:803:1*/}
- /*line syntax_cst_builders.mygo:1013:1*/func functionBodyStatements(items []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:1014:3*/	return functionBodyStatementsFrom(items, 0, []CstElement{})
- /*line zz_syntax_cst_builders.gen.go:806:1*/}
- /*line syntax_cst_builders.mygo:1017:1*/func functionBodyStatementsFrom(items []CstElement, index int, output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1017:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:765:1*/}
+ /*line syntax_cst_builders.mygo:1023:1*/func functionKindIsSignature(kind CstNodeKind) bool {
+ /*line syntax_cst_builders.mygo:1024:3*/	return kind == CstNodeKind__FunctionParameters__Ctor() || kind == CstNodeKind__FunctionReturnType__Ctor() || kind == CstNodeKind__Constraints__Ctor() || kind == CstNodeKind__TypeParameters__Ctor()
+ /*line zz_syntax_cst_builders.gen.go:768:1*/}
+ /*line syntax_cst_builders.mygo:1031:1*/func functionBodyStatements(items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1032:3*/	return functionBodyStatementsFrom(items, 0, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:771:1*/}
+ /*line syntax_cst_builders.mygo:1035:1*/func functionBodyStatementsFrom(items []CstElement, index int, output []CstElement) []CstElement {
 	return __mygo_mt_parser2_functionBodyStatementsFrom(items, index, output, 0)
- /*line zz_syntax_cst_builders.gen.go:809:1*/}
- /*line syntax_cst_builders.mygo:1038:1*/func syntaxStatementFinish(items []CstElement, index int) int {
- /*line syntax_cst_builders.mygo:1039:3*/	__mygo_expr_0 := cstElementAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:774:1*/}
+ /*line syntax_cst_builders.mygo:1056:1*/func syntaxStatementFinish(items []CstElement, index int) int {
+ /*line syntax_cst_builders.mygo:1057:3*/	__mygo_expr_0 := cstElementAt(items, index)
 	var __mygo_expr_1 int
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1040:24*/		var __mygo_expr_3 int
- /*line syntax_cst_builders.mygo:1040:27*/		if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "letrec" {
- /*line syntax_cst_builders.mygo:1040:24*/			__mygo_expr_3 = syntaxLetRecStatementEnd(items, index+1, 1)
+ /*line syntax_cst_builders.mygo:1058:24*/		var __mygo_expr_3 int
+ /*line syntax_cst_builders.mygo:1058:27*/		if cstElementRaw(__mygo_match___mygo_expr_2.F0) == "letrec" {
+ /*line syntax_cst_builders.mygo:1058:24*/			__mygo_expr_3 = syntaxLetRecStatementEnd(items, index+1, 1)
 		} else {
 			__mygo_expr_3 = syntaxStatementEndBlockAware(items, index)
- /*line zz_syntax_cst_builders.gen.go:819:1*/		}
- /*line syntax_cst_builders.mygo:1039:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:784:1*/		}
+ /*line syntax_cst_builders.mygo:1057:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = syntaxStatementEndBlockAware(items, index)
 		} else {
- /*line zz_syntax_cst_builders.gen.go:825:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:790:1*/		}
 	}
- /*line syntax_cst_builders.mygo:1039:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:828:1*/}
- /*line syntax_cst_builders.mygo:1051:1*/func syntaxStatementEndBlockAware(items []CstElement, index int) int {
+ /*line syntax_cst_builders.mygo:1057:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:793:1*/}
+ /*line syntax_cst_builders.mygo:1069:1*/func syntaxStatementEndBlockAware(items []CstElement, index int) int {
 	return __mygo_mt_parser2_syntaxStatementEndBlockAware(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:831:1*/}
- /*line syntax_cst_builders.mygo:1070:1*/func syntaxLetRecStatementEnd(items []CstElement, index int, depth int) int {
+ /*line zz_syntax_cst_builders.gen.go:796:1*/}
+ /*line syntax_cst_builders.mygo:1088:1*/func syntaxLetRecStatementEnd(items []CstElement, index int, depth int) int {
 	return __mygo_mt_parser2_syntaxLetRecStatementEnd(items, index, depth, 0)
- /*line zz_syntax_cst_builders.gen.go:834:1*/}
- /*line syntax_cst_builders.mygo:1091:1*/func syntaxStatementEnd(items []CstElement, index int) int {
+ /*line zz_syntax_cst_builders.gen.go:799:1*/}
+ /*line syntax_cst_builders.mygo:1109:1*/func syntaxStatementEnd(items []CstElement, index int) int {
 	return __mygo_mt_parser2_syntaxStatementEnd(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:837:1*/}
- /*line syntax_cst_builders.mygo:1112:1*/func syntaxLineContinues(items []CstElement, index int) bool {
- /*line syntax_cst_builders.mygo:1113:3*/	return syntaxLineEndsWithContinuation(items, index) || syntaxNextSignificantStartsPipe(items, index)
- /*line zz_syntax_cst_builders.gen.go:840:1*/}
- /*line syntax_cst_builders.mygo:1120:1*/func syntaxNextSignificantStartsPipe(items []CstElement, index int) bool {
+ /*line zz_syntax_cst_builders.gen.go:802:1*/}
+ /*line syntax_cst_builders.mygo:1130:1*/func syntaxLineContinues(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:1131:3*/	return syntaxLineEndsWithContinuation(items, index) || syntaxNextSignificantStartsPipe(items, index)
+ /*line zz_syntax_cst_builders.gen.go:805:1*/}
+ /*line syntax_cst_builders.mygo:1138:1*/func syntaxNextSignificantStartsPipe(items []CstElement, index int) bool {
 	next := syntaxNextTokenIndex(items, index+1)
- /*line syntax_cst_builders.mygo:1122:6*/	if next < 0 {
- /*line syntax_cst_builders.mygo:1123:5*/		return false
- /*line zz_syntax_cst_builders.gen.go:845:1*/	} else {
- /*line syntax_cst_builders.mygo:1125:5*/		__mygo_expr_0 := cstElementAt(items, next)
+ /*line syntax_cst_builders.mygo:1140:6*/	if next < 0 {
+ /*line syntax_cst_builders.mygo:1141:5*/		return false
+ /*line zz_syntax_cst_builders.gen.go:810:1*/	} else {
+ /*line syntax_cst_builders.mygo:1143:5*/		__mygo_expr_0 := cstElementAt(items, next)
 		var __mygo_expr_1 bool
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = false
- /*line zz_syntax_cst_builders.gen.go:850:1*/		} else {
- /*line syntax_cst_builders.mygo:1125:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line zz_syntax_cst_builders.gen.go:815:1*/		} else {
+ /*line syntax_cst_builders.mygo:1143:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 				__mygo_expr_1 = syntaxRawIsPipeOperator(cstElementRaw(__mygo_match___mygo_expr_2.F0))
 			} else {
- /*line zz_syntax_cst_builders.gen.go:854:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:819:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1125:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:857:1*/	}
+ /*line syntax_cst_builders.mygo:1143:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:822:1*/	}
 }
- /*line syntax_cst_builders.mygo:1132:1*/func syntaxRawIsPipeOperator(raw string) bool {
- /*line syntax_cst_builders.mygo:1133:3*/	return raw == "|>" || raw == "<|"
- /*line zz_syntax_cst_builders.gen.go:861:1*/}
- /*line syntax_cst_builders.mygo:1141:1*/func syntaxLineEndsWithContinuation(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:1150:1*/func syntaxRawIsPipeOperator(raw string) bool {
+ /*line syntax_cst_builders.mygo:1151:3*/	return raw == "|>" || raw == "<|"
+ /*line zz_syntax_cst_builders.gen.go:826:1*/}
+ /*line syntax_cst_builders.mygo:1159:1*/func syntaxLineEndsWithContinuation(items []CstElement, index int) bool {
 	prev := syntaxPrevTokenIndex(items, index-1)
- /*line syntax_cst_builders.mygo:1143:6*/	if prev < 0 {
- /*line syntax_cst_builders.mygo:1143:20*/		return false
- /*line zz_syntax_cst_builders.gen.go:866:1*/	} else {
- /*line syntax_cst_builders.mygo:1144:5*/		__mygo_expr_0 := cstElementAt(items, prev)
+ /*line syntax_cst_builders.mygo:1161:6*/	if prev < 0 {
+ /*line syntax_cst_builders.mygo:1161:20*/		return false
+ /*line zz_syntax_cst_builders.gen.go:831:1*/	} else {
+ /*line syntax_cst_builders.mygo:1162:5*/		__mygo_expr_0 := cstElementAt(items, prev)
 		var __mygo_expr_1 bool
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = false
- /*line zz_syntax_cst_builders.gen.go:871:1*/		} else {
- /*line syntax_cst_builders.mygo:1144:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line zz_syntax_cst_builders.gen.go:836:1*/		} else {
+ /*line syntax_cst_builders.mygo:1162:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 				__mygo_expr_1 = syntaxRawContinuesExpression(cstElementRaw(__mygo_match___mygo_expr_2.F0))
 			} else {
- /*line zz_syntax_cst_builders.gen.go:875:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:840:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1144:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:878:1*/	}
+ /*line syntax_cst_builders.mygo:1162:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:843:1*/	}
 }
- /*line syntax_cst_builders.mygo:1153:1*/func syntaxPrevTokenIndex(items []CstElement, index int) int {
+ /*line syntax_cst_builders.mygo:1171:1*/func syntaxPrevTokenIndex(items []CstElement, index int) int {
 	return __mygo_mt_parser2_syntaxPrevTokenIndex(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:882:1*/}
- /*line syntax_cst_builders.mygo:1166:1*/func syntaxRawContinuesExpression(raw string) bool {
- /*line syntax_cst_builders.mygo:1167:3*/	return raw == "&&" || raw == "||" || raw == "|>" || raw == "<|" || raw == "+" || raw == "-" || raw == "*" || raw == "/" || raw == "==" || raw == "!=" || raw == "<=" || raw == ">=" || raw == "<" || raw == ">"
- /*line zz_syntax_cst_builders.gen.go:885:1*/}
- /*line syntax_cst_builders.mygo:1170:1*/func syntaxStatementNode(items []CstElement, start int, finish int) []CstElement {
- /*line syntax_cst_builders.mygo:1171:3*/	__mygo_expr_0 := syntaxStatementKeyword(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:847:1*/}
+ /*line syntax_cst_builders.mygo:1184:1*/func syntaxRawContinuesExpression(raw string) bool {
+ /*line syntax_cst_builders.mygo:1185:3*/	return raw == "&&" || raw == "||" || raw == "|>" || raw == "<|" || raw == "+" || raw == "-" || raw == "*" || raw == "/" || raw == "==" || raw == "!=" || raw == "<=" || raw == ">=" || raw == "<" || raw == ">"
+ /*line zz_syntax_cst_builders.gen.go:850:1*/}
+ /*line syntax_cst_builders.mygo:1188:1*/func syntaxStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:1189:3*/	__mygo_expr_0 := syntaxStatementKeyword(items, start, finish)
 	var __mygo_expr_1 []CstElement
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line syntax_cst_builders.mygo:1172:27*/		var __mygo_expr_3 []CstElement
+ /*line syntax_cst_builders.mygo:1190:27*/		var __mygo_expr_3 []CstElement
 		if __mygo_match___mygo_expr_2.F0 == "let" {
 			__mygo_expr_3 = syntaxLetStatementNode(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:893:1*/		} else {
- /*line syntax_cst_builders.mygo:1172:27*/			if __mygo_match___mygo_expr_2.F0 == "var" {
+ /*line zz_syntax_cst_builders.gen.go:858:1*/		} else {
+ /*line syntax_cst_builders.mygo:1190:27*/			if __mygo_match___mygo_expr_2.F0 == "var" {
 				__mygo_expr_3 = syntaxVarStatementNode(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:896:1*/			} else {
- /*line syntax_cst_builders.mygo:1172:27*/				if __mygo_match___mygo_expr_2.F0 == "return" {
+ /*line zz_syntax_cst_builders.gen.go:861:1*/			} else {
+ /*line syntax_cst_builders.mygo:1190:27*/				if __mygo_match___mygo_expr_2.F0 == "return" {
 					__mygo_expr_3 = syntaxReturnStatementNode(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:899:1*/				} else {
- /*line syntax_cst_builders.mygo:1172:27*/					if __mygo_match___mygo_expr_2.F0 == "break" {
+ /*line zz_syntax_cst_builders.gen.go:864:1*/				} else {
+ /*line syntax_cst_builders.mygo:1190:27*/					if __mygo_match___mygo_expr_2.F0 == "break" {
 						__mygo_expr_3 = syntaxLeafStatementNode(items, start, finish, CstNodeKind__BreakStatement__Ctor())
- /*line zz_syntax_cst_builders.gen.go:902:1*/					} else {
- /*line syntax_cst_builders.mygo:1172:27*/						if __mygo_match___mygo_expr_2.F0 == "continue" {
+ /*line zz_syntax_cst_builders.gen.go:867:1*/					} else {
+ /*line syntax_cst_builders.mygo:1190:27*/						if __mygo_match___mygo_expr_2.F0 == "continue" {
 							__mygo_expr_3 = syntaxLeafStatementNode(items, start, finish, CstNodeKind__ContinueStatement__Ctor())
- /*line zz_syntax_cst_builders.gen.go:905:1*/						} else {
- /*line syntax_cst_builders.mygo:1172:27*/							if __mygo_match___mygo_expr_2.F0 == "letrec" {
+ /*line zz_syntax_cst_builders.gen.go:870:1*/						} else {
+ /*line syntax_cst_builders.mygo:1190:27*/							if __mygo_match___mygo_expr_2.F0 == "letrec" {
 								__mygo_expr_3 = syntaxLetRecStatementNode(items, start, finish)
 							} else {
 								__mygo_expr_3 = syntaxExprStatementNode(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:910:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:875:1*/							}
 						}
 					}
 				}
 			}
 		}
- /*line syntax_cst_builders.mygo:1171:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line syntax_cst_builders.mygo:1189:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 			__mygo_expr_1 = syntaxExprStatementNode(items, start, finish)
 		} else {
- /*line zz_syntax_cst_builders.gen.go:921:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:886:1*/		}
 	}
- /*line syntax_cst_builders.mygo:1171:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:924:1*/}
- /*line syntax_cst_builders.mygo:1189:1*/func syntaxStatementKeyword(items []CstElement, start int, finish int) Option[string] {
+ /*line syntax_cst_builders.mygo:1189:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:889:1*/}
+ /*line syntax_cst_builders.mygo:1207:1*/func syntaxStatementKeyword(items []CstElement, start int, finish int) Option[string] {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
- /*line syntax_cst_builders.mygo:1191:6*/	if lead.Index >= finish {
- /*line syntax_cst_builders.mygo:1192:5*/		return None[string]()
- /*line zz_syntax_cst_builders.gen.go:929:1*/	} else {
- /*line syntax_cst_builders.mygo:1194:5*/		__mygo_expr_0 := cstElementAt(items, lead.Index)
+ /*line syntax_cst_builders.mygo:1209:6*/	if lead.Index >= finish {
+ /*line syntax_cst_builders.mygo:1210:5*/		return None[string]()
+ /*line zz_syntax_cst_builders.gen.go:894:1*/	} else {
+ /*line syntax_cst_builders.mygo:1212:5*/		__mygo_expr_0 := cstElementAt(items, lead.Index)
 		var __mygo_expr_1 Option[string]
 		if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 			__mygo_expr_1 = None[string]()
- /*line zz_syntax_cst_builders.gen.go:934:1*/		} else {
- /*line syntax_cst_builders.mygo:1194:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1197:9*/				__mygo_expr_3 := cstElementNode(__mygo_match___mygo_expr_2.F0)
+ /*line zz_syntax_cst_builders.gen.go:899:1*/		} else {
+ /*line syntax_cst_builders.mygo:1212:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1215:9*/				__mygo_expr_3 := cstElementNode(__mygo_match___mygo_expr_2.F0)
 				var __mygo_expr_4 Option[string]
 				if _, ok := __mygo_expr_3.(Option__Some[*CstNode]); ok {
 					__mygo_expr_4 = None[string]()
- /*line zz_syntax_cst_builders.gen.go:940:1*/				} else {
- /*line syntax_cst_builders.mygo:1197:9*/					if _, ok := __mygo_expr_3.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1200:13*/						raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
- /*line syntax_cst_builders.mygo:1201:13*/						var __mygo_expr_5 Option[string]
+ /*line zz_syntax_cst_builders.gen.go:905:1*/				} else {
+ /*line syntax_cst_builders.mygo:1215:9*/					if _, ok := __mygo_expr_3.(Option__None[*CstNode]); ok {
+ /*line syntax_cst_builders.mygo:1218:13*/						raw := cstElementRaw(__mygo_match___mygo_expr_2.F0)
+ /*line syntax_cst_builders.mygo:1219:13*/						var __mygo_expr_5 Option[string]
 						if raw == "let" || raw == "var" || raw == "return" || raw == "break" || raw == "continue" || raw == "letrec" {
 							__mygo_expr_5 = Some[string](raw)
 						} else {
 							__mygo_expr_5 = None[string]()
- /*line zz_syntax_cst_builders.gen.go:948:1*/						}
- /*line syntax_cst_builders.mygo:1197:9*/						__mygo_expr_4 = __mygo_expr_5
+ /*line zz_syntax_cst_builders.gen.go:913:1*/						}
+ /*line syntax_cst_builders.mygo:1215:9*/						__mygo_expr_4 = __mygo_expr_5
 					} else {
- /*line zz_syntax_cst_builders.gen.go:951:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:916:1*/					}
 				}
- /*line syntax_cst_builders.mygo:1194:5*/				__mygo_expr_1 = __mygo_expr_4
+ /*line syntax_cst_builders.mygo:1212:5*/				__mygo_expr_1 = __mygo_expr_4
 			} else {
- /*line zz_syntax_cst_builders.gen.go:955:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:920:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1194:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:958:1*/	}
+ /*line syntax_cst_builders.mygo:1212:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:923:1*/	}
 }
- /*line syntax_cst_builders.mygo:1207:1*/func syntaxExprStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:1225:1*/func syntaxExprStatementNode(items []CstElement, start int, finish int) []CstElement {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
- /*line syntax_cst_builders.mygo:1209:6*/	if lead.Index >= finish {
- /*line syntax_cst_builders.mygo:1210:5*/		return cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:964:1*/	} else {
- /*line syntax_cst_builders.mygo:1211:9*/		if syntaxRunHasValueInitializer(items, lead.Index, finish) {
- /*line syntax_cst_builders.mygo:1212:5*/			return syntaxAssignStatementNode(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:967:1*/		} else {
- /*line syntax_cst_builders.mygo:1213:9*/			if syntaxRunAssignmentIndex(items, lead.Index, finish, 0) >= 0 {
- /*line syntax_cst_builders.mygo:1217:5*/				return syntaxAssignStatementNodeRaw(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:970:1*/			} else {
- /*line syntax_cst_builders.mygo:1219:5*/				__mygo_expr_0 := syntaxStatementSingleExpression(items, lead.Index, finish)
+ /*line syntax_cst_builders.mygo:1227:6*/	if lead.Index >= finish {
+ /*line syntax_cst_builders.mygo:1228:5*/		return cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:929:1*/	} else {
+ /*line syntax_cst_builders.mygo:1229:9*/		if syntaxRunHasValueInitializer(items, lead.Index, finish) {
+ /*line syntax_cst_builders.mygo:1230:5*/			return syntaxAssignStatementNode(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:932:1*/		} else {
+ /*line syntax_cst_builders.mygo:1231:9*/			if syntaxRunAssignmentIndex(items, lead.Index, finish, 0) >= 0 {
+ /*line syntax_cst_builders.mygo:1235:5*/				return syntaxAssignStatementNodeRaw(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:935:1*/			} else {
+ /*line syntax_cst_builders.mygo:1237:5*/				__mygo_expr_0 := syntaxStatementSingleExpression(items, lead.Index, finish)
 				var __mygo_expr_1 []CstElement
 				if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
 					__mygo_expr_1 = syntaxExprStatementElement(items, start, finish, lead.Index, __mygo_match___mygo_expr_6.F0, lead.Index+1)
- /*line zz_syntax_cst_builders.gen.go:975:1*/				} else {
- /*line syntax_cst_builders.mygo:1219:5*/					if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1222:9*/						parsed := parseExpr(lead)
- /*line syntax_cst_builders.mygo:1223:9*/						__mygo_expr_2 := parsed.Node
+ /*line zz_syntax_cst_builders.gen.go:940:1*/				} else {
+ /*line syntax_cst_builders.mygo:1237:5*/					if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
+ /*line syntax_cst_builders.mygo:1240:9*/						parsed := parseExpr(lead)
+ /*line syntax_cst_builders.mygo:1241:9*/						__mygo_expr_2 := parsed.Node
 						var __mygo_expr_3 []CstElement
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1225:13*/							var __mygo_expr_5 []CstElement
- /*line syntax_cst_builders.mygo:1225:16*/							if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
- /*line syntax_cst_builders.mygo:1225:13*/								__mygo_expr_5 = syntaxExprStatementElement(items, start, finish, lead.Index, __mygo_match___mygo_expr_4.F0, parsed.Cursor.Index)
+ /*line syntax_cst_builders.mygo:1243:13*/							var __mygo_expr_5 []CstElement
+ /*line syntax_cst_builders.mygo:1243:16*/							if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
+ /*line syntax_cst_builders.mygo:1243:13*/								__mygo_expr_5 = syntaxExprStatementElement(items, start, finish, lead.Index, __mygo_match___mygo_expr_4.F0, parsed.Cursor.Index)
 							} else {
 								__mygo_expr_5 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:986:1*/							}
- /*line syntax_cst_builders.mygo:1223:9*/							__mygo_expr_3 = __mygo_expr_5
+ /*line zz_syntax_cst_builders.gen.go:951:1*/							}
+ /*line syntax_cst_builders.mygo:1241:9*/							__mygo_expr_3 = __mygo_expr_5
 						} else {
 							if _, ok := __mygo_expr_2.(Option__None[*CstNode]); ok {
 								__mygo_expr_3 = cstElementSliceOrEmpty(items, start, finish)
 							} else {
- /*line zz_syntax_cst_builders.gen.go:992:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:957:1*/							}
 						}
- /*line syntax_cst_builders.mygo:1219:5*/						__mygo_expr_1 = __mygo_expr_3
+ /*line syntax_cst_builders.mygo:1237:5*/						__mygo_expr_1 = __mygo_expr_3
 					} else {
- /*line zz_syntax_cst_builders.gen.go:996:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:961:1*/					}
 				}
- /*line syntax_cst_builders.mygo:1219:5*/				return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:999:1*/			}
+ /*line syntax_cst_builders.mygo:1237:5*/				return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:964:1*/			}
 		}
 	}
 }
- /*line syntax_cst_builders.mygo:1238:1*/func syntaxRunHasValueInitializer(items []CstElement, index int, finish int) bool {
+ /*line syntax_cst_builders.mygo:1256:1*/func syntaxRunHasValueInitializer(items []CstElement, index int, finish int) bool {
 	return __mygo_mt_parser2_syntaxRunHasValueInitializer(items, index, finish, 0)
- /*line zz_syntax_cst_builders.gen.go:1005:1*/}
- /*line syntax_cst_builders.mygo:1256:1*/func syntaxElementOpensFuncBlock(items []CstElement, index int) bool {
- /*line syntax_cst_builders.mygo:1257:3*/	__mygo_expr_0 := cstElementAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:970:1*/}
+ /*line syntax_cst_builders.mygo:1274:1*/func syntaxElementOpensFuncBlock(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:1275:3*/	__mygo_expr_0 := cstElementAt(items, index)
 	var __mygo_expr_1 bool
 	if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
 		__mygo_expr_1 = false
- /*line zz_syntax_cst_builders.gen.go:1011:1*/	} else {
- /*line syntax_cst_builders.mygo:1257:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line zz_syntax_cst_builders.gen.go:976:1*/	} else {
+ /*line syntax_cst_builders.mygo:1275:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
 			__mygo_expr_1 = cstElementRaw(__mygo_match___mygo_expr_2.F0) == "func" && !syntaxFuncIsType(items, index) && syntaxFuncOpensBlock(items, index)
 		} else {
- /*line zz_syntax_cst_builders.gen.go:1015:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:980:1*/		}
 	}
- /*line syntax_cst_builders.mygo:1257:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:1018:1*/}
- /*line syntax_cst_builders.mygo:1267:1*/func syntaxAssignStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:1275:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:983:1*/}
+ /*line syntax_cst_builders.mygo:1285:1*/func syntaxAssignStatementNode(items []CstElement, start int, finish int) []CstElement {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
 	initializer := syntaxValueInitializerIndex(items, lead.Index, finish)
- /*line syntax_cst_builders.mygo:1270:6*/	if initializer < 0 {
- /*line syntax_cst_builders.mygo:1271:5*/		return cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:1024:1*/	} else {
- /*line syntax_cst_builders.mygo:1270:3*/		parsed := parseExpr(lead)
- /*line syntax_cst_builders.mygo:1274:5*/		__mygo_expr_0 := parsed.Node
+ /*line syntax_cst_builders.mygo:1288:6*/	if initializer < 0 {
+ /*line syntax_cst_builders.mygo:1289:5*/		return cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:989:1*/	} else {
+ /*line syntax_cst_builders.mygo:1288:3*/		parsed := parseExpr(lead)
+ /*line syntax_cst_builders.mygo:1292:5*/		__mygo_expr_0 := parsed.Node
 		var __mygo_expr_1 []CstElement
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1276:9*/			var __mygo_expr_3 []CstElement
- /*line syntax_cst_builders.mygo:1276:12*/			if parsed.Cursor.Index <= initializer && syntaxElementsAllTrivia(items, parsed.Cursor.Index, initializer) {
- /*line syntax_cst_builders.mygo:1276:9*/				__mygo_expr_3 = syntaxStatementElement(items, start, finish, CstNodeKind__AssignStatement__Ctor(), joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}), cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish)))
+ /*line syntax_cst_builders.mygo:1294:9*/			var __mygo_expr_3 []CstElement
+ /*line syntax_cst_builders.mygo:1294:12*/			if parsed.Cursor.Index <= initializer && syntaxElementsAllTrivia(items, parsed.Cursor.Index, initializer) {
+ /*line syntax_cst_builders.mygo:1294:9*/				__mygo_expr_3 = syntaxStatementElement(items, start, finish, CstNodeKind__AssignStatement__Ctor(), joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}), cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish)))
 			} else {
 				__mygo_expr_3 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:1034:1*/			}
- /*line syntax_cst_builders.mygo:1274:5*/			__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:999:1*/			}
+ /*line syntax_cst_builders.mygo:1292:5*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 				__mygo_expr_1 = cstElementSliceOrEmpty(items, start, finish)
 			} else {
- /*line zz_syntax_cst_builders.gen.go:1040:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:1005:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1274:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:1043:1*/	}
+ /*line syntax_cst_builders.mygo:1292:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:1008:1*/	}
 }
- /*line syntax_cst_builders.mygo:1290:1*/func syntaxValueInitializerIndex(items []CstElement, index int, finish int) int {
+ /*line syntax_cst_builders.mygo:1308:1*/func syntaxValueInitializerIndex(items []CstElement, index int, finish int) int {
 	return __mygo_mt_parser2_syntaxValueInitializerIndex(items, index, finish, 0)
- /*line zz_syntax_cst_builders.gen.go:1047:1*/}
- /*line syntax_cst_builders.mygo:1306:1*/func syntaxRunAssignmentIndex(items []CstElement, index int, finish int, depth int) int {
+ /*line zz_syntax_cst_builders.gen.go:1012:1*/}
+ /*line syntax_cst_builders.mygo:1324:1*/func syntaxRunAssignmentIndex(items []CstElement, index int, finish int, depth int) int {
 	return __mygo_mt_parser2_syntaxRunAssignmentIndex(items, index, finish, depth, 0)
- /*line zz_syntax_cst_builders.gen.go:1050:1*/}
- /*line syntax_cst_builders.mygo:1343:1*/func syntaxAssignStatementNodeRaw(items []CstElement, start int, finish int) []CstElement {
+ /*line zz_syntax_cst_builders.gen.go:1015:1*/}
+ /*line syntax_cst_builders.mygo:1361:1*/func syntaxAssignStatementNodeRaw(items []CstElement, start int, finish int) []CstElement {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
 	eq := syntaxRunAssignmentIndex(items, lead.Index, finish, 0)
- /*line syntax_cst_builders.mygo:1346:6*/	if eq < 0 {
- /*line syntax_cst_builders.mygo:1347:5*/		return cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:1056:1*/	} else {
- /*line syntax_cst_builders.mygo:1346:3*/		parsedLhs := parseExpr(lead)
- /*line syntax_cst_builders.mygo:1350:5*/		__mygo_expr_0 := parsedLhs.Node
+ /*line syntax_cst_builders.mygo:1364:6*/	if eq < 0 {
+ /*line syntax_cst_builders.mygo:1365:5*/		return cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:1021:1*/	} else {
+ /*line syntax_cst_builders.mygo:1364:3*/		parsedLhs := parseExpr(lead)
+ /*line syntax_cst_builders.mygo:1368:5*/		__mygo_expr_0 := parsedLhs.Node
 		var __mygo_expr_1 []CstElement
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1352:9*/			var __mygo_expr_9 []CstElement
- /*line syntax_cst_builders.mygo:1352:12*/			if parsedLhs.Cursor.Index > eq || !syntaxElementsAllTrivia(items, parsedLhs.Cursor.Index, eq) {
- /*line syntax_cst_builders.mygo:1352:9*/				__mygo_expr_9 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:1064:1*/			} else {
- /*line syntax_cst_builders.mygo:1355:11*/				rhsStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: eq + 1})
+ /*line syntax_cst_builders.mygo:1370:9*/			var __mygo_expr_9 []CstElement
+ /*line syntax_cst_builders.mygo:1370:12*/			if parsedLhs.Cursor.Index > eq || !syntaxElementsAllTrivia(items, parsedLhs.Cursor.Index, eq) {
+ /*line syntax_cst_builders.mygo:1370:9*/				__mygo_expr_9 = cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:1029:1*/			} else {
+ /*line syntax_cst_builders.mygo:1373:11*/				rhsStart := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: eq + 1})
 				parsedRhs := parseExpr(rhsStart)
- /*line syntax_cst_builders.mygo:1357:11*/				__mygo_expr_3 := parsedRhs.Node
+ /*line syntax_cst_builders.mygo:1375:11*/				__mygo_expr_3 := parsedRhs.Node
 				var __mygo_expr_4 []CstElement
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1359:15*/					var __mygo_expr_8 []CstElement
- /*line syntax_cst_builders.mygo:1359:18*/					if parsedRhs.Cursor.Index > finish || !syntaxElementsAllTrivia(items, parsedRhs.Cursor.Index, finish) {
- /*line syntax_cst_builders.mygo:1359:15*/						__mygo_expr_8 = cstElementSliceOrEmpty(items, start, finish)
- /*line zz_syntax_cst_builders.gen.go:1073:1*/					} else {
- /*line syntax_cst_builders.mygo:1362:17*/						eqSpan := syntaxRootSpan([]CstElement{})
- /*line syntax_cst_builders.mygo:1363:17*/						__mygo_expr_6 := cstElementAt(items, eq)
+ /*line syntax_cst_builders.mygo:1377:15*/					var __mygo_expr_8 []CstElement
+ /*line syntax_cst_builders.mygo:1377:18*/					if parsedRhs.Cursor.Index > finish || !syntaxElementsAllTrivia(items, parsedRhs.Cursor.Index, finish) {
+ /*line syntax_cst_builders.mygo:1377:15*/						__mygo_expr_8 = cstElementSliceOrEmpty(items, start, finish)
+ /*line zz_syntax_cst_builders.gen.go:1038:1*/					} else {
+ /*line syntax_cst_builders.mygo:1380:17*/						eqSpan := syntaxRootSpan([]CstElement{})
+ /*line syntax_cst_builders.mygo:1381:17*/						__mygo_expr_6 := cstElementAt(items, eq)
 						if _, ok := __mygo_expr_6.(Option__None[CstElement]); ok {
- /*line zz_syntax_cst_builders.gen.go:1077:1*/						} else {
- /*line syntax_cst_builders.mygo:1363:17*/							if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1365:43*/								eqSpan = cstElementSpan(__mygo_match___mygo_expr_7.F0)
- /*line syntax_cst_builders.mygo:1363:17*/							} else {
- /*line zz_syntax_cst_builders.gen.go:1081:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:1042:1*/						} else {
+ /*line syntax_cst_builders.mygo:1381:17*/							if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1383:43*/								eqSpan = cstElementSpan(__mygo_match___mygo_expr_7.F0)
+ /*line syntax_cst_builders.mygo:1381:17*/							} else {
+ /*line zz_syntax_cst_builders.gen.go:1046:1*/							}
 						}
- /*line syntax_cst_builders.mygo:1362:17*/						initializer := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__ValueInitializer__Ctor(), Span: ps.SourceSpan{Start: eqSpan.Start, End: (*__mygo_match___mygo_expr_5.F0).Span.End}, Children: joinCstElements(cstElementSliceOrEmpty(items, eq, rhsStart.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_5.F0)}), HasError: (*__mygo_match___mygo_expr_5.F0).HasError}}[0])
- /*line syntax_cst_builders.mygo:1359:15*/						__mygo_expr_8 = syntaxStatementElement(items, start, finish, CstNodeKind__AssignStatement__Ctor(), joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}), joinCstElements(cstElementSliceOrEmpty(items, parsedLhs.Cursor.Index, eq), joinCstElements([]CstElement{initializer}, cstElementSliceOrEmpty(items, parsedRhs.Cursor.Index, finish)))))
- /*line zz_syntax_cst_builders.gen.go:1085:1*/					}
- /*line syntax_cst_builders.mygo:1357:11*/					__mygo_expr_4 = __mygo_expr_8
+ /*line syntax_cst_builders.mygo:1380:17*/						initializer := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__ValueInitializer__Ctor(), Span: ps.SourceSpan{Start: eqSpan.Start, End: (*__mygo_match___mygo_expr_5.F0).Span.End}, Children: joinCstElements(cstElementSliceOrEmpty(items, eq, rhsStart.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_5.F0)}), HasError: (*__mygo_match___mygo_expr_5.F0).HasError}}[0])
+ /*line syntax_cst_builders.mygo:1377:15*/						__mygo_expr_8 = syntaxStatementElement(items, start, finish, CstNodeKind__AssignStatement__Ctor(), joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, lead.Index), []CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}), joinCstElements(cstElementSliceOrEmpty(items, parsedLhs.Cursor.Index, eq), joinCstElements([]CstElement{initializer}, cstElementSliceOrEmpty(items, parsedRhs.Cursor.Index, finish)))))
+ /*line zz_syntax_cst_builders.gen.go:1050:1*/					}
+ /*line syntax_cst_builders.mygo:1375:11*/					__mygo_expr_4 = __mygo_expr_8
 				} else {
 					if _, ok := __mygo_expr_3.(Option__None[*CstNode]); ok {
 						__mygo_expr_4 = cstElementSliceOrEmpty(items, start, finish)
 					} else {
- /*line zz_syntax_cst_builders.gen.go:1091:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1056:1*/					}
 				}
- /*line syntax_cst_builders.mygo:1352:9*/				__mygo_expr_9 = __mygo_expr_4
- /*line zz_syntax_cst_builders.gen.go:1094:1*/			}
- /*line syntax_cst_builders.mygo:1350:5*/			__mygo_expr_1 = __mygo_expr_9
+ /*line syntax_cst_builders.mygo:1370:9*/				__mygo_expr_9 = __mygo_expr_4
+ /*line zz_syntax_cst_builders.gen.go:1059:1*/			}
+ /*line syntax_cst_builders.mygo:1368:5*/			__mygo_expr_1 = __mygo_expr_9
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 				__mygo_expr_1 = cstElementSliceOrEmpty(items, start, finish)
 			} else {
- /*line zz_syntax_cst_builders.gen.go:1100:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:1065:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1350:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:1103:1*/	}
+ /*line syntax_cst_builders.mygo:1368:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:1068:1*/	}
 }
- /*line syntax_cst_builders.mygo:1403:1*/func syntaxStatementElement(items []CstElement, start int, finish int, kind CstNodeKind, children []CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:1404:3*/	return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: kind, Span: cstElementSliceSpan(items, start, finish), Children: children, HasError: false}}[0])}
- /*line zz_syntax_cst_builders.gen.go:1107:1*/}
- /*line syntax_cst_builders.mygo:1416:1*/func syntaxLetStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:1421:1*/func syntaxStatementElement(items []CstElement, start int, finish int, kind CstNodeKind, children []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1422:3*/	return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: kind, Span: cstElementSliceSpan(items, start, finish), Children: children, HasError: false}}[0])}
+ /*line zz_syntax_cst_builders.gen.go:1072:1*/}
+ /*line syntax_cst_builders.mygo:1434:1*/func syntaxLetStatementNode(items []CstElement, start int, finish int) []CstElement {
 	body := cstElementSliceOrEmpty(items, start, finish)
 	typed := declarationChildrenWithExpr(declarationChildrenWithName(body, 0, "", []CstElement{}), 0, []CstElement{})
 	var __mygo_expr_0 CstNodeKind
@@ -1113,205 +1078,205 @@ import . "github.com/mygo-lang/mygo/prelude"
 		__mygo_expr_0 = CstNodeKind__TupleLetStatement__Ctor()
 	} else {
 		__mygo_expr_0 = CstNodeKind__LetStatement__Ctor()
- /*line zz_syntax_cst_builders.gen.go:1116:1*/	}
- /*line syntax_cst_builders.mygo:1416:1*/	kind := __mygo_expr_0
- /*line syntax_cst_builders.mygo:1420:3*/	return syntaxStatementElement(items, start, finish, kind, typed)
- /*line zz_syntax_cst_builders.gen.go:1119:1*/}
- /*line syntax_cst_builders.mygo:1423:1*/func syntaxVarStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line zz_syntax_cst_builders.gen.go:1081:1*/	}
+ /*line syntax_cst_builders.mygo:1434:1*/	kind := __mygo_expr_0
+ /*line syntax_cst_builders.mygo:1438:3*/	return syntaxStatementElement(items, start, finish, kind, typed)
+ /*line zz_syntax_cst_builders.gen.go:1084:1*/}
+ /*line syntax_cst_builders.mygo:1441:1*/func syntaxVarStatementNode(items []CstElement, start int, finish int) []CstElement {
 	body := cstElementSliceOrEmpty(items, start, finish)
 	typed := declarationChildrenWithExpr(declarationChildrenWithName(body, 0, "", []CstElement{}), 0, []CstElement{})
- /*line syntax_cst_builders.mygo:1426:3*/	return syntaxStatementElement(items, start, finish, CstNodeKind__VarStatement__Ctor(), typed)
- /*line zz_syntax_cst_builders.gen.go:1124:1*/}
- /*line syntax_cst_builders.mygo:1433:1*/func syntaxLetIsTuplePattern(items []CstElement) bool {
- /*line syntax_cst_builders.mygo:1434:3*/	return syntaxLetIsTuplePatternFrom(items, 0)
- /*line zz_syntax_cst_builders.gen.go:1127:1*/}
- /*line syntax_cst_builders.mygo:1437:1*/func syntaxLetIsTuplePatternFrom(items []CstElement, index int) bool {
+ /*line syntax_cst_builders.mygo:1444:3*/	return syntaxStatementElement(items, start, finish, CstNodeKind__VarStatement__Ctor(), typed)
+ /*line zz_syntax_cst_builders.gen.go:1089:1*/}
+ /*line syntax_cst_builders.mygo:1451:1*/func syntaxLetIsTuplePattern(items []CstElement) bool {
+ /*line syntax_cst_builders.mygo:1452:3*/	return syntaxLetIsTuplePatternFrom(items, 0)
+ /*line zz_syntax_cst_builders.gen.go:1092:1*/}
+ /*line syntax_cst_builders.mygo:1455:1*/func syntaxLetIsTuplePatternFrom(items []CstElement, index int) bool {
 	return __mygo_mt_parser2_syntaxLetIsTuplePatternFrom(items, index, 0)
- /*line zz_syntax_cst_builders.gen.go:1130:1*/}
- /*line syntax_cst_builders.mygo:1448:1*/func syntaxReturnStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line zz_syntax_cst_builders.gen.go:1095:1*/}
+ /*line syntax_cst_builders.mygo:1466:1*/func syntaxReturnStatementNode(items []CstElement, start int, finish int) []CstElement {
 	lead := syntaxCursorSkipTrivia(SyntaxCursor{Elements: items, Index: start})
 	valueStart := syntaxNextTokenIndex(items, lead.Index+1)
- /*line syntax_cst_builders.mygo:1451:6*/	if valueStart < 0 || valueStart >= finish {
- /*line syntax_cst_builders.mygo:1452:5*/		return syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), cstElementSliceOrEmpty(items, start, finish))
- /*line zz_syntax_cst_builders.gen.go:1136:1*/	} else {
- /*line syntax_cst_builders.mygo:1451:3*/		parsed := parseExpr(SyntaxCursor{Elements: items, Index: valueStart})
- /*line syntax_cst_builders.mygo:1455:5*/		__mygo_expr_0 := parsed.Node
+ /*line syntax_cst_builders.mygo:1469:6*/	if valueStart < 0 || valueStart >= finish {
+ /*line syntax_cst_builders.mygo:1470:5*/		return syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), cstElementSliceOrEmpty(items, start, finish))
+ /*line zz_syntax_cst_builders.gen.go:1101:1*/	} else {
+ /*line syntax_cst_builders.mygo:1469:3*/		parsed := parseExpr(SyntaxCursor{Elements: items, Index: valueStart})
+ /*line syntax_cst_builders.mygo:1473:5*/		__mygo_expr_0 := parsed.Node
 		var __mygo_expr_1 []CstElement
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1457:9*/			var __mygo_expr_3 []CstElement
- /*line syntax_cst_builders.mygo:1457:12*/			if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
- /*line syntax_cst_builders.mygo:1457:9*/				__mygo_expr_3 = syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), joinCstElements(cstElementSliceOrEmpty(items, start, valueStart), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish))))
+ /*line syntax_cst_builders.mygo:1475:9*/			var __mygo_expr_3 []CstElement
+ /*line syntax_cst_builders.mygo:1475:12*/			if parsed.Cursor.Index <= finish && syntaxElementsAllTrivia(items, parsed.Cursor.Index, finish) {
+ /*line syntax_cst_builders.mygo:1475:9*/				__mygo_expr_3 = syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), joinCstElements(cstElementSliceOrEmpty(items, start, valueStart), joinCstElements([]CstElement{CstElement__NodeElement__Ctor(__mygo_match___mygo_expr_2.F0)}, cstElementSliceOrEmpty(items, parsed.Cursor.Index, finish))))
 			} else {
 				__mygo_expr_3 = syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), cstElementSliceOrEmpty(items, start, finish))
- /*line zz_syntax_cst_builders.gen.go:1146:1*/			}
- /*line syntax_cst_builders.mygo:1455:5*/			__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:1111:1*/			}
+ /*line syntax_cst_builders.mygo:1473:5*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 				__mygo_expr_1 = syntaxStatementElement(items, start, finish, CstNodeKind__ReturnStatement__Ctor(), cstElementSliceOrEmpty(items, start, finish))
 			} else {
- /*line zz_syntax_cst_builders.gen.go:1152:1*/			}
+ /*line zz_syntax_cst_builders.gen.go:1117:1*/			}
 		}
- /*line syntax_cst_builders.mygo:1455:5*/		return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:1155:1*/	}
+ /*line syntax_cst_builders.mygo:1473:5*/		return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:1120:1*/	}
 }
- /*line syntax_cst_builders.mygo:1471:1*/func syntaxLeafStatementNode(items []CstElement, start int, finish int, kind CstNodeKind) []CstElement {
- /*line syntax_cst_builders.mygo:1472:3*/	return syntaxStatementElement(items, start, finish, kind, cstElementSliceOrEmpty(items, start, finish))
- /*line zz_syntax_cst_builders.gen.go:1159:1*/}
- /*line syntax_cst_builders.mygo:1478:1*/func syntaxLetRecStatementNode(items []CstElement, start int, finish int) []CstElement {
+ /*line syntax_cst_builders.mygo:1489:1*/func syntaxLeafStatementNode(items []CstElement, start int, finish int, kind CstNodeKind) []CstElement {
+ /*line syntax_cst_builders.mygo:1490:3*/	return syntaxStatementElement(items, start, finish, kind, cstElementSliceOrEmpty(items, start, finish))
+ /*line zz_syntax_cst_builders.gen.go:1124:1*/}
+ /*line syntax_cst_builders.mygo:1496:1*/func syntaxLetRecStatementNode(items []CstElement, start int, finish int) []CstElement {
 	body := cstElementSliceOrEmpty(items, start, finish)
- /*line syntax_cst_builders.mygo:1480:3*/	return syntaxStatementElement(items, start, finish, CstNodeKind__LetRecStatement__Ctor(), syntaxLetRecChildren(body, 0, []CstElement{}))
- /*line zz_syntax_cst_builders.gen.go:1163:1*/}
- /*line syntax_cst_builders.mygo:1483:1*/func syntaxLetRecChildren(items []CstElement, index int, output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1498:3*/	return syntaxStatementElement(items, start, finish, CstNodeKind__LetRecStatement__Ctor(), syntaxLetRecChildren(body, 0, []CstElement{}))
+ /*line zz_syntax_cst_builders.gen.go:1128:1*/}
+ /*line syntax_cst_builders.mygo:1501:1*/func syntaxLetRecChildren(items []CstElement, index int, output []CstElement) []CstElement {
 	return __mygo_mt_parser2_syntaxLetRecChildren(items, index, output, 0)
- /*line zz_syntax_cst_builders.gen.go:1166:1*/}
- /*line syntax_cst_builders.mygo:1501:1*/func syntaxLetRecBindingNode(items []CstElement, start int, finish int) CstElement {
+ /*line zz_syntax_cst_builders.gen.go:1131:1*/}
+ /*line syntax_cst_builders.mygo:1519:1*/func syntaxLetRecBindingNode(items []CstElement, start int, finish int) CstElement {
 	body := cstElementSliceOrEmpty(items, start, finish)
- /*line syntax_cst_builders.mygo:1503:3*/	return CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__LetRecBinding__Ctor(), Span: cstElementSliceSpan(items, start, finish), Children: declarationChildrenWithExpr(syntaxLetRecBindingHeader(body, 0, false, []CstElement{}), 0, []CstElement{}), HasError: false}}[0])
- /*line zz_syntax_cst_builders.gen.go:1170:1*/}
- /*line syntax_cst_builders.mygo:1514:1*/func syntaxLetRecBindingHeader(items []CstElement, index int, named bool, output []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1521:3*/	return CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__LetRecBinding__Ctor(), Span: cstElementSliceSpan(items, start, finish), Children: declarationChildrenWithExpr(syntaxLetRecBindingHeader(body, 0, false, []CstElement{}), 0, []CstElement{}), HasError: false}}[0])
+ /*line zz_syntax_cst_builders.gen.go:1135:1*/}
+ /*line syntax_cst_builders.mygo:1532:1*/func syntaxLetRecBindingHeader(items []CstElement, index int, named bool, output []CstElement) []CstElement {
 	return __mygo_mt_parser2_syntaxLetRecBindingHeader(items, index, named, output, 0)
- /*line zz_syntax_cst_builders.gen.go:1173:1*/}
- /*line syntax_cst_builders.mygo:1537:1*/func syntaxStatementSingleExpression(items []CstElement, index int, finish int) Option[*CstNode] {
- /*line syntax_cst_builders.mygo:1538:3*/	__mygo_expr_0 := cstElementNodeAt(items, index)
+ /*line zz_syntax_cst_builders.gen.go:1138:1*/}
+ /*line syntax_cst_builders.mygo:1555:1*/func syntaxStatementSingleExpression(items []CstElement, index int, finish int) Option[*CstNode] {
+ /*line syntax_cst_builders.mygo:1556:3*/	__mygo_expr_0 := cstElementNodeAt(items, index)
 	var __mygo_expr_1 Option[*CstNode]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1540:7*/		var __mygo_expr_3 Option[*CstNode]
- /*line syntax_cst_builders.mygo:1540:10*/		if cstNodeIsExpressionKind((*__mygo_match___mygo_expr_2.F0).Kind) && syntaxElementsAllTrivia(items, index+1, finish) {
- /*line syntax_cst_builders.mygo:1540:7*/			__mygo_expr_3 = Some[*CstNode](__mygo_match___mygo_expr_2.F0)
+ /*line syntax_cst_builders.mygo:1558:7*/		var __mygo_expr_3 Option[*CstNode]
+ /*line syntax_cst_builders.mygo:1558:10*/		if cstNodeIsExpressionKind((*__mygo_match___mygo_expr_2.F0).Kind) && syntaxElementsAllTrivia(items, index+1, finish) {
+ /*line syntax_cst_builders.mygo:1558:7*/			__mygo_expr_3 = Some[*CstNode](__mygo_match___mygo_expr_2.F0)
 		} else {
 			__mygo_expr_3 = None[*CstNode]()
- /*line zz_syntax_cst_builders.gen.go:1183:1*/		}
- /*line syntax_cst_builders.mygo:1538:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line zz_syntax_cst_builders.gen.go:1148:1*/		}
+ /*line syntax_cst_builders.mygo:1556:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
 			__mygo_expr_1 = None[*CstNode]()
 		} else {
- /*line zz_syntax_cst_builders.gen.go:1189:1*/		}
+ /*line zz_syntax_cst_builders.gen.go:1154:1*/		}
 	}
- /*line syntax_cst_builders.mygo:1538:3*/	return __mygo_expr_1
- /*line zz_syntax_cst_builders.gen.go:1192:1*/}
- /*line syntax_cst_builders.mygo:1553:1*/func syntaxExprStatementElement(items []CstElement, start int, finish int, leadIndex int, node *CstNode, parsedEnd int) []CstElement {
- /*line syntax_cst_builders.mygo:1554:3*/	return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__ExprStatement__Ctor(), Span: cstElementSliceSpan(items, start, finish), Children: joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, leadIndex), []CstElement{CstElement__NodeElement__Ctor(node)}), cstElementSliceOrEmpty(items, parsedEnd, finish)), HasError: (*node).HasError}}[0])}
- /*line zz_syntax_cst_builders.gen.go:1195:1*/}
- /*line syntax_cst_builders.mygo:1570:1*/func structuralBlockChildren(blockKind CstNodeKind, isKeyword bool, inner []CstElement, closer CstElement) []CstElement {
- /*line syntax_cst_builders.mygo:1571:3*/	if blockKind == CstNodeKind__CaseBranch__Ctor() {
- /*line syntax_cst_builders.mygo:1574:5*/		return syntaxBranchBodyChildren(CstNodeKind__CaseBranch__Ctor(), caseBranchChildren(inner))
- /*line syntax_cst_builders.mygo:1571:3*/	} else {
- /*line syntax_cst_builders.mygo:1575:9*/		if blockKind == CstNodeKind__IfBlock__Ctor() && syntaxHeaderKeyword(inner, 0, "=>") {
- /*line syntax_cst_builders.mygo:1580:5*/			return syntaxTypeExpressionRuns(inner)
- /*line syntax_cst_builders.mygo:1575:9*/		} else {
- /*line syntax_cst_builders.mygo:1581:9*/			if blockKind == CstNodeKind__IfBlock__Ctor() {
- /*line syntax_cst_builders.mygo:1585:5*/				return joinCstElements(syntaxIfThenBodyChildren(blockKind, cstElementSliceOrEmpty(inner, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(inner)-1)), []CstElement{closer})
- /*line syntax_cst_builders.mygo:1581:9*/			} else {
- /*line syntax_cst_builders.mygo:1586:9*/				if isKeyword {
- /*line syntax_cst_builders.mygo:1587:5*/					return MygoIN5SliceM6Append(syntaxTypeExpressionRuns(branchChildren(blockKind, cstElementSliceOrEmpty(inner, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(inner)-1), 0, []CstElement{})), closer)
- /*line syntax_cst_builders.mygo:1586:9*/				} else {
- /*line syntax_cst_builders.mygo:1589:5*/					return branchChildren(blockKind, inner, 0, []CstElement{})
- /*line zz_syntax_cst_builders.gen.go:1210:1*/				}
+ /*line syntax_cst_builders.mygo:1556:3*/	return __mygo_expr_1
+ /*line zz_syntax_cst_builders.gen.go:1157:1*/}
+ /*line syntax_cst_builders.mygo:1571:1*/func syntaxExprStatementElement(items []CstElement, start int, finish int, leadIndex int, node *CstNode, parsedEnd int) []CstElement {
+ /*line syntax_cst_builders.mygo:1572:3*/	return []CstElement{CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__ExprStatement__Ctor(), Span: cstElementSliceSpan(items, start, finish), Children: joinCstElements(joinCstElements(cstElementSliceOrEmpty(items, start, leadIndex), []CstElement{CstElement__NodeElement__Ctor(node)}), cstElementSliceOrEmpty(items, parsedEnd, finish)), HasError: (*node).HasError}}[0])}
+ /*line zz_syntax_cst_builders.gen.go:1160:1*/}
+ /*line syntax_cst_builders.mygo:1588:1*/func structuralBlockChildren(blockKind CstNodeKind, isKeyword bool, inner []CstElement, closer CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1589:3*/	if blockKind == CstNodeKind__CaseBranch__Ctor() {
+ /*line syntax_cst_builders.mygo:1592:5*/		return syntaxBranchBodyChildren(CstNodeKind__CaseBranch__Ctor(), caseBranchChildren(inner))
+ /*line syntax_cst_builders.mygo:1589:3*/	} else {
+ /*line syntax_cst_builders.mygo:1593:9*/		if blockKind == CstNodeKind__IfBlock__Ctor() && syntaxHeaderKeyword(inner, 0, "=>") {
+ /*line syntax_cst_builders.mygo:1598:5*/			return syntaxTypeExpressionRuns(inner)
+ /*line syntax_cst_builders.mygo:1593:9*/		} else {
+ /*line syntax_cst_builders.mygo:1599:9*/			if blockKind == CstNodeKind__IfBlock__Ctor() {
+ /*line syntax_cst_builders.mygo:1603:5*/				return joinCstElements(syntaxIfThenBodyChildren(blockKind, cstElementSliceOrEmpty(inner, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(inner)-1)), []CstElement{closer})
+ /*line syntax_cst_builders.mygo:1599:9*/			} else {
+ /*line syntax_cst_builders.mygo:1604:9*/				if isKeyword {
+ /*line syntax_cst_builders.mygo:1605:5*/					return MygoIN5SliceM6Append(syntaxTypeExpressionRuns(branchChildren(blockKind, cstElementSliceOrEmpty(inner, 0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(inner)-1), 0, []CstElement{})), closer)
+ /*line syntax_cst_builders.mygo:1604:9*/				} else {
+ /*line syntax_cst_builders.mygo:1607:5*/					return branchChildren(blockKind, inner, 0, []CstElement{})
+ /*line zz_syntax_cst_builders.gen.go:1175:1*/				}
 			}
 		}
 	}
 }
- /*line syntax_cst_builders.mygo:1597:1*/func syntaxIfThenBodyChildren(blockKind CstNodeKind, items []CstElement) []CstElement {
+ /*line syntax_cst_builders.mygo:1615:1*/func syntaxIfThenBodyChildren(blockKind CstNodeKind, items []CstElement) []CstElement {
 	thenIndex := syntaxTopLevelKeywordIndex(items, 0, "then")
- /*line syntax_cst_builders.mygo:1599:3*/	if thenIndex < 0 {
- /*line syntax_cst_builders.mygo:1600:5*/		return syntaxTypeExpressionRuns(branchChildren(blockKind, items, 0, []CstElement{}))
- /*line syntax_cst_builders.mygo:1599:3*/	} else {
+ /*line syntax_cst_builders.mygo:1617:3*/	if thenIndex < 0 {
+ /*line syntax_cst_builders.mygo:1618:5*/		return syntaxTypeExpressionRuns(branchChildren(blockKind, items, 0, []CstElement{}))
+ /*line syntax_cst_builders.mygo:1617:3*/	} else {
 		bodyStart := thenIndex + 1
 		bodyEnd := syntaxNextBranchKeywordIndex(blockKind, items, bodyStart)
- /*line syntax_cst_builders.mygo:1604:5*/		return joinCstElements(joinCstElements(syntaxTypeExpressionRuns(cstElementSliceOrEmpty(items, 0, bodyStart)), syntaxBranchBodyBlock(cstElementSliceOrEmpty(items, bodyStart, bodyEnd))), branchChildren(blockKind, cstElementSliceOrEmpty(items, bodyEnd, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), 0, []CstElement{}))
- /*line zz_syntax_cst_builders.gen.go:1223:1*/	}
+ /*line syntax_cst_builders.mygo:1622:5*/		return joinCstElements(joinCstElements(syntaxTypeExpressionRuns(cstElementSliceOrEmpty(items, 0, bodyStart)), syntaxBranchBodyBlock(cstElementSliceOrEmpty(items, bodyStart, bodyEnd))), branchChildren(blockKind, cstElementSliceOrEmpty(items, bodyEnd, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(items)), 0, []CstElement{}))
+ /*line zz_syntax_cst_builders.gen.go:1188:1*/	}
 }
- /*line syntax_cst_builders.mygo:1616:1*/func syntaxNextBranchKeywordIndex(blockKind CstNodeKind, items []CstElement, from int) int {
+ /*line syntax_cst_builders.mygo:1634:1*/func syntaxNextBranchKeywordIndex(blockKind CstNodeKind, items []CstElement, from int) int {
 	return __mygo_mt_parser2_syntaxNextBranchKeywordIndex(blockKind, items, from, 0)
- /*line zz_syntax_cst_builders.gen.go:1227:1*/}
+ /*line zz_syntax_cst_builders.gen.go:1192:1*/}
 func __mygo_mt_parser2_branchChildren(__mygo_mt_p0 CstNodeKind, __mygo_mt_p1 []CstElement, __mygo_mt_p2 int, __mygo_mt_p3 []CstElement, __mygo_state int) []CstElement {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:158:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:159:5*/				return __mygo_mt_p3
- /*line zz_syntax_cst_builders.gen.go:1234:1*/			} else {
- /*line syntax_cst_builders.mygo:161:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line syntax_cst_builders.mygo:173:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:174:5*/				return __mygo_mt_p3
+ /*line zz_syntax_cst_builders.gen.go:1199:1*/			} else {
+ /*line syntax_cst_builders.mygo:176:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:163:12*/					if cstElementBranchKind(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) != CstNodeKind__Error__Ctor() {
- /*line syntax_cst_builders.mygo:166:11*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:178:12*/					if cstElementBranchKind(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) != CstNodeKind__Error__Ctor() {
+ /*line syntax_cst_builders.mygo:181:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:1245:1*/					} else {
- /*line syntax_cst_builders.mygo:163:9*/						kind := branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0))
- /*line syntax_cst_builders.mygo:169:14*/						if kind == CstNodeKind__Error__Ctor() {
- /*line syntax_cst_builders.mygo:170:13*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1210:1*/					} else {
+ /*line syntax_cst_builders.mygo:178:9*/						kind := branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0))
+ /*line syntax_cst_builders.mygo:184:14*/						if kind == CstNodeKind__Error__Ctor() {
+ /*line syntax_cst_builders.mygo:185:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1255:1*/						} else {
- /*line syntax_cst_builders.mygo:169:11*/							finish := nextBranchStart(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
+ /*line zz_syntax_cst_builders.gen.go:1220:1*/						} else {
+ /*line syntax_cst_builders.mygo:184:11*/							finish := nextBranchStart(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
 							var __mygo_expr_2 int
 							if finish < 0 {
 								__mygo_expr_2 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1)
 							} else {
 								__mygo_expr_2 = finish
- /*line zz_syntax_cst_builders.gen.go:1262:1*/							}
- /*line syntax_cst_builders.mygo:169:11*/							endPos := __mygo_expr_2
- /*line syntax_cst_builders.mygo:174:11*/							__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(__mygo_mt_p1, __mygo_mt_p2, endPos)
+ /*line zz_syntax_cst_builders.gen.go:1227:1*/							}
+ /*line syntax_cst_builders.mygo:184:11*/							endPos := __mygo_expr_2
+ /*line syntax_cst_builders.mygo:189:11*/							__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM5Slice(__mygo_mt_p1, __mygo_mt_p2, endPos)
 							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Option__Some[[]CstElement]); ok {
- /*line syntax_cst_builders.mygo:176:15*/								__mygo_expr_5 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_4.F0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_4.F0)-1)
+ /*line syntax_cst_builders.mygo:191:15*/								__mygo_expr_5 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_4.F0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_4.F0)-1)
 								if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:177:36*/									__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:192:36*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := endPos
- /*line syntax_cst_builders.mygo:177:275*/									var __mygo_expr_7 []CstElement
- /*line syntax_cst_builders.mygo:177:278*/									if kind == CstNodeKind__CaseBranch__Ctor() {
- /*line syntax_cst_builders.mygo:177:275*/										__mygo_expr_7 = caseBranchChildren(__mygo_match___mygo_expr_4.F0)
- /*line zz_syntax_cst_builders.gen.go:1274:1*/									} else {
- /*line syntax_cst_builders.mygo:177:275*/										__mygo_expr_7 = __mygo_match___mygo_expr_4.F0
- /*line zz_syntax_cst_builders.gen.go:1276:1*/									}
- /*line syntax_cst_builders.mygo:177:36*/									__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: kind, Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_1.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_6.F0).End}, Children: syntaxBranchBodyChildren(kind, __mygo_expr_7), HasError: false}}[0]))
+ /*line syntax_cst_builders.mygo:192:275*/									var __mygo_expr_7 []CstElement
+ /*line syntax_cst_builders.mygo:192:278*/									if kind == CstNodeKind__CaseBranch__Ctor() {
+ /*line syntax_cst_builders.mygo:192:275*/										__mygo_expr_7 = caseBranchChildren(__mygo_match___mygo_expr_4.F0)
+ /*line zz_syntax_cst_builders.gen.go:1239:1*/									} else {
+ /*line syntax_cst_builders.mygo:192:275*/										__mygo_expr_7 = __mygo_match___mygo_expr_4.F0
+ /*line zz_syntax_cst_builders.gen.go:1241:1*/									}
+ /*line syntax_cst_builders.mygo:192:36*/									__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: kind, Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_1.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_6.F0).End}, Children: syntaxBranchBodyChildren(kind, __mygo_expr_7), HasError: false}}[0]))
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_state = 0
 									continue
- /*line syntax_cst_builders.mygo:176:15*/								} else {
+ /*line syntax_cst_builders.mygo:191:15*/								} else {
 									if _, ok := __mygo_expr_5.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:178:30*/										__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:193:30*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1
 										__tail_2 := endPos
 										__tail_3 := __mygo_mt_p3
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line syntax_cst_builders.mygo:176:15*/									} else {
+ /*line syntax_cst_builders.mygo:191:15*/									} else {
 										panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1292:1*/									}
+ /*line zz_syntax_cst_builders.gen.go:1257:1*/									}
 								}
 							} else {
- /*line syntax_cst_builders.mygo:174:11*/								if _, ok := __mygo_expr_3.(Option__None[[]CstElement]); ok {
- /*line syntax_cst_builders.mygo:181:26*/									__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:189:11*/								if _, ok := __mygo_expr_3.(Option__None[[]CstElement]); ok {
+ /*line syntax_cst_builders.mygo:196:26*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := __mygo_mt_p2 + 1
 									__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_state = 0
 									continue
- /*line syntax_cst_builders.mygo:174:11*/								} else {
+ /*line syntax_cst_builders.mygo:189:11*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1305:1*/								}
+ /*line zz_syntax_cst_builders.gen.go:1270:1*/								}
 							}
 						}
 					}
- /*line syntax_cst_builders.mygo:161:5*/				} else {
+ /*line syntax_cst_builders.mygo:176:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:186:20*/						return __mygo_mt_p3
- /*line syntax_cst_builders.mygo:161:5*/					} else {
+ /*line syntax_cst_builders.mygo:201:20*/						return __mygo_mt_p3
+ /*line syntax_cst_builders.mygo:176:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1314:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1279:1*/					}
 				}
 			}
 		default:
@@ -1323,87 +1288,87 @@ func __mygo_mt_parser2_buildDelimitedChildren(__mygo_mt_p0 []CstElement, __mygo_
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:91:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:92:5*/				return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: None[CstElement]()}
- /*line zz_syntax_cst_builders.gen.go:1328:1*/			} else {
- /*line syntax_cst_builders.mygo:94:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:106:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:107:5*/				return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: None[CstElement]()}
+ /*line zz_syntax_cst_builders.gen.go:1293:1*/			} else {
+ /*line syntax_cst_builders.mygo:109:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:95:20*/					return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: None[CstElement]()}
- /*line zz_syntax_cst_builders.gen.go:1332:1*/				} else {
- /*line syntax_cst_builders.mygo:94:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:97:12*/						if structuralIsStatementClose(__mygo_mt_p2) && structuralTerminatesStatement(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:97:9*/							anchor := cstElementSpan(__mygo_match___mygo_expr_1.F0).Start
+ /*line syntax_cst_builders.mygo:110:20*/					return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: None[CstElement]()}
+ /*line zz_syntax_cst_builders.gen.go:1297:1*/				} else {
+ /*line syntax_cst_builders.mygo:109:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:112:12*/						if structuralIsStatementClose(__mygo_mt_p2) && structuralTerminatesStatement(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:112:9*/							anchor := cstElementSpan(__mygo_match___mygo_expr_1.F0).Start
 							closer := CstElement__TokenElement__Ctor(CstToken{Kind: CstTokenKind__Symbol__Ctor(), Raw: "", Span: ps.SourceSpan{Start: anchor, End: anchor}})
- /*line syntax_cst_builders.mygo:103:11*/							return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: Some[CstElement](closer)}
- /*line zz_syntax_cst_builders.gen.go:1338:1*/						} else {
- /*line syntax_cst_builders.mygo:104:15*/							if cstElementRaw(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p2 && __mygo_mt_p2 != "" {
- /*line syntax_cst_builders.mygo:105:11*/								return DelimitedBuildResult{Children: MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0), Next: __mygo_mt_p1 + 1, Close: Some[CstElement](__mygo_match___mygo_expr_1.F0)}
- /*line zz_syntax_cst_builders.gen.go:1341:1*/							} else {
- /*line syntax_cst_builders.mygo:106:15*/								if __mygo_mt_p2 != "" && structuralOpaqueBlockOpen(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:106:15*/									nested := buildNestedRegion(__mygo_mt_p0, __mygo_mt_p1+1, "end")
- /*line syntax_cst_builders.mygo:113:14*/									if MygoIN6OptionM6IsNone[CstElement](nested.Close) {
- /*line syntax_cst_builders.mygo:114:13*/										__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:118:11*/							return DelimitedBuildResult{Children: __mygo_mt_p3, Next: __mygo_mt_p1, Close: Some[CstElement](closer)}
+ /*line zz_syntax_cst_builders.gen.go:1303:1*/						} else {
+ /*line syntax_cst_builders.mygo:119:15*/							if cstElementRaw(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p2 && __mygo_mt_p2 != "" {
+ /*line syntax_cst_builders.mygo:120:11*/								return DelimitedBuildResult{Children: MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0), Next: __mygo_mt_p1 + 1, Close: Some[CstElement](__mygo_match___mygo_expr_1.F0)}
+ /*line zz_syntax_cst_builders.gen.go:1306:1*/							} else {
+ /*line syntax_cst_builders.mygo:121:15*/								if __mygo_mt_p2 != "" && structuralOpaqueBlockOpen(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:121:15*/									nested := buildNestedRegion(__mygo_mt_p0, __mygo_mt_p1+1, "end")
+ /*line syntax_cst_builders.mygo:128:14*/									if MygoIN6OptionM6IsNone[CstElement](nested.Close) {
+ /*line syntax_cst_builders.mygo:129:13*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 + 1
 										__tail_2 := __mygo_mt_p2
 										__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line zz_syntax_cst_builders.gen.go:1352:1*/									} else {
- /*line syntax_cst_builders.mygo:116:13*/										__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1317:1*/									} else {
+ /*line syntax_cst_builders.mygo:131:13*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := nested.Next
 										__tail_2 := __mygo_mt_p2
 										__tail_3 := appendCstElements(MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0), nested.Children)
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line zz_syntax_cst_builders.gen.go:1360:1*/									}
+ /*line zz_syntax_cst_builders.gen.go:1325:1*/									}
 								} else {
- /*line syntax_cst_builders.mygo:106:15*/									terminator := structuralCloseAt(__mygo_mt_p0, __mygo_mt_p1)
- /*line syntax_cst_builders.mygo:120:14*/									if terminator == "" {
- /*line syntax_cst_builders.mygo:121:13*/										__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:121:15*/									terminator := structuralCloseAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:135:14*/									if terminator == "" {
+ /*line syntax_cst_builders.mygo:136:13*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 + 1
 										__tail_2 := __mygo_mt_p2
 										__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line zz_syntax_cst_builders.gen.go:1371:1*/									} else {
- /*line syntax_cst_builders.mygo:120:11*/										nested_1 := buildNestedRegion(__mygo_mt_p0, __mygo_mt_p1+1, terminator)
- /*line syntax_cst_builders.mygo:124:16*/										if MygoIN6OptionM6IsNone[CstElement](nested_1.Close) {
- /*line syntax_cst_builders.mygo:125:15*/											__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1336:1*/									} else {
+ /*line syntax_cst_builders.mygo:135:11*/										nested_1 := buildNestedRegion(__mygo_mt_p0, __mygo_mt_p1+1, terminator)
+ /*line syntax_cst_builders.mygo:139:16*/										if MygoIN6OptionM6IsNone[CstElement](nested_1.Close) {
+ /*line syntax_cst_builders.mygo:140:15*/											__tail_0 := __mygo_mt_p0
 											__tail_1 := __mygo_mt_p1 + 1
 											__tail_2 := __mygo_mt_p2
 											__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 											__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 											__mygo_state = 0
 											continue
- /*line zz_syntax_cst_builders.gen.go:1381:1*/										} else {
- /*line syntax_cst_builders.mygo:127:15*/											__mygo_expr_2 := nested_1.Close
+ /*line zz_syntax_cst_builders.gen.go:1346:1*/										} else {
+ /*line syntax_cst_builders.mygo:142:15*/											__mygo_expr_2 := nested_1.Close
 											if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:129:19*/												group := CstNode{Kind: structuralKind(cstElementRaw(__mygo_match___mygo_expr_1.F0)), Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_1.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_3.F0).End}, Children: structuralBlockChildren(structuralKind(cstElementRaw(__mygo_match___mygo_expr_1.F0)), structuralIsKeywordBlock(cstElementRaw(__mygo_match___mygo_expr_1.F0)), appendCstElements([]CstElement{__mygo_match___mygo_expr_1.F0}, nested_1.Children), __mygo_match___mygo_expr_3.F0), HasError: false}
- /*line syntax_cst_builders.mygo:135:19*/												__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:144:19*/												group := CstNode{Kind: structuralKind(cstElementRaw(__mygo_match___mygo_expr_1.F0)), Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_1.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_3.F0).End}, Children: structuralBlockChildren(structuralKind(cstElementRaw(__mygo_match___mygo_expr_1.F0)), structuralIsKeywordBlock(cstElementRaw(__mygo_match___mygo_expr_1.F0)), appendCstElements([]CstElement{__mygo_match___mygo_expr_1.F0}, nested_1.Children), __mygo_match___mygo_expr_3.F0), HasError: false}
+ /*line syntax_cst_builders.mygo:150:19*/												__tail_0 := __mygo_mt_p0
 												__tail_1 := nested_1.Next
 												__tail_2 := __mygo_mt_p2
 												__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, CstElement__NodeElement__Ctor(&group))
 												__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 												__mygo_state = 0
 												continue
- /*line zz_syntax_cst_builders.gen.go:1392:1*/											} else {
- /*line syntax_cst_builders.mygo:127:15*/												if _, ok := __mygo_expr_2.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:137:30*/													return DelimitedBuildResult{Children: appendCstElements(MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0), nested_1.Children), Next: nested_1.Next, Close: None[CstElement]()}
- /*line syntax_cst_builders.mygo:127:15*/												} else {
+ /*line zz_syntax_cst_builders.gen.go:1357:1*/											} else {
+ /*line syntax_cst_builders.mygo:142:15*/												if _, ok := __mygo_expr_2.(Option__None[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:152:30*/													return DelimitedBuildResult{Children: appendCstElements(MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0), nested_1.Children), Next: nested_1.Next, Close: None[CstElement]()}
+ /*line syntax_cst_builders.mygo:142:15*/												} else {
 													panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1397:1*/												}
+ /*line zz_syntax_cst_builders.gen.go:1362:1*/												}
 											}
 										}
 									}
 								}
 							}
 						}
- /*line syntax_cst_builders.mygo:94:5*/					} else {
+ /*line syntax_cst_builders.mygo:109:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1406:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1371:1*/					}
 				}
 			}
 		default:
@@ -1415,27 +1380,27 @@ func __mygo_mt_parser2_caseGuardIfIndex(__mygo_mt_p0 []CstElement, __mygo_mt_p1 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:479:6*/			if __mygo_mt_p2 < 0 || __mygo_mt_p1 >= __mygo_mt_p2 {
- /*line syntax_cst_builders.mygo:480:5*/				return None[int]()
- /*line zz_syntax_cst_builders.gen.go:1420:1*/			} else {
- /*line syntax_cst_builders.mygo:482:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:494:6*/			if __mygo_mt_p2 < 0 || __mygo_mt_p1 >= __mygo_mt_p2 {
+ /*line syntax_cst_builders.mygo:495:5*/				return None[int]()
+ /*line zz_syntax_cst_builders.gen.go:1385:1*/			} else {
+ /*line syntax_cst_builders.mygo:497:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:483:20*/					return None[int]()
- /*line zz_syntax_cst_builders.gen.go:1424:1*/				} else {
- /*line syntax_cst_builders.mygo:482:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:485:12*/						if cstElementRaw(__mygo_match___mygo_expr_1.F0) == "if" {
- /*line syntax_cst_builders.mygo:486:11*/							return Some[int](__mygo_mt_p1)
- /*line syntax_cst_builders.mygo:485:9*/						} else {
- /*line syntax_cst_builders.mygo:488:11*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:498:20*/					return None[int]()
+ /*line zz_syntax_cst_builders.gen.go:1389:1*/				} else {
+ /*line syntax_cst_builders.mygo:497:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:500:12*/						if cstElementRaw(__mygo_match___mygo_expr_1.F0) == "if" {
+ /*line syntax_cst_builders.mygo:501:11*/							return Some[int](__mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:500:9*/						} else {
+ /*line syntax_cst_builders.mygo:503:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1435:1*/						}
- /*line syntax_cst_builders.mygo:482:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:1400:1*/						}
+ /*line syntax_cst_builders.mygo:497:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1438:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1403:1*/					}
 				}
 			}
 		default:
@@ -1447,18 +1412,18 @@ func __mygo_mt_parser2_cstListToSliceInto(__mygo_mt_p0 Option[List[CstElement]],
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:524:3*/			if _, ok := __mygo_mt_p0.(Option__None[List[CstElement]]); ok {
- /*line syntax_cst_builders.mygo:525:18*/				return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:1452:1*/			} else {
- /*line syntax_cst_builders.mygo:524:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(Option__Some[List[CstElement]]); ok {
- /*line syntax_cst_builders.mygo:526:24*/					__tail_0 := MygoIN4ListM4Tail[CstElement](__mygo_match___mygo_expr_0.F0)
+ /*line syntax_cst_builders.mygo:539:3*/			if _, ok := __mygo_mt_p0.(Option__None[List[CstElement]]); ok {
+ /*line syntax_cst_builders.mygo:540:18*/				return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:1417:1*/			} else {
+ /*line syntax_cst_builders.mygo:539:3*/				if __mygo_match___mygo_expr_0, ok := __mygo_mt_p0.(Option__Some[List[CstElement]]); ok {
+ /*line syntax_cst_builders.mygo:541:24*/					__tail_0 := MygoIN4ListM4Tail[CstElement](__mygo_match___mygo_expr_0.F0)
 					__tail_1 := MygoIN5SliceM6Append(__mygo_mt_p1, MygoIN4ListM4Head[CstElement](__mygo_match___mygo_expr_0.F0))
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line syntax_cst_builders.mygo:524:3*/				} else {
+ /*line syntax_cst_builders.mygo:539:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1461:1*/				}
+ /*line zz_syntax_cst_builders.gen.go:1426:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -1469,38 +1434,38 @@ func __mygo_mt_parser2_functionBodyStatementsFrom(__mygo_mt_p0 []CstElement, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1018:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1019:5*/				return __mygo_mt_p2
- /*line zz_syntax_cst_builders.gen.go:1474:1*/			} else {
- /*line syntax_cst_builders.mygo:1021:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1036:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1037:5*/				return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:1439:1*/			} else {
+ /*line syntax_cst_builders.mygo:1039:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1022:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1040:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1483:1*/				} else {
- /*line syntax_cst_builders.mygo:1021:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1024:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:1025:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1448:1*/				} else {
+ /*line syntax_cst_builders.mygo:1039:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1042:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:1043:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:1024:9*/						} else {
+ /*line syntax_cst_builders.mygo:1042:9*/						} else {
 							finish := syntaxStatementFinish(__mygo_mt_p0, __mygo_mt_p1)
- /*line syntax_cst_builders.mygo:1028:11*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1046:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := finish
-							__tail_2 := joinCstElements(__mygo_mt_p2, syntaxStatementNode(__mygo_mt_p0, __mygo_mt_p1, finish))
+							__tail_2 := appendCstElements(__mygo_mt_p2, syntaxStatementNode(__mygo_mt_p0, __mygo_mt_p1, finish))
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1500:1*/						}
- /*line syntax_cst_builders.mygo:1021:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:1465:1*/						}
+ /*line syntax_cst_builders.mygo:1039:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1503:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1468:1*/					}
 				}
 			}
 		default:
@@ -1512,41 +1477,95 @@ func __mygo_mt_parser2_functionSignatureEnd(__mygo_mt_p0 []CstElement, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:981:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:982:5*/				return __mygo_mt_p2
- /*line zz_syntax_cst_builders.gen.go:1517:1*/			} else {
- /*line syntax_cst_builders.mygo:984:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:999:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1000:5*/				return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:1482:1*/			} else {
+ /*line syntax_cst_builders.mygo:1002:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:985:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1003:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1526:1*/				} else {
- /*line syntax_cst_builders.mygo:984:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:987:12*/						if functionElementIsSignature(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:988:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1491:1*/				} else {
+ /*line syntax_cst_builders.mygo:1002:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1005:12*/						if functionElementIsSignature(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:1006:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p1 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1535:1*/						} else {
- /*line syntax_cst_builders.mygo:989:15*/							if __mygo_mt_p2 == 0 || cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:990:11*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1500:1*/						} else {
+ /*line syntax_cst_builders.mygo:1007:15*/							if __mygo_mt_p2 == 0 || cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:1008:11*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line syntax_cst_builders.mygo:989:15*/							} else {
- /*line syntax_cst_builders.mygo:992:11*/								return __mygo_mt_p2
- /*line zz_syntax_cst_builders.gen.go:1545:1*/							}
+ /*line syntax_cst_builders.mygo:1007:15*/							} else {
+ /*line syntax_cst_builders.mygo:1010:11*/								return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:1510:1*/							}
 						}
- /*line syntax_cst_builders.mygo:984:5*/					} else {
+ /*line syntax_cst_builders.mygo:1002:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1549:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1514:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_parser2_groupTopLevelDeclarationsFrom(__mygo_mt_p0 []CstElement, __mygo_mt_p1 int, __mygo_mt_p2 []CstElement, __mygo_state int) []CstElement {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line syntax_cst_builders.mygo:17:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:18:5*/				return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:1528:1*/			} else {
+ /*line syntax_cst_builders.mygo:17:3*/				startPos := nextDeclarationStart(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:21:8*/				if startPos < 0 {
+ /*line syntax_cst_builders.mygo:22:7*/					return appendCstElements(__mygo_mt_p2, cstElementSliceOrEmpty(__mygo_mt_p0, __mygo_mt_p1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)))
+ /*line zz_syntax_cst_builders.gen.go:1532:1*/				} else {
+ /*line syntax_cst_builders.mygo:21:5*/					finish := nextDeclarationStart(__mygo_mt_p0, startPos+1)
+					var __mygo_expr_0 int
+					if finish < 0 {
+						__mygo_expr_0 = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)
+					} else {
+						__mygo_expr_0 = finish
+ /*line zz_syntax_cst_builders.gen.go:1539:1*/					}
+ /*line syntax_cst_builders.mygo:21:5*/					endPos := __mygo_expr_0
+ /*line syntax_cst_builders.mygo:26:7*/					__mygo_expr_1 := cstElementSlice(__mygo_mt_p0, startPos, endPos)
+					if _, ok := __mygo_expr_1.(Option__None[[]CstElement]); ok {
+ /*line syntax_cst_builders.mygo:27:22*/						return appendCstElements(__mygo_mt_p2, cstElementSliceOrEmpty(__mygo_mt_p0, __mygo_mt_p1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)))
+ /*line zz_syntax_cst_builders.gen.go:1544:1*/					} else {
+ /*line syntax_cst_builders.mygo:26:7*/						if __mygo_match___mygo_expr_2, ok := __mygo_expr_1.(Option__Some[[]CstElement]); ok {
+ /*line syntax_cst_builders.mygo:29:11*/							__mygo_expr_3 := struct {
+ /*line syntax_cst_builders.mygo:29:18*/								F0 Option[CstElement]
+								F1 Option[CstElement]
+ /*line syntax_cst_builders.mygo:29:19*/							}{F0: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F0, 0), F1: MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_2.F0, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0)-1)}
+ /*line syntax_cst_builders.mygo:29:11*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.F0.(Option__Some[CstElement]); ok {
+								if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.F1.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:31:15*/									declaration := CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__Declaration__Ctor(), Span: ps.SourceSpan{Start: cstElementSpan(__mygo_match___mygo_expr_4.F0).Start, End: cstElementSpan(__mygo_match___mygo_expr_5.F0).End}, Children: __mygo_match___mygo_expr_2.F0, HasError: false}}[0])
+ /*line syntax_cst_builders.mygo:37:15*/									__tail_0 := __mygo_mt_p0
+									__tail_1 := endPos
+									__tail_2 := appendCstElements(appendCstElements(__mygo_mt_p2, cstElementSliceOrEmpty(__mygo_mt_p0, __mygo_mt_p1, startPos)), []CstElement{declaration})
+									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+									__mygo_state = 0
+									continue
+ /*line syntax_cst_builders.mygo:29:11*/								} else {
+ /*line syntax_cst_builders.mygo:43:23*/									return appendCstElements(__mygo_mt_p2, cstElementSliceOrEmpty(__mygo_mt_p0, __mygo_mt_p1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)))
+ /*line zz_syntax_cst_builders.gen.go:1561:1*/								}
+ /*line syntax_cst_builders.mygo:29:11*/							} else {
+ /*line syntax_cst_builders.mygo:43:23*/								return appendCstElements(__mygo_mt_p2, cstElementSliceOrEmpty(__mygo_mt_p0, __mygo_mt_p1, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)))
+ /*line zz_syntax_cst_builders.gen.go:1564:1*/							}
+ /*line syntax_cst_builders.mygo:26:7*/						} else {
+							panic("non-exhaustive switch")
+ /*line zz_syntax_cst_builders.gen.go:1567:1*/						}
+					}
 				}
 			}
 		default:
@@ -1558,27 +1577,27 @@ func __mygo_mt_parser2_nextBranchStart(__mygo_mt_p0 CstNodeKind, __mygo_mt_p1 []
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:354:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:362:53*/				return -1
- /*line zz_syntax_cst_builders.gen.go:1563:1*/			} else {
- /*line syntax_cst_builders.mygo:357:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line syntax_cst_builders.mygo:369:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:377:53*/				return -1
+ /*line zz_syntax_cst_builders.gen.go:1582:1*/			} else {
+ /*line syntax_cst_builders.mygo:372:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:359:12*/					if branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0)) != CstNodeKind__Error__Ctor() || cstElementBranchKind(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) != CstNodeKind__Error__Ctor() {
- /*line syntax_cst_builders.mygo:360:11*/						return __mygo_mt_p2
- /*line syntax_cst_builders.mygo:359:9*/					} else {
- /*line syntax_cst_builders.mygo:362:11*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:374:12*/					if branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0)) != CstNodeKind__Error__Ctor() || cstElementBranchKind(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) != CstNodeKind__Error__Ctor() {
+ /*line syntax_cst_builders.mygo:375:11*/						return __mygo_mt_p2
+ /*line syntax_cst_builders.mygo:374:9*/					} else {
+ /*line syntax_cst_builders.mygo:377:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:1575:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1594:1*/					}
 				} else {
- /*line syntax_cst_builders.mygo:357:5*/					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:731:53*/						return -1
- /*line syntax_cst_builders.mygo:357:5*/					} else {
+ /*line syntax_cst_builders.mygo:372:5*/					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:749:53*/						return -1
+ /*line syntax_cst_builders.mygo:372:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1581:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1600:1*/					}
 				}
 			}
 		default:
@@ -1590,26 +1609,26 @@ func __mygo_mt_parser2_nextDeclarationStart(__mygo_mt_p0 []CstElement, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:37:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:736:53*/				return -1
- /*line zz_syntax_cst_builders.gen.go:1595:1*/			} else {
- /*line syntax_cst_builders.mygo:40:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:52:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:754:53*/				return -1
+ /*line zz_syntax_cst_builders.gen.go:1614:1*/			} else {
+ /*line syntax_cst_builders.mygo:55:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:41:29*/					if cstElementStartsDeclaration(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:41:66*/						return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:41:26*/					} else {
- /*line syntax_cst_builders.mygo:41:77*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:56:29*/					if cstElementStartsDeclaration(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:56:66*/						return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:56:26*/					} else {
+ /*line syntax_cst_builders.mygo:56:77*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:1606:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1625:1*/					}
 				} else {
- /*line syntax_cst_builders.mygo:40:5*/					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:741:55*/						return -1
- /*line syntax_cst_builders.mygo:40:5*/					} else {
+ /*line syntax_cst_builders.mygo:55:5*/					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:759:55*/						return -1
+ /*line syntax_cst_builders.mygo:55:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1612:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1631:1*/					}
 				}
 			}
 		default:
@@ -1621,76 +1640,76 @@ func __mygo_mt_parser2_syntaxCaseHeaderBeforeIf(__mygo_mt_p0 []CstElement, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:721:6*/			if __mygo_mt_p1 < 0 {
- /*line syntax_cst_builders.mygo:722:5*/				return false
- /*line zz_syntax_cst_builders.gen.go:1626:1*/			} else {
- /*line syntax_cst_builders.mygo:724:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:739:6*/			if __mygo_mt_p1 < 0 {
+ /*line syntax_cst_builders.mygo:740:5*/				return false
+ /*line zz_syntax_cst_builders.gen.go:1645:1*/			} else {
+ /*line syntax_cst_builders.mygo:742:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:725:20*/					return false
- /*line zz_syntax_cst_builders.gen.go:1630:1*/				} else {
- /*line syntax_cst_builders.mygo:724:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:727:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:728:14*/							if strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
- /*line syntax_cst_builders.mygo:729:13*/								return false
- /*line syntax_cst_builders.mygo:728:11*/							} else {
- /*line syntax_cst_builders.mygo:731:13*/								__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:743:20*/					return false
+ /*line zz_syntax_cst_builders.gen.go:1649:1*/				} else {
+ /*line syntax_cst_builders.mygo:742:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:745:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:746:14*/							if strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
+ /*line syntax_cst_builders.mygo:747:13*/								return false
+ /*line syntax_cst_builders.mygo:746:11*/							} else {
+ /*line syntax_cst_builders.mygo:749:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 - 1
 								__tail_2 := __mygo_mt_p2
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_syntax_cst_builders.gen.go:1642:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:1661:1*/							}
 						} else {
- /*line syntax_cst_builders.mygo:727:9*/							raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
- /*line syntax_cst_builders.mygo:735:11*/							if raw == ")" || raw == "]" || raw == "}" {
- /*line syntax_cst_builders.mygo:736:13*/								__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:745:9*/							raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
+ /*line syntax_cst_builders.mygo:753:11*/							if raw == ")" || raw == "]" || raw == "}" {
+ /*line syntax_cst_builders.mygo:754:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 - 1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line syntax_cst_builders.mygo:735:11*/							} else {
- /*line syntax_cst_builders.mygo:737:17*/								if raw == "(" || raw == "[" || raw == "{" {
- /*line syntax_cst_builders.mygo:738:13*/									if __mygo_mt_p2 == 0 {
- /*line syntax_cst_builders.mygo:739:15*/										return false
- /*line syntax_cst_builders.mygo:738:13*/									} else {
- /*line syntax_cst_builders.mygo:741:15*/										__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:753:11*/							} else {
+ /*line syntax_cst_builders.mygo:755:17*/								if raw == "(" || raw == "[" || raw == "{" {
+ /*line syntax_cst_builders.mygo:756:13*/									if __mygo_mt_p2 == 0 {
+ /*line syntax_cst_builders.mygo:757:15*/										return false
+ /*line syntax_cst_builders.mygo:756:13*/									} else {
+ /*line syntax_cst_builders.mygo:759:15*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 - 1
 										__tail_2 := __mygo_mt_p2 - 1
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 										__mygo_state = 0
 										continue
- /*line zz_syntax_cst_builders.gen.go:1663:1*/									}
- /*line syntax_cst_builders.mygo:737:17*/								} else {
- /*line syntax_cst_builders.mygo:743:17*/									if __mygo_mt_p2 != 0 {
- /*line syntax_cst_builders.mygo:744:13*/										__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1682:1*/									}
+ /*line syntax_cst_builders.mygo:755:17*/								} else {
+ /*line syntax_cst_builders.mygo:761:17*/									if __mygo_mt_p2 != 0 {
+ /*line syntax_cst_builders.mygo:762:13*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 - 1
 										__tail_2 := __mygo_mt_p2
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 										__mygo_state = 0
 										continue
- /*line syntax_cst_builders.mygo:743:17*/									} else {
- /*line syntax_cst_builders.mygo:745:17*/										if raw == "case" {
- /*line syntax_cst_builders.mygo:746:13*/											return true
- /*line syntax_cst_builders.mygo:745:17*/										} else {
- /*line syntax_cst_builders.mygo:747:17*/											if raw == "then" || raw == "=>" {
- /*line syntax_cst_builders.mygo:748:13*/												return false
- /*line syntax_cst_builders.mygo:747:17*/											} else {
- /*line syntax_cst_builders.mygo:750:13*/												__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:761:17*/									} else {
+ /*line syntax_cst_builders.mygo:763:17*/										if raw == "case" {
+ /*line syntax_cst_builders.mygo:764:13*/											return true
+ /*line syntax_cst_builders.mygo:763:17*/										} else {
+ /*line syntax_cst_builders.mygo:765:17*/											if raw == "then" || raw == "=>" {
+ /*line syntax_cst_builders.mygo:766:13*/												return false
+ /*line syntax_cst_builders.mygo:765:17*/											} else {
+ /*line syntax_cst_builders.mygo:768:13*/												__tail_0 := __mygo_mt_p0
 												__tail_1 := __mygo_mt_p1 - 1
 												__tail_2 := __mygo_mt_p2
 												__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 												__mygo_state = 0
 												continue
- /*line zz_syntax_cst_builders.gen.go:1685:1*/											}
+ /*line zz_syntax_cst_builders.gen.go:1704:1*/											}
 										}
 									}
 								}
 							}
 						}
- /*line syntax_cst_builders.mygo:724:5*/					} else {
+ /*line syntax_cst_builders.mygo:742:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1693:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1712:1*/					}
 				}
 			}
 		default:
@@ -1702,73 +1721,73 @@ func __mygo_mt_parser2_syntaxCaseHeaderScan(__mygo_mt_p0 []CstElement, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:247:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:263:51*/				return -1
- /*line zz_syntax_cst_builders.gen.go:1707:1*/			} else {
- /*line syntax_cst_builders.mygo:250:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:262:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:278:51*/				return -1
+ /*line zz_syntax_cst_builders.gen.go:1726:1*/			} else {
+ /*line syntax_cst_builders.mygo:265:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:251:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:266:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1717:1*/				} else {
- /*line syntax_cst_builders.mygo:250:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:253:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:254:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1736:1*/				} else {
+ /*line syntax_cst_builders.mygo:265:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:268:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:269:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1727:1*/						} else {
- /*line syntax_cst_builders.mygo:253:9*/							raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
- /*line syntax_cst_builders.mygo:257:14*/							if raw == "(" || raw == "[" || raw == "{" {
- /*line syntax_cst_builders.mygo:258:13*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1746:1*/						} else {
+ /*line syntax_cst_builders.mygo:268:9*/							raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
+ /*line syntax_cst_builders.mygo:272:14*/							if raw == "(" || raw == "[" || raw == "{" {
+ /*line syntax_cst_builders.mygo:273:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_state = 0
 								continue
- /*line zz_syntax_cst_builders.gen.go:1737:1*/							} else {
- /*line syntax_cst_builders.mygo:259:17*/								if raw == ")" || raw == "]" || raw == "}" {
- /*line syntax_cst_builders.mygo:260:16*/									if __mygo_mt_p3 == 0 {
- /*line syntax_cst_builders.mygo:1521:48*/										return -1
- /*line syntax_cst_builders.mygo:260:13*/									} else {
- /*line syntax_cst_builders.mygo:263:15*/										__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1756:1*/							} else {
+ /*line syntax_cst_builders.mygo:274:17*/								if raw == ")" || raw == "]" || raw == "}" {
+ /*line syntax_cst_builders.mygo:275:16*/									if __mygo_mt_p3 == 0 {
+ /*line syntax_cst_builders.mygo:1539:48*/										return -1
+ /*line syntax_cst_builders.mygo:275:13*/									} else {
+ /*line syntax_cst_builders.mygo:278:15*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 + 1
 										__tail_2 := __mygo_mt_p2
 										__tail_3 := __mygo_mt_p3 - 1
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line zz_syntax_cst_builders.gen.go:1749:1*/									}
+ /*line zz_syntax_cst_builders.gen.go:1768:1*/									}
 								} else {
- /*line syntax_cst_builders.mygo:265:17*/									if __mygo_mt_p3 == 0 && __mygo_mt_p1 > __mygo_mt_p2 && (raw == "case" || raw == "end") {
- /*line syntax_cst_builders.mygo:1492:47*/										return -1
- /*line zz_syntax_cst_builders.gen.go:1753:1*/									} else {
- /*line syntax_cst_builders.mygo:267:17*/										if __mygo_mt_p3 == 0 && (raw == "then" || raw == "=>") {
- /*line syntax_cst_builders.mygo:268:13*/											return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:267:17*/										} else {
- /*line syntax_cst_builders.mygo:270:13*/											__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:280:17*/									if __mygo_mt_p3 == 0 && __mygo_mt_p1 > __mygo_mt_p2 && (raw == "case" || raw == "end") {
+ /*line syntax_cst_builders.mygo:1510:47*/										return -1
+ /*line zz_syntax_cst_builders.gen.go:1772:1*/									} else {
+ /*line syntax_cst_builders.mygo:282:17*/										if __mygo_mt_p3 == 0 && (raw == "then" || raw == "=>") {
+ /*line syntax_cst_builders.mygo:283:13*/											return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:282:17*/										} else {
+ /*line syntax_cst_builders.mygo:285:13*/											__tail_0 := __mygo_mt_p0
 											__tail_1 := __mygo_mt_p1 + 1
 											__tail_2 := __mygo_mt_p2
 											__tail_3 := __mygo_mt_p3
 											__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 											__mygo_state = 0
 											continue
- /*line zz_syntax_cst_builders.gen.go:1764:1*/										}
+ /*line zz_syntax_cst_builders.gen.go:1783:1*/										}
 									}
 								}
 							}
 						}
- /*line syntax_cst_builders.mygo:250:5*/					} else {
+ /*line syntax_cst_builders.mygo:265:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1771:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1790:1*/					}
 				}
 			}
 		default:
@@ -1780,22 +1799,22 @@ func __mygo_mt_parser2_syntaxLetIsTuplePatternFrom(__mygo_mt_p0 []CstElement, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1438:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1439:5*/				return false
- /*line zz_syntax_cst_builders.gen.go:1785:1*/			} else {
- /*line syntax_cst_builders.mygo:1441:5*/				__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1456:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1457:5*/				return false
+ /*line zz_syntax_cst_builders.gen.go:1804:1*/			} else {
+ /*line syntax_cst_builders.mygo:1459:5*/				__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1442:27*/					return (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__TuplePattern__Ctor()
- /*line syntax_cst_builders.mygo:1441:5*/				} else {
+ /*line syntax_cst_builders.mygo:1460:27*/					return (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__TuplePattern__Ctor()
+ /*line syntax_cst_builders.mygo:1459:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1443:20*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1461:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line syntax_cst_builders.mygo:1441:5*/					} else {
+ /*line syntax_cst_builders.mygo:1459:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1798:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1817:1*/					}
 				}
 			}
 		default:
@@ -1807,40 +1826,40 @@ func __mygo_mt_parser2_syntaxLetRecBindingHeader(__mygo_mt_p0 []CstElement, __my
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1515:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1516:5*/				return __mygo_mt_p3
- /*line zz_syntax_cst_builders.gen.go:1812:1*/			} else {
- /*line syntax_cst_builders.mygo:1518:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1533:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1534:5*/				return __mygo_mt_p3
+ /*line zz_syntax_cst_builders.gen.go:1831:1*/			} else {
+ /*line syntax_cst_builders.mygo:1536:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1519:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1537:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1822:1*/				} else {
- /*line syntax_cst_builders.mygo:1518:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1520:29*/						if !__mygo_mt_p2 && !cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:1521:7*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1841:1*/				} else {
+ /*line syntax_cst_builders.mygo:1536:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1538:29*/						if !__mygo_mt_p2 && !cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:1539:7*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := true
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, CstElement__NodeElement__Ctor(&[]CstNode{CstNode{Kind: CstNodeKind__BindPattern__Ctor(), Span: cstElementSpan(__mygo_match___mygo_expr_1.F0), Children: []CstElement{__mygo_match___mygo_expr_1.F0}, HasError: false}}[0]))
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1832:1*/						} else {
- /*line syntax_cst_builders.mygo:1528:7*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1851:1*/						} else {
+ /*line syntax_cst_builders.mygo:1546:7*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1840:1*/						}
- /*line syntax_cst_builders.mygo:1518:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:1859:1*/						}
+ /*line syntax_cst_builders.mygo:1536:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1843:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1862:1*/					}
 				}
 			}
 		default:
@@ -1852,39 +1871,39 @@ func __mygo_mt_parser2_syntaxLetRecChildren(__mygo_mt_p0 []CstElement, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1484:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1485:5*/				return __mygo_mt_p2
- /*line zz_syntax_cst_builders.gen.go:1857:1*/			} else {
- /*line syntax_cst_builders.mygo:1487:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1502:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1503:5*/				return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:1876:1*/			} else {
+ /*line syntax_cst_builders.mygo:1505:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1488:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1506:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1866:1*/				} else {
- /*line syntax_cst_builders.mygo:1487:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1490:9*/						raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
- /*line syntax_cst_builders.mygo:1491:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) || raw == "letrec" || raw == "end" {
- /*line syntax_cst_builders.mygo:1492:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1885:1*/				} else {
+ /*line syntax_cst_builders.mygo:1505:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1508:9*/						raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
+ /*line syntax_cst_builders.mygo:1509:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) || raw == "letrec" || raw == "end" {
+ /*line syntax_cst_builders.mygo:1510:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:1491:9*/						} else {
+ /*line syntax_cst_builders.mygo:1509:9*/						} else {
 							finish := syntaxStatementEnd(__mygo_mt_p0, __mygo_mt_p1)
- /*line syntax_cst_builders.mygo:1495:11*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1513:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := finish
 							__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, syntaxLetRecBindingNode(__mygo_mt_p0, __mygo_mt_p1, finish))
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1884:1*/						}
- /*line syntax_cst_builders.mygo:1487:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:1903:1*/						}
+ /*line syntax_cst_builders.mygo:1505:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1887:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1906:1*/					}
 				}
 			}
 		default:
@@ -1896,51 +1915,51 @@ func __mygo_mt_parser2_syntaxLetRecStatementEnd(__mygo_mt_p0 []CstElement, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1071:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1072:5*/				return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:1901:1*/			} else {
- /*line syntax_cst_builders.mygo:1074:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1089:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1090:5*/				return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:1920:1*/			} else {
+ /*line syntax_cst_builders.mygo:1092:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1075:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1093:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1910:1*/				} else {
- /*line syntax_cst_builders.mygo:1074:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1077:9*/						raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
- /*line syntax_cst_builders.mygo:1078:9*/						if raw == "letrec" {
- /*line syntax_cst_builders.mygo:1079:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1929:1*/				} else {
+ /*line syntax_cst_builders.mygo:1092:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1095:9*/						raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
+ /*line syntax_cst_builders.mygo:1096:9*/						if raw == "letrec" {
+ /*line syntax_cst_builders.mygo:1097:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:1078:9*/						} else {
- /*line syntax_cst_builders.mygo:1080:15*/							if raw == "end" {
- /*line syntax_cst_builders.mygo:1081:11*/								if __mygo_mt_p2 <= 1 {
- /*line syntax_cst_builders.mygo:1081:30*/									return __mygo_mt_p1 + 1
- /*line syntax_cst_builders.mygo:1081:11*/								} else {
- /*line syntax_cst_builders.mygo:1081:45*/									__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1096:9*/						} else {
+ /*line syntax_cst_builders.mygo:1098:15*/							if raw == "end" {
+ /*line syntax_cst_builders.mygo:1099:11*/								if __mygo_mt_p2 <= 1 {
+ /*line syntax_cst_builders.mygo:1099:30*/									return __mygo_mt_p1 + 1
+ /*line syntax_cst_builders.mygo:1099:11*/								} else {
+ /*line syntax_cst_builders.mygo:1099:45*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := __mygo_mt_p2 - 1
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line zz_syntax_cst_builders.gen.go:1931:1*/								}
- /*line syntax_cst_builders.mygo:1080:15*/							} else {
- /*line syntax_cst_builders.mygo:1083:11*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1950:1*/								}
+ /*line syntax_cst_builders.mygo:1098:15*/							} else {
+ /*line syntax_cst_builders.mygo:1101:11*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_syntax_cst_builders.gen.go:1939:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:1958:1*/							}
 						}
- /*line syntax_cst_builders.mygo:1074:5*/					} else {
+ /*line syntax_cst_builders.mygo:1092:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1943:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1962:1*/					}
 				}
 			}
 		default:
@@ -1952,32 +1971,32 @@ func __mygo_mt_parser2_syntaxNextBranchKeywordIndex(__mygo_mt_p0 CstNodeKind, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1617:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1618:5*/				return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1)
- /*line zz_syntax_cst_builders.gen.go:1957:1*/			} else {
- /*line syntax_cst_builders.mygo:1620:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p1, __mygo_mt_p2)
+ /*line syntax_cst_builders.mygo:1635:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1636:5*/				return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1)
+ /*line zz_syntax_cst_builders.gen.go:1976:1*/			} else {
+ /*line syntax_cst_builders.mygo:1638:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p1, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1621:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1639:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:1966:1*/				} else {
- /*line syntax_cst_builders.mygo:1620:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1622:29*/						if branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0)) != CstNodeKind__Error__Ctor() {
- /*line syntax_cst_builders.mygo:1622:98*/							return __mygo_mt_p2
- /*line syntax_cst_builders.mygo:1622:26*/						} else {
- /*line syntax_cst_builders.mygo:1622:108*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:1985:1*/				} else {
+ /*line syntax_cst_builders.mygo:1638:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1640:29*/						if branchKind(__mygo_mt_p0, cstElementRaw(__mygo_match___mygo_expr_1.F0)) != CstNodeKind__Error__Ctor() {
+ /*line syntax_cst_builders.mygo:1640:98*/							return __mygo_mt_p2
+ /*line syntax_cst_builders.mygo:1640:26*/						} else {
+ /*line syntax_cst_builders.mygo:1640:108*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:1977:1*/						}
- /*line syntax_cst_builders.mygo:1620:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:1996:1*/						}
+ /*line syntax_cst_builders.mygo:1638:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:1980:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:1999:1*/					}
 				}
 			}
 		default:
@@ -1989,30 +2008,30 @@ func __mygo_mt_parser2_syntaxPrevTokenIndex(__mygo_mt_p0 []CstElement, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1154:6*/			if __mygo_mt_p1 < 0 {
- /*line syntax_cst_builders.mygo:1322:76*/				return -1
- /*line zz_syntax_cst_builders.gen.go:1994:1*/			} else {
- /*line syntax_cst_builders.mygo:1157:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1172:6*/			if __mygo_mt_p1 < 0 {
+ /*line syntax_cst_builders.mygo:1340:76*/				return -1
+ /*line zz_syntax_cst_builders.gen.go:2013:1*/			} else {
+ /*line syntax_cst_builders.mygo:1175:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1158:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1176:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 - 1
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:2002:1*/				} else {
- /*line syntax_cst_builders.mygo:1157:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1159:29*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
- /*line syntax_cst_builders.mygo:1159:59*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2021:1*/				} else {
+ /*line syntax_cst_builders.mygo:1175:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1177:29*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) {
+ /*line syntax_cst_builders.mygo:1177:59*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 - 1
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:1159:26*/						} else {
- /*line syntax_cst_builders.mygo:1159:103*/							return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:2012:1*/						}
- /*line syntax_cst_builders.mygo:1157:5*/					} else {
+ /*line syntax_cst_builders.mygo:1177:26*/						} else {
+ /*line syntax_cst_builders.mygo:1177:103*/							return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:2031:1*/						}
+ /*line syntax_cst_builders.mygo:1175:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2015:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2034:1*/					}
 				}
 			}
 		default:
@@ -2024,94 +2043,94 @@ func __mygo_mt_parser2_syntaxRunAssignmentIndex(__mygo_mt_p0 []CstElement, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1307:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
- /*line syntax_cst_builders.mygo:1324:154*/				return -1
- /*line zz_syntax_cst_builders.gen.go:2029:1*/			} else {
- /*line syntax_cst_builders.mygo:1310:8*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1310:5*/					close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
- /*line syntax_cst_builders.mygo:1312:10*/					if close < 0 {
- /*line syntax_cst_builders.mygo:832:47*/						return -1
- /*line syntax_cst_builders.mygo:1312:7*/					} else {
- /*line syntax_cst_builders.mygo:1312:33*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1325:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
+ /*line syntax_cst_builders.mygo:1342:154*/				return -1
+ /*line zz_syntax_cst_builders.gen.go:2048:1*/			} else {
+ /*line syntax_cst_builders.mygo:1328:8*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1328:5*/					close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
+ /*line syntax_cst_builders.mygo:1330:10*/					if close < 0 {
+ /*line syntax_cst_builders.mygo:850:47*/						return -1
+ /*line syntax_cst_builders.mygo:1330:7*/					} else {
+ /*line syntax_cst_builders.mygo:1330:33*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := close + 1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2042:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2061:1*/					}
 				} else {
- /*line syntax_cst_builders.mygo:1314:7*/					__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1332:7*/					__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 					if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1315:22*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1333:22*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2053:1*/					} else {
- /*line syntax_cst_builders.mygo:1314:7*/						if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1317:11*/							__mygo_expr_2 := cstElementNode(__mygo_match___mygo_expr_1.F0)
+ /*line zz_syntax_cst_builders.gen.go:2072:1*/					} else {
+ /*line syntax_cst_builders.mygo:1332:7*/						if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1335:11*/							__mygo_expr_2 := cstElementNode(__mygo_match___mygo_expr_1.F0)
 							if _, ok := __mygo_expr_2.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1318:29*/								__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1336:29*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_state = 0
 								continue
- /*line zz_syntax_cst_builders.gen.go:2064:1*/							} else {
- /*line syntax_cst_builders.mygo:1317:11*/								if _, ok := __mygo_expr_2.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1320:15*/									raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
- /*line syntax_cst_builders.mygo:1321:15*/									if raw == "(" || raw == "[" || raw == "{" {
- /*line syntax_cst_builders.mygo:1322:17*/										__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2083:1*/							} else {
+ /*line syntax_cst_builders.mygo:1335:11*/								if _, ok := __mygo_expr_2.(Option__None[*CstNode]); ok {
+ /*line syntax_cst_builders.mygo:1338:15*/									raw := cstElementRaw(__mygo_match___mygo_expr_1.F0)
+ /*line syntax_cst_builders.mygo:1339:15*/									if raw == "(" || raw == "[" || raw == "{" {
+ /*line syntax_cst_builders.mygo:1340:17*/										__tail_0 := __mygo_mt_p0
 										__tail_1 := __mygo_mt_p1 + 1
 										__tail_2 := __mygo_mt_p2
 										__tail_3 := __mygo_mt_p3 + 1
 										__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 										__mygo_state = 0
 										continue
- /*line syntax_cst_builders.mygo:1321:15*/									} else {
- /*line syntax_cst_builders.mygo:1323:21*/										if raw == ")" || raw == "]" || raw == "}" {
- /*line syntax_cst_builders.mygo:1324:17*/											if __mygo_mt_p3 <= 0 {
- /*line syntax_cst_builders.mygo:1324:36*/												__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1339:15*/									} else {
+ /*line syntax_cst_builders.mygo:1341:21*/										if raw == ")" || raw == "]" || raw == "}" {
+ /*line syntax_cst_builders.mygo:1342:17*/											if __mygo_mt_p3 <= 0 {
+ /*line syntax_cst_builders.mygo:1342:36*/												__tail_0 := __mygo_mt_p0
 												__tail_1 := __mygo_mt_p1 + 1
 												__tail_2 := __mygo_mt_p2
 												__tail_3 := 0
 												__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 												__mygo_state = 0
 												continue
- /*line syntax_cst_builders.mygo:1324:17*/											} else {
- /*line syntax_cst_builders.mygo:1324:95*/												__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1342:17*/											} else {
+ /*line syntax_cst_builders.mygo:1342:95*/												__tail_0 := __mygo_mt_p0
 												__tail_1 := __mygo_mt_p1 + 1
 												__tail_2 := __mygo_mt_p2
 												__tail_3 := __mygo_mt_p3 - 1
 												__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 												__mygo_state = 0
 												continue
- /*line zz_syntax_cst_builders.gen.go:2093:1*/											}
- /*line syntax_cst_builders.mygo:1323:21*/										} else {
- /*line syntax_cst_builders.mygo:1325:21*/											if __mygo_mt_p3 == 0 && raw == "=" {
- /*line syntax_cst_builders.mygo:1326:17*/												return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:1325:21*/											} else {
- /*line syntax_cst_builders.mygo:1328:17*/												__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2112:1*/											}
+ /*line syntax_cst_builders.mygo:1341:21*/										} else {
+ /*line syntax_cst_builders.mygo:1343:21*/											if __mygo_mt_p3 == 0 && raw == "=" {
+ /*line syntax_cst_builders.mygo:1344:17*/												return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:1343:21*/											} else {
+ /*line syntax_cst_builders.mygo:1346:17*/												__tail_0 := __mygo_mt_p0
 												__tail_1 := __mygo_mt_p1 + 1
 												__tail_2 := __mygo_mt_p2
 												__tail_3 := __mygo_mt_p3
 												__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 												__mygo_state = 0
 												continue
- /*line zz_syntax_cst_builders.gen.go:2105:1*/											}
+ /*line zz_syntax_cst_builders.gen.go:2124:1*/											}
 										}
 									}
- /*line syntax_cst_builders.mygo:1317:11*/								} else {
+ /*line syntax_cst_builders.mygo:1335:11*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2110:1*/								}
+ /*line zz_syntax_cst_builders.gen.go:2129:1*/								}
 							}
- /*line syntax_cst_builders.mygo:1314:7*/						} else {
+ /*line syntax_cst_builders.mygo:1332:7*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2114:1*/						}
+ /*line zz_syntax_cst_builders.gen.go:2133:1*/						}
 					}
 				}
 			}
@@ -2124,34 +2143,34 @@ func __mygo_mt_parser2_syntaxRunEnd(__mygo_mt_p0 []CstElement, __mygo_mt_p1 int,
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:827:3*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:828:5*/				return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:827:3*/			} else {
- /*line syntax_cst_builders.mygo:829:9*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:845:3*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:846:5*/				return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:845:3*/			} else {
+ /*line syntax_cst_builders.mygo:847:9*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
 					close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
- /*line syntax_cst_builders.mygo:833:5*/					if close < 0 {
- /*line syntax_cst_builders.mygo:834:7*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:851:5*/					if close < 0 {
+ /*line syntax_cst_builders.mygo:852:7*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line syntax_cst_builders.mygo:833:5*/					} else {
- /*line syntax_cst_builders.mygo:836:7*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:851:5*/					} else {
+ /*line syntax_cst_builders.mygo:854:7*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := close + 1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2144:1*/					}
- /*line syntax_cst_builders.mygo:829:9*/				} else {
- /*line syntax_cst_builders.mygo:839:5*/					if syntaxRunBoundaryAt(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:839:47*/						return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:839:5*/					} else {
- /*line syntax_cst_builders.mygo:839:58*/						__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2163:1*/					}
+ /*line syntax_cst_builders.mygo:847:9*/				} else {
+ /*line syntax_cst_builders.mygo:857:5*/					if syntaxRunBoundaryAt(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:857:47*/						return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:857:5*/					} else {
+ /*line syntax_cst_builders.mygo:857:58*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2154:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2173:1*/					}
 				}
 			}
 		default:
@@ -2163,45 +2182,45 @@ func __mygo_mt_parser2_syntaxRunHasValueInitializer(__mygo_mt_p0 []CstElement, _
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1239:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
- /*line syntax_cst_builders.mygo:1240:5*/				return false
- /*line zz_syntax_cst_builders.gen.go:2168:1*/			} else {
- /*line syntax_cst_builders.mygo:1241:9*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1241:9*/					close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
- /*line syntax_cst_builders.mygo:1245:5*/					if close < 0 {
- /*line syntax_cst_builders.mygo:1245:23*/						return false
- /*line syntax_cst_builders.mygo:1245:5*/					} else {
- /*line syntax_cst_builders.mygo:1245:34*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1257:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
+ /*line syntax_cst_builders.mygo:1258:5*/				return false
+ /*line zz_syntax_cst_builders.gen.go:2187:1*/			} else {
+ /*line syntax_cst_builders.mygo:1259:9*/				if syntaxElementOpensFuncBlock(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1259:9*/					close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
+ /*line syntax_cst_builders.mygo:1263:5*/					if close < 0 {
+ /*line syntax_cst_builders.mygo:1263:23*/						return false
+ /*line syntax_cst_builders.mygo:1263:5*/					} else {
+ /*line syntax_cst_builders.mygo:1263:34*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := close + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2180:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2199:1*/					}
 				} else {
- /*line syntax_cst_builders.mygo:1247:5*/					__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1265:5*/					__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
 					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1248:30*/						if (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__ValueInitializer__Ctor() {
- /*line syntax_cst_builders.mygo:1248:86*/							return true
- /*line syntax_cst_builders.mygo:1248:27*/						} else {
- /*line syntax_cst_builders.mygo:1248:96*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1266:30*/						if (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__ValueInitializer__Ctor() {
+ /*line syntax_cst_builders.mygo:1266:86*/							return true
+ /*line syntax_cst_builders.mygo:1266:27*/						} else {
+ /*line syntax_cst_builders.mygo:1266:96*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:2193:1*/						}
- /*line syntax_cst_builders.mygo:1247:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:2212:1*/						}
+ /*line syntax_cst_builders.mygo:1265:5*/					} else {
 						if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1249:20*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1267:20*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:1247:5*/						} else {
+ /*line syntax_cst_builders.mygo:1265:5*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2204:1*/						}
+ /*line zz_syntax_cst_builders.gen.go:2223:1*/						}
 					}
 				}
 			}
@@ -2214,38 +2233,38 @@ func __mygo_mt_parser2_syntaxStatementEnd(__mygo_mt_p0 []CstElement, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1092:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1093:5*/				return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:2219:1*/			} else {
- /*line syntax_cst_builders.mygo:1095:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1110:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1111:5*/				return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:2238:1*/			} else {
+ /*line syntax_cst_builders.mygo:1113:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1096:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1114:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:2227:1*/				} else {
- /*line syntax_cst_builders.mygo:1095:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1098:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) && strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
- /*line syntax_cst_builders.mygo:1099:11*/							if syntaxLineContinues(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1099:53*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2246:1*/				} else {
+ /*line syntax_cst_builders.mygo:1113:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1116:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) && strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
+ /*line syntax_cst_builders.mygo:1117:11*/							if syntaxLineContinues(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1117:53*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 								__mygo_state = 0
 								continue
- /*line syntax_cst_builders.mygo:1099:11*/							} else {
- /*line syntax_cst_builders.mygo:1099:95*/								return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:2238:1*/							}
- /*line syntax_cst_builders.mygo:1098:9*/						} else {
- /*line syntax_cst_builders.mygo:1101:11*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1117:11*/							} else {
+ /*line syntax_cst_builders.mygo:1117:95*/								return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:2257:1*/							}
+ /*line syntax_cst_builders.mygo:1116:9*/						} else {
+ /*line syntax_cst_builders.mygo:1119:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:2245:1*/						}
- /*line syntax_cst_builders.mygo:1095:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:2264:1*/						}
+ /*line syntax_cst_builders.mygo:1113:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2248:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2267:1*/					}
 				}
 			}
 		default:
@@ -2257,51 +2276,51 @@ func __mygo_mt_parser2_syntaxStatementEndBlockAware(__mygo_mt_p0 []CstElement, _
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1052:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:1053:5*/				return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:2262:1*/			} else {
- /*line syntax_cst_builders.mygo:1055:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1070:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:1071:5*/				return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:2281:1*/			} else {
+ /*line syntax_cst_builders.mygo:1073:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1056:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1074:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:2270:1*/				} else {
- /*line syntax_cst_builders.mygo:1055:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:1058:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) && strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
- /*line syntax_cst_builders.mygo:1059:11*/							if syntaxLineContinues(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1059:53*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2289:1*/				} else {
+ /*line syntax_cst_builders.mygo:1073:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:1076:12*/						if cstElementIsTrivia(__mygo_match___mygo_expr_1.F0) && strings.Contains(cstElementRaw(__mygo_match___mygo_expr_1.F0), "\n") {
+ /*line syntax_cst_builders.mygo:1077:11*/							if syntaxLineContinues(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1077:53*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 								__mygo_state = 0
 								continue
- /*line syntax_cst_builders.mygo:1059:11*/							} else {
- /*line syntax_cst_builders.mygo:1059:105*/								return __mygo_mt_p1
- /*line zz_syntax_cst_builders.gen.go:2281:1*/							}
+ /*line syntax_cst_builders.mygo:1077:11*/							} else {
+ /*line syntax_cst_builders.mygo:1077:105*/								return __mygo_mt_p1
+ /*line zz_syntax_cst_builders.gen.go:2300:1*/							}
 						} else {
- /*line syntax_cst_builders.mygo:1060:15*/							if cstElementRaw(__mygo_match___mygo_expr_1.F0) == "func" && syntaxFuncOpensBlock(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:1060:15*/								close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
- /*line syntax_cst_builders.mygo:1062:11*/								if close < 0 {
- /*line syntax_cst_builders.mygo:1062:29*/									return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)
- /*line syntax_cst_builders.mygo:1062:11*/								} else {
- /*line syntax_cst_builders.mygo:1062:46*/									__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1078:15*/							if cstElementRaw(__mygo_match___mygo_expr_1.F0) == "func" && syntaxFuncOpensBlock(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:1078:15*/								close := funcLitBodyEnd(__mygo_mt_p0, __mygo_mt_p1+1, 0)
+ /*line syntax_cst_builders.mygo:1080:11*/								if close < 0 {
+ /*line syntax_cst_builders.mygo:1080:29*/									return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0)
+ /*line syntax_cst_builders.mygo:1080:11*/								} else {
+ /*line syntax_cst_builders.mygo:1080:46*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := close + 1
 									__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 									__mygo_state = 0
 									continue
- /*line zz_syntax_cst_builders.gen.go:2293:1*/								}
- /*line syntax_cst_builders.mygo:1060:15*/							} else {
- /*line syntax_cst_builders.mygo:1064:11*/								__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2312:1*/								}
+ /*line syntax_cst_builders.mygo:1078:15*/							} else {
+ /*line syntax_cst_builders.mygo:1082:11*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 								__mygo_state = 0
 								continue
- /*line zz_syntax_cst_builders.gen.go:2300:1*/							}
+ /*line zz_syntax_cst_builders.gen.go:2319:1*/							}
 						}
- /*line syntax_cst_builders.mygo:1055:5*/					} else {
+ /*line syntax_cst_builders.mygo:1073:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2304:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2323:1*/					}
 				}
 			}
 		default:
@@ -2313,32 +2332,32 @@ func __mygo_mt_parser2_syntaxTopLevelKeywordIndex(__mygo_mt_p0 []CstElement, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:300:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line zz_syntax_cst_builders.gen.go:2317:1*/				return -1
+ /*line syntax_cst_builders.mygo:315:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line zz_syntax_cst_builders.gen.go:2336:1*/				return -1
 			} else {
- /*line syntax_cst_builders.mygo:303:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:318:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:304:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:319:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:2327:1*/				} else {
- /*line syntax_cst_builders.mygo:303:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:305:29*/						if cstElementRaw(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p2 {
- /*line syntax_cst_builders.mygo:305:65*/							return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:305:26*/						} else {
- /*line syntax_cst_builders.mygo:305:76*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2346:1*/				} else {
+ /*line syntax_cst_builders.mygo:318:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:320:29*/						if cstElementRaw(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p2 {
+ /*line syntax_cst_builders.mygo:320:65*/							return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:320:26*/						} else {
+ /*line syntax_cst_builders.mygo:320:76*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:2338:1*/						}
- /*line syntax_cst_builders.mygo:303:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:2357:1*/						}
+ /*line syntax_cst_builders.mygo:318:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2341:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2360:1*/					}
 				}
 			}
 		default:
@@ -2350,38 +2369,38 @@ func __mygo_mt_parser2_syntaxTypeRunsFrom(__mygo_mt_p0 []CstElement, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:810:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line syntax_cst_builders.mygo:811:5*/				return __mygo_mt_p2
- /*line zz_syntax_cst_builders.gen.go:2355:1*/			} else {
- /*line syntax_cst_builders.mygo:813:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:828:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line syntax_cst_builders.mygo:829:5*/				return __mygo_mt_p2
+ /*line zz_syntax_cst_builders.gen.go:2374:1*/			} else {
+ /*line syntax_cst_builders.mygo:831:5*/				__mygo_expr_0 := cstElementAt(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[CstElement]); ok {
- /*line syntax_cst_builders.mygo:814:20*/					__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:832:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_syntax_cst_builders.gen.go:2364:1*/				} else {
- /*line syntax_cst_builders.mygo:813:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
- /*line syntax_cst_builders.mygo:816:12*/						if syntaxRunBoundaryAt(__mygo_mt_p0, __mygo_mt_p1) {
- /*line syntax_cst_builders.mygo:817:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_syntax_cst_builders.gen.go:2383:1*/				} else {
+ /*line syntax_cst_builders.mygo:831:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[CstElement]); ok {
+ /*line syntax_cst_builders.mygo:834:12*/						if syntaxRunBoundaryAt(__mygo_mt_p0, __mygo_mt_p1) {
+ /*line syntax_cst_builders.mygo:835:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line syntax_cst_builders.mygo:816:9*/						} else {
+ /*line syntax_cst_builders.mygo:834:9*/						} else {
 							finish := syntaxRunEnd(__mygo_mt_p0, __mygo_mt_p1)
- /*line syntax_cst_builders.mygo:820:11*/							__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:838:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := finish
-							__tail_2 := joinCstElements(__mygo_mt_p2, syntaxTypeOneRun(__mygo_mt_p0, __mygo_mt_p1, finish))
+							__tail_2 := appendCstElements(__mygo_mt_p2, syntaxTypeOneRun(__mygo_mt_p0, __mygo_mt_p1, finish))
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_syntax_cst_builders.gen.go:2381:1*/						}
- /*line syntax_cst_builders.mygo:813:5*/					} else {
+ /*line zz_syntax_cst_builders.gen.go:2400:1*/						}
+ /*line syntax_cst_builders.mygo:831:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2384:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2403:1*/					}
 				}
 			}
 		default:
@@ -2393,32 +2412,32 @@ func __mygo_mt_parser2_syntaxValueInitializerIndex(__mygo_mt_p0 []CstElement, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_cst_builders.mygo:1291:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
- /*line zz_syntax_cst_builders.gen.go:2397:1*/				return -1
+ /*line syntax_cst_builders.mygo:1309:6*/			if __mygo_mt_p1 >= __mygo_mt_p2 {
+ /*line zz_syntax_cst_builders.gen.go:2416:1*/				return -1
 			} else {
- /*line syntax_cst_builders.mygo:1294:5*/				__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
+ /*line syntax_cst_builders.mygo:1312:5*/				__mygo_expr_0 := cstElementNodeAt(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1295:30*/					if (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__ValueInitializer__Ctor() {
- /*line syntax_cst_builders.mygo:1295:86*/						return __mygo_mt_p1
- /*line syntax_cst_builders.mygo:1295:27*/					} else {
- /*line syntax_cst_builders.mygo:1295:97*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1313:30*/					if (*__mygo_match___mygo_expr_1.F0).Kind == CstNodeKind__ValueInitializer__Ctor() {
+ /*line syntax_cst_builders.mygo:1313:86*/						return __mygo_mt_p1
+ /*line syntax_cst_builders.mygo:1313:27*/					} else {
+ /*line syntax_cst_builders.mygo:1313:97*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_syntax_cst_builders.gen.go:2410:1*/					}
- /*line syntax_cst_builders.mygo:1294:5*/				} else {
+ /*line zz_syntax_cst_builders.gen.go:2429:1*/					}
+ /*line syntax_cst_builders.mygo:1312:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[*CstNode]); ok {
- /*line syntax_cst_builders.mygo:1296:20*/						__tail_0 := __mygo_mt_p0
+ /*line syntax_cst_builders.mygo:1314:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line syntax_cst_builders.mygo:1294:5*/					} else {
+ /*line syntax_cst_builders.mygo:1312:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_syntax_cst_builders.gen.go:2421:1*/					}
+ /*line zz_syntax_cst_builders.gen.go:2440:1*/					}
 				}
 			}
 		default:

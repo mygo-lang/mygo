@@ -62,210 +62,237 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line benchmark_test.mygo:60:3*/	benchLex(b, benchDeclarationSource(8000))
 	return
  /*line zz_benchmark.gen_test.go:64:1*/}
- /*line benchmark_test.mygo:63:1*/func benchLex(b *testing.B, source string) {
+ /*line benchmark_test.mygo:65:1*/func benchLongTokenSource(size int) string {
+ /*line benchmark_test.mygo:66:3*/	return "package bench\n\nlet long = \"" + strings.Repeat("x", size) + "\"\n# " + strings.Repeat("c", size) + "\n"
+ /*line zz_benchmark.gen_test.go:67:1*/}
+ /*line benchmark_test.mygo:69:1*/func BenchmarkLexSourceLongToken4K(b *testing.B) {
+ /*line benchmark_test.mygo:70:3*/	benchLex(b, benchLongTokenSource(4000))
+	return
+ /*line zz_benchmark.gen_test.go:71:1*/}
+ /*line benchmark_test.mygo:73:1*/func BenchmarkLexSourceLongToken16K(b *testing.B) {
+ /*line benchmark_test.mygo:74:3*/	benchLex(b, benchLongTokenSource(16000))
+	return
+ /*line zz_benchmark.gen_test.go:75:1*/}
+ /*line benchmark_test.mygo:77:1*/func BenchmarkLexSourceLongToken64K(b *testing.B) {
+ /*line benchmark_test.mygo:78:3*/	benchLex(b, benchLongTokenSource(64000))
+	return
+ /*line zz_benchmark.gen_test.go:79:1*/}
+ /*line benchmark_test.mygo:81:1*/func benchLex(b *testing.B, source string) {
 	index := 0
 	for index < b.N {
 		LexSource(source)
 		index = index + 1
- /*line zz_benchmark.gen_test.go:70:1*/	}
- /*line benchmark_test.mygo:63:1*/	return
- /*line zz_benchmark.gen_test.go:72:1*/}
- /*line benchmark_test.mygo:73:1*/func BenchmarkParseSyntaxReal1x(b *testing.B) {
- /*line benchmark_test.mygo:74:3*/	benchParseSyntax(b, benchRealSource(b, 1))
+ /*line zz_benchmark.gen_test.go:85:1*/	}
+ /*line benchmark_test.mygo:81:1*/	return
+ /*line zz_benchmark.gen_test.go:87:1*/}
+ /*line benchmark_test.mygo:91:1*/func BenchmarkParseSyntaxReal1x(b *testing.B) {
+ /*line benchmark_test.mygo:92:3*/	benchParseSyntax(b, benchRealSource(b, 1))
 	return
- /*line zz_benchmark.gen_test.go:76:1*/}
- /*line benchmark_test.mygo:77:1*/func BenchmarkParseSyntaxReal4x(b *testing.B) {
- /*line benchmark_test.mygo:78:3*/	benchParseSyntax(b, benchRealSource(b, 4))
+ /*line zz_benchmark.gen_test.go:91:1*/}
+ /*line benchmark_test.mygo:95:1*/func BenchmarkParseSyntaxReal4x(b *testing.B) {
+ /*line benchmark_test.mygo:96:3*/	benchParseSyntax(b, benchRealSource(b, 4))
 	return
- /*line zz_benchmark.gen_test.go:80:1*/}
- /*line benchmark_test.mygo:81:1*/func BenchmarkParseSyntaxReal16x(b *testing.B) {
- /*line benchmark_test.mygo:82:3*/	benchParseSyntax(b, benchRealSource(b, 16))
+ /*line zz_benchmark.gen_test.go:95:1*/}
+ /*line benchmark_test.mygo:99:1*/func BenchmarkParseSyntaxReal16x(b *testing.B) {
+ /*line benchmark_test.mygo:100:3*/	benchParseSyntax(b, benchRealSource(b, 16))
 	return
- /*line zz_benchmark.gen_test.go:84:1*/}
- /*line benchmark_test.mygo:85:1*/func BenchmarkParseSyntaxDecls500(b *testing.B) {
- /*line benchmark_test.mygo:86:3*/	benchParseSyntax(b, benchDeclarationSource(500))
+ /*line zz_benchmark.gen_test.go:99:1*/}
+ /*line benchmark_test.mygo:103:1*/func BenchmarkParseSyntaxDecls500(b *testing.B) {
+ /*line benchmark_test.mygo:104:3*/	benchParseSyntax(b, benchDeclarationSource(500))
 	return
- /*line zz_benchmark.gen_test.go:88:1*/}
- /*line benchmark_test.mygo:89:1*/func BenchmarkParseSyntaxDecls2000(b *testing.B) {
- /*line benchmark_test.mygo:90:3*/	benchParseSyntax(b, benchDeclarationSource(2000))
+ /*line zz_benchmark.gen_test.go:103:1*/}
+ /*line benchmark_test.mygo:107:1*/func BenchmarkParseSyntaxDecls2000(b *testing.B) {
+ /*line benchmark_test.mygo:108:3*/	benchParseSyntax(b, benchDeclarationSource(2000))
 	return
- /*line zz_benchmark.gen_test.go:92:1*/}
- /*line benchmark_test.mygo:93:1*/func BenchmarkParseSyntaxDecls8000(b *testing.B) {
- /*line benchmark_test.mygo:94:3*/	benchParseSyntax(b, benchDeclarationSource(8000))
+ /*line zz_benchmark.gen_test.go:107:1*/}
+ /*line benchmark_test.mygo:111:1*/func BenchmarkParseSyntaxDecls8000(b *testing.B) {
+ /*line benchmark_test.mygo:112:3*/	benchParseSyntax(b, benchDeclarationSource(8000))
 	return
- /*line zz_benchmark.gen_test.go:96:1*/}
- /*line benchmark_test.mygo:97:1*/func benchParseSyntax(b *testing.B, source string) {
+ /*line zz_benchmark.gen_test.go:111:1*/}
+ /*line benchmark_test.mygo:115:1*/func benchParseSyntax(b *testing.B, source string) {
 	index := 0
 	for index < b.N {
 		ParseSyntaxAt("bench.mygo", source)
 		index = index + 1
- /*line zz_benchmark.gen_test.go:102:1*/	}
- /*line benchmark_test.mygo:97:1*/	return
- /*line zz_benchmark.gen_test.go:104:1*/}
- /*line benchmark_test.mygo:107:1*/func BenchmarkLowerSyntaxReal1x(b *testing.B) {
- /*line benchmark_test.mygo:108:3*/	benchLowerSyntax(b, benchRealSource(b, 1))
+ /*line zz_benchmark.gen_test.go:117:1*/	}
+ /*line benchmark_test.mygo:115:1*/	return
+ /*line zz_benchmark.gen_test.go:119:1*/}
+ /*line benchmark_test.mygo:125:1*/func BenchmarkLowerSyntaxReal1x(b *testing.B) {
+ /*line benchmark_test.mygo:126:3*/	benchLowerSyntax(b, benchRealSource(b, 1))
 	return
- /*line zz_benchmark.gen_test.go:108:1*/}
- /*line benchmark_test.mygo:111:1*/func BenchmarkLowerSyntaxReal4x(b *testing.B) {
- /*line benchmark_test.mygo:112:3*/	benchLowerSyntax(b, benchRealSource(b, 4))
+ /*line zz_benchmark.gen_test.go:123:1*/}
+ /*line benchmark_test.mygo:129:1*/func BenchmarkLowerSyntaxReal4x(b *testing.B) {
+ /*line benchmark_test.mygo:130:3*/	benchLowerSyntax(b, benchRealSource(b, 4))
 	return
- /*line zz_benchmark.gen_test.go:112:1*/}
- /*line benchmark_test.mygo:115:1*/func BenchmarkLowerSyntaxReal16x(b *testing.B) {
- /*line benchmark_test.mygo:116:3*/	benchLowerSyntax(b, benchRealSource(b, 16))
+ /*line zz_benchmark.gen_test.go:127:1*/}
+ /*line benchmark_test.mygo:133:1*/func BenchmarkLowerSyntaxReal16x(b *testing.B) {
+ /*line benchmark_test.mygo:134:3*/	benchLowerSyntax(b, benchRealSource(b, 16))
 	return
- /*line zz_benchmark.gen_test.go:116:1*/}
- /*line benchmark_test.mygo:119:1*/func BenchmarkLowerSyntaxDecls500(b *testing.B) {
- /*line benchmark_test.mygo:120:3*/	benchLowerSyntax(b, benchDeclarationSource(500))
+ /*line zz_benchmark.gen_test.go:131:1*/}
+ /*line benchmark_test.mygo:137:1*/func BenchmarkLowerSyntaxDecls500(b *testing.B) {
+ /*line benchmark_test.mygo:138:3*/	benchLowerSyntax(b, benchDeclarationSource(500))
 	return
- /*line zz_benchmark.gen_test.go:120:1*/}
- /*line benchmark_test.mygo:123:1*/func BenchmarkLowerSyntaxDecls2000(b *testing.B) {
- /*line benchmark_test.mygo:124:3*/	benchLowerSyntax(b, benchDeclarationSource(2000))
+ /*line zz_benchmark.gen_test.go:135:1*/}
+ /*line benchmark_test.mygo:141:1*/func BenchmarkLowerSyntaxDecls2000(b *testing.B) {
+ /*line benchmark_test.mygo:142:3*/	benchLowerSyntax(b, benchDeclarationSource(2000))
 	return
- /*line zz_benchmark.gen_test.go:124:1*/}
- /*line benchmark_test.mygo:127:1*/func BenchmarkLowerSyntaxDecls8000(b *testing.B) {
- /*line benchmark_test.mygo:128:3*/	benchLowerSyntax(b, benchDeclarationSource(8000))
+ /*line zz_benchmark.gen_test.go:139:1*/}
+ /*line benchmark_test.mygo:145:1*/func BenchmarkLowerSyntaxDecls8000(b *testing.B) {
+ /*line benchmark_test.mygo:146:3*/	benchLowerSyntax(b, benchDeclarationSource(8000))
 	return
- /*line zz_benchmark.gen_test.go:128:1*/}
- /*line benchmark_test.mygo:131:1*/func benchLowerSyntax(b *testing.B, source string) {
+ /*line zz_benchmark.gen_test.go:143:1*/}
+ /*line benchmark_test.mygo:149:1*/func benchLowerSyntax(b *testing.B, source string) {
 	tree := ParseSyntaxAt("bench.mygo", source)
 	index := 0
 	for index < b.N {
 		LowerSyntaxDiagnostic(tree)
 		index = index + 1
- /*line zz_benchmark.gen_test.go:135:1*/	}
- /*line benchmark_test.mygo:131:1*/	return
- /*line zz_benchmark.gen_test.go:137:1*/}
- /*line benchmark_test.mygo:142:1*/func BenchmarkParseFileReal1x(b *testing.B) {
- /*line benchmark_test.mygo:143:3*/	benchParseFile(b, benchRealSource(b, 1))
+ /*line zz_benchmark.gen_test.go:150:1*/	}
+ /*line benchmark_test.mygo:149:1*/	return
+ /*line zz_benchmark.gen_test.go:152:1*/}
+ /*line benchmark_test.mygo:160:1*/func BenchmarkParseFileReal1x(b *testing.B) {
+ /*line benchmark_test.mygo:161:3*/	benchParseFile(b, benchRealSource(b, 1))
 	return
- /*line zz_benchmark.gen_test.go:141:1*/}
- /*line benchmark_test.mygo:146:1*/func BenchmarkParseFileReal4x(b *testing.B) {
- /*line benchmark_test.mygo:147:3*/	benchParseFile(b, benchRealSource(b, 4))
+ /*line zz_benchmark.gen_test.go:156:1*/}
+ /*line benchmark_test.mygo:164:1*/func BenchmarkParseFileReal4x(b *testing.B) {
+ /*line benchmark_test.mygo:165:3*/	benchParseFile(b, benchRealSource(b, 4))
 	return
- /*line zz_benchmark.gen_test.go:145:1*/}
- /*line benchmark_test.mygo:150:1*/func BenchmarkParseFileReal16x(b *testing.B) {
- /*line benchmark_test.mygo:151:3*/	benchParseFile(b, benchRealSource(b, 16))
+ /*line zz_benchmark.gen_test.go:160:1*/}
+ /*line benchmark_test.mygo:168:1*/func BenchmarkParseFileReal16x(b *testing.B) {
+ /*line benchmark_test.mygo:169:3*/	benchParseFile(b, benchRealSource(b, 16))
 	return
- /*line zz_benchmark.gen_test.go:149:1*/}
- /*line benchmark_test.mygo:154:1*/func BenchmarkParseFileDecls500(b *testing.B) {
- /*line benchmark_test.mygo:155:3*/	benchParseFile(b, benchDeclarationSource(500))
+ /*line zz_benchmark.gen_test.go:164:1*/}
+ /*line benchmark_test.mygo:172:1*/func BenchmarkParseFileDecls500(b *testing.B) {
+ /*line benchmark_test.mygo:173:3*/	benchParseFile(b, benchDeclarationSource(500))
 	return
- /*line zz_benchmark.gen_test.go:153:1*/}
- /*line benchmark_test.mygo:158:1*/func BenchmarkParseFileDecls2000(b *testing.B) {
- /*line benchmark_test.mygo:159:3*/	benchParseFile(b, benchDeclarationSource(2000))
+ /*line zz_benchmark.gen_test.go:168:1*/}
+ /*line benchmark_test.mygo:176:1*/func BenchmarkParseFileDecls2000(b *testing.B) {
+ /*line benchmark_test.mygo:177:3*/	benchParseFile(b, benchDeclarationSource(2000))
 	return
- /*line zz_benchmark.gen_test.go:157:1*/}
- /*line benchmark_test.mygo:162:1*/func BenchmarkParseFileDecls8000(b *testing.B) {
- /*line benchmark_test.mygo:163:3*/	benchParseFile(b, benchDeclarationSource(8000))
+ /*line zz_benchmark.gen_test.go:172:1*/}
+ /*line benchmark_test.mygo:180:1*/func BenchmarkParseFileDecls8000(b *testing.B) {
+ /*line benchmark_test.mygo:181:3*/	benchParseFile(b, benchDeclarationSource(8000))
 	return
- /*line zz_benchmark.gen_test.go:161:1*/}
- /*line benchmark_test.mygo:166:1*/func benchParseFile(b *testing.B, source string) {
+ /*line zz_benchmark.gen_test.go:176:1*/}
+ /*line benchmark_test.mygo:184:1*/func BenchmarkParseFileFlatStatements2000(b *testing.B) {
+ /*line benchmark_test.mygo:185:3*/	benchParseFile(b, benchFlatStatementSource(2000))
+	return
+ /*line zz_benchmark.gen_test.go:180:1*/}
+ /*line benchmark_test.mygo:188:1*/func BenchmarkParseFileFlatStatements4000(b *testing.B) {
+ /*line benchmark_test.mygo:189:3*/	benchParseFile(b, benchFlatStatementSource(4000))
+	return
+ /*line zz_benchmark.gen_test.go:184:1*/}
+ /*line benchmark_test.mygo:192:1*/func BenchmarkParseFileFlatStatements8000(b *testing.B) {
+ /*line benchmark_test.mygo:193:3*/	benchParseFile(b, benchFlatStatementSource(8000))
+	return
+ /*line zz_benchmark.gen_test.go:188:1*/}
+ /*line benchmark_test.mygo:196:1*/func benchParseFile(b *testing.B, source string) {
 	index := 0
 	for index < b.N {
 		ParseFileAtDiagnostic("bench.mygo", source)
 		index = index + 1
- /*line zz_benchmark.gen_test.go:167:1*/	}
- /*line benchmark_test.mygo:166:1*/	return
- /*line zz_benchmark.gen_test.go:169:1*/}
- /*line benchmark_test.mygo:178:1*/func countFuncDeclarations(node *CstNode) int {
+ /*line zz_benchmark.gen_test.go:194:1*/	}
+ /*line benchmark_test.mygo:196:1*/	return
+ /*line zz_benchmark.gen_test.go:196:1*/}
+ /*line benchmark_test.mygo:208:1*/func countFuncDeclarations(node *CstNode) int {
 	count := 0
- /*line benchmark_test.mygo:180:3*/	__mygo_expr_0 := (*node).Kind
+ /*line benchmark_test.mygo:210:3*/	__mygo_expr_0 := (*node).Kind
 	if _, ok := __mygo_expr_0.(CstNodeKind__FuncDeclaration); ok {
 		count = count + 1
 	} else {
- /*line zz_benchmark.gen_test.go:176:1*/	}
- /*line benchmark_test.mygo:178:1*/	children := (*node).Children
+ /*line zz_benchmark.gen_test.go:203:1*/	}
+ /*line benchmark_test.mygo:208:1*/	children := (*node).Children
 	index := 0
- /*line benchmark_test.mygo:186:9*/	for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(children) {
- /*line benchmark_test.mygo:187:5*/		__mygo_expr_1 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(children, index)
+ /*line benchmark_test.mygo:216:9*/	for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(children) {
+ /*line benchmark_test.mygo:217:5*/		__mygo_expr_1 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(children, index)
 		if _, ok := __mygo_expr_1.(Option__None[CstElement]); ok {
- /*line zz_benchmark.gen_test.go:182:1*/		} else {
- /*line benchmark_test.mygo:187:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_1.(Option__Some[CstElement]); ok {
- /*line benchmark_test.mygo:190:9*/				if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(CstElement__NodeElement); ok {
- /*line benchmark_test.mygo:191:38*/					count = count + countFuncDeclarations(__mygo_match___mygo_expr_3.F0)
- /*line benchmark_test.mygo:190:9*/				} else {
- /*line zz_benchmark.gen_test.go:187:1*/				}
- /*line benchmark_test.mygo:187:5*/			} else {
- /*line zz_benchmark.gen_test.go:189:1*/			}
+ /*line zz_benchmark.gen_test.go:209:1*/		} else {
+ /*line benchmark_test.mygo:217:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_1.(Option__Some[CstElement]); ok {
+ /*line benchmark_test.mygo:220:9*/				if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F0.(CstElement__NodeElement); ok {
+ /*line benchmark_test.mygo:221:38*/					count = count + countFuncDeclarations(__mygo_match___mygo_expr_3.F0)
+ /*line benchmark_test.mygo:220:9*/				} else {
+ /*line zz_benchmark.gen_test.go:214:1*/				}
+ /*line benchmark_test.mygo:217:5*/			} else {
+ /*line zz_benchmark.gen_test.go:216:1*/			}
 		}
- /*line benchmark_test.mygo:178:1*/		index = index + 1
- /*line zz_benchmark.gen_test.go:192:1*/	}
- /*line benchmark_test.mygo:198:3*/	return count
- /*line zz_benchmark.gen_test.go:194:1*/}
- /*line benchmark_test.mygo:203:1*/func TestParseLargeFlatFile(t *testing.T) {
- /*line benchmark_test.mygo:204:3*/	if testing.Short() {
- /*line benchmark_test.mygo:205:5*/		t.Skip("large flat file parse is slow; run without -short")
- /*line benchmark_test.mygo:204:3*/	} else {
- /*line zz_benchmark.gen_test.go:199:1*/	}
- /*line benchmark_test.mygo:203:1*/	declarations := 12000
+ /*line benchmark_test.mygo:208:1*/		index = index + 1
+ /*line zz_benchmark.gen_test.go:219:1*/	}
+ /*line benchmark_test.mygo:228:3*/	return count
+ /*line zz_benchmark.gen_test.go:221:1*/}
+ /*line benchmark_test.mygo:233:1*/func TestParseLargeFlatFile(t *testing.T) {
+ /*line benchmark_test.mygo:234:3*/	if testing.Short() {
+ /*line benchmark_test.mygo:235:5*/		t.Skip("large flat file parse is slow; run without -short")
+ /*line benchmark_test.mygo:234:3*/	} else {
+ /*line zz_benchmark.gen_test.go:226:1*/	}
+ /*line benchmark_test.mygo:233:1*/	declarations := 12000
 	tree := ParseSyntaxAt("large.mygo", benchDeclarationSource(declarations))
- /*line benchmark_test.mygo:209:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics) != 0 {
- /*line benchmark_test.mygo:210:5*/		t.Fatalf("diagnostics = %d, want none", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics))
- /*line benchmark_test.mygo:209:3*/	} else {
- /*line zz_benchmark.gen_test.go:205:1*/	}
- /*line benchmark_test.mygo:203:1*/	found := countFuncDeclarations(tree.Root)
- /*line benchmark_test.mygo:213:3*/	if found != declarations {
- /*line benchmark_test.mygo:214:5*/		t.Fatalf("func declarations = %d, want %d", found, declarations)
+ /*line benchmark_test.mygo:239:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics) != 0 {
+ /*line benchmark_test.mygo:240:5*/		t.Fatalf("diagnostics = %d, want none", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics))
+ /*line benchmark_test.mygo:239:3*/	} else {
+ /*line zz_benchmark.gen_test.go:232:1*/	}
+ /*line benchmark_test.mygo:233:1*/	found := countFuncDeclarations(tree.Root)
+ /*line benchmark_test.mygo:243:3*/	if found != declarations {
+ /*line benchmark_test.mygo:244:5*/		t.Fatalf("func declarations = %d, want %d", found, declarations)
 		return
- /*line benchmark_test.mygo:213:3*/	} else {
+ /*line benchmark_test.mygo:243:3*/	} else {
 		return
- /*line zz_benchmark.gen_test.go:212:1*/	}
+ /*line zz_benchmark.gen_test.go:239:1*/	}
 }
- /*line benchmark_test.mygo:220:1*/func benchFlatStatementSource(statements int) string {
+ /*line benchmark_test.mygo:250:1*/func benchFlatStatementSource(statements int) string {
 	var parts []string = []string{"package bench\n\nfunc flat(a: Int) -> Int\n"}
 	index := 1
 	for index <= statements {
 		parts = MygoIN5SliceM6Append(parts, "  let v"+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+" = a + "+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+"\n")
 		index = index + 1
- /*line zz_benchmark.gen_test.go:220:1*/	}
- /*line benchmark_test.mygo:227:3*/	return strings.Join(MygoIN5SliceM6Append(parts, "  v1\nend\n"), "")
- /*line zz_benchmark.gen_test.go:222:1*/}
- /*line benchmark_test.mygo:232:1*/func TestParseFlatStatementSequence(t *testing.T) {
- /*line benchmark_test.mygo:233:3*/	if testing.Short() {
- /*line benchmark_test.mygo:234:5*/		t.Skip("large flat statement sequence is slow; run without -short")
- /*line benchmark_test.mygo:233:3*/	} else {
- /*line zz_benchmark.gen_test.go:227:1*/	}
- /*line benchmark_test.mygo:232:1*/	source := benchFlatStatementSource(8000)
+ /*line zz_benchmark.gen_test.go:247:1*/	}
+ /*line benchmark_test.mygo:257:3*/	return strings.Join(MygoIN5SliceM6Append(parts, "  v1\nend\n"), "")
+ /*line zz_benchmark.gen_test.go:249:1*/}
+ /*line benchmark_test.mygo:262:1*/func TestParseFlatStatementSequence(t *testing.T) {
+ /*line benchmark_test.mygo:263:3*/	if testing.Short() {
+ /*line benchmark_test.mygo:264:5*/		t.Skip("large flat statement sequence is slow; run without -short")
+ /*line benchmark_test.mygo:263:3*/	} else {
+ /*line zz_benchmark.gen_test.go:254:1*/	}
+ /*line benchmark_test.mygo:262:1*/	source := benchFlatStatementSource(8000)
 	tree := ParseSyntaxAt("flat.mygo", source)
- /*line benchmark_test.mygo:238:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics) != 0 {
- /*line benchmark_test.mygo:239:5*/		t.Fatalf("diagnostics = %d, want none", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics))
+ /*line benchmark_test.mygo:268:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics) != 0 {
+ /*line benchmark_test.mygo:269:5*/		t.Fatalf("diagnostics = %d, want none", MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(tree.Diagnostics))
 		return
- /*line benchmark_test.mygo:238:3*/	} else {
+ /*line benchmark_test.mygo:268:3*/	} else {
 		return
- /*line zz_benchmark.gen_test.go:235:1*/	}
+ /*line zz_benchmark.gen_test.go:262:1*/	}
 }
- /*line benchmark_test.mygo:246:1*/func TestTrampolineSymbolsPresent(t *testing.T) {
+ /*line benchmark_test.mygo:276:1*/func TestTrampolineSymbolsPresent(t *testing.T) {
 	builder := benchReadFile(t, "zz_syntax_cst_builders.gen.go")
- /*line benchmark_test.mygo:248:3*/	if !strings.Contains(builder, "__mygo_mt_parser2_buildDelimitedChildren") {
- /*line benchmark_test.mygo:249:5*/		t.Fatal("delimiter builder trampoline is missing from generated Go")
- /*line benchmark_test.mygo:248:3*/	} else {
- /*line zz_benchmark.gen_test.go:242:1*/	}
- /*line benchmark_test.mygo:246:1*/	lexer := benchReadFile(t, "zz_syntax_lexer.gen.go")
- /*line benchmark_test.mygo:252:3*/	if !strings.Contains(lexer, "func lexStep(state LexerState) LexStepOutcome") {
- /*line benchmark_test.mygo:253:5*/		t.Fatal("lexer continuation shape is missing from generated Go")
+ /*line benchmark_test.mygo:278:3*/	if !strings.Contains(builder, "__mygo_mt_parser2_buildDelimitedChildren") {
+ /*line benchmark_test.mygo:279:5*/		t.Fatal("delimiter builder trampoline is missing from generated Go")
+ /*line benchmark_test.mygo:278:3*/	} else {
+ /*line zz_benchmark.gen_test.go:269:1*/	}
+ /*line benchmark_test.mygo:276:1*/	lexer := benchReadFile(t, "zz_syntax_lexer.gen.go")
+ /*line benchmark_test.mygo:282:3*/	if !strings.Contains(lexer, "func lexStep(state LexerState) LexStepOutcome") {
+ /*line benchmark_test.mygo:283:5*/		t.Fatal("lexer continuation shape is missing from generated Go")
 		return
- /*line benchmark_test.mygo:252:3*/	} else {
+ /*line benchmark_test.mygo:282:3*/	} else {
 		return
- /*line zz_benchmark.gen_test.go:249:1*/	}
+ /*line zz_benchmark.gen_test.go:276:1*/	}
 }
- /*line benchmark_test.mygo:257:1*/func benchReadFile(t *testing.T, path string) string {
- /*line benchmark_test.mygo:258:3*/	var __mygo_expr_1 Result[[]byte, error]
+ /*line benchmark_test.mygo:287:1*/func benchReadFile(t *testing.T, path string) string {
+ /*line benchmark_test.mygo:288:3*/	var __mygo_expr_1 Result[[]byte, error]
 	__mygo_expr_2, __mygo_expr_0 := os.ReadFile(path)
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[[]byte, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[[]byte, error](__mygo_expr_2)
- /*line zz_benchmark.gen_test.go:258:1*/	}
- /*line benchmark_test.mygo:258:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_benchmark.gen_test.go:285:1*/	}
+ /*line benchmark_test.mygo:288:3*/	__mygo_expr_3 := __mygo_expr_1
 	var __mygo_expr_4 string
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[[]byte, error]); ok {
- /*line benchmark_test.mygo:260:7*/		t.Fatalf("read %s: %v", path, __mygo_match___mygo_expr_6.F0)
- /*line benchmark_test.mygo:258:3*/		__mygo_expr_4 = ""
- /*line zz_benchmark.gen_test.go:264:1*/	} else {
- /*line benchmark_test.mygo:258:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]byte, error]); ok {
+ /*line benchmark_test.mygo:290:7*/		t.Fatalf("read %s: %v", path, __mygo_match___mygo_expr_6.F0)
+ /*line benchmark_test.mygo:288:3*/		__mygo_expr_4 = ""
+ /*line zz_benchmark.gen_test.go:291:1*/	} else {
+ /*line benchmark_test.mygo:288:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]byte, error]); ok {
 			__mygo_expr_4 = string(__mygo_match___mygo_expr_5.F0)
 		} else {
- /*line zz_benchmark.gen_test.go:268:1*/		}
+ /*line zz_benchmark.gen_test.go:295:1*/		}
 	}
- /*line benchmark_test.mygo:258:3*/	return __mygo_expr_4
- /*line zz_benchmark.gen_test.go:271:1*/}
+ /*line benchmark_test.mygo:288:3*/	return __mygo_expr_4
+ /*line zz_benchmark.gen_test.go:298:1*/}

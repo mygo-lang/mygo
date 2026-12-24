@@ -25,112 +25,195 @@ func predeclareFunctionsWithState(
   env: Env,
   state: InferState
 ) -> Option[Env]
-  if decls.Len() == 0 then
-    Some(env)
+  # A single mutable index owned by this fold backs signature resolution, so
+  # resolving an earlier declaration is O(1) instead of walking a scope chain
+  # that grows with the declaration count. Entries accumulate oldest-first and
+  # are reversed into one newest-first batch at the end, which keeps lookup
+  # precedence and ToSlice order identical to the per-declaration envPut fold.
+  let index: Map[String, Scheme] = {}
+  let lookupEnv = predeclareLookupEnv(env, index)
+  switch predeclareDeclsInto(decls, 0, lookupEnv, index, [], state)
+    case None => None
+    case Some(entries) => envPutBatchLatest(env, reverseEnvEntries(entries, []))
+  end
+end
+
+# predeclareLookupEnv exposes the fold's mutable index as a batch layer over the
+# base environment. The index is a reference shared with the fold, so every
+# declaration added during the pass is visible to later signature resolution
+# without rebuilding the environment. The batch is owned by this fold and never
+# shared with sibling branches.
+func predeclareLookupEnv(env: Env, index: Map[String, Scheme]) -> Env
+  Env {
+    Entry: None,
+    Batch: Some(BatchBindings { Index: index, Entries: [], FreeVars: [], Local: false }),
+    Parent: Some(Ref.new(env)),
+    FreeVars: env.FreeVars,
+  }
+end
+
+func predeclarePutEntry(
+  index: Map[String, Scheme],
+  entries: Slice[EnvEntry],
+  name: String,
+  scheme: Scheme
+) -> Slice[EnvEntry]
+  index.Set(name, scheme)
+  entries.Append(EnvEntry { Name: name, Scheme: scheme })
+end
+
+func reverseEnvEntries(entries: Slice[EnvEntry], out: Slice[EnvEntry]) -> Slice[EnvEntry]
+  reverseEnvEntriesAt(entries, entries.Len() - 1, out)
+end
+
+func reverseEnvEntriesAt(entries: Slice[EnvEntry], index: Int, out: Slice[EnvEntry]) -> Slice[EnvEntry]
+  if index < 0 then
+    out
   else
-    switch decls.Get(0)
+    switch entries.Get(index)
+      case Some(entry) => reverseEnvEntriesAt(entries, index - 1, out.Append(entry))
+      case None => out
+    end
+  end
+end
+
+func predeclareDeclsInto(
+  decls: Slice[ast2.Decl],
+  index: Int,
+  lookupEnv: Env,
+  seen: Map[String, Scheme],
+  entries: Slice[EnvEntry],
+  state: InferState
+) -> Option[Slice[EnvEntry]]
+  if index >= decls.Len() then
+    Some(entries)
+  else
+    switch decls.Get(index)
+      case None => None
       case Some(decl) then
         let next = switch decl
           case TypeAliasDecl(name, tps, target) then
-            envPut(
-              env,
-              name,
-              Scheme {
-                Bound: typeParamIDs(tps, 1),
-                Predicates: [],
-                Body: typeFromASTInEnvWithParams(target, tps, env, state),
-              }
-            )
+            Some(predeclarePutEntry(seen, entries, name, Scheme {
+              Bound: typeParamIDs(tps, 1),
+              Predicates: [],
+              Body: typeFromASTInEnvWithParams(target, tps, lookupEnv, state),
+            }))
           end
           case TypeDecl(name, tps, _) then
-            envPut(
-              env,
-              name,
-              Scheme {
-                Bound: typeParamIDs(tps, 1),
-                Predicates: [],
-                Body: declaredType(name, tps),
-              }
-            )
+            Some(predeclarePutEntry(seen, entries, name, Scheme {
+              Bound: typeParamIDs(tps, 1),
+              Predicates: [],
+              Body: declaredType(name, tps),
+            }))
           end
           case InterfaceDecl(name, tps, _) then
-            let withInterface = envPut(
-              env,
-              name,
-              Scheme {
-                Bound: typeParamIDs(tps, 1),
-                Predicates: [],
-                Body: declaredType(name, tps),
-              }
-            )
-            envPut(
-              withInterface,
-              dynamicInterfaceMarkerName(name),
-              Scheme {
-                Bound: [],
-                Predicates: [],
-                Body: ast2.MonoType.TCon("MygoDynamic" + name),
-              }
-            )
+            let withInterface = predeclarePutEntry(seen, entries, name, Scheme {
+              Bound: typeParamIDs(tps, 1),
+              Predicates: [],
+              Body: declaredType(name, tps),
+            })
+            Some(predeclarePutEntry(seen, withInterface, dynamicInterfaceMarkerName(name), Scheme {
+              Bound: [],
+              Predicates: [],
+              Body: ast2.MonoType.TCon("MygoDynamic" + name),
+            }))
           end
           case LetDecl(bind) then
             switch bind.Type
-              case Some(typ) then
-                envPut(
-                  env,
-                  bind.Name,
-                  Scheme {
-                    Bound: [],
-                    Predicates: [],
-                    Body: typeFromASTInEnvWithParams(typ, [], env, state),
-                  }
-                )
-              end
-              case None => env
+              case Some(typ) => Some(predeclarePutEntry(seen, entries, bind.Name, Scheme {
+                Bound: [],
+                Predicates: [],
+                Body: typeFromASTInEnvWithParams(typ, [], lookupEnv, state),
+              }))
+              case None => Some(entries)
             end
           end
           case VarDecl(bind) then
             switch bind.Type
-              case Some(typ) then
-                envPut(
-                  env,
-                  bind.Name,
-                  Scheme {
-                    Bound: [],
-                    Predicates: [],
-                    Body: typeFromASTInEnvWithParams(typ, [], env, state),
-                  }
-                )
-              end
-              case None => env
+              case Some(typ) => Some(predeclarePutEntry(seen, entries, bind.Name, Scheme {
+                Bound: [],
+                Predicates: [],
+                Body: typeFromASTInEnvWithParams(typ, [], lookupEnv, state),
+              }))
+              case None => Some(entries)
             end
           end
           case FuncDecl(name, tps, params, ret, _, constraints) then
-            switch paramsToTypesWithParamsInEnv(params, tps, env, state)
+            switch paramsToTypesWithParamsInEnv(params, tps, lookupEnv, state)
               case Some(paramTypes) then
                 let retType = switch ret
-                  case Some(t) => typeFromASTInEnvWithParams(t, tps, env, state)
+                  case Some(t) => typeFromASTInEnvWithParams(t, tps, lookupEnv, state)
                   case None => ast2.MonoType.TUnit
                 end
-                envPut(
-                  env,
-                  name,
-                  Scheme {
-                    Bound: typeParamIDs(tps, 1),
-                    Predicates: predicatesFromConstraintsWithParams(constraints, tps),
-                    Body: ast2.MonoType.TFunc(paramTypes, Ref.new(retType)),
-                  }
-                )
+                Some(predeclarePutEntry(seen, entries, name, Scheme {
+                  Bound: typeParamIDs(tps, 1),
+                  Predicates: predicatesFromConstraintsWithParams(constraints, tps),
+                  Body: ast2.MonoType.TFunc(paramTypes, Ref.new(retType)),
+                }))
               end
-              case None => env
+              case None => Some(entries)
             end
           end
-          case EnumDecl(name, tps, vars) => predeclareEnum(env, name, tps, vars)
-          case _ => env
+          case EnumDecl(name, tps, vars) => predeclareEnumInto(lookupEnv, seen, entries, name, tps, vars)
+          case _ => Some(entries)
         end
-        predeclareFunctionsWithState(common2.SliceDrop(decls, 1), next, state)
+        switch next
+          case None => None
+          case Some(nextEntries) => predeclareDeclsInto(decls, index + 1, lookupEnv, seen, nextEntries, state)
+        end
       end
+    end
+  end
+end
+
+# Mirrors predeclareEnum, including its use of a fresh InferState for variant
+# field resolution, but records entries into the fold's owned index and slice.
+func predeclareEnumInto(
+  lookupEnv: Env,
+  seen: Map[String, Scheme],
+  entries: Slice[EnvEntry],
+  name: String,
+  tps: Slice[String],
+  vars: Slice[ast2.Variant]
+) -> Option[Slice[EnvEntry]]
+  let enumType = tCon(name, typeParamsAsTypes(tps, 1))
+  let withEnum = predeclarePutEntry(seen, entries, name, Scheme {
+    Bound: typeParamIDs(tps, 1),
+    Predicates: [],
+    Body: enumType,
+  })
+  predeclareEnumVariantsInto(lookupEnv, seen, withEnum, name, tps, vars, 0, NewInferState())
+end
+
+func predeclareEnumVariantsInto(
+  lookupEnv: Env,
+  seen: Map[String, Scheme],
+  entries: Slice[EnvEntry],
+  name: String,
+  tps: Slice[String],
+  vars: Slice[ast2.Variant],
+  index: Int,
+  state: InferState
+) -> Option[Slice[EnvEntry]]
+  if index >= vars.Len() then
+    Some(entries)
+  else
+    switch vars.Get(index)
       case None => None
+      case Some(v) then
+        let enumType = tCon(name, typeParamsAsTypes(tps, 1))
+        let constructorType = if v.Fields.Len() == 0 then
+          enumType
+        else
+          ast2.MonoType.TFunc(
+            typeArgsFromASTInEnvWithParamsList(v.Fields, tps, lookupEnv, state),
+            Ref.new(enumType)
+          )
+        end
+        let scheme = Scheme { Bound: typeParamIDs(tps, 1), Predicates: [], Body: constructorType }
+        let next = predeclarePutEntry(seen, entries, name + "." + v.Name, scheme)
+        predeclareEnumVariantsInto(lookupEnv, seen, next, name, tps, vars, index + 1, state)
+      end
     end
   end
 end

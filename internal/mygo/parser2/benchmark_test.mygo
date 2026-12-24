@@ -60,6 +60,24 @@ func BenchmarkLexSourceDecls8000(b: Ref[testing.B]) -> ()
   benchLex(b, benchDeclarationSource(8000))
 end
 
+# benchLongTokenSource embeds one multi-kilobyte string literal and one long
+# comment so the lexer's per-token cost can be measured against token length.
+func benchLongTokenSource(size: Int) -> String
+  "package bench\n\nlet long = \"" + strings.Repeat("x", size) + "\"\n# " + strings.Repeat("c", size) + "\n"
+end
+
+func BenchmarkLexSourceLongToken4K(b: Ref[testing.B]) -> ()
+  benchLex(b, benchLongTokenSource(4000))
+end
+
+func BenchmarkLexSourceLongToken16K(b: Ref[testing.B]) -> ()
+  benchLex(b, benchLongTokenSource(16000))
+end
+
+func BenchmarkLexSourceLongToken64K(b: Ref[testing.B]) -> ()
+  benchLex(b, benchLongTokenSource(64000))
+end
+
 func benchLex(b: Ref[testing.B], source: String) -> ()
   var index = 0
   while index < b.N
@@ -161,6 +179,18 @@ end
 
 func BenchmarkParseFileDecls8000(b: Ref[testing.B]) -> ()
   benchParseFile(b, benchDeclarationSource(8000))
+end
+
+func BenchmarkParseFileFlatStatements2000(b: Ref[testing.B]) -> ()
+  benchParseFile(b, benchFlatStatementSource(2000))
+end
+
+func BenchmarkParseFileFlatStatements4000(b: Ref[testing.B]) -> ()
+  benchParseFile(b, benchFlatStatementSource(4000))
+end
+
+func BenchmarkParseFileFlatStatements8000(b: Ref[testing.B]) -> ()
+  benchParseFile(b, benchFlatStatementSource(8000))
 end
 
 func benchParseFile(b: Ref[testing.B], source: String) -> ()

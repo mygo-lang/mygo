@@ -1335,44 +1335,50 @@ func sourceImportPathForAlias(
   end
 end
 
-func sourceDeclNames(decls: Slice[ast2.Decl], index: Int, out: Slice[String]) -> Slice[String]
+func sourceDeclNames(decls: Slice[ast2.Decl], index: Int, out: Slice[String], seen: Map[String, Bool]) -> Slice[String]
   if index >= decls.Len() then
     out
   else
     switch decls.Get(index)
-      case None => sourceDeclNames(decls, index + 1, out)
+      case None => sourceDeclNames(decls, index + 1, out, seen)
       case Some(decl) then
         let names = switch decl
-          case FuncDecl(name, _, _, _, _, _) => appendUniqueName(out, name)
-          case TypeAliasDecl(name, _, _) => appendUniqueName(out, name)
-          case TypeDecl(name, _, _) => appendUniqueName(out, name)
-          case StructDecl(name, _, _) => appendUniqueName(out, name)
+          case FuncDecl(name, _, _, _, _, _) => appendUniqueName(out, name, seen)
+          case TypeAliasDecl(name, _, _) => appendUniqueName(out, name, seen)
+          case TypeDecl(name, _, _) => appendUniqueName(out, name, seen)
+          case StructDecl(name, _, _) => appendUniqueName(out, name, seen)
           case InterfaceDecl(name, _, _) then
-            appendUniqueName(appendUniqueName(out, name), dynamicInterfaceMarkerName(name))
+            appendUniqueName(appendUniqueName(out, name, seen), dynamicInterfaceMarkerName(name), seen)
           end
           case EnumDecl(name, _, variants) then
-            sourceEnumNames(variants, name, appendUniqueName(out, name), 0)
+            sourceEnumNames(variants, name, appendUniqueName(out, name, seen), 0, seen)
           end
-          case LetDecl(bind) => appendUniqueName(out, bind.Name)
-          case VarDecl(bind) => appendUniqueName(out, bind.Name)
-          case ImplDecl(_, target, iface, methods) => sourceImplNames(target, iface, methods, out)
+          case LetDecl(bind) => appendUniqueName(out, bind.Name, seen)
+          case VarDecl(bind) => appendUniqueName(out, bind.Name, seen)
+          case ImplDecl(_, target, iface, methods) => sourceImplNames(target, iface, methods, out, seen)
           case _ => out
         end
-        sourceDeclNames(decls, index + 1, names)
+        sourceDeclNames(decls, index + 1, names, seen)
       end
     end
   end
 end
 
-func appendUniqueName(names: Slice[String], name: String) -> Slice[String]
-  if name == "" ||
-    names.Fold(
-      false,
-      func(found: Bool, item: String) -> Bool found || item == name end
-    ) then
+# Membership is answered by a map owned by the collection fold instead of a
+# linear Fold over the names collected so far, which made a file with many
+# distinct names quadratic. The output slice still records first-occurrence
+# order; the map only tests membership.
+func appendUniqueName(names: Slice[String], name: String, seen: Map[String, Bool]) -> Slice[String]
+  if name == "" then
     names
   else
-    names.Append(name)
+    switch seen.Get(name)
+      case Some(_) => names
+      case None then
+        seen.Set(name, true)
+        names.Append(name)
+      end
+    end
   end
 end
 
@@ -1380,15 +1386,16 @@ func sourceEnumNames(
   variants: Slice[ast2.Variant],
   enumName: String,
   out: Slice[String],
-  index: Int
+  index: Int,
+  seen: Map[String, Bool]
 ) -> Slice[String]
   if index >= variants.Len() then
     out
   else
     switch variants.Get(index)
-      case None => sourceEnumNames(variants, enumName, out, index + 1)
+      case None => sourceEnumNames(variants, enumName, out, index + 1, seen)
       case Some(variant) then
-        sourceEnumNames(variants, enumName, appendUniqueName(out, enumName + "." + variant.Name), index + 1)
+        sourceEnumNames(variants, enumName, appendUniqueName(out, enumName + "." + variant.Name, seen), index + 1, seen)
       end
     end
   end
@@ -1398,11 +1405,12 @@ func sourceImplNames(
   target: ast2.TypeExpr,
   iface: Option[ast2.TypeExpr],
   methods: Slice[ast2.ImplMethod],
-  out: Slice[String]
+  out: Slice[String],
+  seen: Map[String, Bool]
 ) -> Slice[String]
   switch implReceiverName(target, iface)
     case None => out
-    case Some(receiver) => sourceImplMethodNames(methods, receiver, out, 0)
+    case Some(receiver) => sourceImplMethodNames(methods, receiver, out, 0, seen)
   end
 end
 
@@ -1410,19 +1418,21 @@ func sourceImplMethodNames(
   methods: Slice[ast2.ImplMethod],
   receiver: String,
   out: Slice[String],
-  index: Int
+  index: Int,
+  seen: Map[String, Bool]
 ) -> Slice[String]
   if index >= methods.Len() then
     out
   else
     switch methods.Get(index)
-      case None => sourceImplMethodNames(methods, receiver, out, index + 1)
+      case None => sourceImplMethodNames(methods, receiver, out, index + 1, seen)
       case Some(method) then
         sourceImplMethodNames(
           methods,
           receiver,
-          appendUniqueName(out, receiver + "." + method.Sig.Name),
-          index + 1
+          appendUniqueName(out, receiver + "." + method.Sig.Name, seen),
+          index + 1,
+          seen
         )
       end
     end
@@ -1452,7 +1462,7 @@ func declaredEnvEntries(
 end
 
 func mergeSourceDeclarations(base: Env, decls: Slice[ast2.Decl], sourceEnv: Env) -> Option[Env]
-  envPutBatchLatest(base, declaredEnvEntries(sourceDeclNames(decls, 0, []), sourceEnv, 0, []))
+  envPutBatchLatest(base, declaredEnvEntries(sourceDeclNames(decls, 0, [], {}), sourceEnv, 0, []))
 end
 
 func predeclareSourceFiles(

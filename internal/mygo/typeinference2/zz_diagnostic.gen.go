@@ -4,7 +4,6 @@ package typeinference2
 
 import "github.com/mygo-lang/mygo/internal/mygo/ast2"
 import "strings"
-import "github.com/mygo-lang/mygo/internal/mygo/common2"
 import . "github.com/mygo-lang/mygo/prelude"
 
  /*line diagnostic.mygo:7:1*/func inferenceDiagnostic(message string) ast2.Diagnostic {
@@ -14,7 +13,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 		__mygo_expr_0 = "internal"
 	} else {
 		__mygo_expr_0 = "source"
- /*line zz_diagnostic.gen.go:17:1*/	}
+ /*line zz_diagnostic.gen.go:16:1*/	}
  /*line diagnostic.mygo:7:1*/	category := __mygo_expr_0
 	var __mygo_expr_2 string
 	if internal {
@@ -25,25 +24,25 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_1 = "type-mismatch"
 		} else {
 			__mygo_expr_1 = "inference"
- /*line zz_diagnostic.gen.go:28:1*/		}
+ /*line zz_diagnostic.gen.go:27:1*/		}
  /*line diagnostic.mygo:7:1*/		__mygo_expr_2 = __mygo_expr_1
- /*line zz_diagnostic.gen.go:30:1*/	}
+ /*line zz_diagnostic.gen.go:29:1*/	}
  /*line diagnostic.mygo:7:1*/	code := __mygo_expr_2
  /*line diagnostic.mygo:13:3*/	return ast2.NewDiagnostic("infer", code, category, message)
- /*line zz_diagnostic.gen.go:33:1*/}
+ /*line zz_diagnostic.gen.go:32:1*/}
  /*line diagnostic.mygo:16:1*/func inferenceSourceContext(diagnostic ast2.Diagnostic, source string) ast2.Diagnostic {
  /*line diagnostic.mygo:17:3*/	return ast2.ContextDiagnostic(diagnostic, "source "+source)
- /*line zz_diagnostic.gen.go:36:1*/}
+ /*line zz_diagnostic.gen.go:35:1*/}
  /*line diagnostic.mygo:20:1*/func inferenceErrorAtExpr(expr ast2.Expr, diagnostic ast2.Diagnostic) ast2.Diagnostic {
  /*line diagnostic.mygo:21:3*/	return ast2.DiagnosticAtExpr(diagnostic, expr)
- /*line zz_diagnostic.gen.go:39:1*/}
+ /*line zz_diagnostic.gen.go:38:1*/}
  /*line diagnostic.mygo:24:1*/func locatePredicates(predicates []Predicate, expr ast2.Expr, instantiate bool) []Predicate {
 	var __mygo_expr_0 ast2.SourceSpan
 	if ast2.ValidSourcePos(expr.Span.Start) {
 		__mygo_expr_0 = expr.Span
 	} else {
 		__mygo_expr_0 = ast2.PointSpan(expr.Pos)
- /*line zz_diagnostic.gen.go:46:1*/	}
+ /*line zz_diagnostic.gen.go:45:1*/	}
  /*line diagnostic.mygo:24:1*/	span := __mygo_expr_0
  /*line diagnostic.mygo:26:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(predicates, func(predicate Predicate) Predicate {
  /*line diagnostic.mygo:26:18*/		var __mygo_expr_1 Option[ast2.SourceSpan]
@@ -51,27 +50,27 @@ import . "github.com/mygo-lang/mygo/prelude"
 			__mygo_expr_1 = predicate.Definition
 		} else {
 			__mygo_expr_1 = predicate.Origin
- /*line zz_diagnostic.gen.go:54:1*/		}
+ /*line zz_diagnostic.gen.go:53:1*/		}
  /*line diagnostic.mygo:26:18*/		definition := __mygo_expr_1
  /*line diagnostic.mygo:30:15*/		var __mygo_expr_2 Option[ast2.SourceSpan]
  /*line diagnostic.mygo:30:18*/		if (instantiate || MygoIN6OptionM6IsNone[ast2.SourceSpan](predicate.Origin)) && ast2.ValidSourcePos(span.Start) {
  /*line diagnostic.mygo:30:15*/			__mygo_expr_2 = Some[ast2.SourceSpan](span)
 		} else {
 			__mygo_expr_2 = predicate.Origin
- /*line zz_diagnostic.gen.go:61:1*/		}
+ /*line zz_diagnostic.gen.go:60:1*/		}
  /*line diagnostic.mygo:31:19*/		var __mygo_expr_3 Option[ast2.SourceSpan]
 		if instantiate {
 			__mygo_expr_3 = definition
 		} else {
 			__mygo_expr_3 = predicate.Definition
- /*line zz_diagnostic.gen.go:67:1*/		}
+ /*line zz_diagnostic.gen.go:66:1*/		}
  /*line diagnostic.mygo:28:5*/		return Predicate{ClassName: predicate.ClassName, Args: predicate.Args, Origin: __mygo_expr_2, Definition: __mygo_expr_3}
- /*line zz_diagnostic.gen.go:69:1*/	})
+ /*line zz_diagnostic.gen.go:68:1*/	})
 }
  /*line diagnostic.mygo:36:1*/func instantiateQualifiedAt(scheme Scheme, state InferState, expr ast2.Expr) QualifiedType {
 	qualified := instantiateQualified(scheme, state)
  /*line diagnostic.mygo:38:3*/	return QualifiedType{Body: qualified.Body, Predicates: locatePredicates(qualified.Predicates, expr, true)}
- /*line zz_diagnostic.gen.go:74:1*/}
+ /*line zz_diagnostic.gen.go:73:1*/}
  /*line diagnostic.mygo:41:1*/func predicateDiagnostic(diagnostic ast2.Diagnostic, predicate Predicate) ast2.Diagnostic {
  /*line diagnostic.mygo:42:17*/	__mygo_expr_0 := predicate.Origin
 	var __mygo_expr_1 ast2.Diagnostic
@@ -81,7 +80,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[ast2.SourceSpan]); ok {
 			__mygo_expr_1 = diagnostic
 		} else {
- /*line zz_diagnostic.gen.go:84:1*/		}
+ /*line zz_diagnostic.gen.go:83:1*/		}
 	}
  /*line diagnostic.mygo:41:1*/	located := __mygo_expr_1
  /*line diagnostic.mygo:46:3*/	__mygo_expr_3 := predicate.Definition
@@ -92,10 +91,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_3.(Option__None[ast2.SourceSpan]); ok {
 			__mygo_expr_4 = located
 		} else {
- /*line zz_diagnostic.gen.go:95:1*/		}
+ /*line zz_diagnostic.gen.go:94:1*/		}
 	}
  /*line diagnostic.mygo:46:3*/	return __mygo_expr_4
- /*line zz_diagnostic.gen.go:98:1*/}
+ /*line zz_diagnostic.gen.go:97:1*/}
  /*line diagnostic.mygo:52:1*/func switchCaseDiagnostic(diagnostic ast2.Diagnostic, previous Option[ast2.SourcePos], current ast2.SourcePos) ast2.Diagnostic {
 	located := ast2.LocateDiagnostic(diagnostic, ast2.PointSpan(current))
  /*line diagnostic.mygo:54:3*/	var __mygo_expr_0 ast2.Diagnostic
@@ -105,37 +104,59 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := previous.(Option__None[ast2.SourcePos]); ok {
 			__mygo_expr_0 = located
 		} else {
- /*line zz_diagnostic.gen.go:108:1*/		}
+ /*line zz_diagnostic.gen.go:107:1*/		}
 	}
  /*line diagnostic.mygo:54:3*/	return __mygo_expr_0
- /*line zz_diagnostic.gen.go:111:1*/}
+ /*line zz_diagnostic.gen.go:110:1*/}
  /*line diagnostic.mygo:60:1*/func typedDeclarationPositions(decls []ast2.Decl, positions []ast2.SourcePos) []ast2.SourcePos {
- /*line diagnostic.mygo:61:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(decls, 0)
-	var __mygo_expr_1 []ast2.SourcePos
-	if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
-		__mygo_expr_1 = []ast2.SourcePos{}
- /*line zz_diagnostic.gen.go:117:1*/	} else {
- /*line diagnostic.mygo:61:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line diagnostic.mygo:64:7*/			rest := typedDeclarationPositions(common2.SliceDrop(decls, 1), common2.SliceDrop(positions, 1))
- /*line diagnostic.mygo:65:7*/			var __mygo_expr_3 []ast2.SourcePos
-			if _, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImportDecl); ok {
-				__mygo_expr_3 = rest
+ /*line diagnostic.mygo:61:3*/	return typedDeclarationPositionsFrom(decls, positions, 0, []ast2.SourcePos{})
+ /*line zz_diagnostic.gen.go:113:1*/}
+ /*line diagnostic.mygo:68:1*/func typedDeclarationPositionsFrom(decls []ast2.Decl, positions []ast2.SourcePos, index int, output []ast2.SourcePos) []ast2.SourcePos {
+	return __mygo_mt_typeinference2_typedDeclarationPositionsFrom(decls, positions, index, output, 0)
+ /*line zz_diagnostic.gen.go:116:1*/}
+func __mygo_mt_typeinference2_typedDeclarationPositionsFrom(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.SourcePos, __mygo_mt_p2 int, __mygo_mt_p3 []ast2.SourcePos, __mygo_state int) []ast2.SourcePos {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line diagnostic.mygo:74:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line diagnostic.mygo:75:5*/				return __mygo_mt_p3
  /*line zz_diagnostic.gen.go:123:1*/			} else {
- /*line diagnostic.mygo:68:11*/				__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(positions, 0)
-				var __mygo_expr_5 []ast2.SourcePos
-				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.SourcePos]); ok {
-					__mygo_expr_5 = MygoIN5SliceM7Prepend(rest, __mygo_match___mygo_expr_6.F0)
-				} else {
-					if _, ok := __mygo_expr_4.(Option__None[ast2.SourcePos]); ok {
-						__mygo_expr_5 = MygoIN5SliceM7Prepend(rest, ast2.SourcePos{SourceName: "", Line: 0, Column: 0})
-					} else {
- /*line zz_diagnostic.gen.go:132:1*/					}
+ /*line diagnostic.mygo:77:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
+ /*line diagnostic.mygo:78:20*/					return __mygo_mt_p3
+ /*line zz_diagnostic.gen.go:127:1*/				} else {
+ /*line diagnostic.mygo:77:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line diagnostic.mygo:80:20*/						var __mygo_expr_2 []ast2.SourcePos
+						if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+							__mygo_expr_2 = __mygo_mt_p3
+ /*line zz_diagnostic.gen.go:132:1*/						} else {
+ /*line diagnostic.mygo:83:13*/							__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+							var __mygo_expr_4 []ast2.SourcePos
+							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.SourcePos]); ok {
+								__mygo_expr_4 = MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_5.F0)
+							} else {
+								if _, ok := __mygo_expr_3.(Option__None[ast2.SourcePos]); ok {
+									__mygo_expr_4 = MygoIN5SliceM6Append(__mygo_mt_p3, ast2.SourcePos{SourceName: "", Line: 0, Column: 0})
+								} else {
+ /*line zz_diagnostic.gen.go:141:1*/								}
+							}
+ /*line diagnostic.mygo:80:20*/							__mygo_expr_2 = __mygo_expr_4
+ /*line zz_diagnostic.gen.go:144:1*/						}
+ /*line diagnostic.mygo:80:9*/						next := __mygo_expr_2
+ /*line diagnostic.mygo:89:9*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2 + 1
+						__tail_3 := next
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+						__mygo_state = 0
+						continue
+ /*line diagnostic.mygo:77:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_diagnostic.gen.go:155:1*/					}
 				}
- /*line diagnostic.mygo:65:7*/				__mygo_expr_3 = __mygo_expr_5
- /*line zz_diagnostic.gen.go:135:1*/			}
- /*line diagnostic.mygo:61:3*/			__mygo_expr_1 = __mygo_expr_3
-		} else {
- /*line zz_diagnostic.gen.go:138:1*/		}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
 	}
- /*line diagnostic.mygo:61:3*/	return __mygo_expr_1
- /*line zz_diagnostic.gen.go:141:1*/}
+}

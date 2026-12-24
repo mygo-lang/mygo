@@ -44,21 +44,21 @@ func lexStep(state: LexerState) -> LexStepOutcome using StringRuneIndex
   else
     let start = lexPosition(state)
     if isSpace(raw) then
-      lexWhitespace(lexAdvance(state, raw), start, raw)
+      lexWhitespace(lexAdvance(state, raw), start)
     elsif raw == "#" then
-      lexComment(lexAdvance(state, raw), start, raw)
+      lexComment(lexAdvance(state, raw), start)
     elsif raw == "\"" && tripleQuoteAt(state) then
-      lexTripleQuoted(lexAdvance(lexAdvance(lexAdvance(state, raw), raw), raw), start, "\"\"\"")
+      lexTripleQuoted(lexAdvance(lexAdvance(lexAdvance(state, raw), raw), raw), start)
     elsif raw == "\"" then
-      lexQuoted(lexAdvance(state, raw), start, raw, "\"", false)
+      lexQuoted(lexAdvance(state, raw), start, "\"", false)
     elsif raw == "`" then
-      lexQuoted(lexAdvance(state, raw), start, raw, "`", false)
+      lexQuoted(lexAdvance(state, raw), start, "`", false)
     elsif raw == "'" then
-      lexQuoted(lexAdvance(state, raw), start, raw, "'", false)
+      lexQuoted(lexAdvance(state, raw), start, "'", false)
     elsif raw >= "0" && raw <= "9" then
-      lexNumber(lexAdvance(state, raw), start, raw)
+      lexNumber(lexAdvance(state, raw), start)
     elsif isWordChar(raw) then
-      lexWord(lexAdvance(state, raw), start, raw)
+      lexWord(lexAdvance(state, raw), start)
     else
       lexSymbol(state, start)
     end
@@ -92,37 +92,35 @@ end
 
 func lexWhitespace(
   state: LexerState,
-  start: ps.Position,
-  raw: String
+  start: ps.Position
 ) -> LexStepOutcome using StringRuneIndex
   let next = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
   if next == "" || !isSpace(next) then
-    lexEmitTrivia(state, start, CstTriviaKind.Whitespace, raw)
+    lexEmitTrivia(state, start, CstTriviaKind.Whitespace)
   else
-    lexWhitespace(lexAdvance(state, next), start, raw + next)
+    lexWhitespace(lexAdvance(state, next), start)
   end
 end
 
 func lexComment(
   state: LexerState,
-  start: ps.Position,
-  raw: String
+  start: ps.Position
 ) -> LexStepOutcome using StringRuneIndex
   let next = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
   if next == "" || next == "\n" then
-    lexEmitTrivia(state, start, CstTriviaKind.Comment, raw)
+    lexEmitTrivia(state, start, CstTriviaKind.Comment)
   else
-    lexComment(lexAdvance(state, next), start, raw + next)
+    lexComment(lexAdvance(state, next), start)
   end
 end
 
 func lexWord(
   state: LexerState,
-  start: ps.Position,
-  raw: String
+  start: ps.Position
 ) -> LexStepOutcome using StringRuneIndex
   let next = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
   if next == "" || !isWordChar(next) then
+    let raw = sourceSliceOrEOF(state.Input, start.Offset, state.Offset)
     let kind = if isKeyword(raw) then
       CstTokenKind.Keyword
     elsif raw >= "0" && raw <= "9" then
@@ -130,22 +128,21 @@ func lexWord(
     else
       CstTokenKind.Identifier
     end
-    lexEmitToken(state, start, kind, raw)
+    lexEmitToken(state, start, kind)
   else
-    lexWord(lexAdvance(state, next), start, raw + next)
+    lexWord(lexAdvance(state, next), start)
   end
 end
 
 func lexNumber(
   state: LexerState,
-  start: ps.Position,
-  raw: String
+  start: ps.Position
 ) -> LexStepOutcome using StringRuneIndex
   let next = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
   if next == "" || !isNumberChar(next) then
-    lexEmitToken(state, start, CstTokenKind.Number, raw)
+    lexEmitToken(state, start, CstTokenKind.Number)
   else
-    lexNumber(lexAdvance(state, next), start, raw + next)
+    lexNumber(lexAdvance(state, next), start)
   end
 end
 
@@ -159,23 +156,21 @@ end
 
 func lexTripleQuoted(
   state: LexerState,
-  start: ps.Position,
-  raw: String
+  start: ps.Position
 ) -> LexStepOutcome using StringRuneIndex
   if tripleQuoteAt(state) then
     let quote = "\""
     lexEmitToken(
       lexAdvance(lexAdvance(lexAdvance(state, quote), quote), quote),
       start,
-      CstTokenKind.TripleStringLiteral,
-      raw + "\"\"\""
+      CstTokenKind.TripleStringLiteral
     )
   else
     let next = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
     if next == "" then
-      lexEmitToken(state, start, CstTokenKind.TripleStringLiteral, raw)
+      lexEmitToken(state, start, CstTokenKind.TripleStringLiteral)
     else
-      lexTripleQuoted(lexAdvance(state, next), start, raw + next)
+      lexTripleQuoted(lexAdvance(state, next), start)
     end
   end
 end
@@ -183,7 +178,6 @@ end
 func lexQuoted(
   state: LexerState,
   start: ps.Position,
-  raw: String,
   quote: String,
   escaped: Bool
 ) -> LexStepOutcome using StringRuneIndex
@@ -198,8 +192,7 @@ func lexQuoted(
         CstTokenKind.RuneLiteral
       else
         CstTokenKind.StringLiteral
-      end,
-      raw
+      end
     )
   elsif next == quote && !escaped then
     let kind = if quote == "`" then
@@ -209,7 +202,7 @@ func lexQuoted(
     else
       CstTokenKind.StringLiteral
     end
-    lexEmitToken(lexAdvance(state, next), start, kind, raw + next)
+    lexEmitToken(lexAdvance(state, next), start, kind)
   else
     let nextEscaped = if quote == "`" then
       false
@@ -218,7 +211,7 @@ func lexQuoted(
     else
       next == "\\"
     end
-    lexQuoted(lexAdvance(state, next), start, raw + next, quote, nextEscaped)
+    lexQuoted(lexAdvance(state, next), start, quote, nextEscaped)
   end
 end
 
@@ -227,11 +220,11 @@ func lexSymbol(state: LexerState, start: ps.Position) -> LexStepOutcome using St
   let multi = if isMultiSymbol(two) => two else ""
   if multi == "" then
     let raw = sourceSliceOrEOF(state.Input, state.Index, state.Index + 1)
-    lexEmitToken(lexAdvance(state, raw), start, CstTokenKind.Symbol, raw)
+    lexEmitToken(lexAdvance(state, raw), start, CstTokenKind.Symbol)
   else
     let first = sourceSliceOrEOF(multi, 0, 1)
     let second = sourceSliceOrEOF(multi, 1, 2)
-    lexEmitToken(lexAdvance(lexAdvance(state, first), second), start, CstTokenKind.Symbol, multi)
+    lexEmitToken(lexAdvance(lexAdvance(state, first), second), start, CstTokenKind.Symbol)
   end
 end
 
@@ -253,9 +246,12 @@ end
 func lexEmitToken(
   state: LexerState,
   start: ps.Position,
-  kind: CstTokenKind,
-  raw: String
+  kind: CstTokenKind
 ) -> LexStepOutcome using StringRuneIndex
+  # The scanners consume a contiguous byte range, so the token text is exactly
+  # the source span from the token start to the current offset.  Slice it once
+  # here instead of accumulating one byte per scanner step.
+  let raw = sourceSliceOrEOF(state.Input, start.Offset, state.Offset)
   let item = CstToken {
     Kind: kind,
     Raw: raw,
@@ -279,9 +275,9 @@ end
 func lexEmitTrivia(
   state: LexerState,
   start: ps.Position,
-  kind: CstTriviaKind,
-  raw: String
+  kind: CstTriviaKind
 ) -> LexStepOutcome using StringRuneIndex
+  let raw = sourceSliceOrEOF(state.Input, start.Offset, state.Offset)
   let item = CstTrivia {
     Kind: kind,
     Raw: raw,

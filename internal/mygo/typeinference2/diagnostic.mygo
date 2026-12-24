@@ -58,19 +58,36 @@ func switchCaseDiagnostic(diagnostic: ast2.Diagnostic, previous: Option[ast2.Sou
 end
 
 func typedDeclarationPositions(decls: Slice[ast2.Decl], positions: Slice[ast2.SourcePos]) -> Slice[ast2.SourcePos]
-  switch decls.Get(0)
-    case None => []
-    case Some(decl) then
-      let rest = typedDeclarationPositions(common2.SliceDrop(decls, 1), common2.SliceDrop(positions, 1))
-      switch decl
-        case ImportDecl(_, _) => rest
-        case _ then
-          switch positions.Get(0)
-            case Some(pos) => rest.Prepend(pos)
-            case None => rest.Prepend(ast2.SourcePos { SourceName: "", Line: 0, Column: 0 })
+  typedDeclarationPositionsFrom(decls, positions, 0, [])
+end
+
+# One index-bounded pass appends each non-import position in source order.
+# The previous form recursed on the tail and Prepended the head, copying the
+# whole accumulated list per declaration, which made a declaration-heavy
+# package quadratic in both time and allocated bytes.
+func typedDeclarationPositionsFrom(
+  decls: Slice[ast2.Decl],
+  positions: Slice[ast2.SourcePos],
+  index: Int,
+  output: Slice[ast2.SourcePos]
+) -> Slice[ast2.SourcePos]
+  if index >= decls.Len() then
+    output
+  else
+    switch decls.Get(index)
+      case None => output
+      case Some(decl) then
+        let next = switch decl
+          case ImportDecl(_, _) => output
+          case _ then
+            switch positions.Get(index)
+              case Some(pos) => output.Append(pos)
+              case None => output.Append(ast2.SourcePos { SourceName: "", Line: 0, Column: 0 })
+            end
           end
         end
-      end
+        typedDeclarationPositionsFrom(decls, positions, index + 1, next)
     end
   end
+end
 end

@@ -4,29 +4,44 @@ import ps "github.com/mygo-lang/mygo/lib/text/parsec"
 import strings "go:strings"
 
 func groupTopLevelDeclarations(items: Slice[CstElement]) -> Slice[CstElement]
-  let startPos = nextDeclarationStart(items, 0)
-  if startPos < 0 then
-    items
+  groupTopLevelDeclarationsFrom(items, 0, [])
+end
+
+# groupTopLevelDeclarationsFrom is a left fold with an owned output
+# accumulator.  The raw leaves before each declaration are appended once, then
+# the declaration node, so the walk is linear in the element count instead of
+# re-copying the accumulated prefix for every declaration.  nextDeclarationStart
+# only scans forward, so searching the whole slice from the running index finds
+# the same boundaries the old suffix recursion found.
+func groupTopLevelDeclarationsFrom(items: Slice[CstElement], index: Int, output: Slice[CstElement]) -> Slice[CstElement]
+  if index >= items.Len() then
+    output
   else
-    let finish = nextDeclarationStart(items, startPos + 1)
-    let endPos = if finish < 0 => items.Len() else finish
-    switch cstElementSlice(items, startPos, endPos)
-      case None => items
-      case Some(body) then
-        switch (body.Get(0), body.Get(body.Len() - 1))
-          case (Some(first), Some(last)) then
-            let declaration = CstElement.NodeElement(Ref.new(CstNode {
-              Kind: CstNodeKind.Declaration,
-              Span: ps.SourceSpan { Start: cstElementSpan(first).Start, End: cstElementSpan(last).End },
-              Children: body,
-              HasError: false,
-            }))
-            joinCstElements(
-              joinCstElements(cstElementSliceOrEmpty(items, 0, startPos), [declaration]),
-              groupTopLevelDeclarations(cstElementSliceOrEmpty(items, endPos, items.Len()))
-            )
+    let startPos = nextDeclarationStart(items, index)
+    if startPos < 0 then
+      appendCstElements(output, cstElementSliceOrEmpty(items, index, items.Len()))
+    else
+      let finish = nextDeclarationStart(items, startPos + 1)
+      let endPos = if finish < 0 => items.Len() else finish
+      switch cstElementSlice(items, startPos, endPos)
+        case None => appendCstElements(output, cstElementSliceOrEmpty(items, index, items.Len()))
+        case Some(body) then
+          switch (body.Get(0), body.Get(body.Len() - 1))
+            case (Some(first), Some(last)) then
+              let declaration = CstElement.NodeElement(Ref.new(CstNode {
+                Kind: CstNodeKind.Declaration,
+                Span: ps.SourceSpan { Start: cstElementSpan(first).Start, End: cstElementSpan(last).End },
+                Children: body,
+                HasError: false,
+              }))
+              groupTopLevelDeclarationsFrom(
+                items,
+                endPos,
+                appendCstElements(appendCstElements(output, cstElementSliceOrEmpty(items, index, startPos)), [declaration])
+              )
+            end
+            case _ => appendCstElements(output, cstElementSliceOrEmpty(items, index, items.Len()))
           end
-          case _ => items
         end
       end
     end
@@ -528,7 +543,10 @@ func cstListToSliceInto(items: Option[List[CstElement]], output: Slice[CstElemen
 end
 
 func joinCstElements(left: Slice[CstElement], right: Slice[CstElement]) -> Slice[CstElement]
-  cstListToSlice(cstSliceToList(left, cstSliceToList(right, None)))
+  # Copy the left elements into fresh storage, then append the right ones.
+  # A borrowed sub-slice shares its backing array with the source, so the
+  # result must never reuse left's storage (see cstElementSlice).
+  appendCstElements(appendCstElements([], left), right)
 end
 
 func cstSliceToList(items: Slice[CstElement], tail: Option[List[CstElement]]) -> Option[List[CstElement]]
@@ -817,7 +835,7 @@ func syntaxTypeRunsFrom(items: Slice[CstElement], index: Int, output: Slice[CstE
           syntaxTypeRunsFrom(items, index + 1, output.Append(item))
         else
           let finish = syntaxRunEnd(items, index)
-          syntaxTypeRunsFrom(items, finish, joinCstElements(output, syntaxTypeOneRun(items, index, finish)))
+          syntaxTypeRunsFrom(items, finish, appendCstElements(output, syntaxTypeOneRun(items, index, finish)))
         end
     end
   end
@@ -1025,7 +1043,7 @@ func functionBodyStatementsFrom(items: Slice[CstElement], index: Int, output: Sl
           functionBodyStatementsFrom(items, index + 1, output.Append(item))
         else
           let finish = syntaxStatementFinish(items, index)
-          functionBodyStatementsFrom(items, finish, joinCstElements(output, syntaxStatementNode(items, index, finish)))
+          functionBodyStatementsFrom(items, finish, appendCstElements(output, syntaxStatementNode(items, index, finish)))
         end
     end
   end

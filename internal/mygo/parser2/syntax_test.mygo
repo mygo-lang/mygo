@@ -2848,3 +2848,55 @@ func switchCaseRunePatternsAre(cases: Slice[ast2.SwitchCase], index: Int) -> Boo
     end
   end
 end
+
+# TestCstConcatenationKeepsFreshStorage is the aliasing regression for the
+# owned-accumulator grouping.  A borrowed prefix shares its backing array with
+# the source, so join and the grouped result must own fresh storage: appending
+# into them must never overwrite live source elements.
+func TestCstConcatenationKeepsFreshStorage(t: Ref[testing.T]) -> ()
+  let tokenA = CstToken { Kind: CstTokenKind.Identifier, Raw: "a", Span: syntaxSpan(0, 1) }
+  let tokenB = CstToken { Kind: CstTokenKind.Identifier, Raw: "b", Span: syntaxSpan(1, 2) }
+  let sentinel = CstToken { Kind: CstTokenKind.Identifier, Raw: "sentinel", Span: syntaxSpan(2, 10) }
+  let tokenC = CstToken { Kind: CstTokenKind.Identifier, Raw: "c", Span: syntaxSpan(10, 11) }
+  let tokenD = CstToken { Kind: CstTokenKind.Identifier, Raw: "d", Span: syntaxSpan(11, 12) }
+  var source: Slice[CstElement] = []
+  source = source.Append(CstElement.TokenElement(tokenA))
+  source = source.Append(CstElement.TokenElement(tokenB))
+  source = source.Append(CstElement.TokenElement(sentinel))
+  switch source.Slice(0, 2)
+    case None => t.Fatal("borrowed prefix must exist")
+    case Some(prefix) then
+      let joined = joinCstElements(prefix, [CstElement.TokenElement(tokenC)])
+      let grown = joined.Append(CstElement.TokenElement(tokenD))
+      if cstElementsRawText(joined) != "abc" || cstElementsRawText(grown) != "abcd" then
+        t.Fatal("join must keep element order")
+      end
+      let joinedEmptyRight = joinCstElements(prefix, [])
+      let grownEmptyRight = joinedEmptyRight.Append(CstElement.TokenElement(tokenC))
+      if cstElementsRawText(joinedEmptyRight) != "ab" || cstElementsRawText(grownEmptyRight) != "abc" then
+        t.Fatal("join with an empty right side must keep element order")
+      end
+      if cstElementsRawText(source) != "absentinel" then
+        t.Fatal("appending into a joined result overwrote live source elements")
+      end
+    end
+  end
+  var declSource: Slice[CstElement] = []
+  declSource = declSource.Append(CstElement.TokenElement(CstToken { Kind: CstTokenKind.Keyword, Raw: "let", Span: syntaxSpan(0, 3) }))
+  declSource = declSource.Append(CstElement.TokenElement(tokenA))
+  declSource = declSource.Append(CstElement.TokenElement(sentinel))
+  let grouped = groupTopLevelDeclarations(declSource)
+  let grownGrouped = grouped.Append(CstElement.TokenElement(tokenD))
+  if grouped.Len() != 1 || grownGrouped.Len() != 2 then
+    t.Fatal("grouping must produce one declaration node")
+  end
+  if cstElementsRawText(declSource) != "letasentinel" then
+    t.Fatal("appending into a grouped result overwrote live source elements")
+  end
+end
+
+func cstElementsRawText(items: Slice[CstElement]) -> String
+  items.Fold("", func(text: String, item: CstElement) -> String
+    text + cstElementRaw(item)
+  end)
+end

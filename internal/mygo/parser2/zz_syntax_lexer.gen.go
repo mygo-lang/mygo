@@ -73,28 +73,28 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line syntax_lexer.mygo:42:3*/	} else {
 		start := lexPosition(state)
  /*line syntax_lexer.mygo:46:5*/		if isSpace(raw) {
- /*line syntax_lexer.mygo:47:7*/			return lexWhitespace(lexAdvance(state, raw), start, raw)
+ /*line syntax_lexer.mygo:47:7*/			return lexWhitespace(lexAdvance(state, raw), start)
  /*line syntax_lexer.mygo:46:5*/		} else {
  /*line syntax_lexer.mygo:48:11*/			if raw == "#" {
- /*line syntax_lexer.mygo:49:7*/				return lexComment(lexAdvance(state, raw), start, raw)
+ /*line syntax_lexer.mygo:49:7*/				return lexComment(lexAdvance(state, raw), start)
  /*line syntax_lexer.mygo:48:11*/			} else {
  /*line syntax_lexer.mygo:50:11*/				if raw == "\"" && tripleQuoteAt(state) {
- /*line syntax_lexer.mygo:51:7*/					return lexTripleQuoted(lexAdvance(lexAdvance(lexAdvance(state, raw), raw), raw), start, "\"\"\"")
+ /*line syntax_lexer.mygo:51:7*/					return lexTripleQuoted(lexAdvance(lexAdvance(lexAdvance(state, raw), raw), raw), start)
  /*line syntax_lexer.mygo:50:11*/				} else {
  /*line syntax_lexer.mygo:52:11*/					if raw == "\"" {
- /*line syntax_lexer.mygo:53:7*/						return lexQuoted(lexAdvance(state, raw), start, raw, "\"", false)
+ /*line syntax_lexer.mygo:53:7*/						return lexQuoted(lexAdvance(state, raw), start, "\"", false)
  /*line syntax_lexer.mygo:52:11*/					} else {
  /*line syntax_lexer.mygo:54:11*/						if raw == "`" {
- /*line syntax_lexer.mygo:55:7*/							return lexQuoted(lexAdvance(state, raw), start, raw, "`", false)
+ /*line syntax_lexer.mygo:55:7*/							return lexQuoted(lexAdvance(state, raw), start, "`", false)
  /*line syntax_lexer.mygo:54:11*/						} else {
  /*line syntax_lexer.mygo:56:11*/							if raw == "'" {
- /*line syntax_lexer.mygo:57:7*/								return lexQuoted(lexAdvance(state, raw), start, raw, "'", false)
+ /*line syntax_lexer.mygo:57:7*/								return lexQuoted(lexAdvance(state, raw), start, "'", false)
  /*line syntax_lexer.mygo:56:11*/							} else {
  /*line syntax_lexer.mygo:58:11*/								if raw >= "0" && raw <= "9" {
- /*line syntax_lexer.mygo:59:7*/									return lexNumber(lexAdvance(state, raw), start, raw)
+ /*line syntax_lexer.mygo:59:7*/									return lexNumber(lexAdvance(state, raw), start)
  /*line syntax_lexer.mygo:58:11*/								} else {
  /*line syntax_lexer.mygo:60:11*/									if isWordChar(raw) {
- /*line syntax_lexer.mygo:61:7*/										return lexWord(lexAdvance(state, raw), start, raw)
+ /*line syntax_lexer.mygo:61:7*/										return lexWord(lexAdvance(state, raw), start)
  /*line syntax_lexer.mygo:60:11*/									} else {
  /*line syntax_lexer.mygo:63:7*/										return lexSymbol(state, start)
  /*line zz_syntax_lexer.gen.go:100:1*/									}
@@ -125,31 +125,31 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line zz_syntax_lexer.gen.go:125:1*/	}
  /*line syntax_lexer.mygo:73:3*/	return LexerState{Input: state.Input, Index: state.Index + 1, Offset: state.Offset + MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len([]byte(raw)), Line: __mygo_expr_0, Column: __mygo_expr_1, Elements: state.Elements, Tokens: state.Tokens, Trivia: state.Trivia}
  /*line zz_syntax_lexer.gen.go:127:1*/}
- /*line syntax_lexer.mygo:93:1*/func lexWhitespace(state LexerState, start ps.Position, raw string) LexStepOutcome {
-	return __mygo_mt_parser2_lexWhitespace(state, start, raw, 0)
+ /*line syntax_lexer.mygo:93:1*/func lexWhitespace(state LexerState, start ps.Position) LexStepOutcome {
+	return __mygo_mt_parser2_lexWhitespace(state, start, 0)
  /*line zz_syntax_lexer.gen.go:130:1*/}
- /*line syntax_lexer.mygo:106:1*/func lexComment(state LexerState, start ps.Position, raw string) LexStepOutcome {
-	return __mygo_mt_parser2_lexComment(state, start, raw, 0)
+ /*line syntax_lexer.mygo:105:1*/func lexComment(state LexerState, start ps.Position) LexStepOutcome {
+	return __mygo_mt_parser2_lexComment(state, start, 0)
  /*line zz_syntax_lexer.gen.go:133:1*/}
- /*line syntax_lexer.mygo:119:1*/func lexWord(state LexerState, start ps.Position, raw string) LexStepOutcome {
-	return __mygo_mt_parser2_lexWord(state, start, raw, 0)
+ /*line syntax_lexer.mygo:117:1*/func lexWord(state LexerState, start ps.Position) LexStepOutcome {
+	return __mygo_mt_parser2_lexWord(state, start, 0)
  /*line zz_syntax_lexer.gen.go:136:1*/}
- /*line syntax_lexer.mygo:139:1*/func lexNumber(state LexerState, start ps.Position, raw string) LexStepOutcome {
-	return __mygo_mt_parser2_lexNumber(state, start, raw, 0)
+ /*line syntax_lexer.mygo:137:1*/func lexNumber(state LexerState, start ps.Position) LexStepOutcome {
+	return __mygo_mt_parser2_lexNumber(state, start, 0)
  /*line zz_syntax_lexer.gen.go:139:1*/}
- /*line syntax_lexer.mygo:152:1*/func isNumberChar(raw string) bool {
- /*line syntax_lexer.mygo:153:3*/	return isWordChar(raw) || raw == "."
+ /*line syntax_lexer.mygo:149:1*/func isNumberChar(raw string) bool {
+ /*line syntax_lexer.mygo:150:3*/	return isWordChar(raw) || raw == "."
  /*line zz_syntax_lexer.gen.go:142:1*/}
- /*line syntax_lexer.mygo:156:1*/func tripleQuoteAt(state LexerState) bool {
- /*line syntax_lexer.mygo:157:3*/	return sourceSliceOrEOF(state.Input, state.Index, state.Index+3) == "\"\"\""
+ /*line syntax_lexer.mygo:153:1*/func tripleQuoteAt(state LexerState) bool {
+ /*line syntax_lexer.mygo:154:3*/	return sourceSliceOrEOF(state.Input, state.Index, state.Index+3) == "\"\"\""
  /*line zz_syntax_lexer.gen.go:145:1*/}
- /*line syntax_lexer.mygo:160:1*/func lexTripleQuoted(state LexerState, start ps.Position, raw string) LexStepOutcome {
-	return __mygo_mt_parser2_lexTripleQuoted(state, start, raw, 0)
+ /*line syntax_lexer.mygo:157:1*/func lexTripleQuoted(state LexerState, start ps.Position) LexStepOutcome {
+	return __mygo_mt_parser2_lexTripleQuoted(state, start, 0)
  /*line zz_syntax_lexer.gen.go:148:1*/}
- /*line syntax_lexer.mygo:183:1*/func lexQuoted(state LexerState, start ps.Position, raw string, quote string, escaped bool) LexStepOutcome {
-	return __mygo_mt_parser2_lexQuoted(state, start, raw, quote, escaped, 0)
+ /*line syntax_lexer.mygo:178:1*/func lexQuoted(state LexerState, start ps.Position, quote string, escaped bool) LexStepOutcome {
+	return __mygo_mt_parser2_lexQuoted(state, start, quote, escaped, 0)
  /*line zz_syntax_lexer.gen.go:151:1*/}
- /*line syntax_lexer.mygo:225:1*/func lexSymbol(state LexerState, start ps.Position) LexStepOutcome {
+ /*line syntax_lexer.mygo:218:1*/func lexSymbol(state LexerState, start ps.Position) LexStepOutcome {
 	two := sourceSliceOrEOF(state.Input, state.Index, state.Index+2)
 	var __mygo_expr_0 string
 	if isMultiSymbol(two) {
@@ -157,59 +157,59 @@ import . "github.com/mygo-lang/mygo/prelude"
 	} else {
 		__mygo_expr_0 = ""
  /*line zz_syntax_lexer.gen.go:159:1*/	}
- /*line syntax_lexer.mygo:225:1*/	multi := __mygo_expr_0
- /*line syntax_lexer.mygo:228:3*/	if multi == "" {
+ /*line syntax_lexer.mygo:218:1*/	multi := __mygo_expr_0
+ /*line syntax_lexer.mygo:221:3*/	if multi == "" {
 		raw := sourceSliceOrEOF(state.Input, state.Index, state.Index+1)
- /*line syntax_lexer.mygo:230:5*/		return lexEmitToken(lexAdvance(state, raw), start, CstTokenKind__Symbol__Ctor(), raw)
- /*line syntax_lexer.mygo:228:3*/	} else {
+ /*line syntax_lexer.mygo:223:5*/		return lexEmitToken(lexAdvance(state, raw), start, CstTokenKind__Symbol__Ctor())
+ /*line syntax_lexer.mygo:221:3*/	} else {
 		first := sourceSliceOrEOF(multi, 0, 1)
 		second := sourceSliceOrEOF(multi, 1, 2)
- /*line syntax_lexer.mygo:234:5*/		return lexEmitToken(lexAdvance(lexAdvance(state, first), second), start, CstTokenKind__Symbol__Ctor(), multi)
+ /*line syntax_lexer.mygo:227:5*/		return lexEmitToken(lexAdvance(lexAdvance(state, first), second), start, CstTokenKind__Symbol__Ctor())
  /*line zz_syntax_lexer.gen.go:168:1*/	}
 }
- /*line syntax_lexer.mygo:238:1*/func isMultiSymbol(raw string) bool {
- /*line syntax_lexer.mygo:239:3*/	return raw == "=>" || raw == "->" || raw == "==" || raw == "!=" || raw == ">=" || raw == "<=" || raw == "&&" || raw == "||" || raw == "|>" || raw == "<|" || raw == "::" || raw == ".."
+ /*line syntax_lexer.mygo:231:1*/func isMultiSymbol(raw string) bool {
+ /*line syntax_lexer.mygo:232:3*/	return raw == "=>" || raw == "->" || raw == "==" || raw == "!=" || raw == ">=" || raw == "<=" || raw == "&&" || raw == "||" || raw == "|>" || raw == "<|" || raw == "::" || raw == ".."
  /*line zz_syntax_lexer.gen.go:172:1*/}
- /*line syntax_lexer.mygo:253:1*/func lexEmitToken(state LexerState, start ps.Position, kind CstTokenKind, raw string) LexStepOutcome {
+ /*line syntax_lexer.mygo:246:1*/func lexEmitToken(state LexerState, start ps.Position, kind CstTokenKind) LexStepOutcome {
+	raw := sourceSliceOrEOF(state.Input, start.Offset, state.Offset)
 	item := CstToken{Kind: kind, Raw: raw, Span: ps.SourceSpan{Start: start, End: lexPosition(state)}}
- /*line syntax_lexer.mygo:267:3*/	return LexStepOutcome__ContinueLex__Ctor(LexerState{Input: state.Input, Index: state.Index, Offset: state.Offset, Line: state.Line, Column: state.Column, Elements: MygoIN5SliceM6Append(state.Elements, CstElement__TokenElement__Ctor(item)), Tokens: MygoIN5SliceM6Append(state.Tokens, item), Trivia: state.Trivia})
- /*line zz_syntax_lexer.gen.go:176:1*/}
- /*line syntax_lexer.mygo:279:1*/func lexEmitTrivia(state LexerState, start ps.Position, kind CstTriviaKind, raw string) LexStepOutcome {
+ /*line syntax_lexer.mygo:263:3*/	return LexStepOutcome__ContinueLex__Ctor(LexerState{Input: state.Input, Index: state.Index, Offset: state.Offset, Line: state.Line, Column: state.Column, Elements: MygoIN5SliceM6Append(state.Elements, CstElement__TokenElement__Ctor(item)), Tokens: MygoIN5SliceM6Append(state.Tokens, item), Trivia: state.Trivia})
+ /*line zz_syntax_lexer.gen.go:177:1*/}
+ /*line syntax_lexer.mygo:275:1*/func lexEmitTrivia(state LexerState, start ps.Position, kind CstTriviaKind) LexStepOutcome {
+	raw := sourceSliceOrEOF(state.Input, start.Offset, state.Offset)
 	item := CstTrivia{Kind: kind, Raw: raw, Span: ps.SourceSpan{Start: start, End: lexPosition(state)}}
- /*line syntax_lexer.mygo:293:3*/	return LexStepOutcome__ContinueLex__Ctor(LexerState{Input: state.Input, Index: state.Index, Offset: state.Offset, Line: state.Line, Column: state.Column, Elements: MygoIN5SliceM6Append(state.Elements, CstElement__TriviaElement__Ctor(item)), Tokens: state.Tokens, Trivia: MygoIN5SliceM6Append(state.Trivia, item)})
- /*line zz_syntax_lexer.gen.go:180:1*/}
-func __mygo_mt_parser2_lexComment(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_state int) LexStepOutcome {
+ /*line syntax_lexer.mygo:289:3*/	return LexStepOutcome__ContinueLex__Ctor(LexerState{Input: state.Input, Index: state.Index, Offset: state.Offset, Line: state.Line, Column: state.Column, Elements: MygoIN5SliceM6Append(state.Elements, CstElement__TriviaElement__Ctor(item)), Tokens: state.Tokens, Trivia: MygoIN5SliceM6Append(state.Trivia, item)})
+ /*line zz_syntax_lexer.gen.go:182:1*/}
+func __mygo_mt_parser2_lexComment(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
 			next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:112:3*/			if next == "" || next == "\n" {
- /*line syntax_lexer.mygo:113:5*/				return lexEmitTrivia(__mygo_mt_p0, __mygo_mt_p1, CstTriviaKind__Comment__Ctor(), __mygo_mt_p2)
- /*line syntax_lexer.mygo:112:3*/			} else {
- /*line syntax_lexer.mygo:115:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line syntax_lexer.mygo:110:3*/			if next == "" || next == "\n" {
+ /*line syntax_lexer.mygo:111:5*/				return lexEmitTrivia(__mygo_mt_p0, __mygo_mt_p1, CstTriviaKind__Comment__Ctor())
+ /*line syntax_lexer.mygo:110:3*/			} else {
+ /*line syntax_lexer.mygo:113:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
 				__tail_1 := __mygo_mt_p1
-				__tail_2 := __mygo_mt_p2 + next
-				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 				__mygo_state = 0
 				continue
- /*line zz_syntax_lexer.gen.go:195:1*/			}
+ /*line zz_syntax_lexer.gen.go:196:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
 	}
 }
-func __mygo_mt_parser2_lexNumber(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_state int) LexStepOutcome {
+func __mygo_mt_parser2_lexNumber(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
 			next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:145:3*/			if next == "" || !isNumberChar(next) {
- /*line syntax_lexer.mygo:146:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, CstTokenKind__Number__Ctor(), __mygo_mt_p2)
- /*line syntax_lexer.mygo:145:3*/			} else {
- /*line syntax_lexer.mygo:148:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line syntax_lexer.mygo:142:3*/			if next == "" || !isNumberChar(next) {
+ /*line syntax_lexer.mygo:143:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, CstTokenKind__Number__Ctor())
+ /*line syntax_lexer.mygo:142:3*/			} else {
+ /*line syntax_lexer.mygo:145:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
 				__tail_1 := __mygo_mt_p1
-				__tail_2 := __mygo_mt_p2 + next
-				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 				__mygo_state = 0
 				continue
  /*line zz_syntax_lexer.gen.go:215:1*/			}
@@ -218,143 +218,140 @@ func __mygo_mt_parser2_lexNumber(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Positi
 		}
 	}
 }
-func __mygo_mt_parser2_lexQuoted(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_mt_p3 string, __mygo_mt_p4 bool, __mygo_state int) LexStepOutcome {
+func __mygo_mt_parser2_lexQuoted(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_mt_p3 bool, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
 			next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:191:3*/			if next == "" {
- /*line syntax_lexer.mygo:195:7*/				var __mygo_expr_1 CstTokenKind
-				if __mygo_mt_p3 == "`" {
+ /*line syntax_lexer.mygo:185:3*/			if next == "" {
+ /*line syntax_lexer.mygo:189:7*/				var __mygo_expr_1 CstTokenKind
+				if __mygo_mt_p2 == "`" {
 					__mygo_expr_1 = CstTokenKind__RawStringLiteral__Ctor()
 				} else {
- /*line syntax_lexer.mygo:197:13*/					var __mygo_expr_0 CstTokenKind
-					if __mygo_mt_p3 == "'" {
+ /*line syntax_lexer.mygo:191:13*/					var __mygo_expr_0 CstTokenKind
+					if __mygo_mt_p2 == "'" {
 						__mygo_expr_0 = CstTokenKind__RuneLiteral__Ctor()
 					} else {
 						__mygo_expr_0 = CstTokenKind__StringLiteral__Ctor()
  /*line zz_syntax_lexer.gen.go:236:1*/					}
- /*line syntax_lexer.mygo:195:7*/					__mygo_expr_1 = __mygo_expr_0
+ /*line syntax_lexer.mygo:189:7*/					__mygo_expr_1 = __mygo_expr_0
  /*line zz_syntax_lexer.gen.go:238:1*/				}
- /*line syntax_lexer.mygo:192:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, __mygo_expr_1, __mygo_mt_p2)
- /*line syntax_lexer.mygo:191:3*/			} else {
- /*line syntax_lexer.mygo:204:9*/				if next == __mygo_mt_p3 && !__mygo_mt_p4 {
+ /*line syntax_lexer.mygo:186:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, __mygo_expr_1)
+ /*line syntax_lexer.mygo:185:3*/			} else {
+ /*line syntax_lexer.mygo:197:9*/				if next == __mygo_mt_p2 && !__mygo_mt_p3 {
 					var __mygo_expr_3 CstTokenKind
-					if __mygo_mt_p3 == "`" {
+					if __mygo_mt_p2 == "`" {
 						__mygo_expr_3 = CstTokenKind__RawStringLiteral__Ctor()
 					} else {
- /*line syntax_lexer.mygo:207:11*/						var __mygo_expr_2 CstTokenKind
-						if __mygo_mt_p3 == "'" {
+ /*line syntax_lexer.mygo:200:11*/						var __mygo_expr_2 CstTokenKind
+						if __mygo_mt_p2 == "'" {
 							__mygo_expr_2 = CstTokenKind__RuneLiteral__Ctor()
 						} else {
 							__mygo_expr_2 = CstTokenKind__StringLiteral__Ctor()
  /*line zz_syntax_lexer.gen.go:251:1*/						}
- /*line syntax_lexer.mygo:204:9*/						__mygo_expr_3 = __mygo_expr_2
+ /*line syntax_lexer.mygo:197:9*/						__mygo_expr_3 = __mygo_expr_2
  /*line zz_syntax_lexer.gen.go:253:1*/					}
- /*line syntax_lexer.mygo:204:9*/					kind := __mygo_expr_3
- /*line syntax_lexer.mygo:212:5*/					return lexEmitToken(lexAdvance(__mygo_mt_p0, next), __mygo_mt_p1, kind, __mygo_mt_p2+next)
- /*line syntax_lexer.mygo:204:9*/				} else {
+ /*line syntax_lexer.mygo:197:9*/					kind := __mygo_expr_3
+ /*line syntax_lexer.mygo:205:5*/					return lexEmitToken(lexAdvance(__mygo_mt_p0, next), __mygo_mt_p1, kind)
+ /*line syntax_lexer.mygo:197:9*/				} else {
 					var __mygo_expr_5 bool
-					if __mygo_mt_p3 == "`" {
+					if __mygo_mt_p2 == "`" {
 						__mygo_expr_5 = false
 					} else {
- /*line syntax_lexer.mygo:216:11*/						var __mygo_expr_4 bool
-						if __mygo_mt_p4 {
+ /*line syntax_lexer.mygo:209:11*/						var __mygo_expr_4 bool
+						if __mygo_mt_p3 {
 							__mygo_expr_4 = false
 						} else {
 							__mygo_expr_4 = next == "\\"
  /*line zz_syntax_lexer.gen.go:266:1*/						}
- /*line syntax_lexer.mygo:204:9*/						__mygo_expr_5 = __mygo_expr_4
+ /*line syntax_lexer.mygo:197:9*/						__mygo_expr_5 = __mygo_expr_4
  /*line zz_syntax_lexer.gen.go:268:1*/					}
- /*line syntax_lexer.mygo:204:9*/					nextEscaped := __mygo_expr_5
- /*line syntax_lexer.mygo:221:5*/					__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line syntax_lexer.mygo:197:9*/					nextEscaped := __mygo_expr_5
+ /*line syntax_lexer.mygo:214:5*/					__tail_0 := lexAdvance(__mygo_mt_p0, next)
 					__tail_1 := __mygo_mt_p1
-					__tail_2 := __mygo_mt_p2 + next
-					__tail_3 := __mygo_mt_p3
-					__tail_4 := nextEscaped
-					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
+					__tail_2 := __mygo_mt_p2
+					__tail_3 := nextEscaped
+					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_syntax_lexer.gen.go:278:1*/				}
+ /*line zz_syntax_lexer.gen.go:277:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
 	}
 }
-func __mygo_mt_parser2_lexTripleQuoted(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_state int) LexStepOutcome {
+func __mygo_mt_parser2_lexTripleQuoted(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line syntax_lexer.mygo:165:3*/			if tripleQuoteAt(__mygo_mt_p0) {
+ /*line syntax_lexer.mygo:161:3*/			if tripleQuoteAt(__mygo_mt_p0) {
 				quote := "\""
- /*line syntax_lexer.mygo:167:5*/				return lexEmitToken(lexAdvance(lexAdvance(lexAdvance(__mygo_mt_p0, quote), quote), quote), __mygo_mt_p1, CstTokenKind__TripleStringLiteral__Ctor(), __mygo_mt_p2+"\"\"\"")
- /*line syntax_lexer.mygo:165:3*/			} else {
+ /*line syntax_lexer.mygo:163:5*/				return lexEmitToken(lexAdvance(lexAdvance(lexAdvance(__mygo_mt_p0, quote), quote), quote), __mygo_mt_p1, CstTokenKind__TripleStringLiteral__Ctor())
+ /*line syntax_lexer.mygo:161:3*/			} else {
 				next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:175:5*/				if next == "" {
- /*line syntax_lexer.mygo:176:7*/					return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, CstTokenKind__TripleStringLiteral__Ctor(), __mygo_mt_p2)
- /*line syntax_lexer.mygo:175:5*/				} else {
- /*line syntax_lexer.mygo:178:7*/					__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line syntax_lexer.mygo:170:5*/				if next == "" {
+ /*line syntax_lexer.mygo:171:7*/					return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, CstTokenKind__TripleStringLiteral__Ctor())
+ /*line syntax_lexer.mygo:170:5*/				} else {
+ /*line syntax_lexer.mygo:173:7*/					__tail_0 := lexAdvance(__mygo_mt_p0, next)
 					__tail_1 := __mygo_mt_p1
-					__tail_2 := __mygo_mt_p2 + next
-					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_syntax_lexer.gen.go:303:1*/				}
+ /*line zz_syntax_lexer.gen.go:301:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
 	}
 }
-func __mygo_mt_parser2_lexWhitespace(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_state int) LexStepOutcome {
+func __mygo_mt_parser2_lexWhitespace(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
 			next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:99:3*/			if next == "" || !isSpace(next) {
- /*line syntax_lexer.mygo:100:5*/				return lexEmitTrivia(__mygo_mt_p0, __mygo_mt_p1, CstTriviaKind__Whitespace__Ctor(), __mygo_mt_p2)
- /*line syntax_lexer.mygo:99:3*/			} else {
- /*line syntax_lexer.mygo:102:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line syntax_lexer.mygo:98:3*/			if next == "" || !isSpace(next) {
+ /*line syntax_lexer.mygo:99:5*/				return lexEmitTrivia(__mygo_mt_p0, __mygo_mt_p1, CstTriviaKind__Whitespace__Ctor())
+ /*line syntax_lexer.mygo:98:3*/			} else {
+ /*line syntax_lexer.mygo:101:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
 				__tail_1 := __mygo_mt_p1
-				__tail_2 := __mygo_mt_p2 + next
-				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 				__mygo_state = 0
 				continue
- /*line zz_syntax_lexer.gen.go:324:1*/			}
+ /*line zz_syntax_lexer.gen.go:321:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
 	}
 }
-func __mygo_mt_parser2_lexWord(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_mt_p2 string, __mygo_state int) LexStepOutcome {
+func __mygo_mt_parser2_lexWord(__mygo_mt_p0 LexerState, __mygo_mt_p1 ps.Position, __mygo_state int) LexStepOutcome {
 	for {
 		switch __mygo_state {
 		case 0:
 			next := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p0.Index, __mygo_mt_p0.Index+1)
- /*line syntax_lexer.mygo:125:3*/			if next == "" || !isWordChar(next) {
+ /*line syntax_lexer.mygo:122:3*/			if next == "" || !isWordChar(next) {
+				raw := sourceSliceOrEOF(__mygo_mt_p0.Input, __mygo_mt_p1.Offset, __mygo_mt_p0.Offset)
 				var __mygo_expr_1 CstTokenKind
-				if isKeyword(__mygo_mt_p2) {
+				if isKeyword(raw) {
 					__mygo_expr_1 = CstTokenKind__Keyword__Ctor()
 				} else {
- /*line syntax_lexer.mygo:128:11*/					var __mygo_expr_0 CstTokenKind
-					if __mygo_mt_p2 >= "0" && __mygo_mt_p2 <= "9" {
+ /*line syntax_lexer.mygo:126:11*/					var __mygo_expr_0 CstTokenKind
+					if raw >= "0" && raw <= "9" {
 						__mygo_expr_0 = CstTokenKind__Number__Ctor()
 					} else {
 						__mygo_expr_0 = CstTokenKind__Identifier__Ctor()
- /*line zz_syntax_lexer.gen.go:345:1*/					}
- /*line syntax_lexer.mygo:125:3*/					__mygo_expr_1 = __mygo_expr_0
- /*line zz_syntax_lexer.gen.go:347:1*/				}
- /*line syntax_lexer.mygo:125:3*/				kind := __mygo_expr_1
- /*line syntax_lexer.mygo:133:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, kind, __mygo_mt_p2)
- /*line syntax_lexer.mygo:125:3*/			} else {
- /*line syntax_lexer.mygo:135:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
+ /*line zz_syntax_lexer.gen.go:343:1*/					}
+ /*line syntax_lexer.mygo:122:3*/					__mygo_expr_1 = __mygo_expr_0
+ /*line zz_syntax_lexer.gen.go:345:1*/				}
+ /*line syntax_lexer.mygo:122:3*/				kind := __mygo_expr_1
+ /*line syntax_lexer.mygo:131:5*/				return lexEmitToken(__mygo_mt_p0, __mygo_mt_p1, kind)
+ /*line syntax_lexer.mygo:122:3*/			} else {
+ /*line syntax_lexer.mygo:133:5*/				__tail_0 := lexAdvance(__mygo_mt_p0, next)
 				__tail_1 := __mygo_mt_p1
-				__tail_2 := __mygo_mt_p2 + next
-				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 				__mygo_state = 0
 				continue
- /*line zz_syntax_lexer.gen.go:357:1*/			}
+ /*line zz_syntax_lexer.gen.go:354:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
