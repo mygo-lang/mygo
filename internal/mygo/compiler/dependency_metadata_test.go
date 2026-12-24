@@ -484,3 +484,40 @@ end
 		t.Fatalf("incompatible metadata diagnostic = %q", message)
 	}
 }
+
+// A warm codegen3 build rebuilds a changed package against dependencies whose
+// declarations come from cached package metadata. Those reconstructed sources
+// must carry their package import path, otherwise prelude enum tag layouts are
+// registered under an empty package and `switch` over Option/Result fails.
+func TestCodegen3WarmBuildKeepsPreludeEnumTagLayoutsFromMetadata(t *testing.T) {
+	dir := t.TempDir()
+	bootstrapTestModule(t, dir)
+	writeDependencyTestFile(t, dir, "app/app.mygo", `package app
+
+func Describe(value: Option[Int]) -> String
+  switch value
+    case None => "none"
+    case Some(_) => "some"
+  end
+end
+`)
+	t.Setenv("MYGO_CACHE", t.TempDir())
+	options := PipelineOptions{Codegen3: true, OptimizationLevel: 0}
+	if _, err := SyncBootstrapWithOptions(dir, options); err != nil {
+		t.Fatalf("cold codegen3 sync error = %v", err)
+	}
+	appPath := filepath.Join(dir, "app", "app.mygo")
+	data, err := os.ReadFile(appPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	updated := string(data) + "\nfunc Extra() -> String\n  Describe(None)\nend\n"
+	if err := os.WriteFile(appPath, []byte(updated), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// The importer changed while the prelude cache entry stays warm, so the
+	// prelude declarations are rebuilt from metadata.
+	if _, err := SyncBootstrapWithOptions(dir, options); err != nil {
+		t.Fatalf("warm codegen3 sync error = %v", err)
+	}
+}

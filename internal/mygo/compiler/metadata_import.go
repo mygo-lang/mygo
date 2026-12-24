@@ -27,7 +27,11 @@ func bootstrapReadMetadataInputs(dir string) (BootstrapInputs, error) {
 		return BootstrapInputs{}, fmt.Errorf("reconstruct MyGO exports in %s: %w", dir, err)
 	}
 	return BootstrapInputs{
-		Sources: []typeinference2.PkgDeclSource{{Path: value.Package.ImportPath, Decls: decls}},
+		Sources: []typeinference2.PkgDeclSource{{
+			Path:              value.Package.ImportPath,
+			PackageImportPath: value.Package.ImportPath,
+			Decls:             decls,
+		}},
 	}, nil
 }
 
