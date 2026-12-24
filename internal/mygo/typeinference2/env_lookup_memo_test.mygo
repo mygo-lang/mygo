@@ -1,0 +1,231 @@
+package typeinference2
+
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import testing "go:testing"
+
+func envMemoScheme(typeName: String) -> Scheme
+  Scheme { Bound: [], Predicates: [], Body: ast2.MonoType.TCon(typeName) }
+end
+
+func envMemoMatch(t: Ref[testing.T], env: Env, name: String, want: String) -> ()
+  switch envGet(env, name)
+    case Some(scheme) then
+      if !ast2.MonoEqual(scheme.Body, ast2.MonoType.TCon(want)) then
+        t.Fatalf("lookup %s = %s, want %s", name, MonoStringFull(scheme.Body), want)
+      end
+    end
+    case None => t.Fatalf("lookup %s missing, want %s", name, want)
+  end
+end
+
+func envMemoChain(env: Env, prefix: String, count: Int, typeName: String) -> Env
+  var current = env
+  var index = 0
+  while index < count
+    current = envPut(current, prefix + index.ToString(), envMemoScheme(typeName))
+    index = index + 1
+  end
+  current
+end
+
+func TestEnvMemoLongChainShadowingAndPrecedence(t: Ref[testing.T]) -> ()
+  let base = envPut(Env.New(), "base", envMemoScheme("Int"))
+  let chain = envMemoChain(base, "v", 200, "Int")
+  # Populate the ancestor memo at the deepest layer.
+  envMemoMatch(t, chain, "base", "Int")
+  envMemoMatch(t, chain, "base", "Int")
+  # Prepending a nearer binding must win even though the layer memo caches
+  # the older ancestor resolution.
+  let shadowed = envPut(chain, "base", envMemoScheme("String"))
+  envMemoMatch(t, shadowed, "base", "String")
+  envMemoMatch(t, chain, "base", "Int")
+  # Sealing a full local batch and shadowing in the new layer.
+  let full = envMemoChain(chain, "fill", 32, "Bool")
+  let sealed = envPut(full, "base", envMemoScheme("String"))
+  envMemoMatch(t, sealed, "base", "String")
+  envMemoMatch(t, full, "base", "Int")
+end
+
+func TestEnvMemoSiblingIsolation(t: Ref[testing.T]) -> ()
+  let base = envPut(Env.New(), "shared", envMemoScheme("Int"))
+  let chain = envMemoChain(base, "s", 40, "Int")
+  let left = envPut(chain, "left", envMemoScheme("String"))
+  let right = envPut(chain, "right", envMemoScheme("Bool"))
+  # Populate left's memo for a name resolved only through the shared chain
+  # and for a name that exists only in the sibling branch.
+  envMemoMatch(t, left, "shared", "Int")
+  envMemoMatch(t, left, "left", "String")
+  switch (envGet(left, "right"), envGet(right, "left"), envGet(chain, "left"), envGet(chain, "right"))
+    case (None, None, None, None) => ()
+    case _ => t.Fatalf("%s", "sibling binding leaked through the shared env memo")
+  end
+  envMemoMatch(t, right, "shared", "Int")
+  envMemoMatch(t, right, "right", "Bool")
+  # A sealed child of left must not see right's binding and must keep left's.
+  let leftFull = envMemoChain(left, "lf", 16, "Bool")
+  let leftChild = envPut(leftFull, "child", envMemoScheme("String"))
+  envMemoMatch(t, leftChild, "left", "String")
+  envMemoMatch(t, leftChild, "shared", "Int")
+  switch envGet(leftChild, "right")
+    case None => ()
+    case Some(_) => t.Fatalf("%s", "sibling binding leaked into sealed child")
+  end
+end
+
+func TestEnvMemoTypeAndValueLookupsStayDistinct(t: Ref[testing.T]) -> ()
+  let typeScheme = Scheme { Bound: [], Predicates: [], Body: ast2.MonoType.TCon("Thing") }
+  let valueScheme = envMemoScheme("Int")
+  var env = Env.New()
+  env = envPut(env, "Thing", typeScheme)
+  # Fill the first local batch to 16 so its index can hold the self-typed name.
+  env = envMemoChain(env, "pad", 15, "Bool")
+  env = envPut(env, "Thing", valueScheme)
+  envMemoMatch(t, env, "Thing", "Int")
+  switch envGetTypeScheme(env, "Thing")
+    case Some(scheme) then
+      if !ast2.MonoEqual(scheme.Body, ast2.MonoType.TCon("Thing")) then
+        t.Fatalf("type lookup = %s, want Thing", MonoStringFull(scheme.Body))
+      end
+    end
+    case None => t.Fatalf("%s", "self-typed scheme missing")
+  end
+  # Repeated lookups after the memo is populated keep both paths distinct.
+  envMemoMatch(t, env, "Thing", "Int")
+  switch envGetTypeScheme(env, "Thing")
+    case Some(scheme) then
+      if !ast2.MonoEqual(scheme.Body, ast2.MonoType.TCon("Thing")) then
+        t.Fatalf("repeated type lookup = %s, want Thing", MonoStringFull(scheme.Body))
+      end
+    end
+    case None => t.Fatalf("%s", "repeated self-typed scheme missing")
+  end
+end
+
+# envSlowGet and envSlowSelfTyped are the pre-memo recursive walks. Tests use
+# them as an oracle so the cached paths must match entry for entry.
+func envSlowGet(env: Env, name: String) -> Option[Scheme]
+  switch env.Entry
+    case Some(entry) then
+      if entry.Name == name then
+        Some(entry.Scheme)
+      else
+        envSlowGetBatch(env, name)
+      end
+    end
+    case None => envSlowGetBatch(env, name)
+  end
+end
+
+func envSlowGetBatch(env: Env, name: String) -> Option[Scheme]
+  let found = switch env.Batch
+    case Some(batch) => LookupEnvEntries(batch.Entries, name)
+    case None => None
+  end
+  switch found
+    case Some(scheme) => Some(scheme)
+    case None then
+      switch env.Parent
+        case Some(parent) => envSlowGet(parent.value(), name)
+        case None => None
+      end
+    end
+  end
+end
+
+func envSlowSelfTyped(env: Env, name: String) -> Option[Scheme]
+  switch env.Entry
+    case Some(entry) then
+      if entry.Name == name && schemeNamesType(name, entry.Scheme) then
+        Some(entry.Scheme)
+      else
+        envSlowSelfTypedBelow(env, name)
+      end
+    end
+    case None => envSlowSelfTypedBelow(env, name)
+  end
+end
+
+func envSlowSelfTypedBelow(env: Env, name: String) -> Option[Scheme]
+  switch env.Batch
+    case Some(batch) then
+      switch batch.Index.Get(name)
+        case Some(scheme) then
+          if schemeNamesType(name, scheme) then
+            Some(scheme)
+          else
+            envSlowSelfTypedParent(env, name)
+          end
+        end
+        case None => envSlowSelfTypedParent(env, name)
+      end
+    end
+    case None => envSlowSelfTypedParent(env, name)
+  end
+end
+
+func envSlowSelfTypedParent(env: Env, name: String) -> Option[Scheme]
+  switch env.Parent
+    case Some(parent) => envSlowSelfTyped(parent.value(), name)
+    case None => None
+  end
+end
+
+func envMemoMatchesOracle(t: Ref[testing.T], env: Env, name: String) -> ()
+  switch (envGet(env, name), envSlowGet(env, name))
+    case (None, None) => ()
+    case (Some(got), Some(want)) then
+      if !ast2.MonoEqual(got.Body, want.Body) then
+        t.Fatalf("envGet(%s) = %s, oracle = %s", name, MonoStringFull(got.Body), MonoStringFull(want.Body))
+      end
+    end
+    case _ => t.Fatalf("envGet(%s) disagrees with recursive oracle", name)
+  end
+  switch (envGetTypeScheme(env, name), envSlowTypeScheme(env, name))
+    case (None, None) => ()
+    case (Some(got), Some(want)) then
+      if !ast2.MonoEqual(got.Body, want.Body) then
+        t.Fatalf("envGetTypeScheme(%s) = %s, oracle = %s", name, MonoStringFull(got.Body), MonoStringFull(want.Body))
+      end
+    end
+    case _ => t.Fatalf("envGetTypeScheme(%s) disagrees with recursive oracle", name)
+  end
+end
+
+func envSlowTypeScheme(env: Env, name: String) -> Option[Scheme]
+  switch envSlowSelfTyped(env, name)
+    case Some(scheme) => Some(scheme)
+    case None => envSlowGet(env, name)
+  end
+end
+
+func TestEnvMemoMatchesRecursiveOracle(t: Ref[testing.T]) -> ()
+  let selfTyped = Scheme { Bound: [], Predicates: [], Body: ast2.MonoType.TCon("Thing") }
+  var env = Env.New()
+  env = envPut(env, "x", envMemoScheme("Int"))
+  env = envPut(env, "y", envMemoScheme("String"))
+  env = envMemoChain(env, "p", 60, "Bool")
+  env = envPut(env, "x", envMemoScheme("Float64"))
+  env = envPut(env, "Thing", selfTyped)
+  env = envPut(env, "Thing", envMemoScheme("Int"))
+  let names = ["x", "y", "p0", "p59", "missing", "Thing"]
+  var round = 0
+  while round < 2
+    var index = 0
+    while index < names.Len()
+      switch names.Get(index)
+        case Some(name) => envMemoMatchesOracle(t, env, name)
+        case None => ()
+      end
+      index = index + 1
+    end
+    round = round + 1
+  end
+  # Sibling branches still match the oracle after the shared chain is cached.
+  let left = envPut(env, "x", envMemoScheme("String"))
+  let right = envPut(env, "onlyRight", envMemoScheme("Bool"))
+  envMemoMatchesOracle(t, left, "x")
+  envMemoMatchesOracle(t, left, "Thing")
+  envMemoMatchesOracle(t, right, "x")
+  envMemoMatchesOracle(t, right, "onlyRight")
+  envMemoMatchesOracle(t, right, "missing")
+end

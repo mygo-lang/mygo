@@ -56,232 +56,269 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line benchmark_test.mygo:37:1*/	last := __mygo_expr_0
  /*line benchmark_test.mygo:49:3*/	return strings.Join(MygoIN5SliceM6Append(parts, "  "+last+"\nend\n"), "")
  /*line zz_benchmark.gen_test.go:58:1*/}
- /*line benchmark_test.mygo:52:1*/func benchGoImportSource() string {
- /*line benchmark_test.mygo:53:3*/	return "package bench\n\nimport p \"go:example.com/benchpkg\"\n\nfunc use() -> Int\n  0\nend\n"
- /*line zz_benchmark.gen_test.go:61:1*/}
- /*line benchmark_test.mygo:56:1*/func benchGoPackage(funcs int) GoPackageEntry {
+ /*line benchmark_test.mygo:52:1*/func benchSubstFoldSource(statements int) string {
+	var parts []string = []string{"package bench\n\nfunc fold() -> Int\n"}
+	index := 1
+	for index <= statements {
+		parts = MygoIN5SliceM6Append(parts, "  let v"+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+" = Some("+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+")\n")
+		index = index + 1
+ /*line zz_benchmark.gen_test.go:65:1*/	}
+ /*line benchmark_test.mygo:59:3*/	return strings.Join(MygoIN5SliceM6Append(parts, "  0\nend\n"), "")
+ /*line zz_benchmark.gen_test.go:67:1*/}
+ /*line benchmark_test.mygo:62:1*/func benchGoImportSource() string {
+ /*line benchmark_test.mygo:63:3*/	return "package bench\n\nimport p \"go:example.com/benchpkg\"\n\nfunc use() -> Int\n  0\nend\n"
+ /*line zz_benchmark.gen_test.go:70:1*/}
+ /*line benchmark_test.mygo:66:1*/func benchGoPackage(funcs int) GoPackageEntry {
 	var items []GoFuncSignature = []GoFuncSignature{}
 	index := 0
 	for index < funcs {
 		items = MygoIN5SliceM6Append(items, GoFuncSignature{Name: "Fn" + MygoIT8ToStringFN3IntGN3IntEM8ToString(index), Params: []string{"int", "string", "[]byte", "map[string]int", "func(int) string"}, Results: []string{"string", "error"}, Variadic: false, TypeParams: []string{}})
 		index = index + 1
- /*line zz_benchmark.gen_test.go:68:1*/	}
- /*line benchmark_test.mygo:69:3*/	return GoPackageEntry{Alias: "p", Path: "go:example.com/benchpkg", Origin: None[ast2.SourceSpan](), GoName: "benchpkg", Funcs: items, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}}
- /*line zz_benchmark.gen_test.go:70:1*/}
- /*line benchmark_test.mygo:80:1*/func benchMyGoImportSource() string {
- /*line benchmark_test.mygo:81:3*/	return "package bench\n\nimport dep \"example.com/benchdep\"\n\nfunc use() -> Int\n  dep.Fn0(1)\nend\n"
- /*line zz_benchmark.gen_test.go:73:1*/}
- /*line benchmark_test.mygo:84:1*/func benchMyGoPackageSource(funcs int) string {
+ /*line zz_benchmark.gen_test.go:77:1*/	}
+ /*line benchmark_test.mygo:79:3*/	return GoPackageEntry{Alias: "p", Path: "go:example.com/benchpkg", Origin: None[ast2.SourceSpan](), GoName: "benchpkg", Funcs: items, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}}
+ /*line zz_benchmark.gen_test.go:79:1*/}
+ /*line benchmark_test.mygo:90:1*/func benchMyGoImportSource() string {
+ /*line benchmark_test.mygo:91:3*/	return "package bench\n\nimport dep \"example.com/benchdep\"\n\nfunc use() -> Int\n  dep.Fn0(1)\nend\n"
+ /*line zz_benchmark.gen_test.go:82:1*/}
+ /*line benchmark_test.mygo:94:1*/func benchMyGoPackageSource(funcs int) string {
 	var parts []string = []string{"package dep\n\n"}
 	index := 0
 	for index < funcs {
 		parts = MygoIN5SliceM6Append(parts, "func Fn"+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+"(a: Int) -> Int\n  a + "+MygoIT8ToStringFN3IntGN3IntEM8ToString(index)+"\nend\n\n")
 		index = index + 1
- /*line zz_benchmark.gen_test.go:80:1*/	}
- /*line benchmark_test.mygo:91:3*/	return strings.Join(parts, "")
- /*line zz_benchmark.gen_test.go:82:1*/}
- /*line benchmark_test.mygo:94:1*/func benchPackageSource(b *testing.B, path string, source string) PkgDeclSource {
- /*line benchmark_test.mygo:95:3*/	__mygo_expr_0 := parser2.ParseFileAt(path, source)
+ /*line zz_benchmark.gen_test.go:89:1*/	}
+ /*line benchmark_test.mygo:101:3*/	return strings.Join(parts, "")
+ /*line zz_benchmark.gen_test.go:91:1*/}
+ /*line benchmark_test.mygo:104:1*/func benchPackageSource(b *testing.B, path string, source string) PkgDeclSource {
+ /*line benchmark_test.mygo:105:3*/	__mygo_expr_0 := parser2.ParseFileAt(path, source)
 	var __mygo_expr_1 PkgDeclSource
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Result__Err[ast2.File, string]); ok {
- /*line benchmark_test.mygo:97:7*/		b.Fatalf("parse %s: %v", path, __mygo_match___mygo_expr_6.F0)
- /*line benchmark_test.mygo:95:3*/		__mygo_expr_1 = PkgDeclSource{Path: path, PackageImportPath: "", Decls: []ast2.Decl{}, DeclPositions: []ast2.SourcePos{}}
- /*line zz_benchmark.gen_test.go:89:1*/	} else {
- /*line benchmark_test.mygo:95:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
- /*line benchmark_test.mygo:101:7*/			__mygo_expr_3 := ast2.AssignFileExprIDs(__mygo_match___mygo_expr_2.F0)
+ /*line benchmark_test.mygo:107:7*/		b.Fatalf("parse %s: %v", path, __mygo_match___mygo_expr_6.F0)
+ /*line benchmark_test.mygo:105:3*/		__mygo_expr_1 = PkgDeclSource{Path: path, PackageImportPath: "", Decls: []ast2.Decl{}, DeclPositions: []ast2.SourcePos{}}
+ /*line zz_benchmark.gen_test.go:98:1*/	} else {
+ /*line benchmark_test.mygo:105:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
+ /*line benchmark_test.mygo:111:7*/			__mygo_expr_3 := ast2.AssignFileExprIDs(__mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 PkgDeclSource
 			if _, ok := __mygo_expr_3.(Option__None[ast2.File]); ok {
- /*line benchmark_test.mygo:103:11*/				b.Fatalf("assign IDs for %s: None", path)
- /*line benchmark_test.mygo:101:7*/				__mygo_expr_4 = PkgDeclSource{Path: path, PackageImportPath: "", Decls: []ast2.Decl{}, DeclPositions: []ast2.SourcePos{}}
- /*line zz_benchmark.gen_test.go:96:1*/			} else {
- /*line benchmark_test.mygo:101:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.File]); ok {
+ /*line benchmark_test.mygo:113:11*/				b.Fatalf("assign IDs for %s: None", path)
+ /*line benchmark_test.mygo:111:7*/				__mygo_expr_4 = PkgDeclSource{Path: path, PackageImportPath: "", Decls: []ast2.Decl{}, DeclPositions: []ast2.SourcePos{}}
+ /*line zz_benchmark.gen_test.go:105:1*/			} else {
+ /*line benchmark_test.mygo:111:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.File]); ok {
 					__mygo_expr_4 = PkgDeclSource{Path: __mygo_match___mygo_expr_5.F0.SourceName, PackageImportPath: "", Decls: __mygo_match___mygo_expr_5.F0.Decls, DeclPositions: __mygo_match___mygo_expr_5.F0.DeclPositions}
 				} else {
- /*line zz_benchmark.gen_test.go:100:1*/				}
+ /*line zz_benchmark.gen_test.go:109:1*/				}
 			}
- /*line benchmark_test.mygo:95:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line benchmark_test.mygo:105:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_benchmark.gen_test.go:104:1*/		}
+ /*line zz_benchmark.gen_test.go:113:1*/		}
 	}
- /*line benchmark_test.mygo:95:3*/	return __mygo_expr_1
- /*line zz_benchmark.gen_test.go:107:1*/}
- /*line benchmark_test.mygo:119:1*/func benchInferPackage(b *testing.B, files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, cold bool) {
- /*line benchmark_test.mygo:126:3*/	b.ReportAllocs()
- /*line benchmark_test.mygo:127:3*/	if !cold {
+ /*line benchmark_test.mygo:105:3*/	return __mygo_expr_1
+ /*line zz_benchmark.gen_test.go:116:1*/}
+ /*line benchmark_test.mygo:129:1*/func benchInferPackage(b *testing.B, files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, cold bool) {
+ /*line benchmark_test.mygo:136:3*/	b.ReportAllocs()
+ /*line benchmark_test.mygo:137:3*/	if !cold {
 		InferPackageWithExternalDiagnostic(files, []PkgDeclSource{}, goPkgs, myGoPkgs)
 	} else {
- /*line zz_benchmark.gen_test.go:113:1*/	}
- /*line benchmark_test.mygo:130:3*/	b.ResetTimer()
- /*line benchmark_test.mygo:119:1*/	index := 0
- /*line benchmark_test.mygo:132:9*/	for index < b.N {
- /*line benchmark_test.mygo:119:1*/		if cold {
- /*line benchmark_test.mygo:134:7*/			ResetEditorInferenceCache()
- /*line benchmark_test.mygo:119:1*/		} else {
- /*line zz_benchmark.gen_test.go:120:1*/		}
- /*line benchmark_test.mygo:136:5*/		__mygo_expr_0 := InferPackageWithExternalDiagnostic(files, []PkgDeclSource{}, goPkgs, myGoPkgs)
+ /*line zz_benchmark.gen_test.go:122:1*/	}
+ /*line benchmark_test.mygo:140:3*/	b.ResetTimer()
+ /*line benchmark_test.mygo:129:1*/	index := 0
+ /*line benchmark_test.mygo:142:9*/	for index < b.N {
+ /*line benchmark_test.mygo:129:1*/		if cold {
+ /*line benchmark_test.mygo:144:7*/			ResetEditorInferenceCache()
+ /*line benchmark_test.mygo:129:1*/		} else {
+ /*line zz_benchmark.gen_test.go:129:1*/		}
+ /*line benchmark_test.mygo:146:5*/		__mygo_expr_0 := InferPackageWithExternalDiagnostic(files, []PkgDeclSource{}, goPkgs, myGoPkgs)
 		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[PackageInfo, ast2.Diagnostic]); ok {
- /*line benchmark_test.mygo:137:24*/			b.Fatalf("infer package: %v", __mygo_match___mygo_expr_1.F0)
- /*line benchmark_test.mygo:136:5*/		} else {
+ /*line benchmark_test.mygo:147:24*/			b.Fatalf("infer package: %v", __mygo_match___mygo_expr_1.F0)
+ /*line benchmark_test.mygo:146:5*/		} else {
 			if _, ok := __mygo_expr_0.(Result__Ok[PackageInfo, ast2.Diagnostic]); ok {
 			} else {
- /*line zz_benchmark.gen_test.go:127:1*/			}
+ /*line zz_benchmark.gen_test.go:136:1*/			}
 		}
- /*line benchmark_test.mygo:119:1*/		index = index + 1
- /*line zz_benchmark.gen_test.go:130:1*/	}
- /*line benchmark_test.mygo:119:1*/	return
- /*line zz_benchmark.gen_test.go:132:1*/}
- /*line benchmark_test.mygo:144:1*/func benchInferFile(b *testing.B, file ast2.File, cold bool) {
- /*line benchmark_test.mygo:145:3*/	b.ReportAllocs()
- /*line benchmark_test.mygo:146:3*/	if !cold {
+ /*line benchmark_test.mygo:129:1*/		index = index + 1
+ /*line zz_benchmark.gen_test.go:139:1*/	}
+ /*line benchmark_test.mygo:129:1*/	return
+ /*line zz_benchmark.gen_test.go:141:1*/}
+ /*line benchmark_test.mygo:154:1*/func benchInferFile(b *testing.B, file ast2.File, cold bool) {
+ /*line benchmark_test.mygo:155:3*/	b.ReportAllocs()
+ /*line benchmark_test.mygo:156:3*/	if !cold {
 		InferFileDiagnostic(file)
 	} else {
- /*line zz_benchmark.gen_test.go:138:1*/	}
- /*line benchmark_test.mygo:149:3*/	b.ResetTimer()
- /*line benchmark_test.mygo:144:1*/	index := 0
- /*line benchmark_test.mygo:151:9*/	for index < b.N {
- /*line benchmark_test.mygo:144:1*/		if cold {
- /*line benchmark_test.mygo:153:7*/			ResetEditorInferenceCache()
- /*line benchmark_test.mygo:144:1*/		} else {
- /*line zz_benchmark.gen_test.go:145:1*/		}
- /*line benchmark_test.mygo:155:5*/		__mygo_expr_0 := InferFileDiagnostic(file)
+ /*line zz_benchmark.gen_test.go:147:1*/	}
+ /*line benchmark_test.mygo:159:3*/	b.ResetTimer()
+ /*line benchmark_test.mygo:154:1*/	index := 0
+ /*line benchmark_test.mygo:161:9*/	for index < b.N {
+ /*line benchmark_test.mygo:154:1*/		if cold {
+ /*line benchmark_test.mygo:163:7*/			ResetEditorInferenceCache()
+ /*line benchmark_test.mygo:154:1*/		} else {
+ /*line zz_benchmark.gen_test.go:154:1*/		}
+ /*line benchmark_test.mygo:165:5*/		__mygo_expr_0 := InferFileDiagnostic(file)
 		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[PackageInfo, ast2.Diagnostic]); ok {
- /*line benchmark_test.mygo:156:24*/			b.Fatalf("infer file: %v", __mygo_match___mygo_expr_1.F0)
- /*line benchmark_test.mygo:155:5*/		} else {
+ /*line benchmark_test.mygo:166:24*/			b.Fatalf("infer file: %v", __mygo_match___mygo_expr_1.F0)
+ /*line benchmark_test.mygo:165:5*/		} else {
 			if _, ok := __mygo_expr_0.(Result__Ok[PackageInfo, ast2.Diagnostic]); ok {
 			} else {
- /*line zz_benchmark.gen_test.go:152:1*/			}
+ /*line zz_benchmark.gen_test.go:161:1*/			}
 		}
- /*line benchmark_test.mygo:144:1*/		index = index + 1
- /*line zz_benchmark.gen_test.go:155:1*/	}
- /*line benchmark_test.mygo:144:1*/	return
- /*line zz_benchmark.gen_test.go:157:1*/}
- /*line benchmark_test.mygo:163:1*/func benchInferDecls(b *testing.B, declarations int, cold bool) {
- /*line benchmark_test.mygo:164:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "decls.mygo", benchDeclarationSource(declarations))}, []GoPackageEntry{}, []MyGoPackageInfo{}, cold)
+ /*line benchmark_test.mygo:154:1*/		index = index + 1
+ /*line zz_benchmark.gen_test.go:164:1*/	}
+ /*line benchmark_test.mygo:154:1*/	return
+ /*line zz_benchmark.gen_test.go:166:1*/}
+ /*line benchmark_test.mygo:173:1*/func benchInferDecls(b *testing.B, declarations int, cold bool) {
+ /*line benchmark_test.mygo:174:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "decls.mygo", benchDeclarationSource(declarations))}, []GoPackageEntry{}, []MyGoPackageInfo{}, cold)
 	return
- /*line zz_benchmark.gen_test.go:161:1*/}
- /*line benchmark_test.mygo:173:1*/func benchInferBindings(b *testing.B, bindings int, cold bool) {
- /*line benchmark_test.mygo:174:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "bindings.mygo", benchBindingSource(bindings))}, []GoPackageEntry{}, []MyGoPackageInfo{}, cold)
-	return
- /*line zz_benchmark.gen_test.go:165:1*/}
- /*line benchmark_test.mygo:183:1*/func benchInferGoImports(b *testing.B, funcs int, cold bool) {
- /*line benchmark_test.mygo:184:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "goimports.mygo", benchGoImportSource())}, []GoPackageEntry{benchGoPackage(funcs)}, []MyGoPackageInfo{}, cold)
-	return
- /*line zz_benchmark.gen_test.go:169:1*/}
- /*line benchmark_test.mygo:193:1*/func benchInferMyGoImports(b *testing.B, funcs int, cold bool) {
-	dep := benchPackageSource(b, "dep.mygo", benchMyGoPackageSource(funcs))
- /*line benchmark_test.mygo:195:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "mygoimports.mygo", benchMyGoImportSource())}, []GoPackageEntry{}, []MyGoPackageInfo{MyGoPackageInfo{Alias: "dep", Path: "example.com/benchdep", Decls: dep.Decls, DynamicMetadataJSON: "", EnumIndex: BuildEnumDeclIndex(dep.Decls), ValueIndex: BuildValueDeclIndex(dep.Decls)}}, cold)
+ /*line zz_benchmark.gen_test.go:170:1*/}
+ /*line benchmark_test.mygo:183:1*/func benchInferBindings(b *testing.B, bindings int, cold bool) {
+ /*line benchmark_test.mygo:184:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "bindings.mygo", benchBindingSource(bindings))}, []GoPackageEntry{}, []MyGoPackageInfo{}, cold)
 	return
  /*line zz_benchmark.gen_test.go:174:1*/}
- /*line benchmark_test.mygo:211:1*/func benchInferReal(b *testing.B, cold bool) {
+ /*line benchmark_test.mygo:193:1*/func benchInferSubstFold(b *testing.B, statements int, cold bool) {
+ /*line benchmark_test.mygo:194:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "substfold.mygo", benchSubstFoldSource(statements))}, []GoPackageEntry{}, []MyGoPackageInfo{}, cold)
+	return
+ /*line zz_benchmark.gen_test.go:178:1*/}
+ /*line benchmark_test.mygo:203:1*/func benchInferGoImports(b *testing.B, funcs int, cold bool) {
+ /*line benchmark_test.mygo:204:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "goimports.mygo", benchGoImportSource())}, []GoPackageEntry{benchGoPackage(funcs)}, []MyGoPackageInfo{}, cold)
+	return
+ /*line zz_benchmark.gen_test.go:182:1*/}
+ /*line benchmark_test.mygo:213:1*/func benchInferMyGoImports(b *testing.B, funcs int, cold bool) {
+	dep := benchPackageSource(b, "dep.mygo", benchMyGoPackageSource(funcs))
+ /*line benchmark_test.mygo:215:3*/	benchInferPackage(b, []PkgDeclSource{benchPackageSource(b, "mygoimports.mygo", benchMyGoImportSource())}, []GoPackageEntry{}, []MyGoPackageInfo{MyGoPackageInfo{Alias: "dep", Path: "example.com/benchdep", Decls: dep.Decls, DynamicMetadataJSON: "", EnumIndex: BuildEnumDeclIndex(dep.Decls), ValueIndex: BuildValueDeclIndex(dep.Decls)}}, cold)
+	return
+ /*line zz_benchmark.gen_test.go:187:1*/}
+ /*line benchmark_test.mygo:231:1*/func benchInferReal(b *testing.B, cold bool) {
 	source := benchRealSource(b)
- /*line benchmark_test.mygo:213:3*/	__mygo_expr_0 := parser2.ParseFileAt("real.mygo", source)
+ /*line benchmark_test.mygo:233:3*/	__mygo_expr_0 := parser2.ParseFileAt("real.mygo", source)
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[ast2.File, string]); ok {
- /*line benchmark_test.mygo:214:22*/		b.Fatalf("parse real fixture: %v", __mygo_match___mygo_expr_5.F0)
- /*line zz_benchmark.gen_test.go:180:1*/	} else {
- /*line benchmark_test.mygo:213:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
- /*line benchmark_test.mygo:216:22*/			__mygo_expr_2 := ast2.AssignFileExprIDs(__mygo_match___mygo_expr_1.F0)
+ /*line benchmark_test.mygo:234:22*/		b.Fatalf("parse real fixture: %v", __mygo_match___mygo_expr_5.F0)
+ /*line zz_benchmark.gen_test.go:193:1*/	} else {
+ /*line benchmark_test.mygo:233:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
+ /*line benchmark_test.mygo:236:22*/			__mygo_expr_2 := ast2.AssignFileExprIDs(__mygo_match___mygo_expr_1.F0)
 			var __mygo_expr_3 ast2.File
 			if _, ok := __mygo_expr_2.(Option__None[ast2.File]); ok {
- /*line benchmark_test.mygo:218:11*/				b.Fatalf("%s", "assign IDs for real fixture: None")
- /*line benchmark_test.mygo:216:22*/				__mygo_expr_3 = __mygo_match___mygo_expr_1.F0
- /*line zz_benchmark.gen_test.go:187:1*/			} else {
- /*line benchmark_test.mygo:216:22*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[ast2.File]); ok {
+ /*line benchmark_test.mygo:238:11*/				b.Fatalf("%s", "assign IDs for real fixture: None")
+ /*line benchmark_test.mygo:236:22*/				__mygo_expr_3 = __mygo_match___mygo_expr_1.F0
+ /*line zz_benchmark.gen_test.go:200:1*/			} else {
+ /*line benchmark_test.mygo:236:22*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[ast2.File]); ok {
 					__mygo_expr_3 = __mygo_match___mygo_expr_4.F0
 				} else {
- /*line zz_benchmark.gen_test.go:191:1*/				}
+ /*line zz_benchmark.gen_test.go:204:1*/				}
 			}
- /*line benchmark_test.mygo:213:3*/			assigned := __mygo_expr_3
+ /*line benchmark_test.mygo:233:3*/			assigned := __mygo_expr_3
 			benchInferFile(b, assigned, cold)
 		} else {
- /*line zz_benchmark.gen_test.go:196:1*/		}
+ /*line zz_benchmark.gen_test.go:209:1*/		}
 	}
- /*line benchmark_test.mygo:213:3*/	return
- /*line zz_benchmark.gen_test.go:199:1*/}
- /*line benchmark_test.mygo:228:1*/func BenchmarkInferDecls500Cold(b *testing.B) {
- /*line benchmark_test.mygo:229:3*/	benchInferDecls(b, 500, true)
+ /*line benchmark_test.mygo:233:3*/	return
+ /*line zz_benchmark.gen_test.go:212:1*/}
+ /*line benchmark_test.mygo:248:1*/func BenchmarkInferDecls500Cold(b *testing.B) {
+ /*line benchmark_test.mygo:249:3*/	benchInferDecls(b, 500, true)
 	return
- /*line zz_benchmark.gen_test.go:203:1*/}
- /*line benchmark_test.mygo:232:1*/func BenchmarkInferDecls500Warm(b *testing.B) {
- /*line benchmark_test.mygo:233:3*/	benchInferDecls(b, 500, false)
+ /*line zz_benchmark.gen_test.go:216:1*/}
+ /*line benchmark_test.mygo:252:1*/func BenchmarkInferDecls500Warm(b *testing.B) {
+ /*line benchmark_test.mygo:253:3*/	benchInferDecls(b, 500, false)
 	return
- /*line zz_benchmark.gen_test.go:207:1*/}
- /*line benchmark_test.mygo:236:1*/func BenchmarkInferDecls2000Cold(b *testing.B) {
- /*line benchmark_test.mygo:237:3*/	benchInferDecls(b, 2000, true)
+ /*line zz_benchmark.gen_test.go:220:1*/}
+ /*line benchmark_test.mygo:256:1*/func BenchmarkInferDecls2000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:257:3*/	benchInferDecls(b, 2000, true)
 	return
- /*line zz_benchmark.gen_test.go:211:1*/}
- /*line benchmark_test.mygo:240:1*/func BenchmarkInferDecls2000Warm(b *testing.B) {
- /*line benchmark_test.mygo:241:3*/	benchInferDecls(b, 2000, false)
+ /*line zz_benchmark.gen_test.go:224:1*/}
+ /*line benchmark_test.mygo:260:1*/func BenchmarkInferDecls2000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:261:3*/	benchInferDecls(b, 2000, false)
 	return
- /*line zz_benchmark.gen_test.go:215:1*/}
- /*line benchmark_test.mygo:244:1*/func BenchmarkInferDecls8000Cold(b *testing.B) {
- /*line benchmark_test.mygo:245:3*/	benchInferDecls(b, 8000, true)
+ /*line zz_benchmark.gen_test.go:228:1*/}
+ /*line benchmark_test.mygo:264:1*/func BenchmarkInferDecls8000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:265:3*/	benchInferDecls(b, 8000, true)
 	return
- /*line zz_benchmark.gen_test.go:219:1*/}
- /*line benchmark_test.mygo:248:1*/func BenchmarkInferDecls8000Warm(b *testing.B) {
- /*line benchmark_test.mygo:249:3*/	benchInferDecls(b, 8000, false)
+ /*line zz_benchmark.gen_test.go:232:1*/}
+ /*line benchmark_test.mygo:268:1*/func BenchmarkInferDecls8000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:269:3*/	benchInferDecls(b, 8000, false)
 	return
- /*line zz_benchmark.gen_test.go:223:1*/}
- /*line benchmark_test.mygo:252:1*/func BenchmarkInferBindings500Cold(b *testing.B) {
- /*line benchmark_test.mygo:253:3*/	benchInferBindings(b, 500, true)
+ /*line zz_benchmark.gen_test.go:236:1*/}
+ /*line benchmark_test.mygo:272:1*/func BenchmarkInferBindings500Cold(b *testing.B) {
+ /*line benchmark_test.mygo:273:3*/	benchInferBindings(b, 500, true)
 	return
- /*line zz_benchmark.gen_test.go:227:1*/}
- /*line benchmark_test.mygo:256:1*/func BenchmarkInferBindings500Warm(b *testing.B) {
- /*line benchmark_test.mygo:257:3*/	benchInferBindings(b, 500, false)
+ /*line zz_benchmark.gen_test.go:240:1*/}
+ /*line benchmark_test.mygo:276:1*/func BenchmarkInferBindings500Warm(b *testing.B) {
+ /*line benchmark_test.mygo:277:3*/	benchInferBindings(b, 500, false)
 	return
- /*line zz_benchmark.gen_test.go:231:1*/}
- /*line benchmark_test.mygo:260:1*/func BenchmarkInferBindings2000Cold(b *testing.B) {
- /*line benchmark_test.mygo:261:3*/	benchInferBindings(b, 2000, true)
+ /*line zz_benchmark.gen_test.go:244:1*/}
+ /*line benchmark_test.mygo:280:1*/func BenchmarkInferBindings2000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:281:3*/	benchInferBindings(b, 2000, true)
 	return
- /*line zz_benchmark.gen_test.go:235:1*/}
- /*line benchmark_test.mygo:264:1*/func BenchmarkInferBindings2000Warm(b *testing.B) {
- /*line benchmark_test.mygo:265:3*/	benchInferBindings(b, 2000, false)
+ /*line zz_benchmark.gen_test.go:248:1*/}
+ /*line benchmark_test.mygo:284:1*/func BenchmarkInferBindings2000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:285:3*/	benchInferBindings(b, 2000, false)
 	return
- /*line zz_benchmark.gen_test.go:239:1*/}
- /*line benchmark_test.mygo:268:1*/func BenchmarkInferBindings8000Cold(b *testing.B) {
- /*line benchmark_test.mygo:269:3*/	benchInferBindings(b, 8000, true)
+ /*line zz_benchmark.gen_test.go:252:1*/}
+ /*line benchmark_test.mygo:288:1*/func BenchmarkInferBindings8000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:289:3*/	benchInferBindings(b, 8000, true)
 	return
- /*line zz_benchmark.gen_test.go:243:1*/}
- /*line benchmark_test.mygo:272:1*/func BenchmarkInferBindings8000Warm(b *testing.B) {
- /*line benchmark_test.mygo:273:3*/	benchInferBindings(b, 8000, false)
+ /*line zz_benchmark.gen_test.go:256:1*/}
+ /*line benchmark_test.mygo:292:1*/func BenchmarkInferBindings8000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:293:3*/	benchInferBindings(b, 8000, false)
 	return
- /*line zz_benchmark.gen_test.go:247:1*/}
- /*line benchmark_test.mygo:276:1*/func BenchmarkInferGoImports200Cold(b *testing.B) {
- /*line benchmark_test.mygo:277:3*/	benchInferGoImports(b, 200, true)
+ /*line zz_benchmark.gen_test.go:260:1*/}
+ /*line benchmark_test.mygo:296:1*/func BenchmarkInferSubstFold500Cold(b *testing.B) {
+ /*line benchmark_test.mygo:297:3*/	benchInferSubstFold(b, 500, true)
 	return
- /*line zz_benchmark.gen_test.go:251:1*/}
- /*line benchmark_test.mygo:280:1*/func BenchmarkInferGoImports200Warm(b *testing.B) {
- /*line benchmark_test.mygo:281:3*/	benchInferGoImports(b, 200, false)
+ /*line zz_benchmark.gen_test.go:264:1*/}
+ /*line benchmark_test.mygo:300:1*/func BenchmarkInferSubstFold500Warm(b *testing.B) {
+ /*line benchmark_test.mygo:301:3*/	benchInferSubstFold(b, 500, false)
 	return
- /*line zz_benchmark.gen_test.go:255:1*/}
- /*line benchmark_test.mygo:284:1*/func BenchmarkInferGoImports1000Cold(b *testing.B) {
- /*line benchmark_test.mygo:285:3*/	benchInferGoImports(b, 1000, true)
+ /*line zz_benchmark.gen_test.go:268:1*/}
+ /*line benchmark_test.mygo:304:1*/func BenchmarkInferSubstFold2000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:305:3*/	benchInferSubstFold(b, 2000, true)
 	return
- /*line zz_benchmark.gen_test.go:259:1*/}
- /*line benchmark_test.mygo:288:1*/func BenchmarkInferGoImports1000Warm(b *testing.B) {
- /*line benchmark_test.mygo:289:3*/	benchInferGoImports(b, 1000, false)
+ /*line zz_benchmark.gen_test.go:272:1*/}
+ /*line benchmark_test.mygo:308:1*/func BenchmarkInferSubstFold2000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:309:3*/	benchInferSubstFold(b, 2000, false)
 	return
- /*line zz_benchmark.gen_test.go:263:1*/}
- /*line benchmark_test.mygo:292:1*/func BenchmarkInferMyGoImports200Cold(b *testing.B) {
- /*line benchmark_test.mygo:293:3*/	benchInferMyGoImports(b, 200, true)
+ /*line zz_benchmark.gen_test.go:276:1*/}
+ /*line benchmark_test.mygo:312:1*/func BenchmarkInferSubstFold8000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:313:3*/	benchInferSubstFold(b, 8000, true)
 	return
- /*line zz_benchmark.gen_test.go:267:1*/}
- /*line benchmark_test.mygo:296:1*/func BenchmarkInferMyGoImports200Warm(b *testing.B) {
- /*line benchmark_test.mygo:297:3*/	benchInferMyGoImports(b, 200, false)
+ /*line zz_benchmark.gen_test.go:280:1*/}
+ /*line benchmark_test.mygo:316:1*/func BenchmarkInferSubstFold8000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:317:3*/	benchInferSubstFold(b, 8000, false)
 	return
- /*line zz_benchmark.gen_test.go:271:1*/}
- /*line benchmark_test.mygo:300:1*/func BenchmarkInferMyGoImports1000Cold(b *testing.B) {
- /*line benchmark_test.mygo:301:3*/	benchInferMyGoImports(b, 1000, true)
+ /*line zz_benchmark.gen_test.go:284:1*/}
+ /*line benchmark_test.mygo:320:1*/func BenchmarkInferGoImports200Cold(b *testing.B) {
+ /*line benchmark_test.mygo:321:3*/	benchInferGoImports(b, 200, true)
 	return
- /*line zz_benchmark.gen_test.go:275:1*/}
- /*line benchmark_test.mygo:304:1*/func BenchmarkInferMyGoImports1000Warm(b *testing.B) {
- /*line benchmark_test.mygo:305:3*/	benchInferMyGoImports(b, 1000, false)
+ /*line zz_benchmark.gen_test.go:288:1*/}
+ /*line benchmark_test.mygo:324:1*/func BenchmarkInferGoImports200Warm(b *testing.B) {
+ /*line benchmark_test.mygo:325:3*/	benchInferGoImports(b, 200, false)
 	return
- /*line zz_benchmark.gen_test.go:279:1*/}
- /*line benchmark_test.mygo:308:1*/func BenchmarkInferRealCold(b *testing.B) {
- /*line benchmark_test.mygo:309:3*/	benchInferReal(b, true)
+ /*line zz_benchmark.gen_test.go:292:1*/}
+ /*line benchmark_test.mygo:328:1*/func BenchmarkInferGoImports1000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:329:3*/	benchInferGoImports(b, 1000, true)
 	return
- /*line zz_benchmark.gen_test.go:283:1*/}
- /*line benchmark_test.mygo:312:1*/func BenchmarkInferRealWarm(b *testing.B) {
- /*line benchmark_test.mygo:313:3*/	benchInferReal(b, false)
+ /*line zz_benchmark.gen_test.go:296:1*/}
+ /*line benchmark_test.mygo:332:1*/func BenchmarkInferGoImports1000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:333:3*/	benchInferGoImports(b, 1000, false)
 	return
- /*line zz_benchmark.gen_test.go:287:1*/}
+ /*line zz_benchmark.gen_test.go:300:1*/}
+ /*line benchmark_test.mygo:336:1*/func BenchmarkInferMyGoImports200Cold(b *testing.B) {
+ /*line benchmark_test.mygo:337:3*/	benchInferMyGoImports(b, 200, true)
+	return
+ /*line zz_benchmark.gen_test.go:304:1*/}
+ /*line benchmark_test.mygo:340:1*/func BenchmarkInferMyGoImports200Warm(b *testing.B) {
+ /*line benchmark_test.mygo:341:3*/	benchInferMyGoImports(b, 200, false)
+	return
+ /*line zz_benchmark.gen_test.go:308:1*/}
+ /*line benchmark_test.mygo:344:1*/func BenchmarkInferMyGoImports1000Cold(b *testing.B) {
+ /*line benchmark_test.mygo:345:3*/	benchInferMyGoImports(b, 1000, true)
+	return
+ /*line zz_benchmark.gen_test.go:312:1*/}
+ /*line benchmark_test.mygo:348:1*/func BenchmarkInferMyGoImports1000Warm(b *testing.B) {
+ /*line benchmark_test.mygo:349:3*/	benchInferMyGoImports(b, 1000, false)
+	return
+ /*line zz_benchmark.gen_test.go:316:1*/}
+ /*line benchmark_test.mygo:352:1*/func BenchmarkInferRealCold(b *testing.B) {
+ /*line benchmark_test.mygo:353:3*/	benchInferReal(b, true)
+	return
+ /*line zz_benchmark.gen_test.go:320:1*/}
+ /*line benchmark_test.mygo:356:1*/func BenchmarkInferRealWarm(b *testing.B) {
+ /*line benchmark_test.mygo:357:3*/	benchInferReal(b, false)
+	return
+ /*line zz_benchmark.gen_test.go:324:1*/}

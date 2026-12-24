@@ -40,55 +40,60 @@ byte-identical generated output are all fixed by the existing spec.
 
 ## Decisions
 
-### Decision 1: Absorb sealed local batches into a flattened scope index
+### Decision 1: Memoize ancestor-chain resolution per Env layer
 
-Each `Env` layer keeps, beside its own local batch, a lazily built flattened name
-index that also covers imported and sealed ancestor batches. A `Get` miss in the local
-batch first probes that flattened index, and only walks the parent chain for the
-unsealed local batches between the current layer and the absorbed ancestor. The index
-is built at most once per layer and is never mutated after another layer shares it,
-which preserves sibling independence. This keeps `Env` immutable in the same way the
-current batch `Index` already is.
+Each `Env` layer carries two memo maps: `Memo` caches the result of resolving a
+value-level name through that layer's `Parent` chain, and `TypeMemo` caches the
+type-level self-typed lookup used by `envSelfTypedScheme`. `GetBatchOrParent` checks
+the layer's own `Entry` and `Batch` first, then consults `Memo` only on a miss and
+fills it with the ancestor result. `envSelfTypedSchemeParent` applies the same pattern
+with `TypeMemo`.
 
-The alternative is a mutable per-`Env` resolution cache keyed by name. It resolves the
-chain walk directly but stores mutable state on a value shared through `Ref`, so a
-cache write from one sibling could become visible to another. A second alternative is
-full eager flattening on every `Put`, which is O(1) lookup but makes `Put` itself
-quadratic. Absorbing only sealed layers keeps `Put` bounded and amortizes the walk.
+The cache stays correct under sharing because a layer's `Parent` chain never changes.
+Prepends inside one local batch keep the same `Parent`, so they share the same memo
+maps. Sealing a full batch starts a fresh memo for the new layer. Sibling branches
+built from a shared layer therefore only cache resolutions of their common ancestor
+chain, never a branch-local binding. A cached entry is consulted only after the
+current layer's own batch misses, so a newly prepended shadowing binding (or a new
+declaration inserted into the predeclaration overlay) always wins before the cache is
+read.
 
-The flattened index must copy entries, not alias ancestor maps, because shadowing
-requires that a nearer binding wins. First-occurrence-wins on insertion in newest-first
-order reproduces the current `Get` result exactly.
+The alternative was a per-layer flattened map copied from the parent's flattened map
+at seal time. Copying grows by the whole ancestor count on every seal, so building the
+maps is itself quadratic and of the same order as the walk it replaces. Memoizing only
+the names actually looked up touches at most one entry per (layer, name) pair and turns
+every repeated base-scope lookup into a constant number of map reads.
 
-### Decision 2: Fold substitutions through the persistent fallback with path-local dedup
+### Decision 2: Keep an owned flat block accumulator instead of folding composeSubst
 
-`composeSubst` keeps its current empty-side short circuit. For the non-empty case it
-links the two substitutions as fallback layers and relies on `substGet` to resolve
-through the `Fallbacks` chain instead of flattening entries up front. The existing
-occurs-check code already uses a path-local visited set rather than copying the
-substitution per hop, and the same idea applies to compose. The flatten-and-rebuild
-path stays available for the cases that must present a single materialized layer, so
-observable `substGet` priority is unchanged.
+Block inference always enters through `inferBlock` or `inferTypedBlock` with
+`emptySubst`, and the accumulator is threaded linearly through the statement loop. The
+two block loops now carry a `substAccumulator` holding the accumulated `Entries`,
+their first-occurrence `Index`, and `MaxID`. Each statement appends its lookup-order
+entries into the accumulator's own map, and the final `Subst` is materialized once
+when the block ends. The resulting entry order, index, and priority match repeated
+`composeSubst` flattening, while a step touches only the new statement's bindings.
 
-The alternative considered is to keep eager flattening but cap the accumulated layer
-size, flushing to a map after a threshold, mirroring the local batch of 16. That bounds
-a single compose but still rebuilds on flush. The fallback-link approach avoids the
-rebuild entirely for the common statement fold, where the next layer references the
-prior one rather than merging into it.
+`composeSubst` keeps its current flatten path and empty-side short circuit. Linking
+composed substitutions as fallback layers would move the quadratic cost into
+`substGet`, where a miss walks the growing chain, and would reopen the shared-DAG
+walk that the existing comment documents for `examples/parsec/json`. The owned
+accumulator gives the finished block a single indexed layer, so lookups stay constant
+time and no DAG is formed.
 
 ## Risks / Trade-offs
 
-- A lazily built flattened index could be mutated after sharing and leak across
-  siblings. Mitigation: build the index into a fresh map on first use per layer, store
-  it behind an `Option` that is only written once, and add a sibling-isolation test
-  that infers two branches from a shared ancestor and checks both results.
-- Linking substitutions through `Fallbacks` reintroduces a chain that a miss must walk.
-  Mitigation: keep the visited-set resolution and bound the fallback depth the same way
-  the local batch caps layer width; verify with the binding and declaration benchmarks
-  that allocation and time both stay linear.
-- Precedence drift between the flattened index and the live chain walk. Mitigation: keep
-  the current recursive `envFreeVarsWalk` style oracle as an equivalence test, and gate
-  on the differential corpus plus a byte-identical fixed-point sync.
+- A shared memo could observe a branch-local binding or return a stale shadowed
+  resolution. Mitigation: cache only the `Parent`-chain result, check the layer's own
+  batch first, and keep a recursive oracle test plus sibling-isolation and shadowing
+  fixtures.
+- The owned accumulator is safe only because block inference starts from an empty
+  substitution and extends one linear accumulator. Mitigation: keep the block entry
+  points fixed, compare accumulated results against repeated `composeSubst` flattening,
+  and gate on the differential corpus plus a byte-identical fixed-point sync.
+- Precedence drift between the memo and the recursive walk, or between the accumulator
+  and `composeSubst`. Mitigation: keep the recursive lookup oracle and the
+  compose-equivalence fixtures, and verify byte-identical generated Go after sync.
 
 ## Migration Plan
 
@@ -99,6 +104,6 @@ reverting the affected `.mygo` source and its regenerated files.
 
 ## Open Questions
 
-- Whether to tune the local-batch width of 16 alongside this change or leave it fixed.
-  Either choice keeps the specs and task breakdown the same, so it can be settled during
-  implementation from the benchmark shape.
+- The local-batch width of 16 and the local-batch linear-scan cutoff were left
+  unchanged. The memo makes lookup cost flat with respect to chain depth, so tuning the
+  width is no longer required for the spec's scaling requirement.

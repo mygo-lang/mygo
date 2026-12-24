@@ -1,0 +1,144 @@
+package typeinference2
+
+import ast2 "github.com/mygo-lang/mygo/internal/mygo/ast2"
+import testing "go:testing"
+
+func foldSubstsAccumulator(substs: Slice[Subst]) -> Subst
+  foldSubstsAccumulatorAt(substs, 0, substAccumulatorEmpty())
+end
+
+func foldSubstsAccumulatorAt(substs: Slice[Subst], index: Int, acc: substAccumulator) -> Subst
+  if index >= substs.Len() then
+    substAccumulatorToSubst(acc)
+  else
+    switch substs.Get(index)
+      case Some(subst) => foldSubstsAccumulatorAt(substs, index + 1, substAccumulatorAdd(acc, subst))
+      case None => substAccumulatorToSubst(acc)
+    end
+  end
+end
+
+func foldSubstsCompose(substs: Slice[Subst]) -> Subst
+  foldSubstsComposeAt(substs, 0, emptySubst())
+end
+
+func foldSubstsComposeAt(substs: Slice[Subst], index: Int, acc: Subst) -> Subst
+  if index >= substs.Len() then
+    acc
+  else
+    switch substs.Get(index)
+      case Some(subst) => foldSubstsComposeAt(substs, index + 1, composeSubst(subst, acc))
+      case None => acc
+    end
+  end
+end
+
+func assertSubstEntry(t: Ref[testing.T], subst: Subst, id: Int, want: String) -> ()
+  switch substGet(subst, id)
+    case Some(typ) then
+      if !ast2.MonoEqual(typ, ast2.MonoType.TCon(want)) then
+        t.Fatalf("subst[%d] = %s, want %s", id, MonoStringFull(typ), want)
+      end
+    end
+    case None => t.Fatalf("subst[%d] missing, want %s", id, want)
+  end
+end
+
+func assertSubstLookupOrderMatches(t: Ref[testing.T], acc: Subst, composed: Subst) -> ()
+  let left = substEntriesInLookupOrder(acc, [])
+  let right = substEntriesInLookupOrder(composed, [])
+  if left.Len() != right.Len() then
+    t.Fatalf("lookup-order length = %d, want %d", left.Len(), right.Len())
+  end
+  var index = 0
+  while index < left.Len()
+    switch (left.Get(index), right.Get(index))
+      case (Some(l), Some(r)) then
+        if l.ID != r.ID || !ast2.MonoEqual(l.Type, r.Type) then
+          t.Fatalf("lookup-order[%d] = %d:%s, want %d:%s", index, l.ID, MonoStringFull(l.Type), r.ID, MonoStringFull(r.Type))
+        end
+      end
+      case _ => t.Fatalf("%s", "lookup-order entry missing")
+    end
+    index = index + 1
+  end
+end
+
+func TestSubstAccumulatorEmptySides(t: Ref[testing.T]) -> ()
+  let nonEmpty = substFromEntries([SubstEntry { ID: 1, Type: ast2.MonoType.TCon("Int") }])
+  let accEmptyThenNon = foldSubstsAccumulator([emptySubst(), nonEmpty])
+  let accNonThenEmpty = foldSubstsAccumulator([nonEmpty, emptySubst()])
+  assertSubstEntry(t, accEmptyThenNon, 1, "Int")
+  assertSubstEntry(t, accNonThenEmpty, 1, "Int")
+  let accEmpty = foldSubstsAccumulator([emptySubst(), emptySubst()])
+  if !substIsEmpty(accEmpty) then
+    t.Fatalf("%s", "empty statement folds produced a non-empty subst")
+  end
+end
+
+func TestSubstAccumulatorMatchesComposedPriority(t: Ref[testing.T]) -> ()
+  let older = substFromEntries([
+    SubstEntry { ID: 1, Type: ast2.MonoType.TCon("Int") },
+    SubstEntry { ID: 2, Type: ast2.MonoType.TCon("Bool") },
+  ])
+  let newer = substFromEntries([
+    SubstEntry { ID: 1, Type: ast2.MonoType.TCon("String") },
+    SubstEntry { ID: 3, Type: ast2.MonoType.TCon("Float64") },
+  ])
+  let acc = foldSubstsAccumulator([older, newer])
+  let composed = foldSubstsCompose([older, newer])
+  assertSubstEntry(t, acc, 1, "Int")
+  assertSubstEntry(t, acc, 2, "Bool")
+  assertSubstEntry(t, acc, 3, "Float64")
+  assertSubstLookupOrderMatches(t, acc, composed)
+  # Reversing the fold order makes the other binding win the duplicate id.
+  let reversed = foldSubstsAccumulator([newer, older])
+  assertSubstEntry(t, reversed, 1, "String")
+end
+
+func TestSubstAccumulatorMatchesComposeWithFallbackLayers(t: Ref[testing.T]) -> ()
+  let s1 = substPrepend(emptySubst(), SubstEntry { ID: 1, Type: ast2.MonoType.TVar(2) })
+  let s2Inner = substPrepend(emptySubst(), SubstEntry { ID: 2, Type: ast2.MonoType.TCon("Int") })
+  let s2 = substPrepend(s2Inner, SubstEntry { ID: 1, Type: ast2.MonoType.TCon("String") })
+  let s3Inner = substPrepend(emptySubst(), SubstEntry { ID: 3, Type: ast2.MonoType.TCon("Bool") })
+  let s3 = substAppend(s3Inner, SubstEntry { ID: 2, Type: ast2.MonoType.TCon("Float64") })
+  let acc = foldSubstsAccumulator([s1, s2, s3])
+  let composed = foldSubstsCompose([s1, s2, s3])
+  assertSubstLookupOrderMatches(t, acc, composed)
+  assertSubstEntry(t, acc, 2, "Int")
+  assertSubstEntry(t, acc, 3, "Bool")
+  if !ast2.MonoEqual(applySubst(acc, ast2.MonoType.TVar(1)), ast2.MonoType.TCon("Int")) then
+    t.Fatalf("%s", "accumulated subst did not resolve TVar(1) to Int")
+  end
+  if !ast2.MonoEqual(applySubst(composed, ast2.MonoType.TVar(1)), applySubst(acc, ast2.MonoType.TVar(1))) then
+    t.Fatalf("%s", "accumulated and composed substitutions disagree on TVar(1)")
+  end
+end
+
+func TestSubstAccumulatorFirstOccurrenceWithinLayer(t: Ref[testing.T]) -> ()
+  let duplicate = substFromEntries([
+    SubstEntry { ID: 1, Type: ast2.MonoType.TCon("Int") },
+    SubstEntry { ID: 1, Type: ast2.MonoType.TCon("String") },
+    SubstEntry { ID: 2, Type: ast2.MonoType.TCon("Bool") },
+  ])
+  let acc = foldSubstsAccumulator([duplicate])
+  let composed = foldSubstsCompose([duplicate])
+  assertSubstEntry(t, acc, 1, "Int")
+  assertSubstEntry(t, acc, 2, "Bool")
+  assertSubstLookupOrderMatches(t, acc, composed)
+end
+
+func TestBlockFoldPreservesLetGeneralization(t: Ref[testing.T]) -> ()
+  let source = """package sample
+func use() -> Int
+  let empty = None
+  let a: Option[Int] = empty
+  let b: Option[String] = empty
+  0
+end
+"""
+  switch inferSourceTest(t, source)
+    case None => ()
+    case Some(_) => ()
+  end
+end

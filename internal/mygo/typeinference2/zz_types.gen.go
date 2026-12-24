@@ -31,92 +31,100 @@ import . "github.com/mygo-lang/mygo/prelude"
 	Batch    Option[BatchBindings]
 	Parent   Option[*Env]
 	FreeVars []int
- /*line zz_types.gen.go:34:1*/}
- /*line types.mygo:58:1*/type BatchBindings struct {
+	Memo     map[string]Option[Scheme]
+	TypeMemo map[string]Option[Scheme]
+ /*line zz_types.gen.go:36:1*/}
+ /*line types.mygo:66:1*/type BatchBindings struct {
 	Index    map[string]Scheme
 	Entries  []EnvEntry
 	FreeVars []int
 	Local    bool
- /*line zz_types.gen.go:40:1*/}
+ /*line zz_types.gen.go:42:1*/}
 
- /*line types.mygo:67:1*/func MygoIN3EnvM3New() Env {
- /*line types.mygo:69:5*/	return Env{Entry: None[EnvEntry](), Batch: None[BatchBindings](), Parent: None[*Env](), FreeVars: []int{}}
- /*line zz_types.gen.go:44:1*/}
- /*line types.mygo:67:1*/func MygoIN3EnvM3Put(env Env, name string, scheme Scheme) Env {
+ /*line types.mygo:75:1*/func MygoIN3EnvM3New() Env {
+ /*line types.mygo:77:5*/	return Env{Entry: None[EnvEntry](), Batch: None[BatchBindings](), Parent: None[*Env](), FreeVars: []int{}, Memo: map[string]Option[Scheme]{}, TypeMemo: map[string]Option[Scheme]{}}
+ /*line zz_types.gen.go:46:1*/}
+ /*line types.mygo:75:1*/func MygoIN3EnvM3Put(env Env, name string, scheme Scheme) Env {
 	entry := EnvEntry{Name: name, Scheme: scheme}
 	entryFree := envEntryFreeVars(entry)
 	nextFreeVars := unionInts(env.FreeVars, entryFree)
- /*line types.mygo:78:5*/	__mygo_expr_0 := env.Batch
+ /*line types.mygo:86:5*/	__mygo_expr_0 := env.Batch
 	var __mygo_expr_1 Env
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
- /*line types.mygo:80:9*/		var __mygo_expr_3 Env
- /*line types.mygo:107:5*/		if __mygo_match___mygo_expr_2.F0.Local && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0.Entries) < 16 {
- /*line types.mygo:80:9*/			__mygo_expr_3 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch(MygoIN5SliceM7Prepend(__mygo_match___mygo_expr_2.F0.Entries, entry), nextFreeVars)), Parent: env.Parent, FreeVars: nextFreeVars}
+ /*line types.mygo:88:9*/		var __mygo_expr_3 Env
+ /*line types.mygo:121:5*/		if __mygo_match___mygo_expr_2.F0.Local && MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0.Entries) < 16 {
+ /*line types.mygo:88:9*/			__mygo_expr_3 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch(MygoIN5SliceM7Prepend(__mygo_match___mygo_expr_2.F0.Entries, entry), nextFreeVars)), Parent: env.Parent, FreeVars: nextFreeVars, Memo: env.Memo, TypeMemo: env.TypeMemo}
 		} else {
-			__mygo_expr_3 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch([]EnvEntry{entry}, entryFree)), Parent: Some[*Env](&env), FreeVars: nextFreeVars}
- /*line zz_types.gen.go:57:1*/		}
- /*line types.mygo:78:5*/		__mygo_expr_1 = __mygo_expr_3
+			__mygo_expr_3 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch([]EnvEntry{entry}, entryFree)), Parent: Some[*Env](&env), FreeVars: nextFreeVars, Memo: map[string]Option[Scheme]{}, TypeMemo: map[string]Option[Scheme]{}}
+ /*line zz_types.gen.go:59:1*/		}
+ /*line types.mygo:86:5*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
-			__mygo_expr_1 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch([]EnvEntry{entry}, entryFree)), Parent: Some[*Env](&env), FreeVars: nextFreeVars}
+			__mygo_expr_1 = Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](makeLocalBatch([]EnvEntry{entry}, entryFree)), Parent: Some[*Env](&env), FreeVars: nextFreeVars, Memo: map[string]Option[Scheme]{}, TypeMemo: map[string]Option[Scheme]{}}
 		} else {
- /*line zz_types.gen.go:63:1*/		}
+ /*line zz_types.gen.go:65:1*/		}
 	}
- /*line types.mygo:78:5*/	return __mygo_expr_1
- /*line zz_types.gen.go:66:1*/}
- /*line types.mygo:67:1*/func MygoIN3EnvM3Get(env Env, name string) Option[Scheme] {
- /*line types.mygo:107:5*/	__mygo_expr_0 := env.Entry
+ /*line types.mygo:86:5*/	return __mygo_expr_1
+ /*line zz_types.gen.go:68:1*/}
+ /*line types.mygo:75:1*/func MygoIN3EnvM3Get(env Env, name string) Option[Scheme] {
+ /*line types.mygo:121:5*/	__mygo_expr_0 := env.Entry
 	var __mygo_expr_1 Option[Scheme]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:109:9*/		var __mygo_expr_3 Option[Scheme]
- /*line types.mygo:835:3*/		if __mygo_match___mygo_expr_2.F0.Name == name {
- /*line types.mygo:109:9*/			__mygo_expr_3 = Some[Scheme](__mygo_match___mygo_expr_2.F0.Scheme)
+ /*line types.mygo:123:9*/		var __mygo_expr_3 Option[Scheme]
+ /*line types.mygo:841:3*/		if __mygo_match___mygo_expr_2.F0.Name == name {
+ /*line types.mygo:123:9*/			__mygo_expr_3 = Some[Scheme](__mygo_match___mygo_expr_2.F0.Scheme)
 		} else {
 			__mygo_expr_3 = MygoIN3EnvM16GetBatchOrParent(env, name)
- /*line zz_types.gen.go:76:1*/		}
- /*line types.mygo:107:5*/		__mygo_expr_1 = __mygo_expr_3
+ /*line zz_types.gen.go:78:1*/		}
+ /*line types.mygo:121:5*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
 			__mygo_expr_1 = MygoIN3EnvM16GetBatchOrParent(env, name)
 		} else {
- /*line zz_types.gen.go:82:1*/		}
+ /*line zz_types.gen.go:84:1*/		}
 	}
- /*line types.mygo:107:5*/	return __mygo_expr_1
- /*line zz_types.gen.go:85:1*/}
- /*line types.mygo:67:1*/func MygoIN3EnvM16GetBatchOrParent(env Env, name string) Option[Scheme] {
- /*line types.mygo:119:5*/	__mygo_expr_0 := env.Batch
+ /*line types.mygo:121:5*/	return __mygo_expr_1
+ /*line zz_types.gen.go:87:1*/}
+ /*line types.mygo:75:1*/func MygoIN3EnvM16GetBatchOrParent(env Env, name string) Option[Scheme] {
+ /*line types.mygo:133:5*/	__mygo_expr_0 := env.Batch
 	var __mygo_expr_1 Option[Scheme]
-	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
- /*line types.mygo:121:9*/		var __mygo_expr_6 Option[Scheme]
- /*line types.mygo:680:7*/		if __mygo_match___mygo_expr_5.F0.Local && MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM3Len(__mygo_match___mygo_expr_5.F0.Index) == 0 {
- /*line types.mygo:121:9*/			__mygo_expr_6 = LookupEnvEntries(__mygo_match___mygo_expr_5.F0.Entries, name)
- /*line zz_types.gen.go:93:1*/		} else {
- /*line types.mygo:121:9*/			__mygo_expr_6 = MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_match___mygo_expr_5.F0.Index, name)
- /*line zz_types.gen.go:95:1*/		}
- /*line types.mygo:121:9*/		found := __mygo_expr_6
- /*line types.mygo:126:9*/		var __mygo_expr_7 Option[Scheme]
-		if __mygo_match___mygo_expr_11, ok := found.(Option__Some[Scheme]); ok {
-			__mygo_expr_7 = Some[Scheme](__mygo_match___mygo_expr_11.F0)
- /*line zz_types.gen.go:100:1*/		} else {
- /*line types.mygo:126:9*/			if _, ok := found.(Option__None[Scheme]); ok {
- /*line types.mygo:129:13*/				__mygo_expr_8 := env.Parent
-				var __mygo_expr_9 Option[Scheme]
-				if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[*Env]); ok {
-					__mygo_expr_9 = MygoIN3EnvM3Get(*__mygo_match___mygo_expr_10.F0, name)
-				} else {
-					if _, ok := __mygo_expr_8.(Option__None[*Env]); ok {
-						__mygo_expr_9 = None[Scheme]()
-					} else {
- /*line zz_types.gen.go:110:1*/					}
-				}
- /*line types.mygo:126:9*/				__mygo_expr_7 = __mygo_expr_9
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
+ /*line types.mygo:135:9*/		var __mygo_expr_3 Option[Scheme]
+ /*line types.mygo:905:3*/		if __mygo_match___mygo_expr_2.F0.Local && MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM3Len(__mygo_match___mygo_expr_2.F0.Index) == 0 {
+ /*line types.mygo:135:9*/			__mygo_expr_3 = LookupEnvEntries(__mygo_match___mygo_expr_2.F0.Entries, name)
+ /*line zz_types.gen.go:95:1*/		} else {
+ /*line types.mygo:135:9*/			__mygo_expr_3 = MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_match___mygo_expr_2.F0.Index, name)
+ /*line zz_types.gen.go:97:1*/		}
+ /*line types.mygo:135:9*/		found := __mygo_expr_3
+ /*line types.mygo:140:9*/		var __mygo_expr_4 Option[Scheme]
+		if __mygo_match___mygo_expr_5, ok := found.(Option__Some[Scheme]); ok {
+			__mygo_expr_4 = Some[Scheme](__mygo_match___mygo_expr_5.F0)
+		} else {
+			if _, ok := found.(Option__None[Scheme]); ok {
+				__mygo_expr_4 = lookupEnvParentMemo(env, name)
 			} else {
- /*line zz_types.gen.go:114:1*/			}
+ /*line zz_types.gen.go:106:1*/			}
 		}
- /*line types.mygo:119:5*/		__mygo_expr_1 = __mygo_expr_7
- /*line zz_types.gen.go:117:1*/	} else {
- /*line types.mygo:119:5*/		if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
- /*line types.mygo:137:9*/			__mygo_expr_2 := env.Parent
+ /*line types.mygo:133:5*/		__mygo_expr_1 = __mygo_expr_4
+	} else {
+		if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
+			__mygo_expr_1 = lookupEnvParentMemo(env, name)
+		} else {
+ /*line zz_types.gen.go:113:1*/		}
+	}
+ /*line types.mygo:133:5*/	return __mygo_expr_1
+ /*line zz_types.gen.go:116:1*/}
+ /*line types.mygo:75:1*/func MygoIN3EnvM7ToSlice(env Env) []EnvEntry {
+ /*line types.mygo:153:5*/	return MygoIN5SliceM7Flatten(envEntryChunks(env, [][]EnvEntry{}))
+ /*line zz_types.gen.go:119:1*/}
+ /*line types.mygo:161:1*/func lookupEnvParentMemo(env Env, name string) Option[Scheme] {
+ /*line types.mygo:162:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(env.Memo, name)
+	var __mygo_expr_1 Option[Scheme]
+	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Option__Some[Option[Scheme]]); ok {
+		__mygo_expr_1 = __mygo_match___mygo_expr_5.F0
+ /*line zz_types.gen.go:125:1*/	} else {
+ /*line types.mygo:162:3*/		if _, ok := __mygo_expr_0.(Option__None[Option[Scheme]]); ok {
+ /*line types.mygo:165:20*/			__mygo_expr_2 := env.Parent
 			var __mygo_expr_3 Option[Scheme]
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[*Env]); ok {
 				__mygo_expr_3 = MygoIN3EnvM3Get(*__mygo_match___mygo_expr_4.F0, name)
@@ -124,111 +132,115 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_2.(Option__None[*Env]); ok {
 					__mygo_expr_3 = None[Scheme]()
 				} else {
- /*line zz_types.gen.go:127:1*/				}
+ /*line zz_types.gen.go:135:1*/				}
 			}
- /*line types.mygo:119:5*/			__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:165:7*/			result := __mygo_expr_3
+ /*line types.mygo:169:7*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(env.Memo, name, result)
+ /*line types.mygo:162:3*/			__mygo_expr_1 = result
 		} else {
- /*line zz_types.gen.go:131:1*/		}
+ /*line zz_types.gen.go:141:1*/		}
 	}
- /*line types.mygo:119:5*/	return __mygo_expr_1
- /*line zz_types.gen.go:134:1*/}
- /*line types.mygo:67:1*/func MygoIN3EnvM7ToSlice(env Env) []EnvEntry {
- /*line types.mygo:149:5*/	return MygoIN5SliceM7Flatten(envEntryChunks(env, [][]EnvEntry{}))
- /*line zz_types.gen.go:137:1*/}
- /*line types.mygo:153:1*/func envEntryChunks(env Env, out [][]EnvEntry) [][]EnvEntry {
+ /*line types.mygo:162:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:144:1*/}
+ /*line types.mygo:175:1*/func envEntryChunks(env Env, out [][]EnvEntry) [][]EnvEntry {
 	return __mygo_mt_typeinference2_envEntryChunks(env, out, 0)
- /*line zz_types.gen.go:140:1*/}
+ /*line zz_types.gen.go:147:1*/}
 
- /*line types.mygo:172:1*/type FieldEntry struct {
+ /*line types.mygo:194:1*/type FieldEntry struct {
 	TypeName  string
 	FieldName string
 	Type      ast2.MonoType
- /*line zz_types.gen.go:146:1*/}
- /*line types.mygo:178:1*/type Symbol interface {
+ /*line zz_types.gen.go:153:1*/}
+ /*line types.mygo:200:1*/type Symbol interface {
 	isSymbol()
- /*line zz_types.gen.go:149:1*/}
- /*line types.mygo:178:1*/type Symbol__StructField struct {
+ /*line zz_types.gen.go:156:1*/}
+ /*line types.mygo:200:1*/type Symbol__StructField struct {
 	F0 string
 	F1 string
 	F2 ast2.MonoType
- /*line zz_types.gen.go:154:1*/}
+ /*line zz_types.gen.go:161:1*/}
 
- /*line types.mygo:178:1*/func (Symbol__StructField) isSymbol() {
- /*line zz_types.gen.go:157:1*/}
- /*line types.mygo:178:1*/func Symbol__StructField__Ctor(v0 string, v1 string, v2 ast2.MonoType) Symbol {
+ /*line types.mygo:200:1*/func (Symbol__StructField) isSymbol() {
+ /*line zz_types.gen.go:164:1*/}
+ /*line types.mygo:200:1*/func Symbol__StructField__Ctor(v0 string, v1 string, v2 ast2.MonoType) Symbol {
 	return Symbol__StructField{F0: v0, F1: v1, F2: v2}
- /*line zz_types.gen.go:160:1*/}
+ /*line zz_types.gen.go:167:1*/}
 
- /*line types.mygo:178:1*/type Symbol__GoMethod struct {
+ /*line types.mygo:200:1*/type Symbol__GoMethod struct {
 	F0 string
 	F1 string
 	F2 GoFuncSignature
- /*line zz_types.gen.go:166:1*/}
+ /*line zz_types.gen.go:173:1*/}
 
- /*line types.mygo:178:1*/func (Symbol__GoMethod) isSymbol() {
- /*line zz_types.gen.go:169:1*/}
- /*line types.mygo:178:1*/func Symbol__GoMethod__Ctor(v0 string, v1 string, v2 GoFuncSignature) Symbol {
+ /*line types.mygo:200:1*/func (Symbol__GoMethod) isSymbol() {
+ /*line zz_types.gen.go:176:1*/}
+ /*line types.mygo:200:1*/func Symbol__GoMethod__Ctor(v0 string, v1 string, v2 GoFuncSignature) Symbol {
 	return Symbol__GoMethod{F0: v0, F1: v1, F2: v2}
- /*line zz_types.gen.go:172:1*/}
+ /*line zz_types.gen.go:179:1*/}
 
- /*line types.mygo:178:1*/type Symbol__ImplMethod struct {
+ /*line types.mygo:200:1*/type Symbol__ImplMethod struct {
 	F0 string
 	F1 string
 	F2 Scheme
- /*line zz_types.gen.go:178:1*/}
+ /*line zz_types.gen.go:185:1*/}
 
- /*line types.mygo:178:1*/func (Symbol__ImplMethod) isSymbol() {
- /*line zz_types.gen.go:181:1*/}
- /*line types.mygo:178:1*/func Symbol__ImplMethod__Ctor(v0 string, v1 string, v2 Scheme) Symbol {
+ /*line types.mygo:200:1*/func (Symbol__ImplMethod) isSymbol() {
+ /*line zz_types.gen.go:188:1*/}
+ /*line types.mygo:200:1*/func Symbol__ImplMethod__Ctor(v0 string, v1 string, v2 Scheme) Symbol {
 	return Symbol__ImplMethod{F0: v0, F1: v1, F2: v2}
- /*line zz_types.gen.go:184:1*/}
+ /*line zz_types.gen.go:191:1*/}
 
- /*line types.mygo:178:1*/type Symbol__EnumVariant struct {
+ /*line types.mygo:200:1*/type Symbol__EnumVariant struct {
 	F0 string
 	F1 string
 	F2 ast2.MonoType
- /*line zz_types.gen.go:190:1*/}
+ /*line zz_types.gen.go:197:1*/}
 
- /*line types.mygo:178:1*/func (Symbol__EnumVariant) isSymbol() {
- /*line zz_types.gen.go:193:1*/}
- /*line types.mygo:178:1*/func Symbol__EnumVariant__Ctor(v0 string, v1 string, v2 ast2.MonoType) Symbol {
+ /*line types.mygo:200:1*/func (Symbol__EnumVariant) isSymbol() {
+ /*line zz_types.gen.go:200:1*/}
+ /*line types.mygo:200:1*/func Symbol__EnumVariant__Ctor(v0 string, v1 string, v2 ast2.MonoType) Symbol {
 	return Symbol__EnumVariant{F0: v0, F1: v1, F2: v2}
- /*line zz_types.gen.go:196:1*/}
+ /*line zz_types.gen.go:203:1*/}
 
- /*line types.mygo:189:1*/type SubstEntry struct {
+ /*line types.mygo:211:1*/type SubstEntry struct {
 	ID   int
 	Type ast2.MonoType
- /*line zz_types.gen.go:201:1*/}
- /*line types.mygo:203:1*/type Subst struct {
+ /*line zz_types.gen.go:208:1*/}
+ /*line types.mygo:225:1*/type Subst struct {
 	Entries    []SubstEntry
 	Index      Option[map[int]ast2.MonoType]
 	Fallbacks  []*Subst
 	IndexFirst bool
 	MaxID      int
- /*line zz_types.gen.go:208:1*/}
- /*line types.mygo:221:1*/type PkgInfo struct {
+ /*line zz_types.gen.go:215:1*/}
+ /*line types.mygo:239:1*/type substAccumulator struct {
+	Entries []SubstEntry
+	Index   map[int]ast2.MonoType
+	MaxID   int
+ /*line zz_types.gen.go:220:1*/}
+ /*line types.mygo:253:1*/type PkgInfo struct {
 	Dir        string
 	Name       string
 	ImportPath string
 	Decls      []ast2.Decl
 	EnumIndex  Option[map[string]EnumDeclIndexEntry]
- /*line zz_types.gen.go:215:1*/}
- /*line types.mygo:229:1*/type EnumDeclIndexEntry struct {
+ /*line zz_types.gen.go:227:1*/}
+ /*line types.mygo:261:1*/type EnumDeclIndexEntry struct {
 	TypeParams []string
 	Variants   []ast2.Variant
- /*line zz_types.gen.go:219:1*/}
- /*line types.mygo:239:1*/type MyGoPackageInfo struct {
+ /*line zz_types.gen.go:231:1*/}
+ /*line types.mygo:271:1*/type MyGoPackageInfo struct {
 	Alias               string
 	Path                string
 	Decls               []ast2.Decl
 	DynamicMetadataJSON string
 	EnumIndex           Option[map[string]EnumDeclIndexEntry]
 	ValueIndex          Option[map[string]PackageValueIndexEntry]
- /*line zz_types.gen.go:227:1*/}
- /*line types.mygo:248:1*/type PackageValueIndexEntry struct {
+ /*line zz_types.gen.go:239:1*/}
+ /*line types.mygo:280:1*/type PackageValueIndexEntry struct {
 	Mutable bool
- /*line zz_types.gen.go:230:1*/}
- /*line types.mygo:256:1*/type InferState struct {
+ /*line zz_types.gen.go:242:1*/}
+ /*line types.mygo:288:1*/type InferState struct {
 	FreshVarID             int
 	PkgInfo                Option[PkgInfo]
 	GoPackages             []GoPackageEntry
@@ -239,43 +251,43 @@ import . "github.com/mygo-lang/mygo/prelude"
 	ActiveConstraints      []Predicate
 	NamedImpls             []string
 	ResolvedConstraintArgs map[MethodConstraintKey][]ast2.MonoType
- /*line zz_types.gen.go:242:1*/}
- /*line types.mygo:273:1*/type InferResult struct {
+ /*line zz_types.gen.go:254:1*/}
+ /*line types.mygo:305:1*/type InferResult struct {
 	Type       ast2.MonoType
 	Predicates []Predicate
 	Subst      Subst
 	State      InferState
- /*line zz_types.gen.go:248:1*/}
- /*line types.mygo:284:1*/type MethodConstraintRef interface {
-	isMethodConstraintRef()
- /*line zz_types.gen.go:251:1*/}
- /*line types.mygo:284:1*/type MethodConstraintRef__Interface struct {
-	F0 string
- /*line zz_types.gen.go:254:1*/}
-
- /*line types.mygo:284:1*/func (MethodConstraintRef__Interface) isMethodConstraintRef() {
- /*line zz_types.gen.go:257:1*/}
- /*line types.mygo:284:1*/func MethodConstraintRef__Interface__Ctor(v0 string) MethodConstraintRef {
-	return MethodConstraintRef__Interface{F0: v0}
  /*line zz_types.gen.go:260:1*/}
-
- /*line types.mygo:284:1*/type MethodConstraintRef__NamedImpl struct {
+ /*line types.mygo:316:1*/type MethodConstraintRef interface {
+	isMethodConstraintRef()
+ /*line zz_types.gen.go:263:1*/}
+ /*line types.mygo:316:1*/type MethodConstraintRef__Interface struct {
 	F0 string
- /*line zz_types.gen.go:264:1*/}
+ /*line zz_types.gen.go:266:1*/}
 
- /*line types.mygo:284:1*/func (MethodConstraintRef__NamedImpl) isMethodConstraintRef() {
- /*line zz_types.gen.go:267:1*/}
- /*line types.mygo:284:1*/func MethodConstraintRef__NamedImpl__Ctor(v0 string) MethodConstraintRef {
+ /*line types.mygo:316:1*/func (MethodConstraintRef__Interface) isMethodConstraintRef() {
+ /*line zz_types.gen.go:269:1*/}
+ /*line types.mygo:316:1*/func MethodConstraintRef__Interface__Ctor(v0 string) MethodConstraintRef {
+	return MethodConstraintRef__Interface{F0: v0}
+ /*line zz_types.gen.go:272:1*/}
+
+ /*line types.mygo:316:1*/type MethodConstraintRef__NamedImpl struct {
+	F0 string
+ /*line zz_types.gen.go:276:1*/}
+
+ /*line types.mygo:316:1*/func (MethodConstraintRef__NamedImpl) isMethodConstraintRef() {
+ /*line zz_types.gen.go:279:1*/}
+ /*line types.mygo:316:1*/func MethodConstraintRef__NamedImpl__Ctor(v0 string) MethodConstraintRef {
 	return MethodConstraintRef__NamedImpl{F0: v0}
- /*line zz_types.gen.go:270:1*/}
+ /*line zz_types.gen.go:282:1*/}
 
- /*line types.mygo:289:1*/type MethodConstraintKey struct {
+ /*line types.mygo:321:1*/type MethodConstraintKey struct {
 	Receiver   string
 	Constraint MethodConstraintRef
 	ArgsKey    string
 	Method     string
- /*line zz_types.gen.go:277:1*/}
- /*line types.mygo:296:1*/type PackageInfo struct {
+ /*line zz_types.gen.go:289:1*/}
+ /*line types.mygo:328:1*/type PackageInfo struct {
 	Env                      []EnvEntry
 	Fields                   []FieldEntry
 	GoPackages               []GoPackageEntry
@@ -287,8 +299,8 @@ import . "github.com/mygo-lang/mygo/prelude"
 	TypedDeclSources         []PkgDeclSource
 	ExternalTypedDeclSources []PkgDeclSource
 	ResolvedConstraintArgs   map[MethodConstraintKey][]ast2.MonoType
- /*line zz_types.gen.go:290:1*/}
- /*line types.mygo:314:1*/type GoPackageEntry struct {
+ /*line zz_types.gen.go:302:1*/}
+ /*line types.mygo:346:1*/type GoPackageEntry struct {
 	Alias     string
 	Path      string
 	Origin    Option[ast2.SourceSpan]
@@ -296,27 +308,27 @@ import . "github.com/mygo-lang/mygo/prelude"
 	Funcs     []GoFuncSignature
 	Types     []GoTypeSignature
 	Constants []GoConstSignature
- /*line zz_types.gen.go:299:1*/}
+ /*line zz_types.gen.go:311:1*/}
 
- /*line types.mygo:326:1*/func goPackageEntryForAlias(packages []GoPackageEntry, alias string, index int) Option[GoPackageEntry] {
+ /*line types.mygo:358:1*/func goPackageEntryForAlias(packages []GoPackageEntry, alias string, index int) Option[GoPackageEntry] {
 	return __mygo_mt_typeinference2_goPackageEntryForAlias(packages, alias, index, 0)
- /*line zz_types.gen.go:303:1*/}
- /*line types.mygo:347:1*/func goPackageAliasIsUnambiguous(packages []GoPackageEntry, alias string, path string, index int) bool {
+ /*line zz_types.gen.go:315:1*/}
+ /*line types.mygo:379:1*/func goPackageAliasIsUnambiguous(packages []GoPackageEntry, alias string, path string, index int) bool {
 	return __mygo_mt_typeinference2_goPackageAliasIsUnambiguous(packages, alias, path, index, 0)
- /*line zz_types.gen.go:306:1*/}
+ /*line zz_types.gen.go:318:1*/}
 
- /*line types.mygo:374:1*/type GoConstSignature struct {
+ /*line types.mygo:406:1*/type GoConstSignature struct {
 	Name string
 	Type string
- /*line zz_types.gen.go:311:1*/}
- /*line types.mygo:381:1*/type GoFuncSignature struct {
+ /*line zz_types.gen.go:323:1*/}
+ /*line types.mygo:413:1*/type GoFuncSignature struct {
 	Name       string
 	Params     []string
 	Results    []string
 	Variadic   bool
 	TypeParams []string
- /*line zz_types.gen.go:318:1*/}
- /*line types.mygo:402:1*/type GoTypeSignature struct {
+ /*line zz_types.gen.go:330:1*/}
+ /*line types.mygo:434:1*/type GoTypeSignature struct {
 	TypeName         string
 	TypeParams       []string
 	Methods          []GoFuncSignature
@@ -324,203 +336,203 @@ import . "github.com/mygo-lang/mygo/prelude"
 	Fields           []GoFieldSignature
 	Embeds           []GoEmbedSignature
 	Underlying       string
- /*line zz_types.gen.go:327:1*/}
- /*line types.mygo:421:1*/type GoInterfaceMethodSignature struct {
+ /*line zz_types.gen.go:339:1*/}
+ /*line types.mygo:453:1*/type GoInterfaceMethodSignature struct {
 	Name        string
 	PackagePath string
 	Signature   string
- /*line zz_types.gen.go:332:1*/}
- /*line types.mygo:433:1*/type GoFieldSignature struct {
+ /*line zz_types.gen.go:344:1*/}
+ /*line types.mygo:465:1*/type GoFieldSignature struct {
 	Name string
 	Type string
- /*line zz_types.gen.go:336:1*/}
- /*line types.mygo:443:1*/type GoEmbedSignature struct {
+ /*line zz_types.gen.go:348:1*/}
+ /*line types.mygo:475:1*/type GoEmbedSignature struct {
 	Name string
 	Type string
- /*line zz_types.gen.go:340:1*/}
- /*line types.mygo:448:1*/type DeclInfer struct {
+ /*line zz_types.gen.go:352:1*/}
+ /*line types.mygo:480:1*/type DeclInfer struct {
 	Env       Env
 	Fields    []FieldEntry
 	State     InferState
 	TypedDecl Option[ast2.Decl]
- /*line zz_types.gen.go:346:1*/}
- /*line types.mygo:455:1*/type ArgsResult struct {
+ /*line zz_types.gen.go:358:1*/}
+ /*line types.mygo:487:1*/type ArgsResult struct {
 	Types      []ast2.MonoType
 	Exprs      []ast2.Expr
 	Predicates []Predicate
 	Subst      Subst
 	State      InferState
- /*line zz_types.gen.go:353:1*/}
- /*line types.mygo:463:1*/type BlockInferStep struct {
+ /*line zz_types.gen.go:365:1*/}
+ /*line types.mygo:495:1*/type BlockInferStep struct {
 	Result InferResult
 	Env    Env
 	Stmt   ast2.Stmt
- /*line zz_types.gen.go:358:1*/}
- /*line types.mygo:470:1*/type PkgDecls struct {
+ /*line zz_types.gen.go:370:1*/}
+ /*line types.mygo:502:1*/type PkgDecls struct {
 	Decls []ast2.Decl
- /*line zz_types.gen.go:361:1*/}
- /*line types.mygo:475:1*/type PkgDeclSource struct {
+ /*line zz_types.gen.go:373:1*/}
+ /*line types.mygo:507:1*/type PkgDeclSource struct {
 	Path              string
 	PackageImportPath string
 	Decls             []ast2.Decl
 	DeclPositions     []ast2.SourcePos
- /*line zz_types.gen.go:367:1*/}
+ /*line zz_types.gen.go:379:1*/}
 
- /*line types.mygo:483:1*/func NewInferState() InferState {
- /*line types.mygo:484:3*/	return InferState{FreshVarID: 1, PkgInfo: None[PkgInfo](), GoPackages: []GoPackageEntry{}, MyGoPackages: []MyGoPackageInfo{}, MyGoPackageCache: []MyGoPackageInfo{}, Symbols: []Symbol{}, SymbolIndex: map[string]Symbol{}, ActiveConstraints: []Predicate{}, NamedImpls: []string{}, ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
- /*line zz_types.gen.go:371:1*/}
- /*line types.mygo:500:1*/func withFreshID(state InferState, id int) InferState {
- /*line types.mygo:501:3*/	return InferState{FreshVarID: id, PkgInfo: state.PkgInfo, GoPackages: state.GoPackages, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: state.ActiveConstraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
- /*line zz_types.gen.go:374:1*/}
- /*line types.mygo:515:1*/func withActiveConstraints(state InferState, constraints []Predicate) InferState {
- /*line types.mygo:516:3*/	return InferState{FreshVarID: state.FreshVarID, PkgInfo: state.PkgInfo, GoPackages: state.GoPackages, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: constraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
- /*line zz_types.gen.go:377:1*/}
- /*line types.mygo:530:1*/func goBuiltinSymbols() []Symbol {
+ /*line types.mygo:515:1*/func NewInferState() InferState {
+ /*line types.mygo:516:3*/	return InferState{FreshVarID: 1, PkgInfo: None[PkgInfo](), GoPackages: []GoPackageEntry{}, MyGoPackages: []MyGoPackageInfo{}, MyGoPackageCache: []MyGoPackageInfo{}, Symbols: []Symbol{}, SymbolIndex: map[string]Symbol{}, ActiveConstraints: []Predicate{}, NamedImpls: []string{}, ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
+ /*line zz_types.gen.go:383:1*/}
+ /*line types.mygo:532:1*/func withFreshID(state InferState, id int) InferState {
+ /*line types.mygo:533:3*/	return InferState{FreshVarID: id, PkgInfo: state.PkgInfo, GoPackages: state.GoPackages, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: state.ActiveConstraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
+ /*line zz_types.gen.go:386:1*/}
+ /*line types.mygo:547:1*/func withActiveConstraints(state InferState, constraints []Predicate) InferState {
+ /*line types.mygo:548:3*/	return InferState{FreshVarID: state.FreshVarID, PkgInfo: state.PkgInfo, GoPackages: state.GoPackages, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: constraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
+ /*line zz_types.gen.go:389:1*/}
+ /*line types.mygo:562:1*/func goBuiltinSymbols() []Symbol {
 	errorMethod := GoFuncSignature{Name: "Error", Params: []string{}, Results: []string{"string"}, Variadic: false, TypeParams: []string{}}
- /*line types.mygo:539:3*/	return []Symbol{Symbol__GoMethod__Ctor("Error", "Error", errorMethod)}
- /*line zz_types.gen.go:381:1*/}
- /*line types.mygo:542:1*/func goSymbolsFromPackages(packages []GoPackageEntry, out []Symbol) Option[[]Symbol] {
-	return __mygo_mt_typeinference2_goSymbolsFromPackages(packages, out, 0)
- /*line zz_types.gen.go:384:1*/}
- /*line types.mygo:567:1*/func goSymbolsFromTypes(pkg GoPackageEntry, types []GoTypeSignature, out []Symbol) Option[[]Symbol] {
-	return __mygo_mt_typeinference2_goSymbolsFromTypes(pkg, types, out, 0)
- /*line zz_types.gen.go:387:1*/}
- /*line types.mygo:599:1*/func goFieldsFromSigs(typeName string, pkg GoPackageEntry, t GoTypeSignature, out []Symbol) Option[[]Symbol] {
- /*line types.mygo:605:3*/	return goFieldsFromSigsInto(typeName, pkg, goTypeParamMap(t.TypeParams), t.Fields, 0, out)
- /*line zz_types.gen.go:390:1*/}
- /*line types.mygo:608:1*/func goFieldsFromSigsInto(typeName string, pkg GoPackageEntry, typeParams map[string]int, fields []GoFieldSignature, index int, out []Symbol) Option[[]Symbol] {
-	return __mygo_mt_typeinference2_goFieldsFromSigsInto(typeName, pkg, typeParams, fields, index, out, 0)
+ /*line types.mygo:571:3*/	return []Symbol{Symbol__GoMethod__Ctor("Error", "Error", errorMethod)}
  /*line zz_types.gen.go:393:1*/}
- /*line types.mygo:642:1*/func goPackageMemberName(alias string, name string) string {
- /*line types.mygo:643:3*/	if alias == "." {
- /*line types.mygo:644:5*/		return name
- /*line types.mygo:643:3*/	} else {
- /*line types.mygo:646:5*/		return alias + "." + name
- /*line zz_types.gen.go:399:1*/	}
+ /*line types.mygo:574:1*/func goSymbolsFromPackages(packages []GoPackageEntry, out []Symbol) Option[[]Symbol] {
+	return __mygo_mt_typeinference2_goSymbolsFromPackages(packages, out, 0)
+ /*line zz_types.gen.go:396:1*/}
+ /*line types.mygo:599:1*/func goSymbolsFromTypes(pkg GoPackageEntry, types []GoTypeSignature, out []Symbol) Option[[]Symbol] {
+	return __mygo_mt_typeinference2_goSymbolsFromTypes(pkg, types, out, 0)
+ /*line zz_types.gen.go:399:1*/}
+ /*line types.mygo:631:1*/func goFieldsFromSigs(typeName string, pkg GoPackageEntry, t GoTypeSignature, out []Symbol) Option[[]Symbol] {
+ /*line types.mygo:637:3*/	return goFieldsFromSigsInto(typeName, pkg, goTypeParamMap(t.TypeParams), t.Fields, 0, out)
+ /*line zz_types.gen.go:402:1*/}
+ /*line types.mygo:640:1*/func goFieldsFromSigsInto(typeName string, pkg GoPackageEntry, typeParams map[string]int, fields []GoFieldSignature, index int, out []Symbol) Option[[]Symbol] {
+	return __mygo_mt_typeinference2_goFieldsFromSigsInto(typeName, pkg, typeParams, fields, index, out, 0)
+ /*line zz_types.gen.go:405:1*/}
+ /*line types.mygo:674:1*/func goPackageMemberName(alias string, name string) string {
+ /*line types.mygo:675:3*/	if alias == "." {
+ /*line types.mygo:676:5*/		return name
+ /*line types.mygo:675:3*/	} else {
+ /*line types.mygo:678:5*/		return alias + "." + name
+ /*line zz_types.gen.go:411:1*/	}
 }
- /*line types.mygo:650:1*/func goMethodsFromSigs(typeName string, methods []GoFuncSignature, out []Symbol) Option[[]Symbol] {
+ /*line types.mygo:682:1*/func goMethodsFromSigs(typeName string, methods []GoFuncSignature, out []Symbol) Option[[]Symbol] {
 	return __mygo_mt_typeinference2_goMethodsFromSigs(typeName, methods, out, 0)
- /*line zz_types.gen.go:403:1*/}
- /*line types.mygo:671:1*/func buildSymbolTable(goPkgs []GoPackageEntry, decls []ast2.Decl, env Env) Option[[]Symbol] {
+ /*line zz_types.gen.go:415:1*/}
+ /*line types.mygo:703:1*/func buildSymbolTable(goPkgs []GoPackageEntry, decls []ast2.Decl, env Env) Option[[]Symbol] {
 	builtinSyms := goBuiltinSymbols()
- /*line types.mygo:677:3*/	__mygo_expr_0 := collectDeclSymbols(decls, env, []Symbol{})
+ /*line types.mygo:709:3*/	__mygo_expr_0 := collectDeclSymbols(decls, env, []Symbol{})
 	var __mygo_expr_1 Option[[]Symbol]
 	if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
 		__mygo_expr_1 = None[[]Symbol]()
- /*line zz_types.gen.go:410:1*/	} else {
- /*line types.mygo:677:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:680:7*/			__mygo_expr_3 := goSymbolsFromPackages(goPkgs, []Symbol{})
+ /*line zz_types.gen.go:422:1*/	} else {
+ /*line types.mygo:709:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:712:7*/			__mygo_expr_3 := goSymbolsFromPackages(goPkgs, []Symbol{})
 			var __mygo_expr_4 Option[[]Symbol]
 			if _, ok := __mygo_expr_3.(Option__None[[]Symbol]); ok {
 				__mygo_expr_4 = None[[]Symbol]()
- /*line zz_types.gen.go:416:1*/			} else {
- /*line types.mygo:680:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:683:11*/					__mygo_expr_6 := concatSymbols(builtinSyms, __mygo_match___mygo_expr_5.F0)
+ /*line zz_types.gen.go:428:1*/			} else {
+ /*line types.mygo:712:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:715:11*/					__mygo_expr_6 := concatSymbols(builtinSyms, __mygo_match___mygo_expr_5.F0)
 					var __mygo_expr_7 Option[[]Symbol]
 					if _, ok := __mygo_expr_6.(Option__None[[]Symbol]); ok {
 						__mygo_expr_7 = None[[]Symbol]()
- /*line zz_types.gen.go:422:1*/					} else {
- /*line types.mygo:683:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[[]Symbol]); ok {
+ /*line zz_types.gen.go:434:1*/					} else {
+ /*line types.mygo:715:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[[]Symbol]); ok {
 							__mygo_expr_7 = concatSymbols(__mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_2.F0)
 						} else {
- /*line zz_types.gen.go:426:1*/						}
+ /*line zz_types.gen.go:438:1*/						}
 					}
- /*line types.mygo:680:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line types.mygo:712:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_types.gen.go:430:1*/				}
+ /*line zz_types.gen.go:442:1*/				}
 			}
- /*line types.mygo:677:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:709:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:434:1*/		}
+ /*line zz_types.gen.go:446:1*/		}
 	}
- /*line types.mygo:677:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:437:1*/}
+ /*line types.mygo:709:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:449:1*/}
 
- /*line types.mygo:697:1*/type InferenceSetup struct {
+ /*line types.mygo:729:1*/type InferenceSetup struct {
 	Env         Env
 	Symbols     []Symbol
 	SymbolIndex map[string]Symbol
 	Imports     []SourceImportOverlay
 	EnumIndex   Option[map[string]EnumDeclIndexEntry]
- /*line zz_types.gen.go:445:1*/}
- /*line types.mygo:709:1*/type SourceImportOverlay struct {
+ /*line zz_types.gen.go:457:1*/}
+ /*line types.mygo:741:1*/type SourceImportOverlay struct {
 	Batches []BatchBindings
- /*line zz_types.gen.go:448:1*/}
+ /*line zz_types.gen.go:460:1*/}
 
- /*line types.mygo:719:1*/func prepareInferenceSetup(decls []ast2.Decl, goPkgs []GoPackageEntry, mygoImports []struct {
+ /*line types.mygo:751:1*/func prepareInferenceSetup(decls []ast2.Decl, goPkgs []GoPackageEntry, mygoImports []struct {
 	F0 string
 	F1 string
 }, myGoPkgImports []MyGoPackageInfo, externalEntries []EnvEntry) Result[InferenceSetup, ast2.Diagnostic] {
- /*line types.mygo:726:3*/	__mygo_expr_0 := seedGoPackageEnv(goPkgs, initialEnv())
+ /*line types.mygo:758:3*/	__mygo_expr_0 := seedGoPackageEnv(goPkgs, initialEnv())
 	var __mygo_expr_1 Result[InferenceSetup, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_19, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_19.F0)
- /*line zz_types.gen.go:458:1*/	} else {
- /*line types.mygo:726:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:729:7*/			__mygo_expr_3 := seedMyGoPackageEnvDiagnostic(mygoImports, myGoPkgImports, goPkgs, __mygo_match___mygo_expr_2.F0)
+ /*line zz_types.gen.go:470:1*/	} else {
+ /*line types.mygo:758:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:761:7*/			__mygo_expr_3 := seedMyGoPackageEnvDiagnostic(mygoImports, myGoPkgImports, goPkgs, __mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 Result[InferenceSetup, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_18, ok := __mygo_expr_3.(Result__Err[Env, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_18.F0)
- /*line zz_types.gen.go:464:1*/			} else {
- /*line types.mygo:729:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:732:11*/					__mygo_expr_6 := envPutBatchLatest(__mygo_match___mygo_expr_5.F0, externalEntries)
+ /*line zz_types.gen.go:476:1*/			} else {
+ /*line types.mygo:761:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:764:11*/					__mygo_expr_6 := envPutBatchLatest(__mygo_match___mygo_expr_5.F0, externalEntries)
 					var __mygo_expr_7 Result[InferenceSetup, ast2.Diagnostic]
 					if _, ok := __mygo_expr_6.(Option__None[Env]); ok {
 						__mygo_expr_7 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed environment entries: missing indexed entry"))
- /*line zz_types.gen.go:470:1*/					} else {
- /*line types.mygo:732:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[Env]); ok {
- /*line types.mygo:737:15*/							__mygo_expr_9 := predeclareAllFunctionsWithGoPackages(decls, __mygo_match___mygo_expr_8.F0, goPkgs)
+ /*line zz_types.gen.go:482:1*/					} else {
+ /*line types.mygo:764:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[Env]); ok {
+ /*line types.mygo:769:15*/							__mygo_expr_9 := predeclareAllFunctionsWithGoPackages(decls, __mygo_match___mygo_expr_8.F0, goPkgs)
 							var __mygo_expr_10 Result[InferenceSetup, ast2.Diagnostic]
 							if _, ok := __mygo_expr_9.(Option__None[Env]); ok {
 								__mygo_expr_10 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed AST: missing indexed declaration while predeclaring"))
- /*line zz_types.gen.go:476:1*/							} else {
- /*line types.mygo:737:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Option__Some[Env]); ok {
- /*line types.mygo:742:19*/									__mygo_expr_12 := buildSymbolTable(goPkgs, decls, __mygo_match___mygo_expr_11.F0)
+ /*line zz_types.gen.go:488:1*/							} else {
+ /*line types.mygo:769:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Option__Some[Env]); ok {
+ /*line types.mygo:774:19*/									__mygo_expr_12 := buildSymbolTable(goPkgs, decls, __mygo_match___mygo_expr_11.F0)
 									var __mygo_expr_13 Result[InferenceSetup, ast2.Diagnostic]
 									if _, ok := __mygo_expr_12.(Option__None[[]Symbol]); ok {
 										__mygo_expr_13 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed declaration or imported symbol list: missing index"))
- /*line zz_types.gen.go:482:1*/									} else {
- /*line types.mygo:742:19*/										if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:747:23*/											__mygo_expr_15 := symbolIndexFromSlice(__mygo_match___mygo_expr_14.F0, map[string]Symbol{})
+ /*line zz_types.gen.go:494:1*/									} else {
+ /*line types.mygo:774:19*/										if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:779:23*/											__mygo_expr_15 := symbolIndexFromSlice(__mygo_match___mygo_expr_14.F0, map[string]Symbol{})
 											var __mygo_expr_16 Result[InferenceSetup, ast2.Diagnostic]
 											if _, ok := __mygo_expr_15.(Option__None[map[string]Symbol]); ok {
 												__mygo_expr_16 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed symbol list: missing index"))
- /*line zz_types.gen.go:488:1*/											} else {
- /*line types.mygo:747:23*/												if __mygo_match___mygo_expr_17, ok := __mygo_expr_15.(Option__Some[map[string]Symbol]); ok {
+ /*line zz_types.gen.go:500:1*/											} else {
+ /*line types.mygo:779:23*/												if __mygo_match___mygo_expr_17, ok := __mygo_expr_15.(Option__Some[map[string]Symbol]); ok {
 													__mygo_expr_16 = Ok[InferenceSetup, ast2.Diagnostic](InferenceSetup{Env: __mygo_match___mygo_expr_11.F0, Symbols: __mygo_match___mygo_expr_14.F0, SymbolIndex: __mygo_match___mygo_expr_17.F0, Imports: []SourceImportOverlay{}, EnumIndex: BuildEnumDeclIndex(decls)})
 												} else {
- /*line zz_types.gen.go:492:1*/												}
+ /*line zz_types.gen.go:504:1*/												}
 											}
- /*line types.mygo:742:19*/											__mygo_expr_13 = __mygo_expr_16
+ /*line types.mygo:774:19*/											__mygo_expr_13 = __mygo_expr_16
 										} else {
- /*line zz_types.gen.go:496:1*/										}
+ /*line zz_types.gen.go:508:1*/										}
 									}
- /*line types.mygo:737:15*/									__mygo_expr_10 = __mygo_expr_13
+ /*line types.mygo:769:15*/									__mygo_expr_10 = __mygo_expr_13
 								} else {
- /*line zz_types.gen.go:500:1*/								}
+ /*line zz_types.gen.go:512:1*/								}
 							}
- /*line types.mygo:732:11*/							__mygo_expr_7 = __mygo_expr_10
+ /*line types.mygo:764:11*/							__mygo_expr_7 = __mygo_expr_10
 						} else {
- /*line zz_types.gen.go:504:1*/						}
+ /*line zz_types.gen.go:516:1*/						}
 					}
- /*line types.mygo:729:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line types.mygo:761:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_types.gen.go:508:1*/				}
+ /*line zz_types.gen.go:520:1*/				}
 			}
- /*line types.mygo:726:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:758:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:512:1*/		}
+ /*line zz_types.gen.go:524:1*/		}
 	}
- /*line types.mygo:726:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:515:1*/}
- /*line types.mygo:776:1*/func symbolIndexFromSlice(symbols []Symbol, index map[string]Symbol) Option[map[string]Symbol] {
- /*line types.mygo:780:3*/	return symbolIndexFromSliceAt(symbols, index)
- /*line zz_types.gen.go:518:1*/}
- /*line types.mygo:783:1*/func symbolIndexFromSliceAt(symbols []Symbol, index map[string]Symbol) Option[map[string]Symbol] {
+ /*line types.mygo:758:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:527:1*/}
+ /*line types.mygo:808:1*/func symbolIndexFromSlice(symbols []Symbol, index map[string]Symbol) Option[map[string]Symbol] {
+ /*line types.mygo:812:3*/	return symbolIndexFromSliceAt(symbols, index)
+ /*line zz_types.gen.go:530:1*/}
+ /*line types.mygo:815:1*/func symbolIndexFromSliceAt(symbols []Symbol, index map[string]Symbol) Option[map[string]Symbol] {
 	return __mygo_mt_typeinference2_symbolIndexFromSliceAt(symbols, index, 0)
- /*line zz_types.gen.go:521:1*/}
- /*line types.mygo:808:1*/func symbolIndexPrepend(index map[string]Symbol, symbols []Symbol) map[string]Symbol {
- /*line types.mygo:809:3*/	__mygo_expr_0 := symbolIndexPrependAt(index, symbols)
+ /*line zz_types.gen.go:533:1*/}
+ /*line types.mygo:840:1*/func symbolIndexPrepend(index map[string]Symbol, symbols []Symbol) map[string]Symbol {
+ /*line types.mygo:841:3*/	__mygo_expr_0 := symbolIndexPrependAt(index, symbols)
 	var __mygo_expr_1 map[string]Symbol
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Symbol]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -528,15 +540,15 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[map[string]Symbol]); ok {
 			__mygo_expr_1 = index
 		} else {
- /*line zz_types.gen.go:531:1*/		}
+ /*line zz_types.gen.go:543:1*/		}
 	}
- /*line types.mygo:809:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:534:1*/}
- /*line types.mygo:815:1*/func symbolIndexPrependAt(index map[string]Symbol, symbols []Symbol) Option[map[string]Symbol] {
+ /*line types.mygo:841:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:546:1*/}
+ /*line types.mygo:847:1*/func symbolIndexPrependAt(index map[string]Symbol, symbols []Symbol) Option[map[string]Symbol] {
 	return __mygo_mt_typeinference2_symbolIndexPrependAt(index, symbols, 0)
- /*line zz_types.gen.go:537:1*/}
- /*line types.mygo:834:1*/func symbolIndexAppend(index map[string]Symbol, symbols []Symbol) map[string]Symbol {
- /*line types.mygo:835:3*/	__mygo_expr_0 := symbolIndexAppendAt(index, symbols)
+ /*line zz_types.gen.go:549:1*/}
+ /*line types.mygo:866:1*/func symbolIndexAppend(index map[string]Symbol, symbols []Symbol) map[string]Symbol {
+ /*line types.mygo:867:3*/	__mygo_expr_0 := symbolIndexAppendAt(index, symbols)
 	var __mygo_expr_1 map[string]Symbol
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Symbol]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -544,73 +556,73 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[map[string]Symbol]); ok {
 			__mygo_expr_1 = index
 		} else {
- /*line zz_types.gen.go:547:1*/		}
+ /*line zz_types.gen.go:559:1*/		}
 	}
- /*line types.mygo:835:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:550:1*/}
- /*line types.mygo:841:1*/func symbolIndexAppendAt(index map[string]Symbol, symbols []Symbol) Option[map[string]Symbol] {
+ /*line types.mygo:867:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:562:1*/}
+ /*line types.mygo:873:1*/func symbolIndexAppendAt(index map[string]Symbol, symbols []Symbol) Option[map[string]Symbol] {
 	return __mygo_mt_typeinference2_symbolIndexAppendAt(index, symbols, 0)
- /*line zz_types.gen.go:553:1*/}
- /*line types.mygo:863:1*/func symbolTypeName(s Symbol) string {
- /*line types.mygo:864:3*/	var __mygo_expr_0 string
+ /*line zz_types.gen.go:565:1*/}
+ /*line types.mygo:895:1*/func symbolTypeName(s Symbol) string {
+ /*line types.mygo:896:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_4, ok := s.(Symbol__StructField); ok {
 		__mygo_expr_0 = __mygo_match___mygo_expr_4.F0
- /*line zz_types.gen.go:558:1*/	} else {
- /*line types.mygo:864:3*/		if __mygo_match___mygo_expr_3, ok := s.(Symbol__GoMethod); ok {
+ /*line zz_types.gen.go:570:1*/	} else {
+ /*line types.mygo:896:3*/		if __mygo_match___mygo_expr_3, ok := s.(Symbol__GoMethod); ok {
 			__mygo_expr_0 = __mygo_match___mygo_expr_3.F0
- /*line zz_types.gen.go:561:1*/		} else {
- /*line types.mygo:864:3*/			if __mygo_match___mygo_expr_2, ok := s.(Symbol__ImplMethod); ok {
+ /*line zz_types.gen.go:573:1*/		} else {
+ /*line types.mygo:896:3*/			if __mygo_match___mygo_expr_2, ok := s.(Symbol__ImplMethod); ok {
 				__mygo_expr_0 = __mygo_match___mygo_expr_2.F0
- /*line zz_types.gen.go:564:1*/			} else {
- /*line types.mygo:864:3*/				if __mygo_match___mygo_expr_1, ok := s.(Symbol__EnumVariant); ok {
+ /*line zz_types.gen.go:576:1*/			} else {
+ /*line types.mygo:896:3*/				if __mygo_match___mygo_expr_1, ok := s.(Symbol__EnumVariant); ok {
 					__mygo_expr_0 = __mygo_match___mygo_expr_1.F0
 				} else {
- /*line zz_types.gen.go:568:1*/				}
+ /*line zz_types.gen.go:580:1*/				}
 			}
 		}
 	}
- /*line types.mygo:864:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:573:1*/}
- /*line types.mygo:872:1*/func symbolFieldName(s Symbol) string {
- /*line types.mygo:873:3*/	var __mygo_expr_0 string
+ /*line types.mygo:896:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:585:1*/}
+ /*line types.mygo:904:1*/func symbolFieldName(s Symbol) string {
+ /*line types.mygo:905:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_4, ok := s.(Symbol__StructField); ok {
 		__mygo_expr_0 = __mygo_match___mygo_expr_4.F1
- /*line zz_types.gen.go:578:1*/	} else {
- /*line types.mygo:873:3*/		if __mygo_match___mygo_expr_3, ok := s.(Symbol__GoMethod); ok {
+ /*line zz_types.gen.go:590:1*/	} else {
+ /*line types.mygo:905:3*/		if __mygo_match___mygo_expr_3, ok := s.(Symbol__GoMethod); ok {
 			__mygo_expr_0 = __mygo_match___mygo_expr_3.F1
- /*line zz_types.gen.go:581:1*/		} else {
- /*line types.mygo:873:3*/			if __mygo_match___mygo_expr_2, ok := s.(Symbol__ImplMethod); ok {
+ /*line zz_types.gen.go:593:1*/		} else {
+ /*line types.mygo:905:3*/			if __mygo_match___mygo_expr_2, ok := s.(Symbol__ImplMethod); ok {
 				__mygo_expr_0 = __mygo_match___mygo_expr_2.F1
- /*line zz_types.gen.go:584:1*/			} else {
- /*line types.mygo:873:3*/				if __mygo_match___mygo_expr_1, ok := s.(Symbol__EnumVariant); ok {
+ /*line zz_types.gen.go:596:1*/			} else {
+ /*line types.mygo:905:3*/				if __mygo_match___mygo_expr_1, ok := s.(Symbol__EnumVariant); ok {
 					__mygo_expr_0 = __mygo_match___mygo_expr_1.F1
 				} else {
- /*line zz_types.gen.go:588:1*/				}
+ /*line zz_types.gen.go:600:1*/				}
 			}
 		}
 	}
- /*line types.mygo:873:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:593:1*/}
- /*line types.mygo:883:1*/func symbolKey(typeName string, field string) string {
- /*line types.mygo:884:3*/	return typeName + "::" + field
- /*line zz_types.gen.go:596:1*/}
- /*line types.mygo:887:1*/func collectDeclSymbols(decls []ast2.Decl, env Env, out []Symbol) Option[[]Symbol] {
- /*line zz_types.gen.go:598:1*/	for {
- /*line types.mygo:892:6*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls) == 0 {
- /*line types.mygo:893:5*/			return Some[[]Symbol](out)
- /*line zz_types.gen.go:601:1*/		} else {
- /*line types.mygo:895:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(decls, 0)
+ /*line types.mygo:905:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:605:1*/}
+ /*line types.mygo:915:1*/func symbolKey(typeName string, field string) string {
+ /*line types.mygo:916:3*/	return typeName + "::" + field
+ /*line zz_types.gen.go:608:1*/}
+ /*line types.mygo:919:1*/func collectDeclSymbols(decls []ast2.Decl, env Env, out []Symbol) Option[[]Symbol] {
+ /*line zz_types.gen.go:610:1*/	for {
+ /*line types.mygo:924:6*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls) == 0 {
+ /*line types.mygo:925:5*/			return Some[[]Symbol](out)
+ /*line zz_types.gen.go:613:1*/		} else {
+ /*line types.mygo:927:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(decls, 0)
 			var __mygo_expr_1 Option[[]Symbol]
 			if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
 				__mygo_expr_1 = None[[]Symbol]()
- /*line zz_types.gen.go:606:1*/			} else {
- /*line types.mygo:895:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:898:9*/					var __mygo_expr_3 Option[[]Symbol]
+ /*line zz_types.gen.go:618:1*/			} else {
+ /*line types.mygo:927:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:930:9*/					var __mygo_expr_3 Option[[]Symbol]
 					if __mygo_match___mygo_expr_21, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__StructDecl); ok {
- /*line types.mygo:900:13*/						__mygo_expr_22 := structFieldSymbolsInEnv(__mygo_match___mygo_expr_21.F0, __mygo_match___mygo_expr_21.F2, __mygo_match___mygo_expr_21.F1, env, []Symbol{})
+ /*line types.mygo:932:13*/						__mygo_expr_22 := structFieldSymbolsInEnv(__mygo_match___mygo_expr_21.F0, __mygo_match___mygo_expr_21.F2, __mygo_match___mygo_expr_21.F1, env, []Symbol{})
 						var __mygo_expr_23 Option[[]Symbol]
 						if __mygo_match___mygo_expr_24, ok := __mygo_expr_22.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:902:17*/							__mygo_expr_25 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
+ /*line types.mygo:934:17*/							__mygo_expr_25 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
 							var __mygo_expr_26 Option[[]Symbol]
 							if __mygo_match___mygo_expr_27, ok := __mygo_expr_25.(Option__Some[[]Symbol]); ok {
 								__mygo_expr_26 = concatSymbols(__mygo_match___mygo_expr_27.F0, __mygo_match___mygo_expr_24.F0)
@@ -618,22 +630,22 @@ import . "github.com/mygo-lang/mygo/prelude"
 								if _, ok := __mygo_expr_25.(Option__None[[]Symbol]); ok {
 									__mygo_expr_26 = None[[]Symbol]()
 								} else {
- /*line zz_types.gen.go:621:1*/								}
+ /*line zz_types.gen.go:633:1*/								}
 							}
- /*line types.mygo:900:13*/							__mygo_expr_23 = __mygo_expr_26
+ /*line types.mygo:932:13*/							__mygo_expr_23 = __mygo_expr_26
 						} else {
 							if _, ok := __mygo_expr_22.(Option__None[[]Symbol]); ok {
 								__mygo_expr_23 = None[[]Symbol]()
 							} else {
- /*line zz_types.gen.go:628:1*/							}
+ /*line zz_types.gen.go:640:1*/							}
 						}
- /*line types.mygo:898:9*/						__mygo_expr_3 = __mygo_expr_23
- /*line zz_types.gen.go:631:1*/					} else {
- /*line types.mygo:4503:17*/						if __mygo_match___mygo_expr_14, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__EnumDecl); ok {
- /*line types.mygo:911:13*/							__mygo_expr_15 := enumVariantSymbolsInEnv(__mygo_match___mygo_expr_14.F0, __mygo_match___mygo_expr_14.F2, __mygo_match___mygo_expr_14.F1, env, []Symbol{})
+ /*line types.mygo:930:9*/						__mygo_expr_3 = __mygo_expr_23
+ /*line zz_types.gen.go:643:1*/					} else {
+ /*line types.mygo:4537:17*/						if __mygo_match___mygo_expr_14, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__EnumDecl); ok {
+ /*line types.mygo:943:13*/							__mygo_expr_15 := enumVariantSymbolsInEnv(__mygo_match___mygo_expr_14.F0, __mygo_match___mygo_expr_14.F2, __mygo_match___mygo_expr_14.F1, env, []Symbol{})
 							var __mygo_expr_16 Option[[]Symbol]
 							if __mygo_match___mygo_expr_17, ok := __mygo_expr_15.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:913:17*/								__mygo_expr_18 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
+ /*line types.mygo:945:17*/								__mygo_expr_18 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
 								var __mygo_expr_19 Option[[]Symbol]
 								if __mygo_match___mygo_expr_20, ok := __mygo_expr_18.(Option__Some[[]Symbol]); ok {
 									__mygo_expr_19 = concatSymbols(__mygo_match___mygo_expr_20.F0, __mygo_match___mygo_expr_17.F0)
@@ -641,25 +653,25 @@ import . "github.com/mygo-lang/mygo/prelude"
 									if _, ok := __mygo_expr_18.(Option__None[[]Symbol]); ok {
 										__mygo_expr_19 = None[[]Symbol]()
 									} else {
- /*line zz_types.gen.go:644:1*/									}
+ /*line zz_types.gen.go:656:1*/									}
 								}
- /*line types.mygo:911:13*/								__mygo_expr_16 = __mygo_expr_19
+ /*line types.mygo:943:13*/								__mygo_expr_16 = __mygo_expr_19
 							} else {
 								if _, ok := __mygo_expr_15.(Option__None[[]Symbol]); ok {
 									__mygo_expr_16 = None[[]Symbol]()
 								} else {
- /*line zz_types.gen.go:651:1*/								}
+ /*line zz_types.gen.go:663:1*/								}
 							}
- /*line types.mygo:898:9*/							__mygo_expr_3 = __mygo_expr_16
- /*line zz_types.gen.go:654:1*/						} else {
- /*line types.mygo:2331:11*/							if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:922:13*/								__mygo_expr_5 := implReceiverName(__mygo_match___mygo_expr_4.F1, __mygo_match___mygo_expr_4.F2)
+ /*line types.mygo:930:9*/							__mygo_expr_3 = __mygo_expr_16
+ /*line zz_types.gen.go:666:1*/						} else {
+ /*line types.mygo:2363:11*/							if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:954:13*/								__mygo_expr_5 := implReceiverName(__mygo_match___mygo_expr_4.F1, __mygo_match___mygo_expr_4.F2)
 								var __mygo_expr_6 Option[[]Symbol]
 								if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[string]); ok {
- /*line types.mygo:924:17*/									__mygo_expr_8 := implMethodSymbols(__mygo_match___mygo_expr_7.F0, __mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F3, env, []Symbol{})
+ /*line types.mygo:956:17*/									__mygo_expr_8 := implMethodSymbols(__mygo_match___mygo_expr_7.F0, __mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F3, env, []Symbol{})
 									var __mygo_expr_9 Option[[]Symbol]
 									if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:926:21*/										__mygo_expr_11 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
+ /*line types.mygo:958:21*/										__mygo_expr_11 := collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
 										var __mygo_expr_12 Option[[]Symbol]
 										if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Option__Some[[]Symbol]); ok {
 											__mygo_expr_12 = concatSymbols(__mygo_match___mygo_expr_13.F0, __mygo_match___mygo_expr_10.F0)
@@ -667,44 +679,44 @@ import . "github.com/mygo-lang/mygo/prelude"
 											if _, ok := __mygo_expr_11.(Option__None[[]Symbol]); ok {
 												__mygo_expr_12 = None[[]Symbol]()
 											} else {
- /*line zz_types.gen.go:670:1*/											}
+ /*line zz_types.gen.go:682:1*/											}
 										}
- /*line types.mygo:924:17*/										__mygo_expr_9 = __mygo_expr_12
+ /*line types.mygo:956:17*/										__mygo_expr_9 = __mygo_expr_12
 									} else {
 										if _, ok := __mygo_expr_8.(Option__None[[]Symbol]); ok {
 											__mygo_expr_9 = None[[]Symbol]()
 										} else {
- /*line zz_types.gen.go:677:1*/										}
+ /*line zz_types.gen.go:689:1*/										}
 									}
- /*line types.mygo:922:13*/									__mygo_expr_6 = __mygo_expr_9
+ /*line types.mygo:954:13*/									__mygo_expr_6 = __mygo_expr_9
 								} else {
 									if _, ok := __mygo_expr_5.(Option__None[string]); ok {
 										__mygo_expr_6 = None[[]Symbol]()
 									} else {
- /*line zz_types.gen.go:684:1*/									}
+ /*line zz_types.gen.go:696:1*/									}
 								}
- /*line types.mygo:898:9*/								__mygo_expr_3 = __mygo_expr_6
+ /*line types.mygo:930:9*/								__mygo_expr_3 = __mygo_expr_6
 							} else {
 								__mygo_expr_3 = collectDeclSymbols(common2.SliceDrop(decls, 1), env, out)
- /*line zz_types.gen.go:689:1*/							}
+ /*line zz_types.gen.go:701:1*/							}
 						}
 					}
- /*line types.mygo:895:5*/					__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:927:5*/					__mygo_expr_1 = __mygo_expr_3
 				} else {
- /*line zz_types.gen.go:694:1*/				}
+ /*line zz_types.gen.go:706:1*/				}
 			}
- /*line types.mygo:895:5*/			return __mygo_expr_1
- /*line zz_types.gen.go:697:1*/		}
+ /*line types.mygo:927:5*/			return __mygo_expr_1
+ /*line zz_types.gen.go:709:1*/		}
 	}
 }
- /*line types.mygo:947:1*/func enumVariantSymbolsInEnv(enumName string, variants []ast2.Variant, tps []string, env Env, out []Symbol) Option[[]Symbol] {
+ /*line types.mygo:979:1*/func enumVariantSymbolsInEnv(enumName string, variants []ast2.Variant, tps []string, env Env, out []Symbol) Option[[]Symbol] {
 	return __mygo_mt_typeinference2_enumVariantSymbolsInEnv(enumName, variants, tps, env, out, 0)
- /*line zz_types.gen.go:702:1*/}
- /*line types.mygo:981:1*/func structFieldSymbolsInEnv(typeName string, fields []ast2.Field, typeParams []string, env Env, out []Symbol) Option[[]Symbol] {
+ /*line zz_types.gen.go:714:1*/}
+ /*line types.mygo:1013:1*/func structFieldSymbolsInEnv(typeName string, fields []ast2.Field, typeParams []string, env Env, out []Symbol) Option[[]Symbol] {
 	return __mygo_mt_typeinference2_structFieldSymbolsInEnv(typeName, fields, typeParams, env, out, 0)
- /*line zz_types.gen.go:705:1*/}
- /*line types.mygo:1009:1*/func InferFileDiagnostic(file ast2.File) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:1010:3*/	__mygo_expr_0 := validateSourceNames([]PkgDeclSource{PkgDeclSource{Path: file.SourceName, PackageImportPath: "", Decls: file.Decls, DeclPositions: file.DeclPositions}})
+ /*line zz_types.gen.go:717:1*/}
+ /*line types.mygo:1041:1*/func InferFileDiagnostic(file ast2.File) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1042:3*/	__mygo_expr_0 := validateSourceNames([]PkgDeclSource{PkgDeclSource{Path: file.SourceName, PackageImportPath: "", Decls: file.Decls, DeclPositions: file.DeclPositions}})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
@@ -712,140 +724,140 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = InferFileDiagnosticCore(file)
 		} else {
- /*line zz_types.gen.go:715:1*/		}
+ /*line zz_types.gen.go:727:1*/		}
 	}
- /*line types.mygo:1010:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:718:1*/}
- /*line types.mygo:1021:1*/func InferFileDiagnosticCore(file ast2.File) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1042:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:730:1*/}
+ /*line types.mygo:1053:1*/func InferFileDiagnosticCore(file ast2.File) Result[PackageInfo, ast2.Diagnostic] {
 	goPkgImports := collectGoPackageImports(file.Decls)
 	mygoImports := collectMyGoPackageImports(file.Decls)
- /*line types.mygo:1024:3*/	__mygo_expr_0 := prepareInferenceSetup(file.Decls, goPkgImports, mygoImports, []MyGoPackageInfo{}, []EnvEntry{})
+ /*line types.mygo:1056:3*/	__mygo_expr_0 := prepareInferenceSetup(file.Decls, goPkgImports, mygoImports, []MyGoPackageInfo{}, []EnvEntry{})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[InferenceSetup, ast2.Diagnostic]); ok {
- /*line types.mygo:1026:7*/		__mygo_expr_4 := symbolIndexFromSlice(__mygo_match___mygo_expr_3.F0.Symbols, map[string]Symbol{})
+ /*line types.mygo:1058:7*/		__mygo_expr_4 := symbolIndexFromSlice(__mygo_match___mygo_expr_3.F0.Symbols, map[string]Symbol{})
 		var __mygo_expr_5 Result[PackageInfo, ast2.Diagnostic]
 		if _, ok := __mygo_expr_4.(Option__None[map[string]Symbol]); ok {
 			__mygo_expr_5 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed symbol list: missing indexed entry"))
- /*line zz_types.gen.go:729:1*/		} else {
- /*line types.mygo:1026:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[map[string]Symbol]); ok {
- /*line types.mygo:1029:11*/				state := InferState{FreshVarID: 1, PkgInfo: Some[PkgInfo](PkgInfo{Dir: "", Name: file.PackageName, ImportPath: "", Decls: file.Decls, EnumIndex: __mygo_match___mygo_expr_3.F0.EnumIndex}), GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, MyGoPackageCache: []MyGoPackageInfo{}, Symbols: __mygo_match___mygo_expr_3.F0.Symbols, SymbolIndex: __mygo_match___mygo_expr_6.F0, ActiveConstraints: []Predicate{}, NamedImpls: namedImplNames(file.Decls, 0, []string{}), ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
- /*line types.mygo:1047:11*/				__mygo_expr_7 := inferDeclsAt(file.Decls, file.DeclPositions, __mygo_match___mygo_expr_3.F0.Env, []FieldEntry{}, state)
+ /*line zz_types.gen.go:741:1*/		} else {
+ /*line types.mygo:1058:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[map[string]Symbol]); ok {
+ /*line types.mygo:1061:11*/				state := InferState{FreshVarID: 1, PkgInfo: Some[PkgInfo](PkgInfo{Dir: "", Name: file.PackageName, ImportPath: "", Decls: file.Decls, EnumIndex: __mygo_match___mygo_expr_3.F0.EnumIndex}), GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, MyGoPackageCache: []MyGoPackageInfo{}, Symbols: __mygo_match___mygo_expr_3.F0.Symbols, SymbolIndex: __mygo_match___mygo_expr_6.F0, ActiveConstraints: []Predicate{}, NamedImpls: namedImplNames(file.Decls, 0, []string{}), ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
+ /*line types.mygo:1079:11*/				__mygo_expr_7 := inferDeclsAt(file.Decls, file.DeclPositions, __mygo_match___mygo_expr_3.F0.Env, []FieldEntry{}, state)
 				var __mygo_expr_8 Result[PackageInfo, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_10, ok := __mygo_expr_7.(Result__Ok[PackageInfo, ast2.Diagnostic]); ok {
- /*line types.mygo:1049:15*/					collected := collectInstances(file.Decls)
+ /*line types.mygo:1081:15*/					collected := collectInstances(file.Decls)
 					instances := mergeBuiltInInstances(collected)
 					solver := solverFromInstances(instances)
- /*line types.mygo:1047:11*/					__mygo_expr_8 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, __mygo_match___mygo_expr_10.F0.Env), Fields: __mygo_match___mygo_expr_10.F0.Fields, GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, Instances: instances, Solver: solver, TypedDecls: __mygo_match___mygo_expr_10.F0.TypedDecls, ExternalTypedDecls: []ast2.Decl{}, TypedDeclSources: []PkgDeclSource{PkgDeclSource{Path: file.SourceName, PackageImportPath: "", Decls: __mygo_match___mygo_expr_10.F0.TypedDecls, DeclPositions: typedDeclarationPositions(file.Decls, file.DeclPositions)}}, ExternalTypedDeclSources: []PkgDeclSource{}, ResolvedConstraintArgs: __mygo_match___mygo_expr_10.F0.ResolvedConstraintArgs})
- /*line zz_types.gen.go:739:1*/				} else {
- /*line types.mygo:1047:11*/					if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Err[PackageInfo, ast2.Diagnostic]); ok {
+ /*line types.mygo:1079:11*/					__mygo_expr_8 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, __mygo_match___mygo_expr_10.F0.Env), Fields: __mygo_match___mygo_expr_10.F0.Fields, GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, Instances: instances, Solver: solver, TypedDecls: __mygo_match___mygo_expr_10.F0.TypedDecls, ExternalTypedDecls: []ast2.Decl{}, TypedDeclSources: []PkgDeclSource{PkgDeclSource{Path: file.SourceName, PackageImportPath: "", Decls: __mygo_match___mygo_expr_10.F0.TypedDecls, DeclPositions: typedDeclarationPositions(file.Decls, file.DeclPositions)}}, ExternalTypedDeclSources: []PkgDeclSource{}, ResolvedConstraintArgs: __mygo_match___mygo_expr_10.F0.ResolvedConstraintArgs})
+ /*line zz_types.gen.go:751:1*/				} else {
+ /*line types.mygo:1079:11*/					if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Err[PackageInfo, ast2.Diagnostic]); ok {
 						__mygo_expr_8 = Err[PackageInfo, ast2.Diagnostic](inferenceSourceContext(__mygo_match___mygo_expr_9.F0, file.SourceName))
 					} else {
- /*line zz_types.gen.go:743:1*/					}
+ /*line zz_types.gen.go:755:1*/					}
 				}
- /*line types.mygo:1026:7*/				__mygo_expr_5 = __mygo_expr_8
+ /*line types.mygo:1058:7*/				__mygo_expr_5 = __mygo_expr_8
 			} else {
- /*line zz_types.gen.go:747:1*/			}
+ /*line zz_types.gen.go:759:1*/			}
 		}
- /*line types.mygo:1024:3*/		__mygo_expr_1 = __mygo_expr_5
- /*line zz_types.gen.go:750:1*/	} else {
- /*line types.mygo:1024:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
+ /*line types.mygo:1056:3*/		__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:762:1*/	} else {
+ /*line types.mygo:1056:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:754:1*/		}
+ /*line zz_types.gen.go:766:1*/		}
 	}
- /*line types.mygo:1024:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:757:1*/}
- /*line types.mygo:1081:1*/func InferPackageDiagnostic(files []PkgDeclSource) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:1082:3*/	return InferPackageWithGoPackagesDiagnostic(files, collectGoPackageImports(flattenPkgDecls(files, 0, []ast2.Decl{})))
- /*line zz_types.gen.go:760:1*/}
+ /*line types.mygo:1056:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:769:1*/}
+ /*line types.mygo:1113:1*/func InferPackageDiagnostic(files []PkgDeclSource) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1114:3*/	return InferPackageWithGoPackagesDiagnostic(files, collectGoPackageImports(flattenPkgDecls(files, 0, []ast2.Decl{})))
+ /*line zz_types.gen.go:772:1*/}
 
- /*line types.mygo:1088:1*/type SourceInferenceAcc struct {
+ /*line types.mygo:1120:1*/type SourceInferenceAcc struct {
 	Env          Env
 	Fields       []FieldEntry
 	TypedSources []PkgDeclSource
 	Resolved     map[MethodConstraintKey][]ast2.MonoType
- /*line zz_types.gen.go:767:1*/}
+ /*line zz_types.gen.go:779:1*/}
 
- /*line types.mygo:1095:1*/func goPackagesForSource(decls []ast2.Decl, packages []GoPackageEntry) []GoPackageEntry {
- /*line types.mygo:1099:3*/	return goPackagesForSourceLoop(collectGoPackageImports(decls), packages, 0, []GoPackageEntry{})
- /*line zz_types.gen.go:771:1*/}
- /*line types.mygo:1102:1*/func goPackagesForSourceLoop(imports []GoPackageEntry, packages []GoPackageEntry, index int, out []GoPackageEntry) []GoPackageEntry {
+ /*line types.mygo:1127:1*/func goPackagesForSource(decls []ast2.Decl, packages []GoPackageEntry) []GoPackageEntry {
+ /*line types.mygo:1131:3*/	return goPackagesForSourceLoop(collectGoPackageImports(decls), packages, 0, []GoPackageEntry{})
+ /*line zz_types.gen.go:783:1*/}
+ /*line types.mygo:1134:1*/func goPackagesForSourceLoop(imports []GoPackageEntry, packages []GoPackageEntry, index int, out []GoPackageEntry) []GoPackageEntry {
 	return __mygo_mt_typeinference2_goPackagesForSourceLoop(imports, packages, index, out, 0)
- /*line zz_types.gen.go:774:1*/}
- /*line types.mygo:1125:1*/func findGoPackageEntry(packages []GoPackageEntry, alias string, path string, index int) Option[GoPackageEntry] {
+ /*line zz_types.gen.go:786:1*/}
+ /*line types.mygo:1157:1*/func findGoPackageEntry(packages []GoPackageEntry, alias string, path string, index int) Option[GoPackageEntry] {
 	return __mygo_mt_typeinference2_findGoPackageEntry(packages, alias, path, index, 0)
- /*line zz_types.gen.go:777:1*/}
- /*line types.mygo:1147:1*/func sourceImportEnv(base Env, decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Result[Env, ast2.Diagnostic] {
- /*line types.mygo:1153:3*/	__mygo_expr_0 := sourceImportConflict(decls, 0, []struct {
- /*line types.mygo:1153:41*/		F0 string
+ /*line zz_types.gen.go:789:1*/}
+ /*line types.mygo:1179:1*/func sourceImportEnv(base Env, decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Result[Env, ast2.Diagnostic] {
+ /*line types.mygo:1185:3*/	__mygo_expr_0 := sourceImportConflict(decls, 0, []struct {
+ /*line types.mygo:1185:41*/		F0 string
 		F1 string
- /*line zz_types.gen.go:782:1*/	}{})
- /*line types.mygo:1153:3*/	var __mygo_expr_1 Result[Env, ast2.Diagnostic]
+ /*line zz_types.gen.go:794:1*/	}{})
+ /*line types.mygo:1185:3*/	var __mygo_expr_1 Result[Env, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Option__Some[ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:786:1*/	} else {
- /*line types.mygo:1153:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.Diagnostic]); ok {
- /*line types.mygo:1156:7*/			__mygo_expr_2 := seedGoPackageEnv(goPackagesForSource(decls, goPkgs), base)
+ /*line zz_types.gen.go:798:1*/	} else {
+ /*line types.mygo:1185:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.Diagnostic]); ok {
+ /*line types.mygo:1188:7*/			__mygo_expr_2 := seedGoPackageEnv(goPackagesForSource(decls, goPkgs), base)
 			var __mygo_expr_3 Result[Env, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_2.(Result__Err[Env, ast2.Diagnostic]); ok {
 				__mygo_expr_3 = Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_5.F0)
- /*line zz_types.gen.go:792:1*/			} else {
- /*line types.mygo:1156:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:804:1*/			} else {
+ /*line types.mygo:1188:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[Env, ast2.Diagnostic]); ok {
 					__mygo_expr_3 = seedMyGoPackageEnvDiagnostic(collectMyGoPackageImports(decls), myGoPkgs, goPkgs, __mygo_match___mygo_expr_4.F0)
 				} else {
- /*line zz_types.gen.go:796:1*/				}
+ /*line zz_types.gen.go:808:1*/				}
 			}
- /*line types.mygo:1153:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:1185:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_types.gen.go:800:1*/		}
+ /*line zz_types.gen.go:812:1*/		}
 	}
- /*line types.mygo:1153:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:803:1*/}
- /*line types.mygo:1166:1*/func buildSourceImportOverlay(decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Result[SourceImportOverlay, ast2.Diagnostic] {
- /*line types.mygo:1171:3*/	__mygo_expr_0 := sourceImportConflict(decls, 0, []struct {
- /*line types.mygo:1171:41*/		F0 string
+ /*line types.mygo:1185:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:815:1*/}
+ /*line types.mygo:1198:1*/func buildSourceImportOverlay(decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Result[SourceImportOverlay, ast2.Diagnostic] {
+ /*line types.mygo:1203:3*/	__mygo_expr_0 := sourceImportConflict(decls, 0, []struct {
+ /*line types.mygo:1203:41*/		F0 string
 		F1 string
- /*line zz_types.gen.go:808:1*/	}{})
- /*line types.mygo:1171:3*/	var __mygo_expr_1 Result[SourceImportOverlay, ast2.Diagnostic]
+ /*line zz_types.gen.go:820:1*/	}{})
+ /*line types.mygo:1203:3*/	var __mygo_expr_1 Result[SourceImportOverlay, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Option__Some[ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:812:1*/	} else {
- /*line types.mygo:1171:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.Diagnostic]); ok {
- /*line types.mygo:1174:7*/			__mygo_expr_2 := buildGoImportOverlay(goPackagesForSource(decls, goPkgs), 0, []BatchBindings{})
+ /*line zz_types.gen.go:824:1*/	} else {
+ /*line types.mygo:1203:3*/		if _, ok := __mygo_expr_0.(Option__None[ast2.Diagnostic]); ok {
+ /*line types.mygo:1206:7*/			__mygo_expr_2 := buildGoImportOverlay(goPackagesForSource(decls, goPkgs), 0, []BatchBindings{})
 			var __mygo_expr_3 Result[SourceImportOverlay, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_2.(Result__Err[SourceImportOverlay, ast2.Diagnostic]); ok {
 				__mygo_expr_3 = Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_5.F0)
- /*line zz_types.gen.go:818:1*/			} else {
- /*line types.mygo:1174:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[SourceImportOverlay, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:830:1*/			} else {
+ /*line types.mygo:1206:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[SourceImportOverlay, ast2.Diagnostic]); ok {
 					__mygo_expr_3 = buildMyGoImportOverlay(collectMyGoPackageImports(decls), myGoPkgs, goPkgs, 0, __mygo_match___mygo_expr_4.F0.Batches)
 				} else {
- /*line zz_types.gen.go:822:1*/				}
+ /*line zz_types.gen.go:834:1*/				}
 			}
- /*line types.mygo:1171:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:1203:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_types.gen.go:826:1*/		}
+ /*line zz_types.gen.go:838:1*/		}
 	}
- /*line types.mygo:1171:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:829:1*/}
- /*line types.mygo:1190:1*/func buildGoImportOverlay(imports []GoPackageEntry, index int, out []BatchBindings) Result[SourceImportOverlay, ast2.Diagnostic] {
+ /*line types.mygo:1203:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:841:1*/}
+ /*line types.mygo:1222:1*/func buildGoImportOverlay(imports []GoPackageEntry, index int, out []BatchBindings) Result[SourceImportOverlay, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_buildGoImportOverlay(imports, index, out, 0)
- /*line zz_types.gen.go:832:1*/}
- /*line types.mygo:1216:1*/func buildMyGoImportOverlay(imports []struct {
+ /*line zz_types.gen.go:844:1*/}
+ /*line types.mygo:1248:1*/func buildMyGoImportOverlay(imports []struct {
 	F0 string
 	F1 string
 }, packages []MyGoPackageInfo, goPkgs []GoPackageEntry, index int, out []BatchBindings) Result[SourceImportOverlay, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_buildMyGoImportOverlay(imports, packages, goPkgs, index, out, 0)
- /*line zz_types.gen.go:838:1*/}
- /*line types.mygo:1251:1*/func applySourceImportOverlay(base Env, overlay SourceImportOverlay) Env {
- /*line types.mygo:1252:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(overlay.Batches, base, func(env Env, batch BatchBindings) Env {
- /*line types.mygo:1254:49*/		return envPutBatchBindings(env, batch)
- /*line zz_types.gen.go:842:1*/	})
+ /*line zz_types.gen.go:850:1*/}
+ /*line types.mygo:1283:1*/func applySourceImportOverlay(base Env, overlay SourceImportOverlay) Env {
+ /*line types.mygo:1284:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(overlay.Batches, base, func(env Env, batch BatchBindings) Env {
+ /*line types.mygo:1286:49*/		return envPutBatchBindings(env, batch)
+ /*line zz_types.gen.go:854:1*/	})
 }
- /*line types.mygo:1258:1*/func buildSourceImportOverlays(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, index int, out []SourceImportOverlay) Result[[]SourceImportOverlay, ast2.Diagnostic] {
+ /*line types.mygo:1290:1*/func buildSourceImportOverlays(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, index int, out []SourceImportOverlay) Result[[]SourceImportOverlay, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_buildSourceImportOverlays(files, goPkgs, myGoPkgs, index, out, 0)
- /*line zz_types.gen.go:846:1*/}
- /*line types.mygo:1278:1*/func sourceImportOverlayAt(overlays []SourceImportOverlay, index int) SourceImportOverlay {
- /*line types.mygo:1279:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(overlays, index)
+ /*line zz_types.gen.go:858:1*/}
+ /*line types.mygo:1310:1*/func sourceImportOverlayAt(overlays []SourceImportOverlay, index int) SourceImportOverlay {
+ /*line types.mygo:1311:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(overlays, index)
 	var __mygo_expr_1 SourceImportOverlay
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[SourceImportOverlay]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -853,121 +865,121 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[SourceImportOverlay]); ok {
 			__mygo_expr_1 = SourceImportOverlay{Batches: []BatchBindings{}}
 		} else {
- /*line zz_types.gen.go:856:1*/		}
+ /*line zz_types.gen.go:868:1*/		}
 	}
- /*line types.mygo:1279:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:859:1*/}
- /*line types.mygo:1285:1*/func sourceImportConflict(decls []ast2.Decl, index int, aliases []struct {
+ /*line types.mygo:1311:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:871:1*/}
+ /*line types.mygo:1317:1*/func sourceImportConflict(decls []ast2.Decl, index int, aliases []struct {
 	F0 string
 	F1 string
 }) Option[ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_sourceImportConflict(decls, index, aliases, 0)
- /*line zz_types.gen.go:865:1*/}
- /*line types.mygo:1316:1*/func sourceImportPathForAlias(aliases []struct {
+ /*line zz_types.gen.go:877:1*/}
+ /*line types.mygo:1348:1*/func sourceImportPathForAlias(aliases []struct {
 	F0 string
 	F1 string
 }, alias string, index int) Option[string] {
 	return __mygo_mt_typeinference2_sourceImportPathForAlias(aliases, alias, index, 0)
- /*line zz_types.gen.go:871:1*/}
- /*line types.mygo:1338:1*/func sourceDeclNames(decls []ast2.Decl, index int, out []string, seen map[string]bool) []string {
+ /*line zz_types.gen.go:883:1*/}
+ /*line types.mygo:1370:1*/func sourceDeclNames(decls []ast2.Decl, index int, out []string, seen map[string]bool) []string {
 	return __mygo_mt_typeinference2_sourceDeclNames(decls, index, out, seen, 0)
- /*line zz_types.gen.go:874:1*/}
- /*line types.mygo:1371:1*/func appendUniqueName(names []string, name string, seen map[string]bool) []string {
- /*line types.mygo:1372:3*/	if name == "" {
- /*line types.mygo:1373:5*/		return names
- /*line types.mygo:1372:3*/	} else {
- /*line types.mygo:1375:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(seen, name)
+ /*line zz_types.gen.go:886:1*/}
+ /*line types.mygo:1403:1*/func appendUniqueName(names []string, name string, seen map[string]bool) []string {
+ /*line types.mygo:1404:3*/	if name == "" {
+ /*line types.mygo:1405:5*/		return names
+ /*line types.mygo:1404:3*/	} else {
+ /*line types.mygo:1407:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(seen, name)
 		var __mygo_expr_1 []string
 		if _, ok := __mygo_expr_0.(Option__Some[bool]); ok {
 			__mygo_expr_1 = names
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[bool]); ok {
- /*line types.mygo:1378:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(seen, name, true)
- /*line types.mygo:1375:5*/				__mygo_expr_1 = MygoIN5SliceM6Append(names, name)
+ /*line types.mygo:1410:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(seen, name, true)
+ /*line types.mygo:1407:5*/				__mygo_expr_1 = MygoIN5SliceM6Append(names, name)
 			} else {
- /*line zz_types.gen.go:888:1*/			}
+ /*line zz_types.gen.go:900:1*/			}
 		}
- /*line types.mygo:1375:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:891:1*/	}
+ /*line types.mygo:1407:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:903:1*/	}
 }
- /*line types.mygo:1385:1*/func sourceEnumNames(variants []ast2.Variant, enumName string, out []string, index int, seen map[string]bool) []string {
+ /*line types.mygo:1417:1*/func sourceEnumNames(variants []ast2.Variant, enumName string, out []string, index int, seen map[string]bool) []string {
 	return __mygo_mt_typeinference2_sourceEnumNames(variants, enumName, out, index, seen, 0)
- /*line zz_types.gen.go:895:1*/}
- /*line types.mygo:1404:1*/func sourceImplNames(target ast2.TypeExpr, iface Option[ast2.TypeExpr], methods []ast2.ImplMethod, out []string, seen map[string]bool) []string {
- /*line types.mygo:1411:3*/	__mygo_expr_0 := implReceiverName(target, iface)
+ /*line zz_types.gen.go:907:1*/}
+ /*line types.mygo:1436:1*/func sourceImplNames(target ast2.TypeExpr, iface Option[ast2.TypeExpr], methods []ast2.ImplMethod, out []string, seen map[string]bool) []string {
+ /*line types.mygo:1443:3*/	__mygo_expr_0 := implReceiverName(target, iface)
 	var __mygo_expr_1 []string
 	if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 		__mygo_expr_1 = out
- /*line zz_types.gen.go:901:1*/	} else {
- /*line types.mygo:1411:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line zz_types.gen.go:913:1*/	} else {
+ /*line types.mygo:1443:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = sourceImplMethodNames(methods, __mygo_match___mygo_expr_2.F0, out, 0, seen)
 		} else {
- /*line zz_types.gen.go:905:1*/		}
+ /*line zz_types.gen.go:917:1*/		}
 	}
- /*line types.mygo:1411:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:908:1*/}
- /*line types.mygo:1417:1*/func sourceImplMethodNames(methods []ast2.ImplMethod, receiver string, out []string, index int, seen map[string]bool) []string {
-	return __mygo_mt_typeinference2_sourceImplMethodNames(methods, receiver, out, index, seen, 0)
- /*line zz_types.gen.go:911:1*/}
- /*line types.mygo:1442:1*/func declaredEnvEntries(names []string, env Env, index int, out []EnvEntry) []EnvEntry {
-	return __mygo_mt_typeinference2_declaredEnvEntries(names, env, index, out, 0)
- /*line zz_types.gen.go:914:1*/}
- /*line types.mygo:1464:1*/func mergeSourceDeclarations(base Env, decls []ast2.Decl, sourceEnv Env) Option[Env] {
- /*line types.mygo:1465:3*/	return envPutBatchLatest(base, declaredEnvEntries(sourceDeclNames(decls, 0, []string{}, map[string]bool{}), sourceEnv, 0, []EnvEntry{}))
- /*line zz_types.gen.go:917:1*/}
- /*line types.mygo:1468:1*/func predeclareSourceFiles(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, refreshAliases bool, index int, env Env) Result[Env, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_predeclareSourceFiles(files, goPkgs, myGoPkgs, overlays, refreshAliases, index, env, 0)
+ /*line types.mygo:1443:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:920:1*/}
- /*line types.mygo:1503:1*/func prepareSourceInferenceSetup(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, externalEntries []EnvEntry) Result[InferenceSetup, ast2.Diagnostic] {
- /*line types.mygo:1510:3*/	__mygo_expr_0 := envPutBatchLatest(initialEnv(), externalEntries)
+ /*line types.mygo:1449:1*/func sourceImplMethodNames(methods []ast2.ImplMethod, receiver string, out []string, index int, seen map[string]bool) []string {
+	return __mygo_mt_typeinference2_sourceImplMethodNames(methods, receiver, out, index, seen, 0)
+ /*line zz_types.gen.go:923:1*/}
+ /*line types.mygo:1474:1*/func declaredEnvEntries(names []string, env Env, index int, out []EnvEntry) []EnvEntry {
+	return __mygo_mt_typeinference2_declaredEnvEntries(names, env, index, out, 0)
+ /*line zz_types.gen.go:926:1*/}
+ /*line types.mygo:1496:1*/func mergeSourceDeclarations(base Env, decls []ast2.Decl, sourceEnv Env) Option[Env] {
+ /*line types.mygo:1497:3*/	return envPutBatchLatest(base, declaredEnvEntries(sourceDeclNames(decls, 0, []string{}, map[string]bool{}), sourceEnv, 0, []EnvEntry{}))
+ /*line zz_types.gen.go:929:1*/}
+ /*line types.mygo:1500:1*/func predeclareSourceFiles(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, refreshAliases bool, index int, env Env) Result[Env, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_predeclareSourceFiles(files, goPkgs, myGoPkgs, overlays, refreshAliases, index, env, 0)
+ /*line zz_types.gen.go:932:1*/}
+ /*line types.mygo:1535:1*/func prepareSourceInferenceSetup(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, externalEntries []EnvEntry) Result[InferenceSetup, ast2.Diagnostic] {
+ /*line types.mygo:1542:3*/	__mygo_expr_0 := envPutBatchLatest(initialEnv(), externalEntries)
 	var __mygo_expr_1 Result[InferenceSetup, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[Env]); ok {
 		__mygo_expr_1 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed external environment entries"))
- /*line zz_types.gen.go:926:1*/	} else {
- /*line types.mygo:1510:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
+ /*line zz_types.gen.go:938:1*/	} else {
+ /*line types.mygo:1542:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
 			__mygo_expr_1 = prepareSourceInferenceSetupFromEnv(files, packageDecls, goPkgs, myGoPkgs, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:930:1*/		}
+ /*line zz_types.gen.go:942:1*/		}
 	}
- /*line types.mygo:1510:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:933:1*/}
- /*line types.mygo:1518:1*/func prepareSourceInferenceSetupFromEnv(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, base Env) Result[InferenceSetup, ast2.Diagnostic] {
- /*line types.mygo:1525:3*/	__mygo_expr_0 := buildSourceImportOverlays(files, goPkgs, myGoPkgs, 0, []SourceImportOverlay{})
+ /*line types.mygo:1542:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:945:1*/}
+ /*line types.mygo:1550:1*/func prepareSourceInferenceSetupFromEnv(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, base Env) Result[InferenceSetup, ast2.Diagnostic] {
+ /*line types.mygo:1557:3*/	__mygo_expr_0 := buildSourceImportOverlays(files, goPkgs, myGoPkgs, 0, []SourceImportOverlay{})
 	var __mygo_expr_1 Result[InferenceSetup, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_7, ok := __mygo_expr_0.(Result__Err[[]SourceImportOverlay, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_7.F0)
- /*line zz_types.gen.go:939:1*/	} else {
- /*line types.mygo:1525:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]SourceImportOverlay, ast2.Diagnostic]); ok {
- /*line types.mygo:1528:7*/			__mygo_expr_3 := predeclareSourceFiles(files, goPkgs, myGoPkgs, __mygo_match___mygo_expr_2.F0, false, 0, base)
+ /*line zz_types.gen.go:951:1*/	} else {
+ /*line types.mygo:1557:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]SourceImportOverlay, ast2.Diagnostic]); ok {
+ /*line types.mygo:1560:7*/			__mygo_expr_3 := predeclareSourceFiles(files, goPkgs, myGoPkgs, __mygo_match___mygo_expr_2.F0, false, 0, base)
 			var __mygo_expr_4 Result[InferenceSetup, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[Env, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:945:1*/			} else {
- /*line types.mygo:1528:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:957:1*/			} else {
+ /*line types.mygo:1560:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
 					__mygo_expr_4 = prepareSourceInferenceSetupFromFirstPass(files, packageDecls, goPkgs, myGoPkgs, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0)
 				} else {
- /*line zz_types.gen.go:949:1*/				}
+ /*line zz_types.gen.go:961:1*/				}
 			}
- /*line types.mygo:1525:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:1557:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:953:1*/		}
+ /*line zz_types.gen.go:965:1*/		}
 	}
- /*line types.mygo:1525:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:956:1*/}
- /*line types.mygo:1545:1*/func prepareSourceInferenceSetupFromFirstPass(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, firstPass Env) Result[InferenceSetup, ast2.Diagnostic] {
- /*line types.mygo:1553:3*/	__mygo_expr_0 := predeclareSourceFiles(files, goPkgs, myGoPkgs, overlays, true, 0, firstPass)
+ /*line types.mygo:1557:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:968:1*/}
+ /*line types.mygo:1577:1*/func prepareSourceInferenceSetupFromFirstPass(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, firstPass Env) Result[InferenceSetup, ast2.Diagnostic] {
+ /*line types.mygo:1585:3*/	__mygo_expr_0 := predeclareSourceFiles(files, goPkgs, myGoPkgs, overlays, true, 0, firstPass)
 	var __mygo_expr_1 Result[InferenceSetup, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_10.F0)
- /*line zz_types.gen.go:962:1*/	} else {
- /*line types.mygo:1553:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:1556:7*/			__mygo_expr_3 := buildSourceSymbolTable(files, goPkgs, myGoPkgs, overlays, packageDecls, __mygo_match___mygo_expr_2.F0)
+ /*line zz_types.gen.go:974:1*/	} else {
+ /*line types.mygo:1585:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:1588:7*/			__mygo_expr_3 := buildSourceSymbolTable(files, goPkgs, myGoPkgs, overlays, packageDecls, __mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 Result[InferenceSetup, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_9, ok := __mygo_expr_3.(Result__Err[[]Symbol, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[InferenceSetup, ast2.Diagnostic](__mygo_match___mygo_expr_9.F0)
- /*line zz_types.gen.go:968:1*/			} else {
- /*line types.mygo:1556:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
- /*line types.mygo:1559:11*/					__mygo_expr_6 := symbolIndexFromSlice(__mygo_match___mygo_expr_5.F0, map[string]Symbol{})
+ /*line zz_types.gen.go:980:1*/			} else {
+ /*line types.mygo:1588:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
+ /*line types.mygo:1591:11*/					__mygo_expr_6 := symbolIndexFromSlice(__mygo_match___mygo_expr_5.F0, map[string]Symbol{})
 					var __mygo_expr_7 Result[InferenceSetup, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[map[string]Symbol]); ok {
 						__mygo_expr_7 = Ok[InferenceSetup, ast2.Diagnostic](InferenceSetup{Env: __mygo_match___mygo_expr_2.F0, Symbols: __mygo_match___mygo_expr_5.F0, SymbolIndex: __mygo_match___mygo_expr_8.F0, Imports: overlays, EnumIndex: BuildEnumDeclIndex(packageDecls)})
@@ -975,32 +987,32 @@ import . "github.com/mygo-lang/mygo/prelude"
 						if _, ok := __mygo_expr_6.(Option__None[map[string]Symbol]); ok {
 							__mygo_expr_7 = Err[InferenceSetup, ast2.Diagnostic](inferenceDiagnostic("malformed symbol list: missing index"))
 						} else {
- /*line zz_types.gen.go:978:1*/						}
+ /*line zz_types.gen.go:990:1*/						}
 					}
- /*line types.mygo:1556:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line types.mygo:1588:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_types.gen.go:982:1*/				}
+ /*line zz_types.gen.go:994:1*/				}
 			}
- /*line types.mygo:1553:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:1585:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:986:1*/		}
+ /*line zz_types.gen.go:998:1*/		}
 	}
- /*line types.mygo:1553:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:989:1*/}
- /*line types.mygo:1577:1*/func buildSourceSymbolTable(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, packageDecls []ast2.Decl, env Env) Result[[]Symbol, ast2.Diagnostic] {
- /*line types.mygo:1585:3*/	__mygo_expr_0 := buildSymbolTable(goPkgs, []ast2.Decl{}, env)
+ /*line types.mygo:1585:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1001:1*/}
+ /*line types.mygo:1609:1*/func buildSourceSymbolTable(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, packageDecls []ast2.Decl, env Env) Result[[]Symbol, ast2.Diagnostic] {
+ /*line types.mygo:1617:3*/	__mygo_expr_0 := buildSymbolTable(goPkgs, []ast2.Decl{}, env)
 	var __mygo_expr_1 Result[[]Symbol, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
 		__mygo_expr_1 = Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed imported symbol list: missing index"))
- /*line zz_types.gen.go:995:1*/	} else {
- /*line types.mygo:1585:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:1588:7*/			__mygo_expr_3 := buildSourceDeclSymbols(files, goPkgs, myGoPkgs, overlays, 0, env, []Symbol{})
+ /*line zz_types.gen.go:1007:1*/	} else {
+ /*line types.mygo:1617:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:1620:7*/			__mygo_expr_3 := buildSourceDeclSymbols(files, goPkgs, myGoPkgs, overlays, 0, env, []Symbol{})
 			var __mygo_expr_4 Result[[]Symbol, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_9, ok := __mygo_expr_3.(Result__Err[[]Symbol, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[[]Symbol, ast2.Diagnostic](__mygo_match___mygo_expr_9.F0)
- /*line zz_types.gen.go:1001:1*/			} else {
- /*line types.mygo:1588:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
- /*line types.mygo:1591:11*/					__mygo_expr_6 := concatSymbols(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0)
+ /*line zz_types.gen.go:1013:1*/			} else {
+ /*line types.mygo:1620:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
+ /*line types.mygo:1623:11*/					__mygo_expr_6 := concatSymbols(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0)
 					var __mygo_expr_7 Result[[]Symbol, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[[]Symbol]); ok {
 						__mygo_expr_7 = Ok[[]Symbol, ast2.Diagnostic](__mygo_match___mygo_expr_8.F0)
@@ -1008,35 +1020,35 @@ import . "github.com/mygo-lang/mygo/prelude"
 						if _, ok := __mygo_expr_6.(Option__None[[]Symbol]); ok {
 							__mygo_expr_7 = Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed source symbol list: missing index"))
 						} else {
- /*line zz_types.gen.go:1011:1*/						}
+ /*line zz_types.gen.go:1023:1*/						}
 					}
- /*line types.mygo:1588:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line types.mygo:1620:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_types.gen.go:1015:1*/				}
+ /*line zz_types.gen.go:1027:1*/				}
 			}
- /*line types.mygo:1585:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:1617:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:1019:1*/		}
+ /*line zz_types.gen.go:1031:1*/		}
 	}
- /*line types.mygo:1585:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1022:1*/}
- /*line types.mygo:1601:1*/func buildSourceDeclSymbols(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, index int, env Env, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_buildSourceDeclSymbols(files, goPkgs, myGoPkgs, overlays, index, env, out, 0)
- /*line zz_types.gen.go:1025:1*/}
- /*line types.mygo:1634:1*/func inferSourceFilesLoop(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType) Result[SourceInferenceAcc, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s0_p0: files, __mygo_mt_s0_p1: packageDecls, __mygo_mt_s0_p2: goPkgs, __mygo_mt_s0_p3: myGoPkgs, __mygo_mt_s0_p4: symbols, __mygo_mt_s0_p5: symbolIndex, __mygo_mt_s0_p6: overlays, __mygo_mt_s0_p7: enumIndex, __mygo_mt_s0_p8: namedImpls, __mygo_mt_s0_p9: index, __mygo_mt_s0_p10: acc, __mygo_mt_s0_p11: resolved, state: 0})
- /*line zz_types.gen.go:1028:1*/}
- /*line types.mygo:1670:1*/func inferSourceFile(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType) Result[SourceInferenceAcc, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s1_p0: source, __mygo_mt_s1_p1: files, __mygo_mt_s1_p2: packageDecls, __mygo_mt_s1_p3: goPkgs, __mygo_mt_s1_p4: myGoPkgs, __mygo_mt_s1_p5: symbols, __mygo_mt_s1_p6: symbolIndex, __mygo_mt_s1_p7: overlays, __mygo_mt_s1_p8: enumIndex, __mygo_mt_s1_p9: namedImpls, __mygo_mt_s1_p10: index, __mygo_mt_s1_p11: acc, __mygo_mt_s1_p12: resolved, state: 1})
- /*line zz_types.gen.go:1031:1*/}
- /*line types.mygo:1704:1*/func inferSourceFileWithEnv(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType, localEnv Env) Result[SourceInferenceAcc, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s2_p0: source, __mygo_mt_s2_p1: files, __mygo_mt_s2_p2: packageDecls, __mygo_mt_s2_p3: goPkgs, __mygo_mt_s2_p4: myGoPkgs, __mygo_mt_s2_p5: symbols, __mygo_mt_s2_p6: symbolIndex, __mygo_mt_s2_p7: overlays, __mygo_mt_s2_p8: enumIndex, __mygo_mt_s2_p9: namedImpls, __mygo_mt_s2_p10: index, __mygo_mt_s2_p11: acc, __mygo_mt_s2_p12: resolved, __mygo_mt_s2_p13: localEnv, state: 2})
+ /*line types.mygo:1617:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:1034:1*/}
- /*line types.mygo:1757:1*/func finishInferSourceFile(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType, localEnv Env, state InferState) Result[SourceInferenceAcc, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s3_p0: source, __mygo_mt_s3_p1: files, __mygo_mt_s3_p2: packageDecls, __mygo_mt_s3_p3: goPkgs, __mygo_mt_s3_p4: myGoPkgs, __mygo_mt_s3_p5: symbols, __mygo_mt_s3_p6: symbolIndex, __mygo_mt_s3_p7: overlays, __mygo_mt_s3_p8: enumIndex, __mygo_mt_s3_p9: namedImpls, __mygo_mt_s3_p10: index, __mygo_mt_s3_p11: acc, __mygo_mt_s3_p12: resolved, __mygo_mt_s3_p13: localEnv, __mygo_mt_s3_p14: state, state: 3})
+ /*line types.mygo:1633:1*/func buildSourceDeclSymbols(files []PkgDeclSource, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, overlays []SourceImportOverlay, index int, env Env, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_buildSourceDeclSymbols(files, goPkgs, myGoPkgs, overlays, index, env, out, 0)
  /*line zz_types.gen.go:1037:1*/}
- /*line types.mygo:1816:1*/func sourceAt(files []PkgDeclSource, index int) PkgDeclSource {
- /*line types.mygo:1817:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(files, index)
+ /*line types.mygo:1666:1*/func inferSourceFilesLoop(files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType) Result[SourceInferenceAcc, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s0_p0: files, __mygo_mt_s0_p1: packageDecls, __mygo_mt_s0_p2: goPkgs, __mygo_mt_s0_p3: myGoPkgs, __mygo_mt_s0_p4: symbols, __mygo_mt_s0_p5: symbolIndex, __mygo_mt_s0_p6: overlays, __mygo_mt_s0_p7: enumIndex, __mygo_mt_s0_p8: namedImpls, __mygo_mt_s0_p9: index, __mygo_mt_s0_p10: acc, __mygo_mt_s0_p11: resolved, state: 0})
+ /*line zz_types.gen.go:1040:1*/}
+ /*line types.mygo:1702:1*/func inferSourceFile(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType) Result[SourceInferenceAcc, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s1_p0: source, __mygo_mt_s1_p1: files, __mygo_mt_s1_p2: packageDecls, __mygo_mt_s1_p3: goPkgs, __mygo_mt_s1_p4: myGoPkgs, __mygo_mt_s1_p5: symbols, __mygo_mt_s1_p6: symbolIndex, __mygo_mt_s1_p7: overlays, __mygo_mt_s1_p8: enumIndex, __mygo_mt_s1_p9: namedImpls, __mygo_mt_s1_p10: index, __mygo_mt_s1_p11: acc, __mygo_mt_s1_p12: resolved, state: 1})
+ /*line zz_types.gen.go:1043:1*/}
+ /*line types.mygo:1736:1*/func inferSourceFileWithEnv(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType, localEnv Env) Result[SourceInferenceAcc, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s2_p0: source, __mygo_mt_s2_p1: files, __mygo_mt_s2_p2: packageDecls, __mygo_mt_s2_p3: goPkgs, __mygo_mt_s2_p4: myGoPkgs, __mygo_mt_s2_p5: symbols, __mygo_mt_s2_p6: symbolIndex, __mygo_mt_s2_p7: overlays, __mygo_mt_s2_p8: enumIndex, __mygo_mt_s2_p9: namedImpls, __mygo_mt_s2_p10: index, __mygo_mt_s2_p11: acc, __mygo_mt_s2_p12: resolved, __mygo_mt_s2_p13: localEnv, state: 2})
+ /*line zz_types.gen.go:1046:1*/}
+ /*line types.mygo:1789:1*/func finishInferSourceFile(source PkgDeclSource, files []PkgDeclSource, packageDecls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo, symbols []Symbol, symbolIndex map[string]Symbol, overlays []SourceImportOverlay, enumIndex Option[map[string]EnumDeclIndexEntry], namedImpls []string, index int, acc SourceInferenceAcc, resolved map[MethodConstraintKey][]ast2.MonoType, localEnv Env, state InferState) Result[SourceInferenceAcc, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile(&__mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFileWithEnv_finishInferSourceFile_frame{__mygo_mt_s3_p0: source, __mygo_mt_s3_p1: files, __mygo_mt_s3_p2: packageDecls, __mygo_mt_s3_p3: goPkgs, __mygo_mt_s3_p4: myGoPkgs, __mygo_mt_s3_p5: symbols, __mygo_mt_s3_p6: symbolIndex, __mygo_mt_s3_p7: overlays, __mygo_mt_s3_p8: enumIndex, __mygo_mt_s3_p9: namedImpls, __mygo_mt_s3_p10: index, __mygo_mt_s3_p11: acc, __mygo_mt_s3_p12: resolved, __mygo_mt_s3_p13: localEnv, __mygo_mt_s3_p14: state, state: 3})
+ /*line zz_types.gen.go:1049:1*/}
+ /*line types.mygo:1848:1*/func sourceAt(files []PkgDeclSource, index int) PkgDeclSource {
+ /*line types.mygo:1849:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(files, index)
 	var __mygo_expr_1 PkgDeclSource
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -1044,35 +1056,35 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[PkgDeclSource]); ok {
 			__mygo_expr_1 = PkgDeclSource{Path: "", PackageImportPath: "", Decls: []ast2.Decl{}, DeclPositions: []ast2.SourcePos{}}
 		} else {
- /*line zz_types.gen.go:1047:1*/		}
+ /*line zz_types.gen.go:1059:1*/		}
 	}
- /*line types.mygo:1817:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1050:1*/}
- /*line types.mygo:1823:1*/func packageOutputEnv(env Env, decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Env {
- /*line types.mygo:1829:3*/	__mygo_expr_0 := seedGoPackageEnv(collectGoPackageImports(decls), env)
+ /*line types.mygo:1849:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1062:1*/}
+ /*line types.mygo:1855:1*/func packageOutputEnv(env Env, decls []ast2.Decl, goPkgs []GoPackageEntry, myGoPkgs []MyGoPackageInfo) Env {
+ /*line types.mygo:1861:3*/	__mygo_expr_0 := seedGoPackageEnv(collectGoPackageImports(decls), env)
 	var __mygo_expr_1 Env
 	if _, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = env
- /*line zz_types.gen.go:1056:1*/	} else {
- /*line types.mygo:1829:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:1832:7*/			__mygo_expr_3 := seedMyGoPackageEnvDiagnostic(collectMyGoPackageImports(decls), myGoPkgs, goPkgs, __mygo_match___mygo_expr_2.F0)
+ /*line zz_types.gen.go:1068:1*/	} else {
+ /*line types.mygo:1861:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:1864:7*/			__mygo_expr_3 := seedMyGoPackageEnvDiagnostic(collectMyGoPackageImports(decls), myGoPkgs, goPkgs, __mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 Env
 			if _, ok := __mygo_expr_3.(Result__Err[Env, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = __mygo_match___mygo_expr_2.F0
- /*line zz_types.gen.go:1062:1*/			} else {
- /*line types.mygo:1832:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:1074:1*/			} else {
+ /*line types.mygo:1864:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[Env, ast2.Diagnostic]); ok {
 					__mygo_expr_4 = __mygo_match___mygo_expr_5.F0
 				} else {
- /*line zz_types.gen.go:1066:1*/				}
+ /*line zz_types.gen.go:1078:1*/				}
 			}
- /*line types.mygo:1829:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:1861:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:1070:1*/		}
+ /*line zz_types.gen.go:1082:1*/		}
 	}
- /*line types.mygo:1829:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1073:1*/}
- /*line types.mygo:1840:1*/func InferPackageWithGoPackagesDiagnostic(files []PkgDeclSource, goPkgImports []GoPackageEntry) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:1844:3*/	__mygo_expr_0 := validateSourceNames(files)
+ /*line types.mygo:1861:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1085:1*/}
+ /*line types.mygo:1872:1*/func InferPackageWithGoPackagesDiagnostic(files []PkgDeclSource, goPkgImports []GoPackageEntry) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1876:3*/	__mygo_expr_0 := validateSourceNames(files)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
@@ -1080,41 +1092,41 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = InferPackageWithGoPackagesDiagnosticCore(files, goPkgImports)
 		} else {
- /*line zz_types.gen.go:1083:1*/		}
+ /*line zz_types.gen.go:1095:1*/		}
 	}
- /*line types.mygo:1844:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1086:1*/}
- /*line types.mygo:1850:1*/func InferPackageWithGoPackagesDiagnosticCore(files []PkgDeclSource, goPkgImports []GoPackageEntry) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1876:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1098:1*/}
+ /*line types.mygo:1882:1*/func InferPackageWithGoPackagesDiagnosticCore(files []PkgDeclSource, goPkgImports []GoPackageEntry) Result[PackageInfo, ast2.Diagnostic] {
 	allDecls := flattenPkgDecls(files, 0, []ast2.Decl{})
- /*line types.mygo:1855:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(files, allDecls, goPkgImports, []MyGoPackageInfo{}, []EnvEntry{})
+ /*line types.mygo:1887:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(files, allDecls, goPkgImports, []MyGoPackageInfo{}, []EnvEntry{})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[InferenceSetup, ast2.Diagnostic]); ok {
- /*line types.mygo:1857:7*/		namedImpls := namedImplNames(allDecls, 0, []string{})
- /*line types.mygo:1858:7*/		__mygo_expr_4 := inferSourceFilesLoop(files, allDecls, goPkgImports, []MyGoPackageInfo{}, __mygo_match___mygo_expr_3.F0.Symbols, __mygo_match___mygo_expr_3.F0.SymbolIndex, __mygo_match___mygo_expr_3.F0.Imports, __mygo_match___mygo_expr_3.F0.EnumIndex, namedImpls, 0, SourceInferenceAcc{Env: __mygo_match___mygo_expr_3.F0.Env, Fields: []FieldEntry{}, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
+ /*line types.mygo:1889:7*/		namedImpls := namedImplNames(allDecls, 0, []string{})
+ /*line types.mygo:1890:7*/		__mygo_expr_4 := inferSourceFilesLoop(files, allDecls, goPkgImports, []MyGoPackageInfo{}, __mygo_match___mygo_expr_3.F0.Symbols, __mygo_match___mygo_expr_3.F0.SymbolIndex, __mygo_match___mygo_expr_3.F0.Imports, __mygo_match___mygo_expr_3.F0.EnumIndex, namedImpls, 0, SourceInferenceAcc{Env: __mygo_match___mygo_expr_3.F0.Env, Fields: []FieldEntry{}, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
 		var __mygo_expr_5 Result[PackageInfo, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Err[SourceInferenceAcc, ast2.Diagnostic]); ok {
 			__mygo_expr_5 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_7.F0)
- /*line zz_types.gen.go:1097:1*/		} else {
- /*line types.mygo:1858:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
- /*line types.mygo:1874:11*/				collected := collectInstances(allDecls)
+ /*line zz_types.gen.go:1109:1*/		} else {
+ /*line types.mygo:1890:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
+ /*line types.mygo:1906:11*/				collected := collectInstances(allDecls)
 				instances := mergeBuiltInInstances(collected)
 				solver := solverFromInstances(instances)
 				typedDecls := flattenPkgDecls(__mygo_match___mygo_expr_6.F0.TypedSources, 0, []ast2.Decl{})
- /*line types.mygo:1858:7*/				__mygo_expr_5 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(__mygo_match___mygo_expr_6.F0.Env, allDecls, goPkgImports, []MyGoPackageInfo{}))), Fields: __mygo_match___mygo_expr_6.F0.Fields, GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, Instances: instances, Solver: solver, TypedDecls: typedDecls, ExternalTypedDecls: []ast2.Decl{}, TypedDeclSources: __mygo_match___mygo_expr_6.F0.TypedSources, ExternalTypedDeclSources: []PkgDeclSource{}, ResolvedConstraintArgs: __mygo_match___mygo_expr_6.F0.Resolved})
+ /*line types.mygo:1890:7*/				__mygo_expr_5 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(__mygo_match___mygo_expr_6.F0.Env, allDecls, goPkgImports, []MyGoPackageInfo{}))), Fields: __mygo_match___mygo_expr_6.F0.Fields, GoPackages: goPkgImports, MyGoPackages: []MyGoPackageInfo{}, Instances: instances, Solver: solver, TypedDecls: typedDecls, ExternalTypedDecls: []ast2.Decl{}, TypedDeclSources: __mygo_match___mygo_expr_6.F0.TypedSources, ExternalTypedDeclSources: []PkgDeclSource{}, ResolvedConstraintArgs: __mygo_match___mygo_expr_6.F0.Resolved})
 			} else {
- /*line zz_types.gen.go:1105:1*/			}
+ /*line zz_types.gen.go:1117:1*/			}
 		}
- /*line types.mygo:1855:3*/		__mygo_expr_1 = __mygo_expr_5
- /*line zz_types.gen.go:1108:1*/	} else {
- /*line types.mygo:1855:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
+ /*line types.mygo:1887:3*/		__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:1120:1*/	} else {
+ /*line types.mygo:1887:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1112:1*/		}
+ /*line zz_types.gen.go:1124:1*/		}
 	}
- /*line types.mygo:1855:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1115:1*/}
- /*line types.mygo:1898:1*/func InferPackageWithExternalDiagnostic(files []PkgDeclSource, external []PkgDeclSource, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:1904:3*/	__mygo_expr_0 := validateSourceNames(files)
+ /*line types.mygo:1887:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1127:1*/}
+ /*line types.mygo:1930:1*/func InferPackageWithExternalDiagnostic(files []PkgDeclSource, external []PkgDeclSource, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1936:3*/	__mygo_expr_0 := validateSourceNames(files)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
@@ -1122,76 +1134,76 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = InferPackageWithExternalDiagnosticCore(files, external, goPkgImports, myGoPkgImports)
 		} else {
- /*line zz_types.gen.go:1125:1*/		}
+ /*line zz_types.gen.go:1137:1*/		}
 	}
- /*line types.mygo:1904:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1128:1*/}
- /*line types.mygo:1912:1*/func InferPackageWithExternalDiagnosticCore(files []PkgDeclSource, external []PkgDeclSource, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:1936:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1140:1*/}
+ /*line types.mygo:1944:1*/func InferPackageWithExternalDiagnosticCore(files []PkgDeclSource, external []PkgDeclSource, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
 	allDecls := flattenPkgDecls(files, 0, []ast2.Decl{})
 	extDecls := flattenPkgDecls(external, 0, []ast2.Decl{})
 	combined := appendDecls(allDecls, extDecls)
 	combinedSources := appendPkgDeclSources(files, external)
- /*line types.mygo:1925:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(combinedSources, combined, goPkgImports, myGoPkgImports, []EnvEntry{})
+ /*line types.mygo:1957:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(combinedSources, combined, goPkgImports, myGoPkgImports, []EnvEntry{})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[InferenceSetup, ast2.Diagnostic]); ok {
- /*line types.mygo:1927:7*/		__mygo_expr_4 := myGoPackageStructSymbolsDiagnostic(myGoPkgImports, goPkgImports, []Symbol{})
+ /*line types.mygo:1959:7*/		__mygo_expr_4 := myGoPackageStructSymbolsDiagnostic(myGoPkgImports, goPkgImports, []Symbol{})
 		var __mygo_expr_5 Result[PackageInfo, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
- /*line types.mygo:1929:11*/			__mygo_expr_8 := concatSymbols(__mygo_match___mygo_expr_3.F0.Symbols, __mygo_match___mygo_expr_7.F0)
+ /*line types.mygo:1961:11*/			__mygo_expr_8 := concatSymbols(__mygo_match___mygo_expr_3.F0.Symbols, __mygo_match___mygo_expr_7.F0)
 			var __mygo_expr_9 Result[PackageInfo, ast2.Diagnostic]
 			if _, ok := __mygo_expr_8.(Option__None[[]Symbol]); ok {
 				__mygo_expr_9 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed imported symbols: missing index"))
- /*line zz_types.gen.go:1144:1*/			} else {
- /*line types.mygo:1929:11*/				if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:1932:15*/					__mygo_expr_11 := symbolIndexFromSlice(__mygo_match___mygo_expr_10.F0, map[string]Symbol{})
+ /*line zz_types.gen.go:1156:1*/			} else {
+ /*line types.mygo:1961:11*/				if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:1964:15*/					__mygo_expr_11 := symbolIndexFromSlice(__mygo_match___mygo_expr_10.F0, map[string]Symbol{})
 					var __mygo_expr_12 Result[PackageInfo, ast2.Diagnostic]
 					if _, ok := __mygo_expr_11.(Option__None[map[string]Symbol]); ok {
 						__mygo_expr_12 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed imported symbols: missing index"))
- /*line zz_types.gen.go:1150:1*/					} else {
- /*line types.mygo:1932:15*/						if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Option__Some[map[string]Symbol]); ok {
- /*line types.mygo:1935:19*/							__mygo_expr_14 := inferSourceFilesLoop(combinedSources, combined, goPkgImports, myGoPkgImports, __mygo_match___mygo_expr_10.F0, __mygo_match___mygo_expr_13.F0, __mygo_match___mygo_expr_3.F0.Imports, __mygo_match___mygo_expr_3.F0.EnumIndex, namedImplNames(combined, 0, []string{}), 0, SourceInferenceAcc{Env: __mygo_match___mygo_expr_3.F0.Env, Fields: []FieldEntry{}, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
+ /*line zz_types.gen.go:1162:1*/					} else {
+ /*line types.mygo:1964:15*/						if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Option__Some[map[string]Symbol]); ok {
+ /*line types.mygo:1967:19*/							__mygo_expr_14 := inferSourceFilesLoop(combinedSources, combined, goPkgImports, myGoPkgImports, __mygo_match___mygo_expr_10.F0, __mygo_match___mygo_expr_13.F0, __mygo_match___mygo_expr_3.F0.Imports, __mygo_match___mygo_expr_3.F0.EnumIndex, namedImplNames(combined, 0, []string{}), 0, SourceInferenceAcc{Env: __mygo_match___mygo_expr_3.F0.Env, Fields: []FieldEntry{}, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
 							var __mygo_expr_15 Result[PackageInfo, ast2.Diagnostic]
 							if __mygo_match___mygo_expr_17, ok := __mygo_expr_14.(Result__Err[SourceInferenceAcc, ast2.Diagnostic]); ok {
 								__mygo_expr_15 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_17.F0)
- /*line zz_types.gen.go:1156:1*/							} else {
- /*line types.mygo:1935:19*/								if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
- /*line types.mygo:1956:23*/									instances := mergeBuiltInInstances(collectInstances(allDecls))
+ /*line zz_types.gen.go:1168:1*/							} else {
+ /*line types.mygo:1967:19*/								if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
+ /*line types.mygo:1988:23*/									instances := mergeBuiltInInstances(collectInstances(allDecls))
 									solver := solverFromInstances(instances)
 									userTyped := pkgDeclSourcesTake(__mygo_match___mygo_expr_16.F0.TypedSources, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(files), 0, []PkgDeclSource{})
 									externalTyped := common2.SliceDrop(__mygo_match___mygo_expr_16.F0.TypedSources, MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(files))
- /*line types.mygo:1935:19*/									__mygo_expr_15 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(__mygo_match___mygo_expr_16.F0.Env, combined, goPkgImports, myGoPkgImports))), Fields: __mygo_match___mygo_expr_16.F0.Fields, GoPackages: goPkgImports, MyGoPackages: myGoPkgImports, Instances: instances, Solver: solver, TypedDecls: flattenPkgDecls(userTyped, 0, []ast2.Decl{}), ExternalTypedDecls: flattenPkgDecls(externalTyped, 0, []ast2.Decl{}), TypedDeclSources: userTyped, ExternalTypedDeclSources: externalTyped, ResolvedConstraintArgs: __mygo_match___mygo_expr_16.F0.Resolved})
+ /*line types.mygo:1967:19*/									__mygo_expr_15 = Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(__mygo_match___mygo_expr_16.F0.Env, combined, goPkgImports, myGoPkgImports))), Fields: __mygo_match___mygo_expr_16.F0.Fields, GoPackages: goPkgImports, MyGoPackages: myGoPkgImports, Instances: instances, Solver: solver, TypedDecls: flattenPkgDecls(userTyped, 0, []ast2.Decl{}), ExternalTypedDecls: flattenPkgDecls(externalTyped, 0, []ast2.Decl{}), TypedDeclSources: userTyped, ExternalTypedDeclSources: externalTyped, ResolvedConstraintArgs: __mygo_match___mygo_expr_16.F0.Resolved})
 								} else {
- /*line zz_types.gen.go:1164:1*/								}
+ /*line zz_types.gen.go:1176:1*/								}
 							}
- /*line types.mygo:1932:15*/							__mygo_expr_12 = __mygo_expr_15
+ /*line types.mygo:1964:15*/							__mygo_expr_12 = __mygo_expr_15
 						} else {
- /*line zz_types.gen.go:1168:1*/						}
+ /*line zz_types.gen.go:1180:1*/						}
 					}
- /*line types.mygo:1929:11*/					__mygo_expr_9 = __mygo_expr_12
+ /*line types.mygo:1961:11*/					__mygo_expr_9 = __mygo_expr_12
 				} else {
- /*line zz_types.gen.go:1172:1*/				}
+ /*line zz_types.gen.go:1184:1*/				}
 			}
- /*line types.mygo:1927:7*/			__mygo_expr_5 = __mygo_expr_9
- /*line zz_types.gen.go:1175:1*/		} else {
- /*line types.mygo:1927:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]Symbol, ast2.Diagnostic]); ok {
+ /*line types.mygo:1959:7*/			__mygo_expr_5 = __mygo_expr_9
+ /*line zz_types.gen.go:1187:1*/		} else {
+ /*line types.mygo:1959:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]Symbol, ast2.Diagnostic]); ok {
 				__mygo_expr_5 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
 			} else {
- /*line zz_types.gen.go:1179:1*/			}
+ /*line zz_types.gen.go:1191:1*/			}
 		}
- /*line types.mygo:1925:3*/		__mygo_expr_1 = __mygo_expr_5
- /*line zz_types.gen.go:1182:1*/	} else {
- /*line types.mygo:1925:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
+ /*line types.mygo:1957:3*/		__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:1194:1*/	} else {
+ /*line types.mygo:1957:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1186:1*/		}
+ /*line zz_types.gen.go:1198:1*/		}
 	}
- /*line types.mygo:1925:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1189:1*/}
- /*line types.mygo:1990:1*/func pkgDeclSourcesTake(sources []PkgDeclSource, count int, index int, out []PkgDeclSource) []PkgDeclSource {
+ /*line types.mygo:1957:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1201:1*/}
+ /*line types.mygo:2022:1*/func pkgDeclSourcesTake(sources []PkgDeclSource, count int, index int, out []PkgDeclSource) []PkgDeclSource {
 	return __mygo_mt_typeinference2_pkgDeclSourcesTake(sources, count, index, out, 0)
- /*line zz_types.gen.go:1192:1*/}
- /*line types.mygo:2008:1*/func InferPackageWithExternalInfoDiagnostic(files []PkgDeclSource, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:2014:3*/	__mygo_expr_0 := validateSourceNames(files)
+ /*line zz_types.gen.go:1204:1*/}
+ /*line types.mygo:2040:1*/func InferPackageWithExternalInfoDiagnostic(files []PkgDeclSource, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2046:3*/	__mygo_expr_0 := validateSourceNames(files)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[struct{}, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
@@ -1199,201 +1211,201 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = InferPackageWithExternalInfoDiagnosticCore(files, externalInfo, goPkgImports, myGoPkgImports)
 		} else {
- /*line zz_types.gen.go:1202:1*/		}
+ /*line zz_types.gen.go:1214:1*/		}
 	}
- /*line types.mygo:2014:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1205:1*/}
- /*line types.mygo:2022:1*/func InferPackageWithExternalInfoDiagnosticCore(files []PkgDeclSource, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2046:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1217:1*/}
+ /*line types.mygo:2054:1*/func InferPackageWithExternalInfoDiagnosticCore(files []PkgDeclSource, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo) Result[PackageInfo, ast2.Diagnostic] {
 	allDecls := flattenPkgDecls(files, 0, []ast2.Decl{})
 	externalDecls := appendDecls(externalInfo.ExternalTypedDecls, externalInfo.TypedDecls)
 	packageDecls := appendDecls(allDecls, externalDecls)
- /*line types.mygo:2031:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(files, packageDecls, goPkgImports, myGoPkgImports, externalInfo.Env)
+ /*line types.mygo:2063:3*/	__mygo_expr_0 := prepareSourceInferenceSetup(files, packageDecls, goPkgImports, myGoPkgImports, externalInfo.Env)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Err[InferenceSetup, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line zz_types.gen.go:1214:1*/	} else {
- /*line types.mygo:2031:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[InferenceSetup, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:1226:1*/	} else {
+ /*line types.mygo:2063:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[InferenceSetup, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = inferExternalInfoWithSetup(files, allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1218:1*/		}
+ /*line zz_types.gen.go:1230:1*/		}
 	}
- /*line types.mygo:2031:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1221:1*/}
- /*line types.mygo:2054:1*/func inferExternalInfoWithSetup(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:2064:3*/	__mygo_expr_0 := myGoPackageStructSymbolsDiagnostic(myGoPkgImports, goPkgImports, []Symbol{})
+ /*line types.mygo:2063:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1233:1*/}
+ /*line types.mygo:2086:1*/func inferExternalInfoWithSetup(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2096:3*/	__mygo_expr_0 := myGoPackageStructSymbolsDiagnostic(myGoPkgImports, goPkgImports, []Symbol{})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Err[[]Symbol, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line zz_types.gen.go:1227:1*/	} else {
- /*line types.mygo:2064:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:1239:1*/	} else {
+ /*line types.mygo:2096:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[[]Symbol, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = inferExternalInfoWithImportedSymbols(files, allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, setup, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1231:1*/		}
+ /*line zz_types.gen.go:1243:1*/		}
 	}
- /*line types.mygo:2064:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1234:1*/}
- /*line types.mygo:2082:1*/func inferExternalInfoWithImportedSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:2093:3*/	__mygo_expr_0 := buildSymbolTable([]GoPackageEntry{}, externalDecls, setup.Env)
+ /*line types.mygo:2096:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1246:1*/}
+ /*line types.mygo:2114:1*/func inferExternalInfoWithImportedSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2125:3*/	__mygo_expr_0 := buildSymbolTable([]GoPackageEntry{}, externalDecls, setup.Env)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed external symbols: missing indexed entry"))
- /*line zz_types.gen.go:1240:1*/	} else {
- /*line types.mygo:2093:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line zz_types.gen.go:1252:1*/	} else {
+ /*line types.mygo:2125:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
 			__mygo_expr_1 = inferExternalInfoWithSymbols(files, allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, setup, importedStructSymbols, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1244:1*/		}
+ /*line zz_types.gen.go:1256:1*/		}
 	}
- /*line types.mygo:2093:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1247:1*/}
- /*line types.mygo:2112:1*/func inferExternalInfoWithSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol, externalSymbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:2124:3*/	__mygo_expr_0 := concatSymbols(setup.Symbols, externalSymbols)
+ /*line types.mygo:2125:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1259:1*/}
+ /*line types.mygo:2144:1*/func inferExternalInfoWithSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol, externalSymbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2156:3*/	__mygo_expr_0 := concatSymbols(setup.Symbols, externalSymbols)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed external symbol list: missing index"))
- /*line zz_types.gen.go:1253:1*/	} else {
- /*line types.mygo:2124:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line zz_types.gen.go:1265:1*/	} else {
+ /*line types.mygo:2156:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
 			__mygo_expr_1 = inferExternalInfoWithAllSymbols(files, allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, setup, importedStructSymbols, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1257:1*/		}
+ /*line zz_types.gen.go:1269:1*/		}
 	}
- /*line types.mygo:2124:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1260:1*/}
- /*line types.mygo:2143:1*/func inferExternalInfoWithAllSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol, withExternal []Symbol) Result[PackageInfo, ast2.Diagnostic] {
- /*line types.mygo:2155:3*/	__mygo_expr_0 := concatSymbols(withExternal, importedStructSymbols)
+ /*line types.mygo:2156:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1272:1*/}
+ /*line types.mygo:2175:1*/func inferExternalInfoWithAllSymbols(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, importedStructSymbols []Symbol, withExternal []Symbol) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2187:3*/	__mygo_expr_0 := concatSymbols(withExternal, importedStructSymbols)
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed imported symbols: missing index"))
- /*line zz_types.gen.go:1266:1*/	} else {
- /*line types.mygo:2155:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line zz_types.gen.go:1278:1*/	} else {
+ /*line types.mygo:2187:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
 			__mygo_expr_1 = inferExternalInfoSources(files, allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, setup, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1270:1*/		}
+ /*line zz_types.gen.go:1282:1*/		}
 	}
- /*line types.mygo:2155:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1273:1*/}
- /*line types.mygo:2173:1*/func inferExternalInfoSources(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, symbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2187:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1285:1*/}
+ /*line types.mygo:2205:1*/func inferExternalInfoSources(files []PkgDeclSource, allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, setup InferenceSetup, symbols []Symbol) Result[PackageInfo, ast2.Diagnostic] {
 	named := namedImplNames(externalDecls, 0, namedImplNames(allDecls, 0, []string{}))
- /*line types.mygo:2185:3*/	__mygo_expr_0 := symbolIndexFromSlice(symbols, map[string]Symbol{})
+ /*line types.mygo:2217:3*/	__mygo_expr_0 := symbolIndexFromSlice(symbols, map[string]Symbol{})
 	var __mygo_expr_1 Result[PackageInfo, ast2.Diagnostic]
 	if _, ok := __mygo_expr_0.(Option__None[map[string]Symbol]); ok {
 		__mygo_expr_1 = Err[PackageInfo, ast2.Diagnostic](inferenceDiagnostic("malformed symbol list: missing index"))
- /*line zz_types.gen.go:1280:1*/	} else {
- /*line types.mygo:2185:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Symbol]); ok {
- /*line types.mygo:2188:7*/			__mygo_expr_3 := inferSourceFilesLoop(files, packageDecls, goPkgImports, myGoPkgImports, symbols, __mygo_match___mygo_expr_2.F0, setup.Imports, setup.EnumIndex, named, 0, SourceInferenceAcc{Env: setup.Env, Fields: externalInfo.Fields, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
+ /*line zz_types.gen.go:1292:1*/	} else {
+ /*line types.mygo:2217:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Symbol]); ok {
+ /*line types.mygo:2220:7*/			__mygo_expr_3 := inferSourceFilesLoop(files, packageDecls, goPkgImports, myGoPkgImports, symbols, __mygo_match___mygo_expr_2.F0, setup.Imports, setup.EnumIndex, named, 0, SourceInferenceAcc{Env: setup.Env, Fields: externalInfo.Fields, TypedSources: []PkgDeclSource{}, Resolved: map[MethodConstraintKey][]ast2.MonoType{}}, map[MethodConstraintKey][]ast2.MonoType{})
 			var __mygo_expr_4 Result[PackageInfo, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[SourceInferenceAcc, ast2.Diagnostic]); ok {
 				__mygo_expr_4 = Err[PackageInfo, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:1286:1*/			} else {
- /*line types.mygo:2188:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:1298:1*/			} else {
+ /*line types.mygo:2220:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[SourceInferenceAcc, ast2.Diagnostic]); ok {
 					__mygo_expr_4 = finishInferExternalInfo(allDecls, packageDecls, externalDecls, externalInfo, goPkgImports, myGoPkgImports, __mygo_match___mygo_expr_5.F0)
 				} else {
- /*line zz_types.gen.go:1290:1*/				}
+ /*line zz_types.gen.go:1302:1*/				}
 			}
- /*line types.mygo:2185:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:2217:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:1294:1*/		}
+ /*line zz_types.gen.go:1306:1*/		}
 	}
- /*line types.mygo:2185:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1297:1*/}
- /*line types.mygo:2224:1*/func finishInferExternalInfo(allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, result SourceInferenceAcc) Result[PackageInfo, ast2.Diagnostic] {
+ /*line types.mygo:2217:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1309:1*/}
+ /*line types.mygo:2256:1*/func finishInferExternalInfo(allDecls []ast2.Decl, packageDecls []ast2.Decl, externalDecls []ast2.Decl, externalInfo PackageInfo, goPkgImports []GoPackageEntry, myGoPkgImports []MyGoPackageInfo, result SourceInferenceAcc) Result[PackageInfo, ast2.Diagnostic] {
 	instances := mergeBuiltInInstances(collectInstances(allDecls))
 	solver := solverFromInstances(instances)
- /*line types.mygo:2235:3*/	return Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(result.Env, packageDecls, goPkgImports, myGoPkgImports))), Fields: result.Fields, GoPackages: goPkgImports, MyGoPackages: myGoPkgImports, Instances: instances, Solver: solver, TypedDecls: flattenPkgDecls(result.TypedSources, 0, []ast2.Decl{}), ExternalTypedDecls: externalDecls, TypedDeclSources: result.TypedSources, ExternalTypedDeclSources: appendPkgDeclSources(externalInfo.ExternalTypedDeclSources, externalInfo.TypedDeclSources), ResolvedConstraintArgs: result.Resolved})
- /*line zz_types.gen.go:1302:1*/}
-
- /*line types.mygo:2263:1*/var importedPackageCache map[string]ImportedPackageCacheEntry
- /*line zz_types.gen.go:1305:1*/
- /*line types.mygo:2263:1*/func init() {
-	importedPackageCache = map[string]ImportedPackageCacheEntry{}
- /*line zz_types.gen.go:1308:1*/}
-
- /*line types.mygo:2267:1*/var goPackageBatchCache map[string]BatchBindings
- /*line zz_types.gen.go:1311:1*/
- /*line types.mygo:2267:1*/func init() {
-	goPackageBatchCache = map[string]BatchBindings{}
+ /*line types.mygo:2267:3*/	return Ok[PackageInfo, ast2.Diagnostic](PackageInfo{Env: resolveEnvironment(solver, MygoIN3EnvM7ToSlice(packageOutputEnv(result.Env, packageDecls, goPkgImports, myGoPkgImports))), Fields: result.Fields, GoPackages: goPkgImports, MyGoPackages: myGoPkgImports, Instances: instances, Solver: solver, TypedDecls: flattenPkgDecls(result.TypedSources, 0, []ast2.Decl{}), ExternalTypedDecls: externalDecls, TypedDeclSources: result.TypedSources, ExternalTypedDeclSources: appendPkgDeclSources(externalInfo.ExternalTypedDeclSources, externalInfo.TypedDeclSources), ResolvedConstraintArgs: result.Resolved})
  /*line zz_types.gen.go:1314:1*/}
 
- /*line types.mygo:2271:1*/var importedPackageBuilding map[string]bool
+ /*line types.mygo:2295:1*/var importedPackageCache map[string]ImportedPackageCacheEntry
  /*line zz_types.gen.go:1317:1*/
- /*line types.mygo:2271:1*/func init() {
-	importedPackageBuilding = map[string]bool{}
+ /*line types.mygo:2295:1*/func init() {
+	importedPackageCache = map[string]ImportedPackageCacheEntry{}
  /*line zz_types.gen.go:1320:1*/}
 
- /*line types.mygo:2273:1*/type ImportedPackageCacheEntry struct {
+ /*line types.mygo:2299:1*/var goPackageBatchCache map[string]BatchBindings
+ /*line zz_types.gen.go:1323:1*/
+ /*line types.mygo:2299:1*/func init() {
+	goPackageBatchCache = map[string]BatchBindings{}
+ /*line zz_types.gen.go:1326:1*/}
+
+ /*line types.mygo:2303:1*/var importedPackageBuilding map[string]bool
+ /*line zz_types.gen.go:1329:1*/
+ /*line types.mygo:2303:1*/func init() {
+	importedPackageBuilding = map[string]bool{}
+ /*line zz_types.gen.go:1332:1*/}
+
+ /*line types.mygo:2305:1*/type ImportedPackageCacheEntry struct {
 	PrivateEnv        Env
 	Exported          []EnvEntry
 	ExportedBatch     Option[BatchBindings]
 	StructSymbols     []Symbol
 	ImplMethodSymbols []Symbol
 	TypeNames         []string
- /*line zz_types.gen.go:1329:1*/}
+ /*line zz_types.gen.go:1341:1*/}
 
- /*line types.mygo:2301:1*/func cachedImportedPackageDiagnostic(pkg MyGoPackageInfo, alias string, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[ImportedPackageCacheEntry, ast2.Diagnostic] {
- /*line types.mygo:2307:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(pkg.Decls) == 0 {
- /*line types.mygo:2308:5*/		return Ok[ImportedPackageCacheEntry, ast2.Diagnostic](ImportedPackageCacheEntry{PrivateEnv: MygoIN3EnvM3New(), Exported: []EnvEntry{}, ExportedBatch: None[BatchBindings](), StructSymbols: []Symbol{}, ImplMethodSymbols: []Symbol{}, TypeNames: []string{}})
- /*line zz_types.gen.go:1334:1*/	} else {
- /*line types.mygo:2307:3*/		key := pkg.Path + "::" + alias + "::" + importedPackageDeclSignature(pkg.Decls)
- /*line types.mygo:2322:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(importedPackageCache, key)
+ /*line types.mygo:2333:1*/func cachedImportedPackageDiagnostic(pkg MyGoPackageInfo, alias string, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[ImportedPackageCacheEntry, ast2.Diagnostic] {
+ /*line types.mygo:2339:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(pkg.Decls) == 0 {
+ /*line types.mygo:2340:5*/		return Ok[ImportedPackageCacheEntry, ast2.Diagnostic](ImportedPackageCacheEntry{PrivateEnv: MygoIN3EnvM3New(), Exported: []EnvEntry{}, ExportedBatch: None[BatchBindings](), StructSymbols: []Symbol{}, ImplMethodSymbols: []Symbol{}, TypeNames: []string{}})
+ /*line zz_types.gen.go:1346:1*/	} else {
+ /*line types.mygo:2339:3*/		key := pkg.Path + "::" + alias + "::" + importedPackageDeclSignature(pkg.Decls)
+ /*line types.mygo:2354:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(importedPackageCache, key)
 		var __mygo_expr_1 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Option__Some[ImportedPackageCacheEntry]); ok {
 			__mygo_expr_1 = Ok[ImportedPackageCacheEntry, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:1340:1*/		} else {
- /*line types.mygo:2322:5*/			if _, ok := __mygo_expr_0.(Option__None[ImportedPackageCacheEntry]); ok {
- /*line types.mygo:2325:9*/				var __mygo_expr_5 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
- /*line types.mygo:2325:12*/				if MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(importedPackageBuilding, key), false) {
- /*line types.mygo:2325:9*/					__mygo_expr_5 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](ast2.NewDiagnostic("infer", "import-cycle", "source", "MyGO package import cycle at "+pkg.Path))
- /*line zz_types.gen.go:1345:1*/				} else {
- /*line types.mygo:2328:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(importedPackageBuilding, key, true)
- /*line types.mygo:2328:11*/					built := buildImportedPackageCacheEntry(pkg, alias, packages, goPkgs)
- /*line types.mygo:2330:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(importedPackageBuilding, key)
- /*line types.mygo:2331:11*/					var __mygo_expr_2 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
+ /*line zz_types.gen.go:1352:1*/		} else {
+ /*line types.mygo:2354:5*/			if _, ok := __mygo_expr_0.(Option__None[ImportedPackageCacheEntry]); ok {
+ /*line types.mygo:2357:9*/				var __mygo_expr_5 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
+ /*line types.mygo:2357:12*/				if MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(importedPackageBuilding, key), false) {
+ /*line types.mygo:2357:9*/					__mygo_expr_5 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](ast2.NewDiagnostic("infer", "import-cycle", "source", "MyGO package import cycle at "+pkg.Path))
+ /*line zz_types.gen.go:1357:1*/				} else {
+ /*line types.mygo:2360:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(importedPackageBuilding, key, true)
+ /*line types.mygo:2360:11*/					built := buildImportedPackageCacheEntry(pkg, alias, packages, goPkgs)
+ /*line types.mygo:2362:11*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(importedPackageBuilding, key)
+ /*line types.mygo:2363:11*/					var __mygo_expr_2 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_4, ok := built.(Result__Ok[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:2333:15*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(importedPackageCache, key, __mygo_match___mygo_expr_4.F0)
- /*line types.mygo:2331:11*/						__mygo_expr_2 = Ok[ImportedPackageCacheEntry, ast2.Diagnostic](__mygo_match___mygo_expr_4.F0)
- /*line zz_types.gen.go:1353:1*/					} else {
- /*line types.mygo:2331:11*/						if __mygo_match___mygo_expr_3, ok := built.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
+ /*line types.mygo:2365:15*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(importedPackageCache, key, __mygo_match___mygo_expr_4.F0)
+ /*line types.mygo:2363:11*/						__mygo_expr_2 = Ok[ImportedPackageCacheEntry, ast2.Diagnostic](__mygo_match___mygo_expr_4.F0)
+ /*line zz_types.gen.go:1365:1*/					} else {
+ /*line types.mygo:2363:11*/						if __mygo_match___mygo_expr_3, ok := built.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
 							__mygo_expr_2 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
 						} else {
- /*line zz_types.gen.go:1357:1*/						}
+ /*line zz_types.gen.go:1369:1*/						}
 					}
- /*line types.mygo:2325:9*/					__mygo_expr_5 = __mygo_expr_2
- /*line zz_types.gen.go:1360:1*/				}
- /*line types.mygo:2322:5*/				__mygo_expr_1 = __mygo_expr_5
+ /*line types.mygo:2357:9*/					__mygo_expr_5 = __mygo_expr_2
+ /*line zz_types.gen.go:1372:1*/				}
+ /*line types.mygo:2354:5*/				__mygo_expr_1 = __mygo_expr_5
 			} else {
- /*line zz_types.gen.go:1363:1*/			}
+ /*line zz_types.gen.go:1375:1*/			}
 		}
- /*line types.mygo:2322:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:1366:1*/	}
+ /*line types.mygo:2354:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:1378:1*/	}
 }
- /*line types.mygo:2343:1*/func importedPackageDeclSignature(decls []ast2.Decl) string {
+ /*line types.mygo:2375:1*/func importedPackageDeclSignature(decls []ast2.Decl) string {
 	builder := &[]strings.Builder{strings.Builder{}}[0]
- /*line types.mygo:2345:3*/	importedPackageDeclSignatureInto(decls, builder, 0)
- /*line types.mygo:2346:3*/	return builder.String()
- /*line zz_types.gen.go:1372:1*/}
- /*line types.mygo:2349:1*/func importedPackageDeclSignatureInto(decls []ast2.Decl, builder *strings.Builder, index int) {
+ /*line types.mygo:2377:3*/	importedPackageDeclSignatureInto(decls, builder, 0)
+ /*line types.mygo:2378:3*/	return builder.String()
+ /*line zz_types.gen.go:1384:1*/}
+ /*line types.mygo:2381:1*/func importedPackageDeclSignatureInto(decls []ast2.Decl, builder *strings.Builder, index int) {
 	__mygo_mt_typeinference2_importedPackageDeclSignatureInto(decls, builder, index, 0)
 	return
- /*line zz_types.gen.go:1376:1*/}
- /*line types.mygo:2390:1*/func importedEnumVariantSignatureInto(variants []ast2.Variant, builder *strings.Builder, index int) {
+ /*line zz_types.gen.go:1388:1*/}
+ /*line types.mygo:2422:1*/func importedEnumVariantSignatureInto(variants []ast2.Variant, builder *strings.Builder, index int) {
 	__mygo_mt_typeinference2_importedEnumVariantSignatureInto(variants, builder, index, 0)
 	return
- /*line zz_types.gen.go:1380:1*/}
- /*line types.mygo:2417:1*/func buildImportedPackageCacheEntry(pkg MyGoPackageInfo, alias string, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[ImportedPackageCacheEntry, ast2.Diagnostic] {
+ /*line zz_types.gen.go:1392:1*/}
+ /*line types.mygo:2449:1*/func buildImportedPackageCacheEntry(pkg MyGoPackageInfo, alias string, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[ImportedPackageCacheEntry, ast2.Diagnostic] {
 	typeNames := collectMyGoTypeNames(pkg.Decls, 0, []string{})
- /*line types.mygo:2424:3*/	__mygo_expr_0 := importedPackageEnvDiagnostic(pkg, packages, goPkgs)
+ /*line types.mygo:2456:3*/	__mygo_expr_0 := importedPackageEnvDiagnostic(pkg, packages, goPkgs)
 	var __mygo_expr_1 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:2426:7*/		__mygo_expr_4 := seedImportedPackageDecls(pkg, __mygo_match___mygo_expr_3.F0, packages)
+ /*line types.mygo:2458:7*/		__mygo_expr_4 := seedImportedPackageDecls(pkg, __mygo_match___mygo_expr_3.F0, packages)
 		var __mygo_expr_5 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
 		if _, ok := __mygo_expr_4.(Option__None[Env]); ok {
 			__mygo_expr_5 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](inferenceDiagnostic("malformed imported package declarations: missing indexed entry"))
- /*line zz_types.gen.go:1390:1*/		} else {
- /*line types.mygo:2426:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[Env]); ok {
- /*line types.mygo:2431:11*/				exported := exportMyGoPackageEntries(pkg.Decls, __mygo_match___mygo_expr_6.F0, []EnvEntry{}, alias, pkg.Path, typeNames)
+ /*line zz_types.gen.go:1402:1*/		} else {
+ /*line types.mygo:2458:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[Env]); ok {
+ /*line types.mygo:2463:11*/				exported := exportMyGoPackageEntries(pkg.Decls, __mygo_match___mygo_expr_6.F0, []EnvEntry{}, alias, pkg.Path, typeNames)
 				exportedBatch := makeBatchBindings(exported)
 				state := InferState{FreshVarID: 1, PkgInfo: None[PkgInfo](), GoPackages: goPkgs, MyGoPackages: packages, MyGoPackageCache: packages, Symbols: []Symbol{}, SymbolIndex: map[string]Symbol{}, ActiveConstraints: []Predicate{}, NamedImpls: []string{}, ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
 				structSymbols := myGoPackageStructDeclSymbols(pkg.Decls, alias, pkg.Path, typeNames, __mygo_match___mygo_expr_3.F0, state, []Symbol{})
- /*line types.mygo:2446:11*/				__mygo_expr_7 := myGoPackageImplMethodDeclSymbols(pkg.Decls, alias, pkg.Path, typeNames, __mygo_match___mygo_expr_6.F0, []Symbol{})
+ /*line types.mygo:2478:11*/				__mygo_expr_7 := myGoPackageImplMethodDeclSymbols(pkg.Decls, alias, pkg.Path, typeNames, __mygo_match___mygo_expr_6.F0, []Symbol{})
 				var __mygo_expr_8 Result[ImportedPackageCacheEntry, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[[]Symbol]); ok {
 					__mygo_expr_8 = Ok[ImportedPackageCacheEntry, ast2.Diagnostic](ImportedPackageCacheEntry{PrivateEnv: __mygo_match___mygo_expr_6.F0, Exported: exported, ExportedBatch: exportedBatch, StructSymbols: structSymbols, ImplMethodSymbols: __mygo_match___mygo_expr_9.F0, TypeNames: typeNames})
@@ -1401,26 +1413,26 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_7.(Option__None[[]Symbol]); ok {
 						__mygo_expr_8 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](inferenceDiagnostic("malformed imported package implementation: missing indexed entry"))
 					} else {
- /*line zz_types.gen.go:1404:1*/					}
+ /*line zz_types.gen.go:1416:1*/					}
 				}
- /*line types.mygo:2426:7*/				__mygo_expr_5 = __mygo_expr_8
+ /*line types.mygo:2458:7*/				__mygo_expr_5 = __mygo_expr_8
 			} else {
- /*line zz_types.gen.go:1408:1*/			}
+ /*line zz_types.gen.go:1420:1*/			}
 		}
- /*line types.mygo:2424:3*/		__mygo_expr_1 = __mygo_expr_5
- /*line zz_types.gen.go:1411:1*/	} else {
- /*line types.mygo:2424:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:2456:3*/		__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:1423:1*/	} else {
+ /*line types.mygo:2456:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[ImportedPackageCacheEntry, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1415:1*/		}
+ /*line zz_types.gen.go:1427:1*/		}
 	}
- /*line types.mygo:2424:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1418:1*/}
- /*line types.mygo:2472:1*/func envPutBatch(env Env, entries []EnvEntry) Option[Env] {
- /*line types.mygo:2473:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
- /*line types.mygo:2474:5*/		return Some[Env](env)
- /*line zz_types.gen.go:1422:1*/	} else {
- /*line types.mygo:2476:5*/		__mygo_expr_0 := makeBatchBindings(entries)
+ /*line types.mygo:2456:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1430:1*/}
+ /*line types.mygo:2504:1*/func envPutBatch(env Env, entries []EnvEntry) Option[Env] {
+ /*line types.mygo:2505:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
+ /*line types.mygo:2506:5*/		return Some[Env](env)
+ /*line zz_types.gen.go:1434:1*/	} else {
+ /*line types.mygo:2508:5*/		__mygo_expr_0 := makeBatchBindings(entries)
 		var __mygo_expr_1 Option[Env]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
 			__mygo_expr_1 = Some[Env](envWithBatch(env, __mygo_match___mygo_expr_2.F0))
@@ -1428,16 +1440,16 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
 				__mygo_expr_1 = None[Env]()
 			} else {
- /*line zz_types.gen.go:1431:1*/			}
+ /*line zz_types.gen.go:1443:1*/			}
 		}
- /*line types.mygo:2476:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:1434:1*/	}
+ /*line types.mygo:2508:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:1446:1*/	}
 }
- /*line types.mygo:2486:1*/func envPutBatchLatest(env Env, entries []EnvEntry) Option[Env] {
- /*line types.mygo:2487:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
- /*line types.mygo:2488:5*/		return Some[Env](env)
- /*line zz_types.gen.go:1439:1*/	} else {
- /*line types.mygo:2490:5*/		__mygo_expr_0 := makeBatchBindingsLatest(entries)
+ /*line types.mygo:2518:1*/func envPutBatchLatest(env Env, entries []EnvEntry) Option[Env] {
+ /*line types.mygo:2519:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
+ /*line types.mygo:2520:5*/		return Some[Env](env)
+ /*line zz_types.gen.go:1451:1*/	} else {
+ /*line types.mygo:2522:5*/		__mygo_expr_0 := makeBatchBindingsLatest(entries)
 		var __mygo_expr_1 Option[Env]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
 			__mygo_expr_1 = Some[Env](envWithBatch(env, __mygo_match___mygo_expr_2.F0))
@@ -1445,17 +1457,17 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
 				__mygo_expr_1 = None[Env]()
 			} else {
- /*line zz_types.gen.go:1448:1*/			}
+ /*line zz_types.gen.go:1460:1*/			}
 		}
- /*line types.mygo:2490:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:1451:1*/	}
+ /*line types.mygo:2522:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:1463:1*/	}
 }
- /*line types.mygo:2497:1*/func makeBatchBindings(entries []EnvEntry) Option[BatchBindings] {
+ /*line types.mygo:2529:1*/func makeBatchBindings(entries []EnvEntry) Option[BatchBindings] {
 	var index map[string]Scheme = map[string]Scheme{}
- /*line types.mygo:2499:3*/	__mygo_expr_0 := batchIndexFromEntries(entries, index, 0)
+ /*line types.mygo:2531:3*/	__mygo_expr_0 := batchIndexFromEntries(entries, index, 0)
 	var __mygo_expr_1 Option[BatchBindings]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Scheme]); ok {
- /*line types.mygo:2501:7*/		__mygo_expr_3 := batchFreeVars(entries, []int{}, 0)
+ /*line types.mygo:2533:7*/		__mygo_expr_3 := batchFreeVars(entries, []int{}, 0)
 		var __mygo_expr_4 Option[BatchBindings]
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[[]int]); ok {
 			__mygo_expr_4 = Some[BatchBindings](BatchBindings{Index: __mygo_match___mygo_expr_2.F0, Entries: entries, FreeVars: __mygo_match___mygo_expr_5.F0, Local: false})
@@ -1463,23 +1475,23 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_3.(Option__None[[]int]); ok {
 				__mygo_expr_4 = None[BatchBindings]()
 			} else {
- /*line zz_types.gen.go:1466:1*/			}
+ /*line zz_types.gen.go:1478:1*/			}
 		}
- /*line types.mygo:2499:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:2531:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[map[string]Scheme]); ok {
 			__mygo_expr_1 = None[BatchBindings]()
 		} else {
- /*line zz_types.gen.go:1473:1*/		}
+ /*line zz_types.gen.go:1485:1*/		}
 	}
- /*line types.mygo:2499:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1476:1*/}
- /*line types.mygo:2517:1*/func makeBatchBindingsLatest(entries []EnvEntry) Option[BatchBindings] {
+ /*line types.mygo:2531:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1488:1*/}
+ /*line types.mygo:2549:1*/func makeBatchBindingsLatest(entries []EnvEntry) Option[BatchBindings] {
 	var index map[string]Scheme = map[string]Scheme{}
- /*line types.mygo:2519:3*/	__mygo_expr_0 := batchIndexFromEntriesLatest(entries, index, 0)
+ /*line types.mygo:2551:3*/	__mygo_expr_0 := batchIndexFromEntriesLatest(entries, index, 0)
 	var __mygo_expr_1 Option[BatchBindings]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[map[string]Scheme]); ok {
- /*line types.mygo:2521:7*/		__mygo_expr_3 := batchFreeVars(entries, []int{}, 0)
+ /*line types.mygo:2553:7*/		__mygo_expr_3 := batchFreeVars(entries, []int{}, 0)
 		var __mygo_expr_4 Option[BatchBindings]
 		if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[[]int]); ok {
 			__mygo_expr_4 = Some[BatchBindings](BatchBindings{Index: __mygo_match___mygo_expr_2.F0, Entries: entries, FreeVars: __mygo_match___mygo_expr_5.F0, Local: false})
@@ -1487,247 +1499,247 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_3.(Option__None[[]int]); ok {
 				__mygo_expr_4 = None[BatchBindings]()
 			} else {
- /*line zz_types.gen.go:1490:1*/			}
+ /*line zz_types.gen.go:1502:1*/			}
 		}
- /*line types.mygo:2519:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:2551:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[map[string]Scheme]); ok {
 			__mygo_expr_1 = None[BatchBindings]()
 		} else {
- /*line zz_types.gen.go:1497:1*/		}
+ /*line zz_types.gen.go:1509:1*/		}
 	}
- /*line types.mygo:2519:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1500:1*/}
- /*line types.mygo:2537:1*/func makeLocalBatch(entries []EnvEntry, freeVars []int) BatchBindings {
+ /*line types.mygo:2551:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1512:1*/}
+ /*line types.mygo:2569:1*/func makeLocalBatch(entries []EnvEntry, freeVars []int) BatchBindings {
 	var __mygo_expr_0 map[string]Scheme
 	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) >= 16 {
 		__mygo_expr_0 = localBatchIndex(entries, map[string]Scheme{}, 0)
 	} else {
 		__mygo_expr_0 = Zero[map[string]Scheme]()
- /*line zz_types.gen.go:1507:1*/	}
- /*line types.mygo:2537:1*/	index := __mygo_expr_0
- /*line types.mygo:2543:3*/	return BatchBindings{Index: index, Entries: entries, FreeVars: freeVars, Local: true}
- /*line zz_types.gen.go:1510:1*/}
- /*line types.mygo:2551:1*/func localBatchIndex(entries []EnvEntry, index map[string]Scheme, position int) map[string]Scheme {
-	return __mygo_mt_typeinference2_localBatchIndex(entries, index, position, 0)
- /*line zz_types.gen.go:1513:1*/}
- /*line types.mygo:2572:1*/func envWithBatch(env Env, batch BatchBindings) Env {
- /*line types.mygo:2573:3*/	return Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](batch), Parent: Some[*Env](&env), FreeVars: unionInts(env.FreeVars, batch.FreeVars)}
- /*line zz_types.gen.go:1516:1*/}
- /*line types.mygo:2581:1*/func envPutBatchBindings(env Env, batch BatchBindings) Env {
- /*line types.mygo:2582:3*/	return envWithBatch(env, batch)
- /*line zz_types.gen.go:1519:1*/}
- /*line types.mygo:2585:1*/func batchIndexFromEntries(entries []EnvEntry, index map[string]Scheme, position int) Option[map[string]Scheme] {
-	return __mygo_mt_typeinference2_batchIndexFromEntries(entries, index, position, 0)
+ /*line zz_types.gen.go:1519:1*/	}
+ /*line types.mygo:2569:1*/	index := __mygo_expr_0
+ /*line types.mygo:2575:3*/	return BatchBindings{Index: index, Entries: entries, FreeVars: freeVars, Local: true}
  /*line zz_types.gen.go:1522:1*/}
- /*line types.mygo:2603:1*/func batchIndexFromEntriesLatest(entries []EnvEntry, index map[string]Scheme, position int) Option[map[string]Scheme] {
-	return __mygo_mt_typeinference2_batchIndexFromEntriesLatest(entries, index, position, 0)
+ /*line types.mygo:2583:1*/func localBatchIndex(entries []EnvEntry, index map[string]Scheme, position int) map[string]Scheme {
+	return __mygo_mt_typeinference2_localBatchIndex(entries, index, position, 0)
  /*line zz_types.gen.go:1525:1*/}
- /*line types.mygo:2627:1*/func batchFreeVars(entries []EnvEntry, out []int, index int) Option[[]int] {
-	return __mygo_mt_typeinference2_batchFreeVars(entries, out, index, 0)
+ /*line types.mygo:2604:1*/func envWithBatch(env Env, batch BatchBindings) Env {
+ /*line types.mygo:2605:3*/	return Env{Entry: None[EnvEntry](), Batch: Some[BatchBindings](batch), Parent: Some[*Env](&env), FreeVars: unionInts(env.FreeVars, batch.FreeVars), Memo: map[string]Option[Scheme]{}, TypeMemo: map[string]Option[Scheme]{}}
  /*line zz_types.gen.go:1528:1*/}
- /*line types.mygo:2648:1*/func myGoPackageStructSymbolsDiagnostic(packages []MyGoPackageInfo, goPkgs []GoPackageEntry, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
- /*line types.mygo:2660:3*/	return myGoPackageStructSymbolsLoop(packages, packages, goPkgs, out)
+ /*line types.mygo:2615:1*/func envPutBatchBindings(env Env, batch BatchBindings) Env {
+ /*line types.mygo:2616:3*/	return envWithBatch(env, batch)
  /*line zz_types.gen.go:1531:1*/}
- /*line types.mygo:2663:1*/func myGoPackageStructSymbolsLoop(allPackages []MyGoPackageInfo, packages []MyGoPackageInfo, goPkgs []GoPackageEntry, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_myGoPackageStructSymbolsLoop(allPackages, packages, goPkgs, out, 0)
+ /*line types.mygo:2619:1*/func batchIndexFromEntries(entries []EnvEntry, index map[string]Scheme, position int) Option[map[string]Scheme] {
+	return __mygo_mt_typeinference2_batchIndexFromEntries(entries, index, position, 0)
  /*line zz_types.gen.go:1534:1*/}
- /*line types.mygo:2700:1*/func myGoPackageStructDeclSymbols(decls []ast2.Decl, alias string, path string, typeNames []string, env Env, state InferState, out []Symbol) []Symbol {
-	return __mygo_mt_typeinference2_myGoPackageStructDeclSymbols(decls, alias, path, typeNames, env, state, out, 0)
+ /*line types.mygo:2637:1*/func batchIndexFromEntriesLatest(entries []EnvEntry, index map[string]Scheme, position int) Option[map[string]Scheme] {
+	return __mygo_mt_typeinference2_batchIndexFromEntriesLatest(entries, index, position, 0)
  /*line zz_types.gen.go:1537:1*/}
- /*line types.mygo:2738:1*/func myGoPackageImplMethodDeclSymbols(decls []ast2.Decl, alias string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
-	return __mygo_mt_typeinference2_myGoPackageImplMethodDeclSymbols(decls, alias, path, typeNames, env, out, 0)
+ /*line types.mygo:2661:1*/func batchFreeVars(entries []EnvEntry, out []int, index int) Option[[]int] {
+	return __mygo_mt_typeinference2_batchFreeVars(entries, out, index, 0)
  /*line zz_types.gen.go:1540:1*/}
- /*line types.mygo:2770:1*/func myGoImplMethodSymbols(implTps []string, target ast2.TypeExpr, iface Option[ast2.TypeExpr], methods []ast2.ImplMethod, alias string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
- /*line types.mygo:2781:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(methods) == 0 {
- /*line types.mygo:2782:5*/		return Some[[]Symbol](out)
- /*line zz_types.gen.go:1544:1*/	} else {
- /*line types.mygo:2784:5*/		__mygo_expr_0 := implReceiverName(target, iface)
+ /*line types.mygo:2682:1*/func myGoPackageStructSymbolsDiagnostic(packages []MyGoPackageInfo, goPkgs []GoPackageEntry, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
+ /*line types.mygo:2694:3*/	return myGoPackageStructSymbolsLoop(packages, packages, goPkgs, out)
+ /*line zz_types.gen.go:1543:1*/}
+ /*line types.mygo:2697:1*/func myGoPackageStructSymbolsLoop(allPackages []MyGoPackageInfo, packages []MyGoPackageInfo, goPkgs []GoPackageEntry, out []Symbol) Result[[]Symbol, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_myGoPackageStructSymbolsLoop(allPackages, packages, goPkgs, out, 0)
+ /*line zz_types.gen.go:1546:1*/}
+ /*line types.mygo:2734:1*/func myGoPackageStructDeclSymbols(decls []ast2.Decl, alias string, path string, typeNames []string, env Env, state InferState, out []Symbol) []Symbol {
+	return __mygo_mt_typeinference2_myGoPackageStructDeclSymbols(decls, alias, path, typeNames, env, state, out, 0)
+ /*line zz_types.gen.go:1549:1*/}
+ /*line types.mygo:2772:1*/func myGoPackageImplMethodDeclSymbols(decls []ast2.Decl, alias string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
+	return __mygo_mt_typeinference2_myGoPackageImplMethodDeclSymbols(decls, alias, path, typeNames, env, out, 0)
+ /*line zz_types.gen.go:1552:1*/}
+ /*line types.mygo:2804:1*/func myGoImplMethodSymbols(implTps []string, target ast2.TypeExpr, iface Option[ast2.TypeExpr], methods []ast2.ImplMethod, alias string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
+ /*line types.mygo:2815:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(methods) == 0 {
+ /*line types.mygo:2816:5*/		return Some[[]Symbol](out)
+ /*line zz_types.gen.go:1556:1*/	} else {
+ /*line types.mygo:2818:5*/		__mygo_expr_0 := implReceiverName(target, iface)
 		var __mygo_expr_1 Option[[]Symbol]
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 			__mygo_expr_1 = None[[]Symbol]()
- /*line zz_types.gen.go:1549:1*/		} else {
- /*line types.mygo:2784:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:2787:9*/				declared := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(typeNames, false, func(found bool, name string) bool {
- /*line types.mygo:2787:86*/					return found || name == __mygo_match___mygo_expr_2.F0
- /*line zz_types.gen.go:1553:1*/				})
- /*line types.mygo:2787:9*/				var __mygo_expr_3 string
- /*line types.mygo:2788:22*/				if declared {
- /*line types.mygo:2787:9*/					__mygo_expr_3 = alias + "." + __mygo_match___mygo_expr_2.F0
- /*line zz_types.gen.go:1557:1*/				} else {
- /*line types.mygo:2787:9*/					__mygo_expr_3 = __mygo_match___mygo_expr_2.F0
- /*line zz_types.gen.go:1559:1*/				}
- /*line types.mygo:2787:9*/				key := __mygo_expr_3
- /*line types.mygo:2784:5*/				__mygo_expr_1 = myGoImplMethodSymbolsLoop(implTps, methods, key, path, typeNames, env, out)
+ /*line zz_types.gen.go:1561:1*/		} else {
+ /*line types.mygo:2818:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line types.mygo:2821:9*/				declared := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(typeNames, false, func(found bool, name string) bool {
+ /*line types.mygo:2821:86*/					return found || name == __mygo_match___mygo_expr_2.F0
+ /*line zz_types.gen.go:1565:1*/				})
+ /*line types.mygo:2821:9*/				var __mygo_expr_3 string
+ /*line types.mygo:2822:22*/				if declared {
+ /*line types.mygo:2821:9*/					__mygo_expr_3 = alias + "." + __mygo_match___mygo_expr_2.F0
+ /*line zz_types.gen.go:1569:1*/				} else {
+ /*line types.mygo:2821:9*/					__mygo_expr_3 = __mygo_match___mygo_expr_2.F0
+ /*line zz_types.gen.go:1571:1*/				}
+ /*line types.mygo:2821:9*/				key := __mygo_expr_3
+ /*line types.mygo:2818:5*/				__mygo_expr_1 = myGoImplMethodSymbolsLoop(implTps, methods, key, path, typeNames, env, out)
 			} else {
- /*line zz_types.gen.go:1563:1*/			}
+ /*line zz_types.gen.go:1575:1*/			}
 		}
- /*line types.mygo:2784:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:1566:1*/	}
+ /*line types.mygo:2818:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:1578:1*/	}
 }
- /*line types.mygo:2795:1*/func myGoImplMethodSymbolsLoop(implTps []string, methods []ast2.ImplMethod, key string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
+ /*line types.mygo:2829:1*/func myGoImplMethodSymbolsLoop(implTps []string, methods []ast2.ImplMethod, key string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
 	return __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne(&__mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne_frame{__mygo_mt_s0_p0: implTps, __mygo_mt_s0_p1: methods, __mygo_mt_s0_p2: key, __mygo_mt_s0_p3: path, __mygo_mt_s0_p4: typeNames, __mygo_mt_s0_p5: env, __mygo_mt_s0_p6: out, state: 0})
- /*line zz_types.gen.go:1570:1*/}
- /*line types.mygo:2814:1*/func myGoImplMethodSymbolsOne(implTps []string, methods []ast2.ImplMethod, m ast2.ImplMethod, key string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
-	return __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne(&__mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne_frame{__mygo_mt_s1_p0: implTps, __mygo_mt_s1_p1: methods, __mygo_mt_s1_p2: m, __mygo_mt_s1_p3: key, __mygo_mt_s1_p4: path, __mygo_mt_s1_p5: typeNames, __mygo_mt_s1_p6: env, __mygo_mt_s1_p7: out, state: 1})
- /*line zz_types.gen.go:1573:1*/}
- /*line types.mygo:2863:1*/func myGoPackageAliasForPath(packages []MyGoPackageInfo, path string, index int) string {
-	return __mygo_mt_typeinference2_myGoPackageAliasForPath(packages, path, index, 0)
- /*line zz_types.gen.go:1576:1*/}
- /*line types.mygo:2884:1*/func myGoPackageGoAliasForPath(packages []MyGoPackageInfo, path string, index int) string {
-	return __mygo_mt_typeinference2_myGoPackageGoAliasForPath(packages, path, index, 0)
- /*line zz_types.gen.go:1579:1*/}
- /*line types.mygo:2906:1*/func myGoPackageGoAliasInDecls(decls []ast2.Decl, path string, index int) Option[string] {
-	return __mygo_mt_typeinference2_myGoPackageGoAliasInDecls(decls, path, index, 0)
  /*line zz_types.gen.go:1582:1*/}
- /*line types.mygo:2928:1*/func myGoPackageImportPathForAlias(packages []MyGoPackageInfo, alias string, index int) string {
-	return __mygo_mt_typeinference2_myGoPackageImportPathForAlias(packages, alias, index, 0)
+ /*line types.mygo:2848:1*/func myGoImplMethodSymbolsOne(implTps []string, methods []ast2.ImplMethod, m ast2.ImplMethod, key string, path string, typeNames []string, env Env, out []Symbol) Option[[]Symbol] {
+	return __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne(&__mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne_frame{__mygo_mt_s1_p0: implTps, __mygo_mt_s1_p1: methods, __mygo_mt_s1_p2: m, __mygo_mt_s1_p3: key, __mygo_mt_s1_p4: path, __mygo_mt_s1_p5: typeNames, __mygo_mt_s1_p6: env, __mygo_mt_s1_p7: out, state: 1})
  /*line zz_types.gen.go:1585:1*/}
- /*line types.mygo:2954:1*/func myGoPackageImportPathInDecls(decls []ast2.Decl, alias string, index int) Option[string] {
-	return __mygo_mt_typeinference2_myGoPackageImportPathInDecls(decls, alias, index, 0)
+ /*line types.mygo:2897:1*/func myGoPackageAliasForPath(packages []MyGoPackageInfo, path string, index int) string {
+	return __mygo_mt_typeinference2_myGoPackageAliasForPath(packages, path, index, 0)
  /*line zz_types.gen.go:1588:1*/}
- /*line types.mygo:2980:1*/func myGoStructFieldSymbols(typeName string, fields []ast2.Field, typeParams []string, path string, typeNames []string, env Env, state InferState, out []Symbol) []Symbol {
-	return __mygo_mt_typeinference2_myGoStructFieldSymbols(typeName, fields, typeParams, path, typeNames, env, state, out, 0)
+ /*line types.mygo:2918:1*/func myGoPackageGoAliasForPath(packages []MyGoPackageInfo, path string, index int) string {
+	return __mygo_mt_typeinference2_myGoPackageGoAliasForPath(packages, path, index, 0)
  /*line zz_types.gen.go:1591:1*/}
- /*line types.mygo:3033:1*/func importedPackageEnvDiagnostic(pkg MyGoPackageInfo, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[Env, ast2.Diagnostic] {
+ /*line types.mygo:2940:1*/func myGoPackageGoAliasInDecls(decls []ast2.Decl, path string, index int) Option[string] {
+	return __mygo_mt_typeinference2_myGoPackageGoAliasInDecls(decls, path, index, 0)
+ /*line zz_types.gen.go:1594:1*/}
+ /*line types.mygo:2962:1*/func myGoPackageImportPathForAlias(packages []MyGoPackageInfo, alias string, index int) string {
+	return __mygo_mt_typeinference2_myGoPackageImportPathForAlias(packages, alias, index, 0)
+ /*line zz_types.gen.go:1597:1*/}
+ /*line types.mygo:2988:1*/func myGoPackageImportPathInDecls(decls []ast2.Decl, alias string, index int) Option[string] {
+	return __mygo_mt_typeinference2_myGoPackageImportPathInDecls(decls, alias, index, 0)
+ /*line zz_types.gen.go:1600:1*/}
+ /*line types.mygo:3014:1*/func myGoStructFieldSymbols(typeName string, fields []ast2.Field, typeParams []string, path string, typeNames []string, env Env, state InferState, out []Symbol) []Symbol {
+	return __mygo_mt_typeinference2_myGoStructFieldSymbols(typeName, fields, typeParams, path, typeNames, env, state, out, 0)
+ /*line zz_types.gen.go:1603:1*/}
+ /*line types.mygo:3067:1*/func importedPackageEnvDiagnostic(pkg MyGoPackageInfo, packages []MyGoPackageInfo, goPkgs []GoPackageEntry) Result[Env, ast2.Diagnostic] {
 	goImports := importedGoPackageEntries(pkg.Decls, goPkgs, []GoPackageEntry{})
- /*line types.mygo:3039:3*/	__mygo_expr_0 := seedGoPackageEnv(goImports, initialEnv())
+ /*line types.mygo:3073:3*/	__mygo_expr_0 := seedGoPackageEnv(goImports, initialEnv())
 	var __mygo_expr_1 Result[Env, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
 		__mygo_expr_1 = seedMyGoPackageEnvDiagnostic(collectMyGoPackageImports(pkg.Decls), packages, goPkgs, __mygo_match___mygo_expr_3.F0)
- /*line zz_types.gen.go:1598:1*/	} else {
- /*line types.mygo:3039:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:1610:1*/	} else {
+ /*line types.mygo:3073:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:1602:1*/		}
+ /*line zz_types.gen.go:1614:1*/		}
 	}
- /*line types.mygo:3039:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1605:1*/}
- /*line types.mygo:3050:1*/func importedGoPackageEntries(decls []ast2.Decl, goPkgs []GoPackageEntry, out []GoPackageEntry) []GoPackageEntry {
+ /*line types.mygo:3073:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:1617:1*/}
+ /*line types.mygo:3084:1*/func importedGoPackageEntries(decls []ast2.Decl, goPkgs []GoPackageEntry, out []GoPackageEntry) []GoPackageEntry {
 	return __mygo_mt_typeinference2_importedGoPackageEntries(decls, goPkgs, out, 0)
- /*line zz_types.gen.go:1608:1*/}
- /*line types.mygo:3090:1*/func findGoPackageEntryByPath(goPkgs []GoPackageEntry, path string, index int) Option[GoPackageEntry] {
+ /*line zz_types.gen.go:1620:1*/}
+ /*line types.mygo:3124:1*/func findGoPackageEntryByPath(goPkgs []GoPackageEntry, path string, index int) Option[GoPackageEntry] {
 	return __mygo_mt_typeinference2_findGoPackageEntryByPath(goPkgs, path, index, 0)
- /*line zz_types.gen.go:1611:1*/}
+ /*line zz_types.gen.go:1623:1*/}
 
- /*line types.mygo:3111:1*/type TypedDeclSourcesBuild struct {
+ /*line types.mygo:3145:1*/type TypedDeclSourcesBuild struct {
 	Sources []PkgDeclSource
 	Next    int
- /*line zz_types.gen.go:1616:1*/}
- /*line types.mygo:3116:1*/type TypedDeclFileBuild struct {
+ /*line zz_types.gen.go:1628:1*/}
+ /*line types.mygo:3150:1*/type TypedDeclFileBuild struct {
 	Decls []ast2.Decl
 	Next  int
- /*line zz_types.gen.go:1620:1*/}
+ /*line zz_types.gen.go:1632:1*/}
 
- /*line types.mygo:3124:1*/func buildTypedDeclSources(files []PkgDeclSource, typedDecls []ast2.Decl, start int) TypedDeclSourcesBuild {
- /*line types.mygo:3129:3*/	return buildTypedDeclSourcesLoop(files, typedDecls, 0, start, []PkgDeclSource{})
- /*line zz_types.gen.go:1624:1*/}
- /*line types.mygo:3132:1*/func buildTypedDeclSourcesLoop(files []PkgDeclSource, typedDecls []ast2.Decl, fileIndex int, typedIndex int, out []PkgDeclSource) TypedDeclSourcesBuild {
+ /*line types.mygo:3158:1*/func buildTypedDeclSources(files []PkgDeclSource, typedDecls []ast2.Decl, start int) TypedDeclSourcesBuild {
+ /*line types.mygo:3163:3*/	return buildTypedDeclSourcesLoop(files, typedDecls, 0, start, []PkgDeclSource{})
+ /*line zz_types.gen.go:1636:1*/}
+ /*line types.mygo:3166:1*/func buildTypedDeclSourcesLoop(files []PkgDeclSource, typedDecls []ast2.Decl, fileIndex int, typedIndex int, out []PkgDeclSource) TypedDeclSourcesBuild {
 	return __mygo_mt_typeinference2_buildTypedDeclSourcesLoop(files, typedDecls, fileIndex, typedIndex, out, 0)
- /*line zz_types.gen.go:1627:1*/}
- /*line types.mygo:3158:1*/func buildTypedDeclFile(sourceDecls []ast2.Decl, typedDecls []ast2.Decl, sourceIndex int, typedIndex int, out []ast2.Decl) TypedDeclFileBuild {
+ /*line zz_types.gen.go:1639:1*/}
+ /*line types.mygo:3192:1*/func buildTypedDeclFile(sourceDecls []ast2.Decl, typedDecls []ast2.Decl, sourceIndex int, typedIndex int, out []ast2.Decl) TypedDeclFileBuild {
 	return __mygo_mt_typeinference2_buildTypedDeclFile(sourceDecls, typedDecls, sourceIndex, typedIndex, out, 0)
- /*line zz_types.gen.go:1630:1*/}
- /*line types.mygo:3189:1*/func separateTypedDecls(all []ast2.Decl, user []ast2.Decl, ext []ast2.Decl) DividedDecls {
- /*line types.mygo:3195:3*/	return DividedDecls{User: filterDeclsAgainst(all, user, 0, []ast2.Decl{}), External: filterDeclsAgainst(all, ext, 0, []ast2.Decl{})}
- /*line zz_types.gen.go:1633:1*/}
+ /*line zz_types.gen.go:1642:1*/}
+ /*line types.mygo:3223:1*/func separateTypedDecls(all []ast2.Decl, user []ast2.Decl, ext []ast2.Decl) DividedDecls {
+ /*line types.mygo:3229:3*/	return DividedDecls{User: filterDeclsAgainst(all, user, 0, []ast2.Decl{}), External: filterDeclsAgainst(all, ext, 0, []ast2.Decl{})}
+ /*line zz_types.gen.go:1645:1*/}
 
- /*line types.mygo:3201:1*/type DividedDecls struct {
+ /*line types.mygo:3235:1*/type DividedDecls struct {
 	User     []ast2.Decl
 	External []ast2.Decl
- /*line zz_types.gen.go:1638:1*/}
+ /*line zz_types.gen.go:1650:1*/}
 
- /*line types.mygo:3206:1*/func filterDeclsAgainst(typedDecls []ast2.Decl, sourceDecls []ast2.Decl, index int, out []ast2.Decl) []ast2.Decl {
+ /*line types.mygo:3240:1*/func filterDeclsAgainst(typedDecls []ast2.Decl, sourceDecls []ast2.Decl, index int, out []ast2.Decl) []ast2.Decl {
 	return __mygo_mt_typeinference2_filterDeclsAgainst(typedDecls, sourceDecls, index, out, 0)
- /*line zz_types.gen.go:1642:1*/}
- /*line types.mygo:3228:1*/func typedDeclInSource(decl ast2.Decl, source []ast2.Decl, index int) bool {
+ /*line zz_types.gen.go:1654:1*/}
+ /*line types.mygo:3262:1*/func typedDeclInSource(decl ast2.Decl, source []ast2.Decl, index int) bool {
 	return __mygo_mt_typeinference2_typedDeclInSource(decl, source, index, 0)
- /*line zz_types.gen.go:1645:1*/}
- /*line types.mygo:3245:1*/func typedDeclEq(a ast2.Decl, b ast2.Decl) bool {
- /*line types.mygo:3246:3*/	var __mygo_expr_0 bool
+ /*line zz_types.gen.go:1657:1*/}
+ /*line types.mygo:3279:1*/func typedDeclEq(a ast2.Decl, b ast2.Decl) bool {
+ /*line types.mygo:3280:3*/	var __mygo_expr_0 bool
 	if __mygo_match___mygo_expr_25, ok := a.(ast2.Decl__TypeAliasDecl); ok {
- /*line types.mygo:3253:7*/		var __mygo_expr_26 bool
+ /*line types.mygo:3287:7*/		var __mygo_expr_26 bool
 		if __mygo_match___mygo_expr_27, ok := b.(ast2.Decl__TypeAliasDecl); ok {
 			__mygo_expr_26 = __mygo_match___mygo_expr_25.F0 == __mygo_match___mygo_expr_27.F0
 		} else {
 			__mygo_expr_26 = false
- /*line zz_types.gen.go:1654:1*/		}
- /*line types.mygo:3246:3*/		__mygo_expr_0 = __mygo_expr_26
- /*line zz_types.gen.go:1656:1*/	} else {
- /*line types.mygo:3246:3*/		if __mygo_match___mygo_expr_22, ok := a.(ast2.Decl__LetDecl); ok {
- /*line types.mygo:3259:7*/			var __mygo_expr_23 bool
+ /*line zz_types.gen.go:1666:1*/		}
+ /*line types.mygo:3280:3*/		__mygo_expr_0 = __mygo_expr_26
+ /*line zz_types.gen.go:1668:1*/	} else {
+ /*line types.mygo:3280:3*/		if __mygo_match___mygo_expr_22, ok := a.(ast2.Decl__LetDecl); ok {
+ /*line types.mygo:3293:7*/			var __mygo_expr_23 bool
 			if __mygo_match___mygo_expr_24, ok := b.(ast2.Decl__LetDecl); ok {
 				__mygo_expr_23 = __mygo_match___mygo_expr_22.F0.Name == __mygo_match___mygo_expr_24.F0.Name
 			} else {
 				__mygo_expr_23 = false
- /*line zz_types.gen.go:1663:1*/			}
- /*line types.mygo:3246:3*/			__mygo_expr_0 = __mygo_expr_23
- /*line zz_types.gen.go:1665:1*/		} else {
- /*line types.mygo:3246:3*/			if __mygo_match___mygo_expr_19, ok := a.(ast2.Decl__VarDecl); ok {
- /*line types.mygo:3265:7*/				var __mygo_expr_20 bool
+ /*line zz_types.gen.go:1675:1*/			}
+ /*line types.mygo:3280:3*/			__mygo_expr_0 = __mygo_expr_23
+ /*line zz_types.gen.go:1677:1*/		} else {
+ /*line types.mygo:3280:3*/			if __mygo_match___mygo_expr_19, ok := a.(ast2.Decl__VarDecl); ok {
+ /*line types.mygo:3299:7*/				var __mygo_expr_20 bool
 				if __mygo_match___mygo_expr_21, ok := b.(ast2.Decl__VarDecl); ok {
 					__mygo_expr_20 = __mygo_match___mygo_expr_19.F0.Name == __mygo_match___mygo_expr_21.F0.Name
 				} else {
 					__mygo_expr_20 = false
- /*line zz_types.gen.go:1672:1*/				}
- /*line types.mygo:3246:3*/				__mygo_expr_0 = __mygo_expr_20
- /*line zz_types.gen.go:1674:1*/			} else {
- /*line types.mygo:3246:3*/				if __mygo_match___mygo_expr_16, ok := a.(ast2.Decl__TypeDecl); ok {
- /*line types.mygo:3271:7*/					var __mygo_expr_17 bool
+ /*line zz_types.gen.go:1684:1*/				}
+ /*line types.mygo:3280:3*/				__mygo_expr_0 = __mygo_expr_20
+ /*line zz_types.gen.go:1686:1*/			} else {
+ /*line types.mygo:3280:3*/				if __mygo_match___mygo_expr_16, ok := a.(ast2.Decl__TypeDecl); ok {
+ /*line types.mygo:3305:7*/					var __mygo_expr_17 bool
 					if __mygo_match___mygo_expr_18, ok := b.(ast2.Decl__TypeDecl); ok {
 						__mygo_expr_17 = __mygo_match___mygo_expr_16.F0 == __mygo_match___mygo_expr_18.F0
 					} else {
 						__mygo_expr_17 = false
- /*line zz_types.gen.go:1681:1*/					}
- /*line types.mygo:3246:3*/					__mygo_expr_0 = __mygo_expr_17
- /*line zz_types.gen.go:1683:1*/				} else {
- /*line types.mygo:3246:3*/					if __mygo_match___mygo_expr_13, ok := a.(ast2.Decl__StructDecl); ok {
- /*line types.mygo:3277:7*/						var __mygo_expr_14 bool
+ /*line zz_types.gen.go:1693:1*/					}
+ /*line types.mygo:3280:3*/					__mygo_expr_0 = __mygo_expr_17
+ /*line zz_types.gen.go:1695:1*/				} else {
+ /*line types.mygo:3280:3*/					if __mygo_match___mygo_expr_13, ok := a.(ast2.Decl__StructDecl); ok {
+ /*line types.mygo:3311:7*/						var __mygo_expr_14 bool
 						if __mygo_match___mygo_expr_15, ok := b.(ast2.Decl__StructDecl); ok {
 							__mygo_expr_14 = __mygo_match___mygo_expr_13.F0 == __mygo_match___mygo_expr_15.F0
 						} else {
 							__mygo_expr_14 = false
- /*line zz_types.gen.go:1690:1*/						}
- /*line types.mygo:3246:3*/						__mygo_expr_0 = __mygo_expr_14
- /*line zz_types.gen.go:1692:1*/					} else {
- /*line types.mygo:3246:3*/						if __mygo_match___mygo_expr_10, ok := a.(ast2.Decl__EnumDecl); ok {
- /*line types.mygo:3283:7*/							var __mygo_expr_11 bool
+ /*line zz_types.gen.go:1702:1*/						}
+ /*line types.mygo:3280:3*/						__mygo_expr_0 = __mygo_expr_14
+ /*line zz_types.gen.go:1704:1*/					} else {
+ /*line types.mygo:3280:3*/						if __mygo_match___mygo_expr_10, ok := a.(ast2.Decl__EnumDecl); ok {
+ /*line types.mygo:3317:7*/							var __mygo_expr_11 bool
 							if __mygo_match___mygo_expr_12, ok := b.(ast2.Decl__EnumDecl); ok {
 								__mygo_expr_11 = __mygo_match___mygo_expr_10.F0 == __mygo_match___mygo_expr_12.F0
 							} else {
 								__mygo_expr_11 = false
- /*line zz_types.gen.go:1699:1*/							}
- /*line types.mygo:3246:3*/							__mygo_expr_0 = __mygo_expr_11
- /*line zz_types.gen.go:1701:1*/						} else {
- /*line types.mygo:3246:3*/							if __mygo_match___mygo_expr_7, ok := a.(ast2.Decl__InterfaceDecl); ok {
- /*line types.mygo:3289:7*/								var __mygo_expr_8 bool
+ /*line zz_types.gen.go:1711:1*/							}
+ /*line types.mygo:3280:3*/							__mygo_expr_0 = __mygo_expr_11
+ /*line zz_types.gen.go:1713:1*/						} else {
+ /*line types.mygo:3280:3*/							if __mygo_match___mygo_expr_7, ok := a.(ast2.Decl__InterfaceDecl); ok {
+ /*line types.mygo:3323:7*/								var __mygo_expr_8 bool
 								if __mygo_match___mygo_expr_9, ok := b.(ast2.Decl__InterfaceDecl); ok {
 									__mygo_expr_8 = __mygo_match___mygo_expr_7.F0 == __mygo_match___mygo_expr_9.F0
 								} else {
 									__mygo_expr_8 = false
- /*line zz_types.gen.go:1708:1*/								}
- /*line types.mygo:3246:3*/								__mygo_expr_0 = __mygo_expr_8
- /*line zz_types.gen.go:1710:1*/							} else {
- /*line types.mygo:3246:3*/								if __mygo_match___mygo_expr_4, ok := a.(ast2.Decl__FuncDecl); ok {
- /*line types.mygo:3295:7*/									var __mygo_expr_5 bool
+ /*line zz_types.gen.go:1720:1*/								}
+ /*line types.mygo:3280:3*/								__mygo_expr_0 = __mygo_expr_8
+ /*line zz_types.gen.go:1722:1*/							} else {
+ /*line types.mygo:3280:3*/								if __mygo_match___mygo_expr_4, ok := a.(ast2.Decl__FuncDecl); ok {
+ /*line types.mygo:3329:7*/									var __mygo_expr_5 bool
 									if __mygo_match___mygo_expr_6, ok := b.(ast2.Decl__FuncDecl); ok {
 										__mygo_expr_5 = __mygo_match___mygo_expr_4.F0 == __mygo_match___mygo_expr_6.F0
 									} else {
 										__mygo_expr_5 = false
- /*line zz_types.gen.go:1717:1*/									}
- /*line types.mygo:3246:3*/									__mygo_expr_0 = __mygo_expr_5
- /*line zz_types.gen.go:1719:1*/								} else {
- /*line types.mygo:3246:3*/									if __mygo_match___mygo_expr_1, ok := a.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:3301:7*/										var __mygo_expr_2 bool
+ /*line zz_types.gen.go:1729:1*/									}
+ /*line types.mygo:3280:3*/									__mygo_expr_0 = __mygo_expr_5
+ /*line zz_types.gen.go:1731:1*/								} else {
+ /*line types.mygo:3280:3*/									if __mygo_match___mygo_expr_1, ok := a.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:3335:7*/										var __mygo_expr_2 bool
 										if __mygo_match___mygo_expr_3, ok := b.(ast2.Decl__ImplDecl); ok {
 											__mygo_expr_2 = ast2.TypesEqual(__mygo_match___mygo_expr_1.F1, __mygo_match___mygo_expr_3.F1) && optionTypesEqual(__mygo_match___mygo_expr_1.F2, __mygo_match___mygo_expr_3.F2)
 										} else {
 											__mygo_expr_2 = false
- /*line zz_types.gen.go:1726:1*/										}
- /*line types.mygo:3246:3*/										__mygo_expr_0 = __mygo_expr_2
+ /*line zz_types.gen.go:1738:1*/										}
+ /*line types.mygo:3280:3*/										__mygo_expr_0 = __mygo_expr_2
 									} else {
 										__mygo_expr_0 = false
- /*line zz_types.gen.go:1730:1*/									}
+ /*line zz_types.gen.go:1742:1*/									}
 								}
 							}
 						}
@@ -1736,176 +1748,176 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line types.mygo:3246:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:1740:1*/}
- /*line types.mygo:3312:1*/func optionTypesEqual(a Option[ast2.TypeExpr], b Option[ast2.TypeExpr]) bool {
- /*line types.mygo:3313:3*/	var __mygo_expr_0 bool
+ /*line types.mygo:3280:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:1752:1*/}
+ /*line types.mygo:3346:1*/func optionTypesEqual(a Option[ast2.TypeExpr], b Option[ast2.TypeExpr]) bool {
+ /*line types.mygo:3347:3*/	var __mygo_expr_0 bool
 	if __mygo_match___mygo_expr_2, ok := a.(Option__Some[ast2.TypeExpr]); ok {
- /*line types.mygo:3315:7*/		var __mygo_expr_3 bool
+ /*line types.mygo:3349:7*/		var __mygo_expr_3 bool
 		if __mygo_match___mygo_expr_4, ok := b.(Option__Some[ast2.TypeExpr]); ok {
 			__mygo_expr_3 = ast2.TypesEqual(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_4.F0)
 		} else {
 			__mygo_expr_3 = false
- /*line zz_types.gen.go:1749:1*/		}
- /*line types.mygo:3313:3*/		__mygo_expr_0 = __mygo_expr_3
+ /*line zz_types.gen.go:1761:1*/		}
+ /*line types.mygo:3347:3*/		__mygo_expr_0 = __mygo_expr_3
 	} else {
 		if _, ok := a.(Option__None[ast2.TypeExpr]); ok {
- /*line types.mygo:3320:18*/			var __mygo_expr_1 bool
+ /*line types.mygo:3354:18*/			var __mygo_expr_1 bool
 			if _, ok := b.(Option__None[ast2.TypeExpr]); ok {
 				__mygo_expr_1 = true
 			} else {
 				__mygo_expr_1 = false
- /*line zz_types.gen.go:1758:1*/			}
- /*line types.mygo:3313:3*/			__mygo_expr_0 = __mygo_expr_1
+ /*line zz_types.gen.go:1770:1*/			}
+ /*line types.mygo:3347:3*/			__mygo_expr_0 = __mygo_expr_1
 		} else {
- /*line zz_types.gen.go:1761:1*/		}
+ /*line zz_types.gen.go:1773:1*/		}
 	}
- /*line types.mygo:3313:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:1764:1*/}
- /*line types.mygo:3327:1*/func resolveEnvironment(solver Solver, env []EnvEntry) []EnvEntry {
- /*line types.mygo:3328:3*/	return resolveEnvironmentInto(solver, env, 0, []EnvEntry{})
- /*line zz_types.gen.go:1767:1*/}
- /*line types.mygo:3331:1*/func resolveEnvironmentInto(solver Solver, env []EnvEntry, index int, out []EnvEntry) []EnvEntry {
+ /*line types.mygo:3347:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:1776:1*/}
+ /*line types.mygo:3361:1*/func resolveEnvironment(solver Solver, env []EnvEntry) []EnvEntry {
+ /*line types.mygo:3362:3*/	return resolveEnvironmentInto(solver, env, 0, []EnvEntry{})
+ /*line zz_types.gen.go:1779:1*/}
+ /*line types.mygo:3365:1*/func resolveEnvironmentInto(solver Solver, env []EnvEntry, index int, out []EnvEntry) []EnvEntry {
 	return __mygo_mt_typeinference2_resolveEnvironmentInto(solver, env, index, out, 0)
- /*line zz_types.gen.go:1770:1*/}
- /*line types.mygo:3366:1*/func collectInstances(decls []ast2.Decl) []Instance {
- /*line zz_types.gen.go:1772:1*/	for {
- /*line types.mygo:3367:6*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls) == 0 {
- /*line types.mygo:3368:5*/			return []Instance{}
- /*line zz_types.gen.go:1775:1*/		} else {
- /*line types.mygo:3370:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(decls, 0)
+ /*line zz_types.gen.go:1782:1*/}
+ /*line types.mygo:3400:1*/func collectInstances(decls []ast2.Decl) []Instance {
+ /*line zz_types.gen.go:1784:1*/	for {
+ /*line types.mygo:3401:6*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(decls) == 0 {
+ /*line types.mygo:3402:5*/			return []Instance{}
+ /*line zz_types.gen.go:1787:1*/		} else {
+ /*line types.mygo:3404:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(decls, 0)
 			var __mygo_expr_1 []Instance
 			if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
 				__mygo_expr_1 = collectInstances(common2.SliceDrop(decls, 1))
- /*line zz_types.gen.go:1780:1*/			} else {
- /*line types.mygo:3370:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3373:9*/					rest := collectInstances(common2.SliceDrop(decls, 1))
- /*line types.mygo:3374:9*/					var __mygo_expr_3 []Instance
- /*line types.mygo:2754:13*/					if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:3376:13*/						var __mygo_expr_5 []Instance
- /*line types.mygo:2361:9*/						if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_4.F2.(Option__Some[ast2.TypeExpr]); ok {
- /*line types.mygo:3378:17*/							__mygo_expr_7 := typeFromAST(__mygo_match___mygo_expr_6.F0)
+ /*line zz_types.gen.go:1792:1*/			} else {
+ /*line types.mygo:3404:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3407:9*/					rest := collectInstances(common2.SliceDrop(decls, 1))
+ /*line types.mygo:3408:9*/					var __mygo_expr_3 []Instance
+ /*line types.mygo:2788:13*/					if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:3410:13*/						var __mygo_expr_5 []Instance
+ /*line types.mygo:2393:9*/						if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_4.F2.(Option__Some[ast2.TypeExpr]); ok {
+ /*line types.mygo:3412:17*/							__mygo_expr_7 := typeFromAST(__mygo_match___mygo_expr_6.F0)
 							var __mygo_expr_8 []Instance
 							if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(ast2.MonoType__TCon); ok {
 								__mygo_expr_8 = MygoIN5SliceM6Append(rest, Instance{ClassName: __mygo_match___mygo_expr_9.F0, Type: typeFromAST(__mygo_match___mygo_expr_4.F1), Predicates: []Predicate{}})
 							} else {
 								__mygo_expr_8 = rest
- /*line zz_types.gen.go:1793:1*/							}
- /*line types.mygo:3376:13*/							__mygo_expr_5 = __mygo_expr_8
- /*line zz_types.gen.go:1795:1*/						} else {
- /*line types.mygo:3376:13*/							if _, ok := __mygo_match___mygo_expr_4.F2.(Option__None[ast2.TypeExpr]); ok {
+ /*line zz_types.gen.go:1805:1*/							}
+ /*line types.mygo:3410:13*/							__mygo_expr_5 = __mygo_expr_8
+ /*line zz_types.gen.go:1807:1*/						} else {
+ /*line types.mygo:3410:13*/							if _, ok := __mygo_match___mygo_expr_4.F2.(Option__None[ast2.TypeExpr]); ok {
 								__mygo_expr_5 = rest
 							} else {
- /*line zz_types.gen.go:1799:1*/							}
+ /*line zz_types.gen.go:1811:1*/							}
 						}
- /*line types.mygo:3374:9*/						__mygo_expr_3 = __mygo_expr_5
+ /*line types.mygo:3408:9*/						__mygo_expr_3 = __mygo_expr_5
 					} else {
 						__mygo_expr_3 = rest
- /*line zz_types.gen.go:1804:1*/					}
- /*line types.mygo:3370:5*/					__mygo_expr_1 = __mygo_expr_3
+ /*line zz_types.gen.go:1816:1*/					}
+ /*line types.mygo:3404:5*/					__mygo_expr_1 = __mygo_expr_3
 				} else {
- /*line zz_types.gen.go:1807:1*/				}
+ /*line zz_types.gen.go:1819:1*/				}
 			}
- /*line types.mygo:3370:5*/			return __mygo_expr_1
- /*line zz_types.gen.go:1810:1*/		}
+ /*line types.mygo:3404:5*/			return __mygo_expr_1
+ /*line zz_types.gen.go:1822:1*/		}
 	}
 }
- /*line types.mygo:3403:1*/func collectGoPackageImports(decls []ast2.Decl) []GoPackageEntry {
- /*line types.mygo:3404:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, []GoPackageEntry{}, func(out []GoPackageEntry, d ast2.Decl) []GoPackageEntry {
- /*line types.mygo:3407:7*/		var __mygo_expr_0 []GoPackageEntry
+ /*line types.mygo:3437:1*/func collectGoPackageImports(decls []ast2.Decl) []GoPackageEntry {
+ /*line types.mygo:3438:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, []GoPackageEntry{}, func(out []GoPackageEntry, d ast2.Decl) []GoPackageEntry {
+ /*line types.mygo:3441:7*/		var __mygo_expr_0 []GoPackageEntry
 		if __mygo_match___mygo_expr_1, ok := d.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:3409:11*/			var __mygo_expr_3 []GoPackageEntry
- /*line types.mygo:3409:15*/			if !strings.HasPrefix(__mygo_match___mygo_expr_1.F1, "go:") {
- /*line types.mygo:3409:11*/				__mygo_expr_3 = out
- /*line zz_types.gen.go:1820:1*/			} else {
- /*line types.mygo:3412:13*/				existing := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(out, false, func(found bool, e GoPackageEntry) bool {
- /*line types.mygo:3415:17*/					return found || e.Alias == __mygo_match___mygo_expr_1.F0 && e.Path == __mygo_match___mygo_expr_1.F1
- /*line zz_types.gen.go:1823:1*/				})
- /*line types.mygo:3418:13*/				var __mygo_expr_2 []GoPackageEntry
- /*line types.mygo:3418:16*/				if existing {
- /*line types.mygo:3418:13*/					__mygo_expr_2 = out
- /*line zz_types.gen.go:1827:1*/				} else {
- /*line types.mygo:3418:13*/					__mygo_expr_2 = MygoIN5SliceM6Append(out, GoPackageEntry{Alias: __mygo_match___mygo_expr_1.F0, Path: __mygo_match___mygo_expr_1.F1, Origin: None[ast2.SourceSpan](), GoName: "", Funcs: []GoFuncSignature{}, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}})
- /*line zz_types.gen.go:1829:1*/				}
- /*line types.mygo:3409:11*/				__mygo_expr_3 = __mygo_expr_2
- /*line zz_types.gen.go:1831:1*/			}
- /*line types.mygo:3407:7*/			__mygo_expr_0 = __mygo_expr_3
+ /*line types.mygo:3443:11*/			var __mygo_expr_3 []GoPackageEntry
+ /*line types.mygo:3443:15*/			if !strings.HasPrefix(__mygo_match___mygo_expr_1.F1, "go:") {
+ /*line types.mygo:3443:11*/				__mygo_expr_3 = out
+ /*line zz_types.gen.go:1832:1*/			} else {
+ /*line types.mygo:3446:13*/				existing := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(out, false, func(found bool, e GoPackageEntry) bool {
+ /*line types.mygo:3449:17*/					return found || e.Alias == __mygo_match___mygo_expr_1.F0 && e.Path == __mygo_match___mygo_expr_1.F1
+ /*line zz_types.gen.go:1835:1*/				})
+ /*line types.mygo:3452:13*/				var __mygo_expr_2 []GoPackageEntry
+ /*line types.mygo:3452:16*/				if existing {
+ /*line types.mygo:3452:13*/					__mygo_expr_2 = out
+ /*line zz_types.gen.go:1839:1*/				} else {
+ /*line types.mygo:3452:13*/					__mygo_expr_2 = MygoIN5SliceM6Append(out, GoPackageEntry{Alias: __mygo_match___mygo_expr_1.F0, Path: __mygo_match___mygo_expr_1.F1, Origin: None[ast2.SourceSpan](), GoName: "", Funcs: []GoFuncSignature{}, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}})
+ /*line zz_types.gen.go:1841:1*/				}
+ /*line types.mygo:3443:11*/				__mygo_expr_3 = __mygo_expr_2
+ /*line zz_types.gen.go:1843:1*/			}
+ /*line types.mygo:3441:7*/			__mygo_expr_0 = __mygo_expr_3
 		} else {
 			__mygo_expr_0 = out
- /*line zz_types.gen.go:1835:1*/		}
- /*line types.mygo:3407:7*/		return __mygo_expr_0
- /*line zz_types.gen.go:1837:1*/	})
+ /*line zz_types.gen.go:1847:1*/		}
+ /*line types.mygo:3441:7*/		return __mygo_expr_0
+ /*line zz_types.gen.go:1849:1*/	})
 }
- /*line types.mygo:3441:1*/func collectMyGoPackageImports(decls []ast2.Decl) []struct {
+ /*line types.mygo:3475:1*/func collectMyGoPackageImports(decls []ast2.Decl) []struct {
 	F0 string
 	F1 string
- /*line zz_types.gen.go:1842:1*/} {
- /*line types.mygo:3442:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, []struct {
- /*line types.mygo:3443:5*/		F0 string
+ /*line zz_types.gen.go:1854:1*/} {
+ /*line types.mygo:3476:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(decls, []struct {
+ /*line types.mygo:3477:5*/		F0 string
 		F1 string
- /*line types.mygo:3444:5*/	}{}, func(out []struct {
+ /*line types.mygo:3478:5*/	}{}, func(out []struct {
 		F0 string
 		F1 string
 	}, d ast2.Decl) []struct {
 		F0 string
 		F1 string
- /*line zz_types.gen.go:1852:1*/	} {
- /*line types.mygo:3445:7*/		var __mygo_expr_0 []struct {
+ /*line zz_types.gen.go:1864:1*/	} {
+ /*line types.mygo:3479:7*/		var __mygo_expr_0 []struct {
 			F0 string
 			F1 string
- /*line zz_types.gen.go:1856:1*/		}
- /*line types.mygo:3445:7*/		if __mygo_match___mygo_expr_1, ok := d.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:3447:11*/			var __mygo_expr_4 []struct {
+ /*line zz_types.gen.go:1868:1*/		}
+ /*line types.mygo:3479:7*/		if __mygo_match___mygo_expr_1, ok := d.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:3481:11*/			var __mygo_expr_4 []struct {
 				F0 string
 				F1 string
- /*line zz_types.gen.go:1861:1*/			}
- /*line types.mygo:3447:14*/			if strings.HasPrefix(__mygo_match___mygo_expr_1.F1, "go:") {
- /*line types.mygo:3447:11*/				__mygo_expr_4 = out
- /*line zz_types.gen.go:1864:1*/			} else {
- /*line types.mygo:3450:13*/				existing := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(out, false, func(found bool, item struct {
- /*line types.mygo:3452:15*/					F0 string
+ /*line zz_types.gen.go:1873:1*/			}
+ /*line types.mygo:3481:14*/			if strings.HasPrefix(__mygo_match___mygo_expr_1.F1, "go:") {
+ /*line types.mygo:3481:11*/				__mygo_expr_4 = out
+ /*line zz_types.gen.go:1876:1*/			} else {
+ /*line types.mygo:3484:13*/				existing := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(out, false, func(found bool, item struct {
+ /*line types.mygo:3486:15*/					F0 string
 					F1 string
 				}) bool {
 					var __mygo_expr_2 struct {
 						F0 string
 						F1 string
- /*line zz_types.gen.go:1872:1*/					}
- /*line types.mygo:3452:15*/					__mygo_expr_2 = item
+ /*line zz_types.gen.go:1884:1*/					}
+ /*line types.mygo:3486:15*/					__mygo_expr_2 = item
 					var item0 string
 					item0 = __mygo_expr_2.F0
 					var path0 string
 					path0 = __mygo_expr_2.F1
- /*line types.mygo:3454:17*/					return found || item0 == __mygo_match___mygo_expr_1.F0 && path0 == __mygo_match___mygo_expr_1.F1
- /*line zz_types.gen.go:1879:1*/				})
- /*line types.mygo:3457:13*/				var __mygo_expr_3 []struct {
+ /*line types.mygo:3488:17*/					return found || item0 == __mygo_match___mygo_expr_1.F0 && path0 == __mygo_match___mygo_expr_1.F1
+ /*line zz_types.gen.go:1891:1*/				})
+ /*line types.mygo:3491:13*/				var __mygo_expr_3 []struct {
 					F0 string
 					F1 string
- /*line zz_types.gen.go:1883:1*/				}
- /*line types.mygo:3457:16*/				if existing {
- /*line types.mygo:3457:13*/					__mygo_expr_3 = out
- /*line zz_types.gen.go:1886:1*/				} else {
- /*line types.mygo:3457:13*/					__mygo_expr_3 = MygoIN5SliceM6Append(out, struct {
- /*line types.mygo:3460:26*/						F0 string
+ /*line zz_types.gen.go:1895:1*/				}
+ /*line types.mygo:3491:16*/				if existing {
+ /*line types.mygo:3491:13*/					__mygo_expr_3 = out
+ /*line zz_types.gen.go:1898:1*/				} else {
+ /*line types.mygo:3491:13*/					__mygo_expr_3 = MygoIN5SliceM6Append(out, struct {
+ /*line types.mygo:3494:26*/						F0 string
 						F1 string
- /*line types.mygo:1226:5*/					}{F0: __mygo_match___mygo_expr_1.F0, F1: __mygo_match___mygo_expr_1.F1})
- /*line zz_types.gen.go:1891:1*/				}
- /*line types.mygo:3447:11*/				__mygo_expr_4 = __mygo_expr_3
- /*line zz_types.gen.go:1893:1*/			}
- /*line types.mygo:3445:7*/			__mygo_expr_0 = __mygo_expr_4
+ /*line types.mygo:1258:5*/					}{F0: __mygo_match___mygo_expr_1.F0, F1: __mygo_match___mygo_expr_1.F1})
+ /*line zz_types.gen.go:1903:1*/				}
+ /*line types.mygo:3481:11*/				__mygo_expr_4 = __mygo_expr_3
+ /*line zz_types.gen.go:1905:1*/			}
+ /*line types.mygo:3479:7*/			__mygo_expr_0 = __mygo_expr_4
 		} else {
 			__mygo_expr_0 = out
- /*line zz_types.gen.go:1897:1*/		}
- /*line types.mygo:3445:7*/		return __mygo_expr_0
- /*line zz_types.gen.go:1899:1*/	})
+ /*line zz_types.gen.go:1909:1*/		}
+ /*line types.mygo:3479:7*/		return __mygo_expr_0
+ /*line zz_types.gen.go:1911:1*/	})
 }
- /*line types.mygo:3477:1*/func seedMyGoPackageEnvDiagnostic(imports []struct {
+ /*line types.mygo:3511:1*/func seedMyGoPackageEnvDiagnostic(imports []struct {
 	F0 string
 	F1 string
 }, packages []MyGoPackageInfo, goPkgs []GoPackageEntry, env Env) Result[Env, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_seedMyGoPackageEnvDiagnostic(imports, packages, goPkgs, env, 0)
- /*line zz_types.gen.go:1906:1*/}
- /*line types.mygo:3518:1*/func findMyGoPackageForImport(packages []MyGoPackageInfo, alias string, path string) MyGoPackageInfo {
- /*line types.mygo:3523:3*/	__mygo_expr_0 := findMyGoPackageByPath(packages, path)
+ /*line zz_types.gen.go:1918:1*/}
+ /*line types.mygo:3552:1*/func findMyGoPackageForImport(packages []MyGoPackageInfo, alias string, path string) MyGoPackageInfo {
+ /*line types.mygo:3557:3*/	__mygo_expr_0 := findMyGoPackageByPath(packages, path)
 	var __mygo_expr_1 MyGoPackageInfo
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -1913,487 +1925,487 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
 			__mygo_expr_1 = MyGoPackageInfo{Alias: alias, Path: path, Decls: []ast2.Decl{}, DynamicMetadataJSON: "", EnumIndex: None[map[string]EnumDeclIndexEntry](), ValueIndex: None[map[string]PackageValueIndexEntry]()}
 		} else {
- /*line zz_types.gen.go:1916:1*/		}
+ /*line zz_types.gen.go:1928:1*/		}
 	}
- /*line types.mygo:3523:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1919:1*/}
- /*line types.mygo:3536:1*/func exportMyGoPackageEntries(decls []ast2.Decl, localEnv Env, out []EnvEntry, alias string, path string, typeNames []string) []EnvEntry {
-	return __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(&__mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry_frame{__mygo_mt_s0_p0: decls, __mygo_mt_s0_p1: localEnv, __mygo_mt_s0_p2: out, __mygo_mt_s0_p3: alias, __mygo_mt_s0_p4: path, __mygo_mt_s0_p5: typeNames, state: 0})
- /*line zz_types.gen.go:1922:1*/}
- /*line types.mygo:3556:1*/func exportMyGoPackageEntry(decls []ast2.Decl, decl ast2.Decl, localEnv Env, out []EnvEntry, alias string, path string, typeNames []string) []EnvEntry {
-	return __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(&__mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry_frame{__mygo_mt_s1_p0: decls, __mygo_mt_s1_p1: decl, __mygo_mt_s1_p2: localEnv, __mygo_mt_s1_p3: out, __mygo_mt_s1_p4: alias, __mygo_mt_s1_p5: path, __mygo_mt_s1_p6: typeNames, state: 1})
- /*line zz_types.gen.go:1925:1*/}
- /*line types.mygo:3635:1*/func isExportedPackageBindingName(name string) bool {
- /*line types.mygo:3636:3*/	return MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) > 0 && strings.Contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ", goCharAt(name, 0))
- /*line zz_types.gen.go:1928:1*/}
- /*line types.mygo:3641:1*/func exportMyGoPackageEnumVariantEntries(alias string, path string, enumName string, typeParams []string, variants []ast2.Variant, typeNames []string, localEnv Env, out []EnvEntry) []EnvEntry {
-	return __mygo_mt_typeinference2_exportMyGoPackageEnumVariantEntries(alias, path, enumName, typeParams, variants, typeNames, localEnv, out, 0)
+ /*line types.mygo:3557:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:1931:1*/}
- /*line types.mygo:3710:1*/func findMyGoPackage(packages []MyGoPackageInfo, alias string) MyGoPackageInfo {
-	return __mygo_mt_typeinference2_findMyGoPackage(packages, alias, 0)
+ /*line types.mygo:3570:1*/func exportMyGoPackageEntries(decls []ast2.Decl, localEnv Env, out []EnvEntry, alias string, path string, typeNames []string) []EnvEntry {
+	return __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(&__mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry_frame{__mygo_mt_s0_p0: decls, __mygo_mt_s0_p1: localEnv, __mygo_mt_s0_p2: out, __mygo_mt_s0_p3: alias, __mygo_mt_s0_p4: path, __mygo_mt_s0_p5: typeNames, state: 0})
  /*line zz_types.gen.go:1934:1*/}
- /*line types.mygo:3737:1*/func seedMyGoPackageDecls(pkg MyGoPackageInfo, index int, env Env, packages []MyGoPackageInfo) Option[Env] {
-	return __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(&__mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: index, __mygo_mt_s0_p2: env, __mygo_mt_s0_p3: packages, state: 0})
+ /*line types.mygo:3590:1*/func exportMyGoPackageEntry(decls []ast2.Decl, decl ast2.Decl, localEnv Env, out []EnvEntry, alias string, path string, typeNames []string) []EnvEntry {
+	return __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(&__mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry_frame{__mygo_mt_s1_p0: decls, __mygo_mt_s1_p1: decl, __mygo_mt_s1_p2: localEnv, __mygo_mt_s1_p3: out, __mygo_mt_s1_p4: alias, __mygo_mt_s1_p5: path, __mygo_mt_s1_p6: typeNames, state: 1})
  /*line zz_types.gen.go:1937:1*/}
- /*line types.mygo:3753:1*/func seedMyGoPackageDecl(pkg MyGoPackageInfo, index int, decl ast2.Decl, env Env, packages []MyGoPackageInfo) Option[Env] {
-	return __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(&__mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: index, __mygo_mt_s1_p2: decl, __mygo_mt_s1_p3: env, __mygo_mt_s1_p4: packages, state: 1})
+ /*line types.mygo:3669:1*/func isExportedPackageBindingName(name string) bool {
+ /*line types.mygo:3670:3*/	return MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) > 0 && strings.Contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ", goCharAt(name, 0))
  /*line zz_types.gen.go:1940:1*/}
- /*line types.mygo:3883:1*/func seedImportedPackageDecls(pkg MyGoPackageInfo, env Env, packages []MyGoPackageInfo) Option[Env] {
- /*line types.mygo:3888:3*/	__mygo_expr_0 := seedMyGoPackageDecls(pkg, 0, env, packages)
+ /*line types.mygo:3675:1*/func exportMyGoPackageEnumVariantEntries(alias string, path string, enumName string, typeParams []string, variants []ast2.Variant, typeNames []string, localEnv Env, out []EnvEntry) []EnvEntry {
+	return __mygo_mt_typeinference2_exportMyGoPackageEnumVariantEntries(alias, path, enumName, typeParams, variants, typeNames, localEnv, out, 0)
+ /*line zz_types.gen.go:1943:1*/}
+ /*line types.mygo:3744:1*/func findMyGoPackage(packages []MyGoPackageInfo, alias string) MyGoPackageInfo {
+	return __mygo_mt_typeinference2_findMyGoPackage(packages, alias, 0)
+ /*line zz_types.gen.go:1946:1*/}
+ /*line types.mygo:3771:1*/func seedMyGoPackageDecls(pkg MyGoPackageInfo, index int, env Env, packages []MyGoPackageInfo) Option[Env] {
+	return __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(&__mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: index, __mygo_mt_s0_p2: env, __mygo_mt_s0_p3: packages, state: 0})
+ /*line zz_types.gen.go:1949:1*/}
+ /*line types.mygo:3787:1*/func seedMyGoPackageDecl(pkg MyGoPackageInfo, index int, decl ast2.Decl, env Env, packages []MyGoPackageInfo) Option[Env] {
+	return __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(&__mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: index, __mygo_mt_s1_p2: decl, __mygo_mt_s1_p3: env, __mygo_mt_s1_p4: packages, state: 1})
+ /*line zz_types.gen.go:1952:1*/}
+ /*line types.mygo:3917:1*/func seedImportedPackageDecls(pkg MyGoPackageInfo, env Env, packages []MyGoPackageInfo) Option[Env] {
+ /*line types.mygo:3922:3*/	__mygo_expr_0 := seedMyGoPackageDecls(pkg, 0, env, packages)
 	var __mygo_expr_1 Option[Env]
 	if _, ok := __mygo_expr_0.(Option__None[Env]); ok {
 		__mygo_expr_1 = None[Env]()
- /*line zz_types.gen.go:1946:1*/	} else {
- /*line types.mygo:3888:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
- /*line types.mygo:3891:7*/			__mygo_expr_3 := seedMyGoPackageDecls(pkg, 0, __mygo_match___mygo_expr_2.F0, packages)
+ /*line zz_types.gen.go:1958:1*/	} else {
+ /*line types.mygo:3922:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
+ /*line types.mygo:3925:7*/			__mygo_expr_3 := seedMyGoPackageDecls(pkg, 0, __mygo_match___mygo_expr_2.F0, packages)
 			var __mygo_expr_4 Option[Env]
 			if _, ok := __mygo_expr_3.(Option__None[Env]); ok {
 				__mygo_expr_4 = None[Env]()
- /*line zz_types.gen.go:1952:1*/			} else {
- /*line types.mygo:3891:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
+ /*line zz_types.gen.go:1964:1*/			} else {
+ /*line types.mygo:3925:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
 					__mygo_expr_4 = seedMyGoPackageValues(pkg, 0, __mygo_match___mygo_expr_5.F0, packages)
 				} else {
- /*line zz_types.gen.go:1956:1*/				}
+ /*line zz_types.gen.go:1968:1*/				}
 			}
- /*line types.mygo:3888:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:3922:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:1960:1*/		}
+ /*line zz_types.gen.go:1972:1*/		}
 	}
- /*line types.mygo:3888:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:1963:1*/}
- /*line types.mygo:3899:1*/func seedMyGoPackageValues(pkg MyGoPackageInfo, index int, env Env, packages []MyGoPackageInfo) Option[Env] {
-	return __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(&__mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: index, __mygo_mt_s0_p2: env, __mygo_mt_s0_p3: packages, state: 0})
- /*line zz_types.gen.go:1966:1*/}
- /*line types.mygo:3921:1*/func seedMyGoPackageValue(pkg MyGoPackageInfo, index int, bind ast2.Bind, env Env, packages []MyGoPackageInfo) Option[Env] {
-	return __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(&__mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: index, __mygo_mt_s1_p2: bind, __mygo_mt_s1_p3: env, __mygo_mt_s1_p4: packages, state: 1})
- /*line zz_types.gen.go:1969:1*/}
- /*line types.mygo:3962:1*/func seedMyGoPackageEnumVariants(pkg MyGoPackageInfo, variants []ast2.Variant, enumName string, typeParams []string, env Env) Option[Env] {
-	return __mygo_mt_typeinference2_seedMyGoPackageEnumVariants(pkg, variants, enumName, typeParams, env, 0)
- /*line zz_types.gen.go:1972:1*/}
- /*line types.mygo:4007:1*/func collectMyGoTypeNames(decls []ast2.Decl, index int, out []string) []string {
-	return __mygo_mt_typeinference2_collectMyGoTypeNames(decls, index, out, 0)
+ /*line types.mygo:3922:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:1975:1*/}
- /*line types.mygo:4041:1*/func wrapPkgTypesInSlice(items []ast2.MonoType, path string, typeNames []string) Option[[]ast2.MonoType] {
- /*line types.mygo:4046:3*/	return wrapPkgTypesInSliceInto(items, path, typeNames, 0, []ast2.MonoType{})
+ /*line types.mygo:3933:1*/func seedMyGoPackageValues(pkg MyGoPackageInfo, index int, env Env, packages []MyGoPackageInfo) Option[Env] {
+	return __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(&__mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: index, __mygo_mt_s0_p2: env, __mygo_mt_s0_p3: packages, state: 0})
  /*line zz_types.gen.go:1978:1*/}
- /*line types.mygo:4049:1*/func wrapPkgTypesInSliceInto(items []ast2.MonoType, path string, typeNames []string, index int, out []ast2.MonoType) Option[[]ast2.MonoType] {
-	return __mygo_mt_typeinference2_wrapPkgTypesInSliceInto(items, path, typeNames, index, out, 0)
+ /*line types.mygo:3955:1*/func seedMyGoPackageValue(pkg MyGoPackageInfo, index int, bind ast2.Bind, env Env, packages []MyGoPackageInfo) Option[Env] {
+	return __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(&__mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: index, __mygo_mt_s1_p2: bind, __mygo_mt_s1_p3: env, __mygo_mt_s1_p4: packages, state: 1})
  /*line zz_types.gen.go:1981:1*/}
- /*line types.mygo:4073:1*/func wrapPkgTypesInMonoType(typ ast2.MonoType, path string, typeNames []string) Option[ast2.MonoType] {
- /*line zz_types.gen.go:1983:1*/	for {
- /*line types.mygo:4078:3*/		var __mygo_expr_0 Option[ast2.MonoType]
+ /*line types.mygo:3996:1*/func seedMyGoPackageEnumVariants(pkg MyGoPackageInfo, variants []ast2.Variant, enumName string, typeParams []string, env Env) Option[Env] {
+	return __mygo_mt_typeinference2_seedMyGoPackageEnumVariants(pkg, variants, enumName, typeParams, env, 0)
+ /*line zz_types.gen.go:1984:1*/}
+ /*line types.mygo:4041:1*/func collectMyGoTypeNames(decls []ast2.Decl, index int, out []string) []string {
+	return __mygo_mt_typeinference2_collectMyGoTypeNames(decls, index, out, 0)
+ /*line zz_types.gen.go:1987:1*/}
+ /*line types.mygo:4075:1*/func wrapPkgTypesInSlice(items []ast2.MonoType, path string, typeNames []string) Option[[]ast2.MonoType] {
+ /*line types.mygo:4080:3*/	return wrapPkgTypesInSliceInto(items, path, typeNames, 0, []ast2.MonoType{})
+ /*line zz_types.gen.go:1990:1*/}
+ /*line types.mygo:4083:1*/func wrapPkgTypesInSliceInto(items []ast2.MonoType, path string, typeNames []string, index int, out []ast2.MonoType) Option[[]ast2.MonoType] {
+	return __mygo_mt_typeinference2_wrapPkgTypesInSliceInto(items, path, typeNames, index, out, 0)
+ /*line zz_types.gen.go:1993:1*/}
+ /*line types.mygo:4107:1*/func wrapPkgTypesInMonoType(typ ast2.MonoType, path string, typeNames []string) Option[ast2.MonoType] {
+ /*line zz_types.gen.go:1995:1*/	for {
+ /*line types.mygo:4112:3*/		var __mygo_expr_0 Option[ast2.MonoType]
 		if __mygo_match___mygo_expr_40, ok := typ.(ast2.MonoType__TCon); ok {
- /*line types.mygo:4080:7*/			var __mygo_expr_41 Option[ast2.MonoType]
- /*line types.mygo:4080:10*/			if common2.ContainsString(typeNames, __mygo_match___mygo_expr_40.F0) {
- /*line types.mygo:4080:7*/				__mygo_expr_41 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(path, &typ))
+ /*line types.mygo:4114:7*/			var __mygo_expr_41 Option[ast2.MonoType]
+ /*line types.mygo:4114:10*/			if common2.ContainsString(typeNames, __mygo_match___mygo_expr_40.F0) {
+ /*line types.mygo:4114:7*/				__mygo_expr_41 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(path, &typ))
 			} else {
 				__mygo_expr_41 = Some[ast2.MonoType](typ)
- /*line zz_types.gen.go:1991:1*/			}
- /*line types.mygo:4078:3*/			__mygo_expr_0 = __mygo_expr_41
- /*line zz_types.gen.go:1993:1*/		} else {
- /*line types.mygo:4078:3*/			if __mygo_match___mygo_expr_33, ok := typ.(ast2.MonoType__TApp); ok {
- /*line types.mygo:4087:7*/				__mygo_expr_34 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_33.F0, path, typeNames)
+ /*line zz_types.gen.go:2003:1*/			}
+ /*line types.mygo:4112:3*/			__mygo_expr_0 = __mygo_expr_41
+ /*line zz_types.gen.go:2005:1*/		} else {
+ /*line types.mygo:4112:3*/			if __mygo_match___mygo_expr_33, ok := typ.(ast2.MonoType__TApp); ok {
+ /*line types.mygo:4121:7*/				__mygo_expr_34 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_33.F0, path, typeNames)
 				var __mygo_expr_35 Option[ast2.MonoType]
 				if _, ok := __mygo_expr_34.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_35 = None[ast2.MonoType]()
- /*line zz_types.gen.go:1999:1*/				} else {
- /*line types.mygo:4087:7*/					if __mygo_match___mygo_expr_36, ok := __mygo_expr_34.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4090:11*/						__mygo_expr_37 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_33.F1, path, typeNames)
+ /*line zz_types.gen.go:2011:1*/				} else {
+ /*line types.mygo:4121:7*/					if __mygo_match___mygo_expr_36, ok := __mygo_expr_34.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4124:11*/						__mygo_expr_37 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_33.F1, path, typeNames)
 						var __mygo_expr_38 Option[ast2.MonoType]
 						if _, ok := __mygo_expr_37.(Option__None[[]ast2.MonoType]); ok {
 							__mygo_expr_38 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2005:1*/						} else {
- /*line types.mygo:4090:11*/							if __mygo_match___mygo_expr_39, ok := __mygo_expr_37.(Option__Some[[]ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2017:1*/						} else {
+ /*line types.mygo:4124:11*/							if __mygo_match___mygo_expr_39, ok := __mygo_expr_37.(Option__Some[[]ast2.MonoType]); ok {
 								__mygo_expr_38 = Some[ast2.MonoType](ast2.MonoType__TApp__Ctor(&__mygo_match___mygo_expr_36.F0, __mygo_match___mygo_expr_39.F0))
 							} else {
- /*line zz_types.gen.go:2009:1*/							}
+ /*line zz_types.gen.go:2021:1*/							}
 						}
- /*line types.mygo:4087:7*/						__mygo_expr_35 = __mygo_expr_38
+ /*line types.mygo:4121:7*/						__mygo_expr_35 = __mygo_expr_38
 					} else {
- /*line zz_types.gen.go:2013:1*/					}
+ /*line zz_types.gen.go:2025:1*/					}
 				}
- /*line types.mygo:4078:3*/				__mygo_expr_0 = __mygo_expr_35
- /*line zz_types.gen.go:2016:1*/			} else {
- /*line types.mygo:4078:3*/				if __mygo_match___mygo_expr_26, ok := typ.(ast2.MonoType__TFunc); ok {
- /*line types.mygo:4098:7*/					__mygo_expr_27 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_26.F0, path, typeNames)
+ /*line types.mygo:4112:3*/				__mygo_expr_0 = __mygo_expr_35
+ /*line zz_types.gen.go:2028:1*/			} else {
+ /*line types.mygo:4112:3*/				if __mygo_match___mygo_expr_26, ok := typ.(ast2.MonoType__TFunc); ok {
+ /*line types.mygo:4132:7*/					__mygo_expr_27 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_26.F0, path, typeNames)
 					var __mygo_expr_28 Option[ast2.MonoType]
 					if _, ok := __mygo_expr_27.(Option__None[[]ast2.MonoType]); ok {
 						__mygo_expr_28 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2022:1*/					} else {
- /*line types.mygo:4098:7*/						if __mygo_match___mygo_expr_29, ok := __mygo_expr_27.(Option__Some[[]ast2.MonoType]); ok {
- /*line types.mygo:4101:11*/							__mygo_expr_30 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_26.F1, path, typeNames)
+ /*line zz_types.gen.go:2034:1*/					} else {
+ /*line types.mygo:4132:7*/						if __mygo_match___mygo_expr_29, ok := __mygo_expr_27.(Option__Some[[]ast2.MonoType]); ok {
+ /*line types.mygo:4135:11*/							__mygo_expr_30 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_26.F1, path, typeNames)
 							var __mygo_expr_31 Option[ast2.MonoType]
 							if _, ok := __mygo_expr_30.(Option__None[ast2.MonoType]); ok {
 								__mygo_expr_31 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2028:1*/							} else {
- /*line types.mygo:4101:11*/								if __mygo_match___mygo_expr_32, ok := __mygo_expr_30.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2040:1*/							} else {
+ /*line types.mygo:4135:11*/								if __mygo_match___mygo_expr_32, ok := __mygo_expr_30.(Option__Some[ast2.MonoType]); ok {
 									__mygo_expr_31 = Some[ast2.MonoType](ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_29.F0, &__mygo_match___mygo_expr_32.F0))
 								} else {
- /*line zz_types.gen.go:2032:1*/								}
+ /*line zz_types.gen.go:2044:1*/								}
 							}
- /*line types.mygo:4098:7*/							__mygo_expr_28 = __mygo_expr_31
+ /*line types.mygo:4132:7*/							__mygo_expr_28 = __mygo_expr_31
 						} else {
- /*line zz_types.gen.go:2036:1*/						}
+ /*line zz_types.gen.go:2048:1*/						}
 					}
- /*line types.mygo:4078:3*/					__mygo_expr_0 = __mygo_expr_28
- /*line zz_types.gen.go:2039:1*/				} else {
- /*line types.mygo:4078:3*/					if __mygo_match___mygo_expr_19, ok := typ.(ast2.MonoType__TVariadic); ok {
- /*line types.mygo:4109:7*/						__mygo_expr_20 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_19.F0, path, typeNames)
+ /*line types.mygo:4112:3*/					__mygo_expr_0 = __mygo_expr_28
+ /*line zz_types.gen.go:2051:1*/				} else {
+ /*line types.mygo:4112:3*/					if __mygo_match___mygo_expr_19, ok := typ.(ast2.MonoType__TVariadic); ok {
+ /*line types.mygo:4143:7*/						__mygo_expr_20 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_19.F0, path, typeNames)
 						var __mygo_expr_21 Option[ast2.MonoType]
 						if _, ok := __mygo_expr_20.(Option__None[[]ast2.MonoType]); ok {
 							__mygo_expr_21 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2045:1*/						} else {
- /*line types.mygo:4109:7*/							if __mygo_match___mygo_expr_22, ok := __mygo_expr_20.(Option__Some[[]ast2.MonoType]); ok {
- /*line types.mygo:4112:11*/								__mygo_expr_23 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_19.F1, path, typeNames)
+ /*line zz_types.gen.go:2057:1*/						} else {
+ /*line types.mygo:4143:7*/							if __mygo_match___mygo_expr_22, ok := __mygo_expr_20.(Option__Some[[]ast2.MonoType]); ok {
+ /*line types.mygo:4146:11*/								__mygo_expr_23 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_19.F1, path, typeNames)
 								var __mygo_expr_24 Option[ast2.MonoType]
 								if _, ok := __mygo_expr_23.(Option__None[ast2.MonoType]); ok {
 									__mygo_expr_24 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2051:1*/								} else {
- /*line types.mygo:4112:11*/									if __mygo_match___mygo_expr_25, ok := __mygo_expr_23.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2063:1*/								} else {
+ /*line types.mygo:4146:11*/									if __mygo_match___mygo_expr_25, ok := __mygo_expr_23.(Option__Some[ast2.MonoType]); ok {
 										__mygo_expr_24 = Some[ast2.MonoType](ast2.MonoType__TVariadic__Ctor(__mygo_match___mygo_expr_22.F0, &__mygo_match___mygo_expr_25.F0))
 									} else {
- /*line zz_types.gen.go:2055:1*/									}
+ /*line zz_types.gen.go:2067:1*/									}
 								}
- /*line types.mygo:4109:7*/								__mygo_expr_21 = __mygo_expr_24
+ /*line types.mygo:4143:7*/								__mygo_expr_21 = __mygo_expr_24
 							} else {
- /*line zz_types.gen.go:2059:1*/							}
+ /*line zz_types.gen.go:2071:1*/							}
 						}
- /*line types.mygo:4078:3*/						__mygo_expr_0 = __mygo_expr_21
- /*line zz_types.gen.go:2062:1*/					} else {
- /*line types.mygo:4078:3*/						if __mygo_match___mygo_expr_15, ok := typ.(ast2.MonoType__TTuple); ok {
- /*line types.mygo:4122:7*/							__mygo_expr_16 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_15.F0, path, typeNames)
+ /*line types.mygo:4112:3*/						__mygo_expr_0 = __mygo_expr_21
+ /*line zz_types.gen.go:2074:1*/					} else {
+ /*line types.mygo:4112:3*/						if __mygo_match___mygo_expr_15, ok := typ.(ast2.MonoType__TTuple); ok {
+ /*line types.mygo:4156:7*/							__mygo_expr_16 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_15.F0, path, typeNames)
 							var __mygo_expr_17 Option[ast2.MonoType]
 							if _, ok := __mygo_expr_16.(Option__None[[]ast2.MonoType]); ok {
 								__mygo_expr_17 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2068:1*/							} else {
- /*line types.mygo:4122:7*/								if __mygo_match___mygo_expr_18, ok := __mygo_expr_16.(Option__Some[[]ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2080:1*/							} else {
+ /*line types.mygo:4156:7*/								if __mygo_match___mygo_expr_18, ok := __mygo_expr_16.(Option__Some[[]ast2.MonoType]); ok {
 									__mygo_expr_17 = Some[ast2.MonoType](ast2.MonoType__TTuple__Ctor(__mygo_match___mygo_expr_18.F0))
 								} else {
- /*line zz_types.gen.go:2072:1*/								}
+ /*line zz_types.gen.go:2084:1*/								}
 							}
- /*line types.mygo:4078:3*/							__mygo_expr_0 = __mygo_expr_17
- /*line zz_types.gen.go:2075:1*/						} else {
- /*line types.mygo:4078:3*/							if __mygo_match___mygo_expr_11, ok := typ.(ast2.MonoType__TArray); ok {
- /*line types.mygo:4128:7*/								__mygo_expr_12 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_11.F0, path, typeNames)
+ /*line types.mygo:4112:3*/							__mygo_expr_0 = __mygo_expr_17
+ /*line zz_types.gen.go:2087:1*/						} else {
+ /*line types.mygo:4112:3*/							if __mygo_match___mygo_expr_11, ok := typ.(ast2.MonoType__TArray); ok {
+ /*line types.mygo:4162:7*/								__mygo_expr_12 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_11.F0, path, typeNames)
 								var __mygo_expr_13 Option[ast2.MonoType]
 								if _, ok := __mygo_expr_12.(Option__None[ast2.MonoType]); ok {
 									__mygo_expr_13 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2081:1*/								} else {
- /*line types.mygo:4128:7*/									if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2093:1*/								} else {
+ /*line types.mygo:4162:7*/									if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[ast2.MonoType]); ok {
 										__mygo_expr_13 = Some[ast2.MonoType](ast2.MonoType__TArray__Ctor(&__mygo_match___mygo_expr_14.F0, __mygo_match___mygo_expr_11.F1))
 									} else {
- /*line zz_types.gen.go:2085:1*/									}
+ /*line zz_types.gen.go:2097:1*/									}
 								}
- /*line types.mygo:4078:3*/								__mygo_expr_0 = __mygo_expr_13
- /*line zz_types.gen.go:2088:1*/							} else {
- /*line types.mygo:4078:3*/								if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TQualifiedName); ok {
- /*line types.mygo:4138:7*/									__mygo_expr_2 := *__mygo_match___mygo_expr_1.F1
+ /*line types.mygo:4112:3*/								__mygo_expr_0 = __mygo_expr_13
+ /*line zz_types.gen.go:2100:1*/							} else {
+ /*line types.mygo:4112:3*/								if __mygo_match___mygo_expr_1, ok := typ.(ast2.MonoType__TQualifiedName); ok {
+ /*line types.mygo:4172:7*/									__mygo_expr_2 := *__mygo_match___mygo_expr_1.F1
 									var __mygo_expr_3 Option[ast2.MonoType]
 									if _, ok := __mygo_expr_2.(ast2.MonoType__TCon); ok {
 										__mygo_expr_3 = Some[ast2.MonoType](typ)
- /*line zz_types.gen.go:2094:1*/									} else {
- /*line types.mygo:4138:7*/										if __mygo_match___mygo_expr_7, ok := __mygo_expr_2.(ast2.MonoType__TApp); ok {
- /*line types.mygo:4144:11*/											__mygo_expr_8 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_7.F1, path, typeNames)
+ /*line zz_types.gen.go:2106:1*/									} else {
+ /*line types.mygo:4172:7*/										if __mygo_match___mygo_expr_7, ok := __mygo_expr_2.(ast2.MonoType__TApp); ok {
+ /*line types.mygo:4178:11*/											__mygo_expr_8 := wrapPkgTypesInSlice(__mygo_match___mygo_expr_7.F1, path, typeNames)
 											var __mygo_expr_9 Option[ast2.MonoType]
 											if _, ok := __mygo_expr_8.(Option__None[[]ast2.MonoType]); ok {
 												__mygo_expr_9 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2100:1*/											} else {
- /*line types.mygo:4144:11*/												if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[[]ast2.MonoType]); ok {
-													__mygo_expr_9 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(__mygo_match___mygo_expr_1.F0, &[]ast2.MonoType{ast2.MonoType__TApp__Ctor(__mygo_match___mygo_expr_7.F0, __mygo_match___mygo_expr_10.F0)}[0]))
-												} else {
- /*line zz_types.gen.go:2104:1*/												}
-											}
- /*line types.mygo:4138:7*/											__mygo_expr_3 = __mygo_expr_9
- /*line zz_types.gen.go:2107:1*/										} else {
- /*line types.mygo:4152:11*/											__mygo_expr_4 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_1.F1, path, typeNames)
-											var __mygo_expr_5 Option[ast2.MonoType]
-											if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
-												__mygo_expr_5 = None[ast2.MonoType]()
  /*line zz_types.gen.go:2112:1*/											} else {
- /*line types.mygo:4152:11*/												if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
-													__mygo_expr_5 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(__mygo_match___mygo_expr_1.F0, &__mygo_match___mygo_expr_6.F0))
+ /*line types.mygo:4178:11*/												if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[[]ast2.MonoType]); ok {
+													__mygo_expr_9 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(__mygo_match___mygo_expr_1.F0, &[]ast2.MonoType{ast2.MonoType__TApp__Ctor(__mygo_match___mygo_expr_7.F0, __mygo_match___mygo_expr_10.F0)}[0]))
 												} else {
  /*line zz_types.gen.go:2116:1*/												}
 											}
- /*line types.mygo:4138:7*/											__mygo_expr_3 = __mygo_expr_5
- /*line zz_types.gen.go:2119:1*/										}
+ /*line types.mygo:4172:7*/											__mygo_expr_3 = __mygo_expr_9
+ /*line zz_types.gen.go:2119:1*/										} else {
+ /*line types.mygo:4186:11*/											__mygo_expr_4 := wrapPkgTypesInMonoType(*__mygo_match___mygo_expr_1.F1, path, typeNames)
+											var __mygo_expr_5 Option[ast2.MonoType]
+											if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
+												__mygo_expr_5 = None[ast2.MonoType]()
+ /*line zz_types.gen.go:2124:1*/											} else {
+ /*line types.mygo:4186:11*/												if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
+													__mygo_expr_5 = Some[ast2.MonoType](ast2.MonoType__TQualifiedName__Ctor(__mygo_match___mygo_expr_1.F0, &__mygo_match___mygo_expr_6.F0))
+												} else {
+ /*line zz_types.gen.go:2128:1*/												}
+											}
+ /*line types.mygo:4172:7*/											__mygo_expr_3 = __mygo_expr_5
+ /*line zz_types.gen.go:2131:1*/										}
 									}
- /*line types.mygo:4078:3*/									__mygo_expr_0 = __mygo_expr_3
+ /*line types.mygo:4112:3*/									__mygo_expr_0 = __mygo_expr_3
 								} else {
 									__mygo_expr_0 = Some[ast2.MonoType](typ)
- /*line zz_types.gen.go:2124:1*/								}
+ /*line zz_types.gen.go:2136:1*/								}
 							}
 						}
 					}
 				}
 			}
 		}
- /*line types.mygo:4078:3*/		return __mygo_expr_0
- /*line zz_types.gen.go:2132:1*/	}
+ /*line types.mygo:4112:3*/		return __mygo_expr_0
+ /*line zz_types.gen.go:2144:1*/	}
 }
- /*line types.mygo:4166:1*/func myGoPackagePath(packages []MyGoPackageInfo, alias string) string {
+ /*line types.mygo:4200:1*/func myGoPackagePath(packages []MyGoPackageInfo, alias string) string {
 	return __mygo_mt_typeinference2_myGoPackagePath(packages, alias, 0)
- /*line zz_types.gen.go:2136:1*/}
- /*line types.mygo:4183:1*/func myGoPackageValueIndexForAlias(packages []MyGoPackageInfo, alias string, index int) Option[map[string]PackageValueIndexEntry] {
+ /*line zz_types.gen.go:2148:1*/}
+ /*line types.mygo:4217:1*/func myGoPackageValueIndexForAlias(packages []MyGoPackageInfo, alias string, index int) Option[map[string]PackageValueIndexEntry] {
 	return __mygo_mt_typeinference2_myGoPackageValueIndexForAlias(packages, alias, index, 0)
- /*line zz_types.gen.go:2139:1*/}
- /*line types.mygo:4208:1*/func seedGoPackageEnv(goPkgs []GoPackageEntry, env Env) Result[Env, ast2.Diagnostic] {
+ /*line zz_types.gen.go:2151:1*/}
+ /*line types.mygo:4242:1*/func seedGoPackageEnv(goPkgs []GoPackageEntry, env Env) Result[Env, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_seedGoPackageEnv(goPkgs, env, 0)
- /*line zz_types.gen.go:2142:1*/}
- /*line types.mygo:4230:1*/func cachedGoPackageBatch(pkg GoPackageEntry) Result[Option[BatchBindings], ast2.Diagnostic] {
+ /*line zz_types.gen.go:2154:1*/}
+ /*line types.mygo:4264:1*/func cachedGoPackageBatch(pkg GoPackageEntry) Result[Option[BatchBindings], ast2.Diagnostic] {
 	key := pkg.Path + "::" + pkg.Alias + "::" + goPackageSurfaceSignature(pkg)
- /*line types.mygo:4232:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(goPackageBatchCache, key)
+ /*line types.mygo:4266:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(goPackageBatchCache, key)
 	var __mygo_expr_1 Result[Option[BatchBindings], ast2.Diagnostic]
 	if __mygo_match___mygo_expr_10, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
 		__mygo_expr_1 = Ok[Option[BatchBindings], ast2.Diagnostic](Some[BatchBindings](__mygo_match___mygo_expr_10.F0))
- /*line zz_types.gen.go:2149:1*/	} else {
- /*line types.mygo:4232:3*/		if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
- /*line types.mygo:4235:7*/			__mygo_expr_2 := seedGoPackageMembers(pkg, MygoIN3EnvM3New())
+ /*line zz_types.gen.go:2161:1*/	} else {
+ /*line types.mygo:4266:3*/		if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
+ /*line types.mygo:4269:7*/			__mygo_expr_2 := seedGoPackageMembers(pkg, MygoIN3EnvM3New())
 			var __mygo_expr_3 Result[Option[BatchBindings], ast2.Diagnostic]
 			if __mygo_match___mygo_expr_9, ok := __mygo_expr_2.(Result__Err[Env, ast2.Diagnostic]); ok {
 				__mygo_expr_3 = Err[Option[BatchBindings], ast2.Diagnostic](__mygo_match___mygo_expr_9.F0)
- /*line zz_types.gen.go:2155:1*/			} else {
- /*line types.mygo:4235:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:4238:11*/					entries := MygoIN3EnvM7ToSlice(__mygo_match___mygo_expr_4.F0)
- /*line types.mygo:4239:11*/					var __mygo_expr_8 Result[Option[BatchBindings], ast2.Diagnostic]
- /*line types.mygo:4239:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
- /*line types.mygo:4239:11*/						__mygo_expr_8 = Ok[Option[BatchBindings], ast2.Diagnostic](None[BatchBindings]())
- /*line zz_types.gen.go:2161:1*/					} else {
- /*line types.mygo:4242:13*/						__mygo_expr_5 := makeBatchBindingsLatest(entries)
+ /*line zz_types.gen.go:2167:1*/			} else {
+ /*line types.mygo:4269:7*/				if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:4272:11*/					entries := MygoIN3EnvM7ToSlice(__mygo_match___mygo_expr_4.F0)
+ /*line types.mygo:4273:11*/					var __mygo_expr_8 Result[Option[BatchBindings], ast2.Diagnostic]
+ /*line types.mygo:4273:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(entries) == 0 {
+ /*line types.mygo:4273:11*/						__mygo_expr_8 = Ok[Option[BatchBindings], ast2.Diagnostic](None[BatchBindings]())
+ /*line zz_types.gen.go:2173:1*/					} else {
+ /*line types.mygo:4276:13*/						__mygo_expr_5 := makeBatchBindingsLatest(entries)
 						var __mygo_expr_6 Result[Option[BatchBindings], ast2.Diagnostic]
 						if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[BatchBindings]); ok {
- /*line types.mygo:4244:17*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(goPackageBatchCache, key, __mygo_match___mygo_expr_7.F0)
- /*line types.mygo:4242:13*/							__mygo_expr_6 = Ok[Option[BatchBindings], ast2.Diagnostic](Some[BatchBindings](__mygo_match___mygo_expr_7.F0))
+ /*line types.mygo:4278:17*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(goPackageBatchCache, key, __mygo_match___mygo_expr_7.F0)
+ /*line types.mygo:4276:13*/							__mygo_expr_6 = Ok[Option[BatchBindings], ast2.Diagnostic](Some[BatchBindings](__mygo_match___mygo_expr_7.F0))
 						} else {
 							if _, ok := __mygo_expr_5.(Option__None[BatchBindings]); ok {
 								__mygo_expr_6 = Err[Option[BatchBindings], ast2.Diagnostic](inferenceDiagnostic("malformed Go package batch: missing indexed entry"))
 							} else {
- /*line zz_types.gen.go:2171:1*/							}
+ /*line zz_types.gen.go:2183:1*/							}
 						}
- /*line types.mygo:4239:11*/						__mygo_expr_8 = __mygo_expr_6
- /*line zz_types.gen.go:2174:1*/					}
- /*line types.mygo:4235:7*/					__mygo_expr_3 = __mygo_expr_8
+ /*line types.mygo:4273:11*/						__mygo_expr_8 = __mygo_expr_6
+ /*line zz_types.gen.go:2186:1*/					}
+ /*line types.mygo:4269:7*/					__mygo_expr_3 = __mygo_expr_8
 				} else {
- /*line zz_types.gen.go:2177:1*/				}
+ /*line zz_types.gen.go:2189:1*/				}
 			}
- /*line types.mygo:4232:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:4266:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_types.gen.go:2181:1*/		}
+ /*line zz_types.gen.go:2193:1*/		}
 	}
- /*line types.mygo:4232:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:2184:1*/}
- /*line types.mygo:4258:1*/func goPackageSurfaceSignature(pkg GoPackageEntry) string {
-	funcs := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Funcs, func(fn GoFuncSignature) string {
- /*line types.mygo:4260:5*/		return fn.Name + "(" + common2.JoinStrings(fn.Params, ",") + ")->(" + common2.JoinStrings(fn.Results, ",") + "):" + MygoIT8ToStringFN4BoolGN4BoolEM8ToString(fn.Variadic) + "[" + common2.JoinStrings(fn.TypeParams, ",") + "]"
- /*line zz_types.gen.go:2188:1*/	})
- /*line types.mygo:4258:1*/	constants := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Constants, func(c GoConstSignature) string {
- /*line types.mygo:4272:5*/		return c.Name + ":" + c.Type
- /*line zz_types.gen.go:2191:1*/	})
- /*line types.mygo:4258:1*/	types := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Types, func(t GoTypeSignature) string {
- /*line types.mygo:4275:5*/		return t.TypeName + "[" + common2.JoinStrings(t.TypeParams, ",") + "]:" + t.Underlying + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(t.Methods)) + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(t.Fields))
- /*line zz_types.gen.go:2194:1*/	})
- /*line types.mygo:4285:3*/	return common2.JoinStrings(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(funcs, constants), types), "|")
+ /*line types.mygo:4266:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:2196:1*/}
- /*line types.mygo:4288:1*/func seedGoPackageMembers(pkg GoPackageEntry, env Env) Result[Env, ast2.Diagnostic] {
- /*line types.mygo:4289:3*/	__mygo_expr_0 := seedGoPackageFuncs(pkg, pkg.Funcs, env)
+ /*line types.mygo:4292:1*/func goPackageSurfaceSignature(pkg GoPackageEntry) string {
+	funcs := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Funcs, func(fn GoFuncSignature) string {
+ /*line types.mygo:4294:5*/		return fn.Name + "(" + common2.JoinStrings(fn.Params, ",") + ")->(" + common2.JoinStrings(fn.Results, ",") + "):" + MygoIT8ToStringFN4BoolGN4BoolEM8ToString(fn.Variadic) + "[" + common2.JoinStrings(fn.TypeParams, ",") + "]"
+ /*line zz_types.gen.go:2200:1*/	})
+ /*line types.mygo:4292:1*/	constants := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Constants, func(c GoConstSignature) string {
+ /*line types.mygo:4306:5*/		return c.Name + ":" + c.Type
+ /*line zz_types.gen.go:2203:1*/	})
+ /*line types.mygo:4292:1*/	types := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Types, func(t GoTypeSignature) string {
+ /*line types.mygo:4309:5*/		return t.TypeName + "[" + common2.JoinStrings(t.TypeParams, ",") + "]:" + t.Underlying + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(t.Methods)) + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(t.Fields))
+ /*line zz_types.gen.go:2206:1*/	})
+ /*line types.mygo:4319:3*/	return common2.JoinStrings(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(funcs, constants), types), "|")
+ /*line zz_types.gen.go:2208:1*/}
+ /*line types.mygo:4322:1*/func seedGoPackageMembers(pkg GoPackageEntry, env Env) Result[Env, ast2.Diagnostic] {
+ /*line types.mygo:4323:3*/	__mygo_expr_0 := seedGoPackageFuncs(pkg, pkg.Funcs, env)
 	var __mygo_expr_1 Result[Env, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[Env, ast2.Diagnostic]); ok {
- /*line types.mygo:4291:7*/		withConsts := seedGoPackageConstants(pkg, pkg.Constants, __mygo_match___mygo_expr_3.F0)
- /*line types.mygo:4289:3*/		__mygo_expr_1 = Ok[Env, ast2.Diagnostic](seedGoPackageTypes(pkg, pkg.Types, withConsts))
- /*line zz_types.gen.go:2203:1*/	} else {
- /*line types.mygo:4289:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
+ /*line types.mygo:4325:7*/		withConsts := seedGoPackageConstants(pkg, pkg.Constants, __mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:4323:3*/		__mygo_expr_1 = Ok[Env, ast2.Diagnostic](seedGoPackageTypes(pkg, pkg.Types, withConsts))
+ /*line zz_types.gen.go:2215:1*/	} else {
+ /*line types.mygo:4323:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[Env, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:2207:1*/		}
+ /*line zz_types.gen.go:2219:1*/		}
 	}
- /*line types.mygo:4289:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:2210:1*/}
- /*line types.mygo:4303:1*/func seedGoPackageConstants(pkg GoPackageEntry, constants []GoConstSignature, env Env) Env {
-	return __mygo_mt_typeinference2_seedGoPackageConstants(pkg, constants, env, 0)
- /*line zz_types.gen.go:2213:1*/}
- /*line types.mygo:4337:1*/func seedGoPackageFuncs(pkg GoPackageEntry, funcs []GoFuncSignature, env Env) Result[Env, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(&__mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: funcs, __mygo_mt_s0_p2: env, state: 0})
- /*line zz_types.gen.go:2216:1*/}
- /*line types.mygo:4352:1*/func seedGoPackageFunc(pkg GoPackageEntry, funcs []GoFuncSignature, fn GoFuncSignature, env Env) Result[Env, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(&__mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: funcs, __mygo_mt_s1_p2: fn, __mygo_mt_s1_p3: env, state: 1})
- /*line zz_types.gen.go:2219:1*/}
- /*line types.mygo:4389:1*/func seedGoPackageTypes(pkg GoPackageEntry, types []GoTypeSignature, env Env) Env {
-	return __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(&__mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: types, __mygo_mt_s0_p2: env, state: 0})
+ /*line types.mygo:4323:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:2222:1*/}
- /*line types.mygo:4400:1*/func seedGoPackageType(pkg GoPackageEntry, types []GoTypeSignature, t GoTypeSignature, env Env) Env {
-	return __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(&__mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: types, __mygo_mt_s1_p2: t, __mygo_mt_s1_p3: env, state: 1})
+ /*line types.mygo:4337:1*/func seedGoPackageConstants(pkg GoPackageEntry, constants []GoConstSignature, env Env) Env {
+	return __mygo_mt_typeinference2_seedGoPackageConstants(pkg, constants, env, 0)
  /*line zz_types.gen.go:2225:1*/}
- /*line types.mygo:4418:1*/func emptyGoPackageEntry() GoPackageEntry {
- /*line types.mygo:4419:3*/	return GoPackageEntry{Alias: "", Path: "", Origin: None[ast2.SourceSpan](), GoName: "", Funcs: []GoFuncSignature{}, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}}
+ /*line types.mygo:4371:1*/func seedGoPackageFuncs(pkg GoPackageEntry, funcs []GoFuncSignature, env Env) Result[Env, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(&__mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: funcs, __mygo_mt_s0_p2: env, state: 0})
  /*line zz_types.gen.go:2228:1*/}
- /*line types.mygo:4434:1*/func goPackageEntryForType(typeName string, packages []GoPackageEntry, index int) Option[GoPackageEntry] {
-	return __mygo_mt_typeinference2_goPackageEntryForType(typeName, packages, index, 0)
+ /*line types.mygo:4386:1*/func seedGoPackageFunc(pkg GoPackageEntry, funcs []GoFuncSignature, fn GoFuncSignature, env Env) Result[Env, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(&__mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: funcs, __mygo_mt_s1_p2: fn, __mygo_mt_s1_p3: env, state: 1})
  /*line zz_types.gen.go:2231:1*/}
- /*line types.mygo:4455:1*/func goPackageEntryHasType(pkg GoPackageEntry, typeName string) bool {
- /*line types.mygo:4456:3*/	return goPackageEntryHasTypeInto(pkg.Types, pkg.Alias, typeName, 0)
+ /*line types.mygo:4423:1*/func seedGoPackageTypes(pkg GoPackageEntry, types []GoTypeSignature, env Env) Env {
+	return __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(&__mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType_frame{__mygo_mt_s0_p0: pkg, __mygo_mt_s0_p1: types, __mygo_mt_s0_p2: env, state: 0})
  /*line zz_types.gen.go:2234:1*/}
- /*line types.mygo:4459:1*/func goPackageEntryHasTypeInto(types []GoTypeSignature, alias string, typeName string, index int) bool {
-	return __mygo_mt_typeinference2_goPackageEntryHasTypeInto(types, alias, typeName, index, 0)
+ /*line types.mygo:4434:1*/func seedGoPackageType(pkg GoPackageEntry, types []GoTypeSignature, t GoTypeSignature, env Env) Env {
+	return __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(&__mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType_frame{__mygo_mt_s1_p0: pkg, __mygo_mt_s1_p1: types, __mygo_mt_s1_p2: t, __mygo_mt_s1_p3: env, state: 1})
  /*line zz_types.gen.go:2237:1*/}
- /*line types.mygo:4481:1*/func GoSignatureTypeDiagnostic(sig GoFuncSignature) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4482:3*/	return GoSignatureTypeWithPackageDiagnostic(sig, emptyGoPackageEntry())
+ /*line types.mygo:4452:1*/func emptyGoPackageEntry() GoPackageEntry {
+ /*line types.mygo:4453:3*/	return GoPackageEntry{Alias: "", Path: "", Origin: None[ast2.SourceSpan](), GoName: "", Funcs: []GoFuncSignature{}, Types: []GoTypeSignature{}, Constants: []GoConstSignature{}}
  /*line zz_types.gen.go:2240:1*/}
- /*line types.mygo:4490:1*/func GoSignatureTypeWithPackageDiagnostic(sig GoFuncSignature, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4468:1*/func goPackageEntryForType(typeName string, packages []GoPackageEntry, index int) Option[GoPackageEntry] {
+	return __mygo_mt_typeinference2_goPackageEntryForType(typeName, packages, index, 0)
+ /*line zz_types.gen.go:2243:1*/}
+ /*line types.mygo:4489:1*/func goPackageEntryHasType(pkg GoPackageEntry, typeName string) bool {
+ /*line types.mygo:4490:3*/	return goPackageEntryHasTypeInto(pkg.Types, pkg.Alias, typeName, 0)
+ /*line zz_types.gen.go:2246:1*/}
+ /*line types.mygo:4493:1*/func goPackageEntryHasTypeInto(types []GoTypeSignature, alias string, typeName string, index int) bool {
+	return __mygo_mt_typeinference2_goPackageEntryHasTypeInto(types, alias, typeName, index, 0)
+ /*line zz_types.gen.go:2249:1*/}
+ /*line types.mygo:4515:1*/func GoSignatureTypeDiagnostic(sig GoFuncSignature) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4516:3*/	return GoSignatureTypeWithPackageDiagnostic(sig, emptyGoPackageEntry())
+ /*line zz_types.gen.go:2252:1*/}
+ /*line types.mygo:4524:1*/func GoSignatureTypeWithPackageDiagnostic(sig GoFuncSignature, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
 	typeParams := goTypeParamMap(sig.TypeParams)
- /*line types.mygo:4495:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(sig.Params, pkg, typeParams)
+ /*line types.mygo:4529:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(sig.Params, pkg, typeParams)
 	var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4497:7*/		__mygo_expr_4 := goSignatureTypesWithPackage(sig.Results, pkg, typeParams)
+ /*line types.mygo:4531:7*/		__mygo_expr_4 := goSignatureTypesWithPackage(sig.Results, pkg, typeParams)
 		var __mygo_expr_5 Result[ast2.MonoType, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4499:11*/			__mygo_expr_8 := goSignatureResultShape(__mygo_match___mygo_expr_7.F0)
+ /*line types.mygo:4533:11*/			__mygo_expr_8 := goSignatureResultShape(__mygo_match___mygo_expr_7.F0)
 			var __mygo_expr_9 Result[ast2.MonoType, ast2.Diagnostic]
 			if _, ok := __mygo_expr_8.(Option__None[ast2.MonoType]); ok {
 				__mygo_expr_9 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go signature results"))
- /*line zz_types.gen.go:2253:1*/			} else {
- /*line types.mygo:4499:11*/				if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4502:15*/					var __mygo_expr_15 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4502:18*/					if sig.Variadic {
- /*line types.mygo:4503:17*/						__mygo_expr_11 := goVariadicParamTypesWithPackage(sig.Params, pkg, typeParams)
+ /*line zz_types.gen.go:2265:1*/			} else {
+ /*line types.mygo:4533:11*/				if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4536:15*/					var __mygo_expr_15 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4536:18*/					if sig.Variadic {
+ /*line types.mygo:4537:17*/						__mygo_expr_11 := goVariadicParamTypesWithPackage(sig.Params, pkg, typeParams)
 						var __mygo_expr_12 Result[ast2.MonoType, ast2.Diagnostic]
 						if __mygo_match___mygo_expr_14, ok := __mygo_expr_11.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
 							__mygo_expr_12 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TVariadic__Ctor(__mygo_match___mygo_expr_14.F0, &__mygo_match___mygo_expr_10.F0))
- /*line zz_types.gen.go:2261:1*/						} else {
- /*line types.mygo:4503:17*/							if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2273:1*/						} else {
+ /*line types.mygo:4537:17*/							if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 								__mygo_expr_12 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_13.F0)
 							} else {
- /*line zz_types.gen.go:2265:1*/							}
+ /*line zz_types.gen.go:2277:1*/							}
 						}
- /*line types.mygo:4502:15*/						__mygo_expr_15 = __mygo_expr_12
- /*line zz_types.gen.go:2268:1*/					} else {
- /*line types.mygo:4502:15*/						__mygo_expr_15 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_3.F0, &__mygo_match___mygo_expr_10.F0))
- /*line zz_types.gen.go:2270:1*/					}
- /*line types.mygo:4499:11*/					__mygo_expr_9 = __mygo_expr_15
+ /*line types.mygo:4536:15*/						__mygo_expr_15 = __mygo_expr_12
+ /*line zz_types.gen.go:2280:1*/					} else {
+ /*line types.mygo:4536:15*/						__mygo_expr_15 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_3.F0, &__mygo_match___mygo_expr_10.F0))
+ /*line zz_types.gen.go:2282:1*/					}
+ /*line types.mygo:4533:11*/					__mygo_expr_9 = __mygo_expr_15
 				} else {
- /*line zz_types.gen.go:2273:1*/				}
+ /*line zz_types.gen.go:2285:1*/				}
 			}
- /*line types.mygo:4497:7*/			__mygo_expr_5 = __mygo_expr_9
- /*line zz_types.gen.go:2276:1*/		} else {
- /*line types.mygo:4497:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4531:7*/			__mygo_expr_5 = __mygo_expr_9
+ /*line zz_types.gen.go:2288:1*/		} else {
+ /*line types.mygo:4531:7*/			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 				__mygo_expr_5 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
 			} else {
- /*line zz_types.gen.go:2280:1*/			}
+ /*line zz_types.gen.go:2292:1*/			}
 		}
- /*line types.mygo:4495:3*/		__mygo_expr_1 = __mygo_expr_5
- /*line zz_types.gen.go:2283:1*/	} else {
- /*line types.mygo:4495:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4529:3*/		__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:2295:1*/	} else {
+ /*line types.mygo:4529:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:2287:1*/		}
+ /*line zz_types.gen.go:2299:1*/		}
 	}
- /*line types.mygo:4495:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:2290:1*/}
- /*line types.mygo:4520:1*/func goSignatureResultShape(results []ast2.MonoType) Option[ast2.MonoType] {
- /*line types.mygo:4521:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 0 {
- /*line types.mygo:4522:5*/		return Some[ast2.MonoType](ast2.MonoType__TUnit__Ctor())
- /*line zz_types.gen.go:2294:1*/	} else {
- /*line types.mygo:4524:8*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 2 {
- /*line types.mygo:4527:7*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
+ /*line types.mygo:4529:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:2302:1*/}
+ /*line types.mygo:4554:1*/func goSignatureResultShape(results []ast2.MonoType) Option[ast2.MonoType] {
+ /*line types.mygo:4555:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 0 {
+ /*line types.mygo:4556:5*/		return Some[ast2.MonoType](ast2.MonoType__TUnit__Ctor())
+ /*line zz_types.gen.go:2306:1*/	} else {
+ /*line types.mygo:4558:8*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 2 {
+ /*line types.mygo:4561:7*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
 			var __mygo_expr_1 Option[ast2.MonoType]
 			if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
 				__mygo_expr_1 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2300:1*/			} else {
- /*line types.mygo:4527:7*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4530:11*/					__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 1)
+ /*line zz_types.gen.go:2312:1*/			} else {
+ /*line types.mygo:4561:7*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4564:11*/					__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 1)
 					var __mygo_expr_4 Option[ast2.MonoType]
 					if _, ok := __mygo_expr_3.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_4 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2306:1*/					} else {
- /*line types.mygo:4530:11*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4533:27*/							var __mygo_expr_6 ast2.MonoType
+ /*line zz_types.gen.go:2318:1*/					} else {
+ /*line types.mygo:4564:11*/						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4567:27*/							var __mygo_expr_6 ast2.MonoType
 							if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_5.F0.(ast2.MonoType__TCon); ok {
- /*line types.mygo:4535:19*/								var __mygo_expr_8 ast2.MonoType
- /*line types.mygo:4535:30*/								if __mygo_match___mygo_expr_7.F0 == "Bool" {
- /*line types.mygo:4535:19*/									__mygo_expr_8 = tCon("Option", []ast2.MonoType{__mygo_match___mygo_expr_2.F0})
- /*line zz_types.gen.go:2313:1*/								} else {
- /*line types.mygo:4535:19*/									__mygo_expr_8 = tCon("Result", []ast2.MonoType{__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0})
- /*line zz_types.gen.go:2315:1*/								}
- /*line types.mygo:4533:27*/								__mygo_expr_6 = __mygo_expr_8
- /*line zz_types.gen.go:2317:1*/							} else {
- /*line types.mygo:4533:27*/								__mygo_expr_6 = tCon("Result", []ast2.MonoType{__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0})
- /*line zz_types.gen.go:2319:1*/							}
- /*line types.mygo:4533:15*/							shape := __mygo_expr_6
- /*line types.mygo:4530:11*/							__mygo_expr_4 = Some[ast2.MonoType](shape)
+ /*line types.mygo:4569:19*/								var __mygo_expr_8 ast2.MonoType
+ /*line types.mygo:4569:30*/								if __mygo_match___mygo_expr_7.F0 == "Bool" {
+ /*line types.mygo:4569:19*/									__mygo_expr_8 = tCon("Option", []ast2.MonoType{__mygo_match___mygo_expr_2.F0})
+ /*line zz_types.gen.go:2325:1*/								} else {
+ /*line types.mygo:4569:19*/									__mygo_expr_8 = tCon("Result", []ast2.MonoType{__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0})
+ /*line zz_types.gen.go:2327:1*/								}
+ /*line types.mygo:4567:27*/								__mygo_expr_6 = __mygo_expr_8
+ /*line zz_types.gen.go:2329:1*/							} else {
+ /*line types.mygo:4567:27*/								__mygo_expr_6 = tCon("Result", []ast2.MonoType{__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_5.F0})
+ /*line zz_types.gen.go:2331:1*/							}
+ /*line types.mygo:4567:15*/							shape := __mygo_expr_6
+ /*line types.mygo:4564:11*/							__mygo_expr_4 = Some[ast2.MonoType](shape)
 						} else {
- /*line zz_types.gen.go:2323:1*/						}
+ /*line zz_types.gen.go:2335:1*/						}
 					}
- /*line types.mygo:4527:7*/					__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:4561:7*/					__mygo_expr_1 = __mygo_expr_4
 				} else {
- /*line zz_types.gen.go:2327:1*/				}
+ /*line zz_types.gen.go:2339:1*/				}
 			}
- /*line types.mygo:4527:7*/			return __mygo_expr_1
- /*line zz_types.gen.go:2330:1*/		} else {
- /*line types.mygo:4549:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 1 {
- /*line types.mygo:4552:9*/				__mygo_expr_9 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
+ /*line types.mygo:4561:7*/			return __mygo_expr_1
+ /*line zz_types.gen.go:2342:1*/		} else {
+ /*line types.mygo:4583:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) == 1 {
+ /*line types.mygo:4586:9*/				__mygo_expr_9 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, 0)
 				var __mygo_expr_10 Option[ast2.MonoType]
 				if _, ok := __mygo_expr_9.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_10 = None[ast2.MonoType]()
- /*line zz_types.gen.go:2336:1*/				} else {
- /*line types.mygo:4552:9*/					if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4555:25*/						var __mygo_expr_12 ast2.MonoType
+ /*line zz_types.gen.go:2348:1*/				} else {
+ /*line types.mygo:4586:9*/					if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4589:25*/						var __mygo_expr_12 ast2.MonoType
 						if __mygo_match___mygo_expr_13, ok := __mygo_match___mygo_expr_11.F0.(ast2.MonoType__TCon); ok {
- /*line types.mygo:4557:17*/							var __mygo_expr_14 ast2.MonoType
- /*line types.mygo:4557:28*/							if __mygo_match___mygo_expr_13.F0 == "Error" || __mygo_match___mygo_expr_13.F0 == "error" {
- /*line types.mygo:4557:17*/								__mygo_expr_14 = tCon("Result", []ast2.MonoType{ast2.MonoType__TUnit__Ctor(), __mygo_match___mygo_expr_11.F0})
- /*line zz_types.gen.go:2343:1*/							} else {
- /*line types.mygo:4557:17*/								__mygo_expr_14 = __mygo_match___mygo_expr_11.F0
- /*line zz_types.gen.go:2345:1*/							}
- /*line types.mygo:4555:25*/							__mygo_expr_12 = __mygo_expr_14
- /*line zz_types.gen.go:2347:1*/						} else {
- /*line types.mygo:4555:25*/							__mygo_expr_12 = __mygo_match___mygo_expr_11.F0
- /*line zz_types.gen.go:2349:1*/						}
- /*line types.mygo:4555:13*/						shape_1 := __mygo_expr_12
- /*line types.mygo:4552:9*/						__mygo_expr_10 = Some[ast2.MonoType](shape_1)
+ /*line types.mygo:4591:17*/							var __mygo_expr_14 ast2.MonoType
+ /*line types.mygo:4591:28*/							if __mygo_match___mygo_expr_13.F0 == "Error" || __mygo_match___mygo_expr_13.F0 == "error" {
+ /*line types.mygo:4591:17*/								__mygo_expr_14 = tCon("Result", []ast2.MonoType{ast2.MonoType__TUnit__Ctor(), __mygo_match___mygo_expr_11.F0})
+ /*line zz_types.gen.go:2355:1*/							} else {
+ /*line types.mygo:4591:17*/								__mygo_expr_14 = __mygo_match___mygo_expr_11.F0
+ /*line zz_types.gen.go:2357:1*/							}
+ /*line types.mygo:4589:25*/							__mygo_expr_12 = __mygo_expr_14
+ /*line zz_types.gen.go:2359:1*/						} else {
+ /*line types.mygo:4589:25*/							__mygo_expr_12 = __mygo_match___mygo_expr_11.F0
+ /*line zz_types.gen.go:2361:1*/						}
+ /*line types.mygo:4589:13*/						shape_1 := __mygo_expr_12
+ /*line types.mygo:4586:9*/						__mygo_expr_10 = Some[ast2.MonoType](shape_1)
 					} else {
- /*line zz_types.gen.go:2353:1*/					}
+ /*line zz_types.gen.go:2365:1*/					}
 				}
- /*line types.mygo:4552:9*/				return __mygo_expr_10
- /*line zz_types.gen.go:2356:1*/			} else {
- /*line types.mygo:4549:7*/				lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) - 1
- /*line types.mygo:4570:9*/				__mygo_expr_15 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, lastIndex)
+ /*line types.mygo:4586:9*/				return __mygo_expr_10
+ /*line zz_types.gen.go:2368:1*/			} else {
+ /*line types.mygo:4583:7*/				lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(results) - 1
+ /*line types.mygo:4604:9*/				__mygo_expr_15 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(results, lastIndex)
 				var __mygo_expr_16 Option[ast2.MonoType]
 				if __mygo_match___mygo_expr_17, ok := __mygo_expr_15.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4572:13*/					var __mygo_expr_18 Option[ast2.MonoType]
- /*line types.mygo:4572:16*/					if goErrorMonoType(__mygo_match___mygo_expr_17.F0) {
- /*line types.mygo:4572:13*/						__mygo_expr_18 = Some[ast2.MonoType](goMultiErrorResultType(results, lastIndex, __mygo_match___mygo_expr_17.F0, 0, []ast2.MonoType{}))
- /*line zz_types.gen.go:2364:1*/					} else {
- /*line types.mygo:4572:13*/						__mygo_expr_18 = Some[ast2.MonoType](ast2.MonoType__TTuple__Ctor(results))
- /*line zz_types.gen.go:2366:1*/					}
- /*line types.mygo:4570:9*/					__mygo_expr_16 = __mygo_expr_18
+ /*line types.mygo:4606:13*/					var __mygo_expr_18 Option[ast2.MonoType]
+ /*line types.mygo:4606:16*/					if goErrorMonoType(__mygo_match___mygo_expr_17.F0) {
+ /*line types.mygo:4606:13*/						__mygo_expr_18 = Some[ast2.MonoType](goMultiErrorResultType(results, lastIndex, __mygo_match___mygo_expr_17.F0, 0, []ast2.MonoType{}))
+ /*line zz_types.gen.go:2376:1*/					} else {
+ /*line types.mygo:4606:13*/						__mygo_expr_18 = Some[ast2.MonoType](ast2.MonoType__TTuple__Ctor(results))
+ /*line zz_types.gen.go:2378:1*/					}
+ /*line types.mygo:4604:9*/					__mygo_expr_16 = __mygo_expr_18
 				} else {
 					if _, ok := __mygo_expr_15.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_16 = None[ast2.MonoType]()
 					} else {
- /*line zz_types.gen.go:2372:1*/					}
+ /*line zz_types.gen.go:2384:1*/					}
 				}
- /*line types.mygo:4570:9*/				return __mygo_expr_16
- /*line zz_types.gen.go:2375:1*/			}
+ /*line types.mygo:4604:9*/				return __mygo_expr_16
+ /*line zz_types.gen.go:2387:1*/			}
 		}
 	}
 }
- /*line types.mygo:4585:1*/func goErrorMonoType(t ast2.MonoType) bool {
- /*line types.mygo:4586:3*/	var __mygo_expr_0 bool
+ /*line types.mygo:4619:1*/func goErrorMonoType(t ast2.MonoType) bool {
+ /*line types.mygo:4620:3*/	var __mygo_expr_0 bool
 	if __mygo_match___mygo_expr_1, ok := t.(ast2.MonoType__TCon); ok {
 		__mygo_expr_0 = __mygo_match___mygo_expr_1.F0 == "Error" || __mygo_match___mygo_expr_1.F0 == "error"
 	} else {
 		__mygo_expr_0 = false
- /*line zz_types.gen.go:2385:1*/	}
- /*line types.mygo:4586:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2387:1*/}
- /*line types.mygo:4592:1*/func goMultiErrorResultType(results []ast2.MonoType, endIndex int, errType ast2.MonoType, index int, payload []ast2.MonoType) ast2.MonoType {
+ /*line zz_types.gen.go:2397:1*/	}
+ /*line types.mygo:4620:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2399:1*/}
+ /*line types.mygo:4626:1*/func goMultiErrorResultType(results []ast2.MonoType, endIndex int, errType ast2.MonoType, index int, payload []ast2.MonoType) ast2.MonoType {
 	return __mygo_mt_typeinference2_goMultiErrorResultType(results, endIndex, errType, index, payload, 0)
- /*line zz_types.gen.go:2390:1*/}
- /*line types.mygo:4617:1*/func inlineGoResultMono(t ast2.MonoType) ast2.MonoType {
- /*line types.mygo:4618:3*/	var __mygo_expr_0 ast2.MonoType
+ /*line zz_types.gen.go:2402:1*/}
+ /*line types.mygo:4651:1*/func inlineGoResultMono(t ast2.MonoType) ast2.MonoType {
+ /*line types.mygo:4652:3*/	var __mygo_expr_0 ast2.MonoType
 	if __mygo_match___mygo_expr_1, ok := t.(ast2.MonoType__TTuple); ok {
- /*line types.mygo:4620:7*/		var __mygo_expr_5 ast2.MonoType
- /*line types.mygo:4620:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0) == 2 {
- /*line types.mygo:4621:9*/			__mygo_expr_2 := goSignatureResultShape(__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:4654:7*/		var __mygo_expr_5 ast2.MonoType
+ /*line types.mygo:4654:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0) == 2 {
+ /*line types.mygo:4655:9*/			__mygo_expr_2 := goSignatureResultShape(__mygo_match___mygo_expr_1.F0)
 			var __mygo_expr_3 ast2.MonoType
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_3 = __mygo_match___mygo_expr_4.F0
@@ -2401,57 +2413,57 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_2.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_3 = t
 				} else {
- /*line zz_types.gen.go:2404:1*/				}
+ /*line zz_types.gen.go:2416:1*/				}
 			}
- /*line types.mygo:4620:7*/			__mygo_expr_5 = __mygo_expr_3
+ /*line types.mygo:4654:7*/			__mygo_expr_5 = __mygo_expr_3
 		} else {
 			__mygo_expr_5 = t
- /*line zz_types.gen.go:2409:1*/		}
- /*line types.mygo:4618:3*/		__mygo_expr_0 = __mygo_expr_5
+ /*line zz_types.gen.go:2421:1*/		}
+ /*line types.mygo:4652:3*/		__mygo_expr_0 = __mygo_expr_5
 	} else {
 		__mygo_expr_0 = t
- /*line zz_types.gen.go:2413:1*/	}
- /*line types.mygo:4618:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2415:1*/}
- /*line types.mygo:4637:1*/func goVariadicParamTypes(names []string, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4641:3*/	__mygo_expr_0 := goSignatureTypes(names, typeParams)
+ /*line zz_types.gen.go:2425:1*/	}
+ /*line types.mygo:4652:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2427:1*/}
+ /*line types.mygo:4671:1*/func goVariadicParamTypes(names []string, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4675:3*/	__mygo_expr_0 := goSignatureTypes(names, typeParams)
 	var __mygo_expr_1 Result[[]ast2.MonoType, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4643:7*/		var __mygo_expr_7 Result[[]ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4643:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
- /*line types.mygo:4643:7*/			__mygo_expr_7 = Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line zz_types.gen.go:2423:1*/		} else {
- /*line types.mygo:4646:9*/			lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) - 1
- /*line types.mygo:4647:9*/			__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, lastIndex)
+ /*line types.mygo:4677:7*/		var __mygo_expr_7 Result[[]ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4677:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
+ /*line types.mygo:4677:7*/			__mygo_expr_7 = Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line zz_types.gen.go:2435:1*/		} else {
+ /*line types.mygo:4680:9*/			lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) - 1
+ /*line types.mygo:4681:9*/			__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, lastIndex)
 			var __mygo_expr_5 Result[[]ast2.MonoType, ast2.Diagnostic]
 			if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
 				__mygo_expr_5 = Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go variadic signature: missing final parameter type"))
- /*line zz_types.gen.go:2429:1*/			} else {
- /*line types.mygo:4647:9*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:2441:1*/			} else {
+ /*line types.mygo:4681:9*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_5 = Ok[[]ast2.MonoType, ast2.Diagnostic](replaceGoParamTypes(__mygo_match___mygo_expr_3.F0, lastIndex, goVariadicElementType(__mygo_match___mygo_expr_6.F0)))
 				} else {
- /*line zz_types.gen.go:2433:1*/				}
+ /*line zz_types.gen.go:2445:1*/				}
 			}
- /*line types.mygo:4643:7*/			__mygo_expr_7 = __mygo_expr_5
- /*line zz_types.gen.go:2436:1*/		}
- /*line types.mygo:4641:3*/		__mygo_expr_1 = __mygo_expr_7
- /*line zz_types.gen.go:2438:1*/	} else {
- /*line types.mygo:4641:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4677:7*/			__mygo_expr_7 = __mygo_expr_5
+ /*line zz_types.gen.go:2448:1*/		}
+ /*line types.mygo:4675:3*/		__mygo_expr_1 = __mygo_expr_7
+ /*line zz_types.gen.go:2450:1*/	} else {
+ /*line types.mygo:4675:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:2442:1*/		}
+ /*line zz_types.gen.go:2454:1*/		}
 	}
- /*line types.mygo:4641:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:2445:1*/}
- /*line types.mygo:4659:1*/func goVariadicElementType(t ast2.MonoType) ast2.MonoType {
- /*line types.mygo:4660:3*/	var __mygo_expr_0 ast2.MonoType
+ /*line types.mygo:4675:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:2457:1*/}
+ /*line types.mygo:4693:1*/func goVariadicElementType(t ast2.MonoType) ast2.MonoType {
+ /*line types.mygo:4694:3*/	var __mygo_expr_0 ast2.MonoType
 	if __mygo_match___mygo_expr_1, ok := t.(ast2.MonoType__TApp); ok {
- /*line types.mygo:4662:7*/		__mygo_expr_2 := *__mygo_match___mygo_expr_1.F0
+ /*line types.mygo:4696:7*/		__mygo_expr_2 := *__mygo_match___mygo_expr_1.F0
 		var __mygo_expr_3 ast2.MonoType
 		if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(ast2.MonoType__TCon); ok {
- /*line types.mygo:4664:11*/			var __mygo_expr_8 ast2.MonoType
- /*line types.mygo:4664:22*/			if __mygo_match___mygo_expr_4.F0 == "Slice" {
- /*line types.mygo:4665:13*/				__mygo_expr_5 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 0)
+ /*line types.mygo:4698:11*/			var __mygo_expr_8 ast2.MonoType
+ /*line types.mygo:4698:22*/			if __mygo_match___mygo_expr_4.F0 == "Slice" {
+ /*line types.mygo:4699:13*/				__mygo_expr_5 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F1, 0)
 				var __mygo_expr_6 ast2.MonoType
 				if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_6 = __mygo_match___mygo_expr_7.F0
@@ -2459,56 +2471,56 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_5.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_6 = t
 					} else {
- /*line zz_types.gen.go:2462:1*/					}
+ /*line zz_types.gen.go:2474:1*/					}
 				}
- /*line types.mygo:4664:11*/				__mygo_expr_8 = __mygo_expr_6
+ /*line types.mygo:4698:11*/				__mygo_expr_8 = __mygo_expr_6
 			} else {
 				__mygo_expr_8 = t
- /*line zz_types.gen.go:2467:1*/			}
- /*line types.mygo:4662:7*/			__mygo_expr_3 = __mygo_expr_8
+ /*line zz_types.gen.go:2479:1*/			}
+ /*line types.mygo:4696:7*/			__mygo_expr_3 = __mygo_expr_8
 		} else {
 			__mygo_expr_3 = t
- /*line zz_types.gen.go:2471:1*/		}
- /*line types.mygo:4660:3*/		__mygo_expr_0 = __mygo_expr_3
+ /*line zz_types.gen.go:2483:1*/		}
+ /*line types.mygo:4694:3*/		__mygo_expr_0 = __mygo_expr_3
 	} else {
 		__mygo_expr_0 = t
- /*line zz_types.gen.go:2475:1*/	}
- /*line types.mygo:4660:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2477:1*/}
- /*line types.mygo:4680:1*/func replaceGoParamTypes(mapped []ast2.MonoType, lastIndex int, element ast2.MonoType) []ast2.MonoType {
+ /*line zz_types.gen.go:2487:1*/	}
+ /*line types.mygo:4694:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2489:1*/}
+ /*line types.mygo:4714:1*/func replaceGoParamTypes(mapped []ast2.MonoType, lastIndex int, element ast2.MonoType) []ast2.MonoType {
 	var out []ast2.MonoType = []ast2.MonoType{}
 	var i int = 0
- /*line types.mygo:4687:9*/	for i < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(mapped) {
- /*line types.mygo:4688:8*/		if i == lastIndex {
- /*line types.mygo:4680:1*/			out = MygoIN5SliceM6Append(out, element)
- /*line zz_types.gen.go:2484:1*/		} else {
- /*line types.mygo:4691:7*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(mapped, i)
+ /*line types.mygo:4721:9*/	for i < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(mapped) {
+ /*line types.mygo:4722:8*/		if i == lastIndex {
+ /*line types.mygo:4714:1*/			out = MygoIN5SliceM6Append(out, element)
+ /*line zz_types.gen.go:2496:1*/		} else {
+ /*line types.mygo:4725:7*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(mapped, i)
 			if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
- /*line zz_types.gen.go:2487:1*/			} else {
- /*line types.mygo:4691:7*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4693:28*/					out = MygoIN5SliceM6Append(out, __mygo_match___mygo_expr_1.F0)
- /*line types.mygo:4691:7*/				} else {
- /*line zz_types.gen.go:2491:1*/				}
+ /*line zz_types.gen.go:2499:1*/			} else {
+ /*line types.mygo:4725:7*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4727:28*/					out = MygoIN5SliceM6Append(out, __mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:4725:7*/				} else {
+ /*line zz_types.gen.go:2503:1*/				}
 			}
 		}
- /*line types.mygo:4680:1*/		i = i + 1
- /*line zz_types.gen.go:2495:1*/	}
- /*line types.mygo:4698:3*/	return out
- /*line zz_types.gen.go:2497:1*/}
- /*line types.mygo:4704:1*/func GoSignatureRawResultTypeDiagnostic(sig GoFuncSignature) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4707:3*/	return GoSignatureRawResultTypeWithPackageDiagnostic(sig, emptyGoPackageEntry())
- /*line zz_types.gen.go:2500:1*/}
- /*line types.mygo:4716:1*/func GoSignatureRawResultTypeWithPackageDiagnostic(sig GoFuncSignature, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4720:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(sig.Results, pkg, goTypeParamMap(sig.TypeParams))
+ /*line types.mygo:4714:1*/		i = i + 1
+ /*line zz_types.gen.go:2507:1*/	}
+ /*line types.mygo:4732:3*/	return out
+ /*line zz_types.gen.go:2509:1*/}
+ /*line types.mygo:4738:1*/func GoSignatureRawResultTypeDiagnostic(sig GoFuncSignature) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4741:3*/	return GoSignatureRawResultTypeWithPackageDiagnostic(sig, emptyGoPackageEntry())
+ /*line zz_types.gen.go:2512:1*/}
+ /*line types.mygo:4750:1*/func GoSignatureRawResultTypeWithPackageDiagnostic(sig GoFuncSignature, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4754:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(sig.Results, pkg, goTypeParamMap(sig.TypeParams))
 	var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4722:7*/		var __mygo_expr_8 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4722:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
- /*line types.mygo:4722:7*/			__mygo_expr_8 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
- /*line zz_types.gen.go:2508:1*/		} else {
- /*line types.mygo:4725:9*/			var __mygo_expr_7 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4725:12*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 1 {
- /*line types.mygo:4726:11*/				__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, 0)
+ /*line types.mygo:4756:7*/		var __mygo_expr_8 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4756:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
+ /*line types.mygo:4756:7*/			__mygo_expr_8 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
+ /*line zz_types.gen.go:2520:1*/		} else {
+ /*line types.mygo:4759:9*/			var __mygo_expr_7 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4759:12*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 1 {
+ /*line types.mygo:4760:11*/				__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, 0)
 				var __mygo_expr_5 Result[ast2.MonoType, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_5 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
@@ -2516,40 +2528,40 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_5 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go signature result at index 0"))
 					} else {
- /*line zz_types.gen.go:2519:1*/					}
+ /*line zz_types.gen.go:2531:1*/					}
 				}
- /*line types.mygo:4725:9*/				__mygo_expr_7 = __mygo_expr_5
- /*line zz_types.gen.go:2522:1*/			} else {
- /*line types.mygo:4725:9*/				__mygo_expr_7 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TTuple__Ctor(__mygo_match___mygo_expr_3.F0))
- /*line zz_types.gen.go:2524:1*/			}
- /*line types.mygo:4722:7*/			__mygo_expr_8 = __mygo_expr_7
- /*line zz_types.gen.go:2526:1*/		}
- /*line types.mygo:4720:3*/		__mygo_expr_1 = __mygo_expr_8
- /*line zz_types.gen.go:2528:1*/	} else {
- /*line types.mygo:4720:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4759:9*/				__mygo_expr_7 = __mygo_expr_5
+ /*line zz_types.gen.go:2534:1*/			} else {
+ /*line types.mygo:4759:9*/				__mygo_expr_7 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TTuple__Ctor(__mygo_match___mygo_expr_3.F0))
+ /*line zz_types.gen.go:2536:1*/			}
+ /*line types.mygo:4756:7*/			__mygo_expr_8 = __mygo_expr_7
+ /*line zz_types.gen.go:2538:1*/		}
+ /*line types.mygo:4754:3*/		__mygo_expr_1 = __mygo_expr_8
+ /*line zz_types.gen.go:2540:1*/	} else {
+ /*line types.mygo:4754:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:2532:1*/		}
+ /*line zz_types.gen.go:2544:1*/		}
 	}
- /*line types.mygo:4720:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:2535:1*/}
- /*line types.mygo:4739:1*/func goSignatureTypes(items []string, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4743:3*/	return goSignatureTypesInto(items, typeParams, 0, emptyGoTypes())
- /*line zz_types.gen.go:2538:1*/}
- /*line types.mygo:4746:1*/func goSignatureTypesInto(items []string, typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_goSignatureTypesInto(items, typeParams, index, out, 0)
- /*line zz_types.gen.go:2541:1*/}
- /*line types.mygo:4769:1*/func goSignatureTypesWithPackage(items []string, pkg GoPackageEntry, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4774:3*/	return goSignatureTypesWithPackageInto(items, pkg, typeParams, 0, emptyGoTypes())
- /*line zz_types.gen.go:2544:1*/}
- /*line types.mygo:4777:1*/func goSignatureTypesWithPackageInto(items []string, pkg GoPackageEntry, typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
-	return __mygo_mt_typeinference2_goSignatureTypesWithPackageInto(items, pkg, typeParams, index, out, 0)
+ /*line types.mygo:4754:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:2547:1*/}
- /*line types.mygo:4803:1*/func emptyGoTypes() []ast2.MonoType {
- /*line types.mygo:4804:3*/	return []ast2.MonoType{}
+ /*line types.mygo:4773:1*/func goSignatureTypes(items []string, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4777:3*/	return goSignatureTypesInto(items, typeParams, 0, emptyGoTypes())
  /*line zz_types.gen.go:2550:1*/}
- /*line types.mygo:4813:1*/func PrimitiveGoSpelling(name string) Option[string] {
- /*line types.mygo:4814:3*/	var __mygo_expr_0 Option[string]
+ /*line types.mygo:4780:1*/func goSignatureTypesInto(items []string, typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_goSignatureTypesInto(items, typeParams, index, out, 0)
+ /*line zz_types.gen.go:2553:1*/}
+ /*line types.mygo:4803:1*/func goSignatureTypesWithPackage(items []string, pkg GoPackageEntry, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4808:3*/	return goSignatureTypesWithPackageInto(items, pkg, typeParams, 0, emptyGoTypes())
+ /*line zz_types.gen.go:2556:1*/}
+ /*line types.mygo:4811:1*/func goSignatureTypesWithPackageInto(items []string, pkg GoPackageEntry, typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
+	return __mygo_mt_typeinference2_goSignatureTypesWithPackageInto(items, pkg, typeParams, index, out, 0)
+ /*line zz_types.gen.go:2559:1*/}
+ /*line types.mygo:4837:1*/func emptyGoTypes() []ast2.MonoType {
+ /*line types.mygo:4838:3*/	return []ast2.MonoType{}
+ /*line zz_types.gen.go:2562:1*/}
+ /*line types.mygo:4847:1*/func PrimitiveGoSpelling(name string) Option[string] {
+ /*line types.mygo:4848:3*/	var __mygo_expr_0 Option[string]
 	if name == "int" {
 		__mygo_expr_0 = Some[string]("int")
 	} else {
@@ -2677,7 +2689,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 																																											__mygo_expr_0 = Some[string]("any")
 																																										} else {
 																																											__mygo_expr_0 = None[string]()
- /*line zz_types.gen.go:2680:1*/																																										}
+ /*line zz_types.gen.go:2692:1*/																																										}
 																																									}
 																																								}
 																																							}
@@ -2719,10 +2731,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line types.mygo:4814:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2723:1*/}
- /*line types.mygo:4865:1*/func PrimitiveMyGoSpelling(name string) Option[string] {
- /*line types.mygo:4866:3*/	var __mygo_expr_0 Option[string]
+ /*line types.mygo:4848:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2735:1*/}
+ /*line types.mygo:4899:1*/func PrimitiveMyGoSpelling(name string) Option[string] {
+ /*line types.mygo:4900:3*/	var __mygo_expr_0 Option[string]
 	if name == "int" {
 		__mygo_expr_0 = Some[string]("Int")
 	} else {
@@ -2787,7 +2799,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 																						__mygo_expr_0 = Some[string]("Any")
 																					} else {
 																						__mygo_expr_0 = None[string]()
- /*line zz_types.gen.go:2790:1*/																					}
+ /*line zz_types.gen.go:2802:1*/																					}
 																				}
 																			}
 																		}
@@ -2808,10 +2820,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 			}
 		}
 	}
- /*line types.mygo:4866:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2812:1*/}
- /*line types.mygo:4896:1*/func ChannelGoPrefix(name string) Option[string] {
- /*line types.mygo:4897:3*/	var __mygo_expr_0 Option[string]
+ /*line types.mygo:4900:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2824:1*/}
+ /*line types.mygo:4930:1*/func ChannelGoPrefix(name string) Option[string] {
+ /*line types.mygo:4931:3*/	var __mygo_expr_0 Option[string]
 	if name == "Chan" {
 		__mygo_expr_0 = Some[string]("chan ")
 	} else {
@@ -2822,234 +2834,234 @@ import . "github.com/mygo-lang/mygo/prelude"
 				__mygo_expr_0 = Some[string]("<-chan ")
 			} else {
 				__mygo_expr_0 = None[string]()
- /*line zz_types.gen.go:2825:1*/			}
+ /*line zz_types.gen.go:2837:1*/			}
 		}
 	}
- /*line types.mygo:4897:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:2829:1*/}
- /*line types.mygo:4911:1*/func GoTypeNameDiagnostic(name string) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4912:3*/	return goTypeNameWith(name, None[GoPackageEntry](), map[string]int{})
- /*line zz_types.gen.go:2832:1*/}
- /*line types.mygo:4920:1*/func GoTypeNameWithPackageDiagnostic(name string, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:4924:3*/	return goTypeNameWith(name, Some[GoPackageEntry](pkg), map[string]int{})
- /*line zz_types.gen.go:2835:1*/}
- /*line types.mygo:4931:1*/func goTypeNameWith(name string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line zz_types.gen.go:2837:1*/	for {
- /*line types.mygo:4931:1*/		trimmed := strings.TrimSpace(name)
- /*line types.mygo:4937:3*/		if isAnonymousGoTypeSpelling(trimmed) {
- /*line types.mygo:4938:12*/			return Ok[ast2.MonoType, ast2.Diagnostic](goAnonymousMonoType(trimmed, goAnonymousOwnerPath(pkg)))
- /*line types.mygo:4937:3*/		} else {
- /*line zz_types.gen.go:2842:1*/		}
- /*line types.mygo:4940:6*/		if strings.HasPrefix(trimmed, "[]") {
- /*line types.mygo:4941:5*/			__mygo_expr_0 := goTypeNameWith(strings.TrimPrefix(trimmed, "[]"), pkg, typeParams)
+ /*line types.mygo:4931:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:2841:1*/}
+ /*line types.mygo:4945:1*/func GoTypeNameDiagnostic(name string) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4946:3*/	return goTypeNameWith(name, None[GoPackageEntry](), map[string]int{})
+ /*line zz_types.gen.go:2844:1*/}
+ /*line types.mygo:4954:1*/func GoTypeNameWithPackageDiagnostic(name string, pkg GoPackageEntry) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:4958:3*/	return goTypeNameWith(name, Some[GoPackageEntry](pkg), map[string]int{})
+ /*line zz_types.gen.go:2847:1*/}
+ /*line types.mygo:4965:1*/func goTypeNameWith(name string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line zz_types.gen.go:2849:1*/	for {
+ /*line types.mygo:4965:1*/		trimmed := strings.TrimSpace(name)
+ /*line types.mygo:4971:3*/		if isAnonymousGoTypeSpelling(trimmed) {
+ /*line types.mygo:4972:12*/			return Ok[ast2.MonoType, ast2.Diagnostic](goAnonymousMonoType(trimmed, goAnonymousOwnerPath(pkg)))
+ /*line types.mygo:4971:3*/		} else {
+ /*line zz_types.gen.go:2854:1*/		}
+ /*line types.mygo:4974:6*/		if strings.HasPrefix(trimmed, "[]") {
+ /*line types.mygo:4975:5*/			__mygo_expr_0 := goTypeNameWith(strings.TrimPrefix(trimmed, "[]"), pkg, typeParams)
 			var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 				__mygo_expr_1 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Slice")}[0], []ast2.MonoType{__mygo_match___mygo_expr_3.F0}))
- /*line zz_types.gen.go:2848:1*/			} else {
- /*line types.mygo:4941:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2860:1*/			} else {
+ /*line types.mygo:4975:5*/				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 				} else {
- /*line zz_types.gen.go:2852:1*/				}
+ /*line zz_types.gen.go:2864:1*/				}
 			}
- /*line types.mygo:4941:5*/			return __mygo_expr_1
- /*line zz_types.gen.go:2855:1*/		} else {
- /*line types.mygo:4945:9*/			if strings.HasPrefix(trimmed, "[") {
- /*line types.mygo:4945:9*/				close := matchingCloseIndex(trimmed, 0)
- /*line types.mygo:4947:5*/				__mygo_expr_4 := struct {
- /*line types.mygo:4947:12*/					F0 Option[string]
+ /*line types.mygo:4975:5*/			return __mygo_expr_1
+ /*line zz_types.gen.go:2867:1*/		} else {
+ /*line types.mygo:4979:9*/			if strings.HasPrefix(trimmed, "[") {
+ /*line types.mygo:4979:9*/				close := matchingCloseIndex(trimmed, 0)
+ /*line types.mygo:4981:5*/				__mygo_expr_4 := struct {
+ /*line types.mygo:4981:12*/					F0 Option[string]
 					F1 Option[string]
 				}{F0: substring(trimmed, 1, close), F1: substring(trimmed, close+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))}
- /*line types.mygo:4947:5*/				var __mygo_expr_5 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4981:5*/				var __mygo_expr_5 Result[ast2.MonoType, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.F0.(Option__Some[string]); ok {
 					if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.F1.(Option__Some[string]); ok {
- /*line types.mygo:4949:9*/						length := ast2.ParseArrayLength(__mygo_match___mygo_expr_6.F0)
- /*line types.mygo:4950:9*/						var __mygo_expr_12 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4950:12*/						if length < 0 {
- /*line types.mygo:4950:9*/							__mygo_expr_12 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("invalid Go array length: " + __mygo_match___mygo_expr_6.F0))
- /*line zz_types.gen.go:2869:1*/						} else {
- /*line types.mygo:4953:11*/							__mygo_expr_8 := goTypeNameWith(__mygo_match___mygo_expr_7.F0, pkg, typeParams)
+ /*line types.mygo:4983:9*/						length := ast2.ParseArrayLength(__mygo_match___mygo_expr_6.F0)
+ /*line types.mygo:4984:9*/						var __mygo_expr_12 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4984:12*/						if length < 0 {
+ /*line types.mygo:4984:9*/							__mygo_expr_12 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("invalid Go array length: " + __mygo_match___mygo_expr_6.F0))
+ /*line zz_types.gen.go:2881:1*/						} else {
+ /*line types.mygo:4987:11*/							__mygo_expr_8 := goTypeNameWith(__mygo_match___mygo_expr_7.F0, pkg, typeParams)
 							var __mygo_expr_9 Result[ast2.MonoType, ast2.Diagnostic]
 							if __mygo_match___mygo_expr_11, ok := __mygo_expr_8.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 								__mygo_expr_9 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TArray__Ctor(&__mygo_match___mygo_expr_11.F0, length))
- /*line zz_types.gen.go:2874:1*/							} else {
- /*line types.mygo:4953:11*/								if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2886:1*/							} else {
+ /*line types.mygo:4987:11*/								if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 									__mygo_expr_9 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_10.F0)
 								} else {
- /*line zz_types.gen.go:2878:1*/								}
+ /*line zz_types.gen.go:2890:1*/								}
 							}
- /*line types.mygo:4950:9*/							__mygo_expr_12 = __mygo_expr_9
- /*line zz_types.gen.go:2881:1*/						}
- /*line types.mygo:4947:5*/						__mygo_expr_5 = __mygo_expr_12
+ /*line types.mygo:4984:9*/							__mygo_expr_12 = __mygo_expr_9
+ /*line zz_types.gen.go:2893:1*/						}
+ /*line types.mygo:4981:5*/						__mygo_expr_5 = __mygo_expr_12
 					} else {
 						__mygo_expr_5 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("invalid Go array type: " + trimmed))
- /*line zz_types.gen.go:2885:1*/					}
- /*line types.mygo:4947:5*/				} else {
+ /*line zz_types.gen.go:2897:1*/					}
+ /*line types.mygo:4981:5*/				} else {
 					__mygo_expr_5 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("invalid Go array type: " + trimmed))
- /*line zz_types.gen.go:2888:1*/				}
- /*line types.mygo:4947:5*/				return __mygo_expr_5
- /*line zz_types.gen.go:2890:1*/			} else {
- /*line types.mygo:4962:8*/				if strings.HasPrefix(trimmed, "map[") {
- /*line types.mygo:4962:5*/					close_1 := matchingCloseIndex(trimmed, 3)
- /*line types.mygo:4964:10*/					if close_1 >= 0 {
- /*line types.mygo:4965:9*/						__mygo_expr_13 := struct {
- /*line types.mygo:4965:16*/							F0 Option[string]
+ /*line zz_types.gen.go:2900:1*/				}
+ /*line types.mygo:4981:5*/				return __mygo_expr_5
+ /*line zz_types.gen.go:2902:1*/			} else {
+ /*line types.mygo:4996:8*/				if strings.HasPrefix(trimmed, "map[") {
+ /*line types.mygo:4996:5*/					close_1 := matchingCloseIndex(trimmed, 3)
+ /*line types.mygo:4998:10*/					if close_1 >= 0 {
+ /*line types.mygo:4999:9*/						__mygo_expr_13 := struct {
+ /*line types.mygo:4999:16*/							F0 Option[string]
 							F1 Option[string]
 						}{F0: substring(trimmed, 4, close_1), F1: substring(trimmed, close_1+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))}
- /*line types.mygo:4965:9*/						var __mygo_expr_14 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:4999:9*/						var __mygo_expr_14 Result[ast2.MonoType, ast2.Diagnostic]
 						if __mygo_match___mygo_expr_15, ok := __mygo_expr_13.F0.(Option__Some[string]); ok {
 							if __mygo_match___mygo_expr_16, ok := __mygo_expr_13.F1.(Option__Some[string]); ok {
- /*line types.mygo:4967:13*/								__mygo_expr_17 := goTypeNameWith(__mygo_match___mygo_expr_15.F0, pkg, typeParams)
+ /*line types.mygo:5001:13*/								__mygo_expr_17 := goTypeNameWith(__mygo_match___mygo_expr_15.F0, pkg, typeParams)
 								var __mygo_expr_18 Result[ast2.MonoType, ast2.Diagnostic]
 								if __mygo_match___mygo_expr_20, ok := __mygo_expr_17.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4969:17*/									__mygo_expr_21 := goTypeNameWith(__mygo_match___mygo_expr_16.F0, pkg, typeParams)
+ /*line types.mygo:5003:17*/									__mygo_expr_21 := goTypeNameWith(__mygo_match___mygo_expr_16.F0, pkg, typeParams)
 									var __mygo_expr_22 Result[ast2.MonoType, ast2.Diagnostic]
 									if __mygo_match___mygo_expr_24, ok := __mygo_expr_21.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 										__mygo_expr_22 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Map")}[0], []ast2.MonoType{__mygo_match___mygo_expr_20.F0, __mygo_match___mygo_expr_24.F0}))
- /*line zz_types.gen.go:2908:1*/									} else {
- /*line types.mygo:4969:17*/										if __mygo_match___mygo_expr_23, ok := __mygo_expr_21.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2920:1*/									} else {
+ /*line types.mygo:5003:17*/										if __mygo_match___mygo_expr_23, ok := __mygo_expr_21.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 											__mygo_expr_22 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_23.F0)
 										} else {
- /*line zz_types.gen.go:2912:1*/										}
+ /*line zz_types.gen.go:2924:1*/										}
 									}
- /*line types.mygo:4967:13*/									__mygo_expr_18 = __mygo_expr_22
- /*line zz_types.gen.go:2915:1*/								} else {
- /*line types.mygo:4967:13*/									if __mygo_match___mygo_expr_19, ok := __mygo_expr_17.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5001:13*/									__mygo_expr_18 = __mygo_expr_22
+ /*line zz_types.gen.go:2927:1*/								} else {
+ /*line types.mygo:5001:13*/									if __mygo_match___mygo_expr_19, ok := __mygo_expr_17.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 										__mygo_expr_18 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_19.F0)
 									} else {
- /*line zz_types.gen.go:2919:1*/									}
+ /*line zz_types.gen.go:2931:1*/									}
 								}
- /*line types.mygo:4965:9*/								__mygo_expr_14 = __mygo_expr_18
+ /*line types.mygo:4999:9*/								__mygo_expr_14 = __mygo_expr_18
 							} else {
 								__mygo_expr_14 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed map type: " + trimmed))
- /*line zz_types.gen.go:2924:1*/							}
- /*line types.mygo:4965:9*/						} else {
+ /*line zz_types.gen.go:2936:1*/							}
+ /*line types.mygo:4999:9*/						} else {
 							__mygo_expr_14 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed map type: " + trimmed))
- /*line zz_types.gen.go:2927:1*/						}
- /*line types.mygo:4965:9*/						return __mygo_expr_14
- /*line types.mygo:4964:7*/					} else {
- /*line types.mygo:4980:9*/						return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated map type: " + trimmed))
- /*line zz_types.gen.go:2931:1*/					}
+ /*line zz_types.gen.go:2939:1*/						}
+ /*line types.mygo:4999:9*/						return __mygo_expr_14
+ /*line types.mygo:4998:7*/					} else {
+ /*line types.mygo:5014:9*/						return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated map type: " + trimmed))
+ /*line zz_types.gen.go:2943:1*/					}
 				} else {
- /*line types.mygo:4983:10*/					if strings.HasPrefix(trimmed, "*") {
- /*line types.mygo:4984:9*/						__mygo_expr_25 := goTypeNameWith(strings.TrimPrefix(trimmed, "*"), pkg, typeParams)
+ /*line types.mygo:5017:10*/					if strings.HasPrefix(trimmed, "*") {
+ /*line types.mygo:5018:9*/						__mygo_expr_25 := goTypeNameWith(strings.TrimPrefix(trimmed, "*"), pkg, typeParams)
 						var __mygo_expr_26 Result[ast2.MonoType, ast2.Diagnostic]
 						if __mygo_match___mygo_expr_28, ok := __mygo_expr_25.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 							__mygo_expr_26 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Ref")}[0], []ast2.MonoType{__mygo_match___mygo_expr_28.F0}))
- /*line zz_types.gen.go:2938:1*/						} else {
- /*line types.mygo:4984:9*/							if __mygo_match___mygo_expr_27, ok := __mygo_expr_25.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2950:1*/						} else {
+ /*line types.mygo:5018:9*/							if __mygo_match___mygo_expr_27, ok := __mygo_expr_25.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 								__mygo_expr_26 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_27.F0)
 							} else {
- /*line zz_types.gen.go:2942:1*/							}
+ /*line zz_types.gen.go:2954:1*/							}
 						}
- /*line types.mygo:4984:9*/						return __mygo_expr_26
- /*line zz_types.gen.go:2945:1*/					} else {
- /*line types.mygo:4988:13*/						if trimmed == "()" {
- /*line types.mygo:4989:9*/							return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
- /*line zz_types.gen.go:2948:1*/						} else {
- /*line types.mygo:4990:13*/							if isGoUnitStructSpelling(trimmed) {
- /*line types.mygo:4991:9*/								return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
- /*line zz_types.gen.go:2951:1*/							} else {
- /*line types.mygo:4993:9*/								__mygo_expr_29 := PrimitiveMyGoSpelling(trimmed)
+ /*line types.mygo:5018:9*/						return __mygo_expr_26
+ /*line zz_types.gen.go:2957:1*/					} else {
+ /*line types.mygo:5022:13*/						if trimmed == "()" {
+ /*line types.mygo:5023:9*/							return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
+ /*line zz_types.gen.go:2960:1*/						} else {
+ /*line types.mygo:5024:13*/							if isGoUnitStructSpelling(trimmed) {
+ /*line types.mygo:5025:9*/								return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
+ /*line zz_types.gen.go:2963:1*/							} else {
+ /*line types.mygo:5027:9*/								__mygo_expr_29 := PrimitiveMyGoSpelling(trimmed)
 								var __mygo_expr_30 Result[ast2.MonoType, ast2.Diagnostic]
 								if __mygo_match___mygo_expr_57, ok := __mygo_expr_29.(Option__Some[string]); ok {
 									__mygo_expr_30 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TCon__Ctor(__mygo_match___mygo_expr_57.F0))
- /*line zz_types.gen.go:2956:1*/								} else {
- /*line types.mygo:4993:9*/									if _, ok := __mygo_expr_29.(Option__None[string]); ok {
- /*line types.mygo:4996:13*/										var __mygo_expr_56 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:4996:16*/										if strings.HasPrefix(trimmed, "func(") {
- /*line types.mygo:4997:15*/											__mygo_expr_31 := goFuncTypeName(trimmed, pkg, typeParams)
+ /*line zz_types.gen.go:2968:1*/								} else {
+ /*line types.mygo:5027:9*/									if _, ok := __mygo_expr_29.(Option__None[string]); ok {
+ /*line types.mygo:5030:13*/										var __mygo_expr_56 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5030:16*/										if strings.HasPrefix(trimmed, "func(") {
+ /*line types.mygo:5031:15*/											__mygo_expr_31 := goFuncTypeName(trimmed, pkg, typeParams)
 											var __mygo_expr_32 Result[ast2.MonoType, ast2.Diagnostic]
 											if __mygo_match___mygo_expr_34, ok := __mygo_expr_31.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 												__mygo_expr_32 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_34.F0)
- /*line zz_types.gen.go:2964:1*/											} else {
- /*line types.mygo:4997:15*/												if __mygo_match___mygo_expr_33, ok := __mygo_expr_31.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2976:1*/											} else {
+ /*line types.mygo:5031:15*/												if __mygo_match___mygo_expr_33, ok := __mygo_expr_31.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 													__mygo_expr_32 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_33.F0)
 												} else {
- /*line zz_types.gen.go:2968:1*/												}
+ /*line zz_types.gen.go:2980:1*/												}
 											}
- /*line types.mygo:4996:13*/											__mygo_expr_56 = __mygo_expr_32
- /*line zz_types.gen.go:2971:1*/										} else {
- /*line types.mygo:5001:19*/											var __mygo_expr_55 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5001:19*/											if strings.HasPrefix(trimmed, "<-chan ") {
- /*line types.mygo:5002:15*/												__mygo_expr_35 := goTypeNameWith(strings.TrimPrefix(trimmed, "<-chan "), pkg, typeParams)
+ /*line types.mygo:5030:13*/											__mygo_expr_56 = __mygo_expr_32
+ /*line zz_types.gen.go:2983:1*/										} else {
+ /*line types.mygo:5035:19*/											var __mygo_expr_55 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5035:19*/											if strings.HasPrefix(trimmed, "<-chan ") {
+ /*line types.mygo:5036:15*/												__mygo_expr_35 := goTypeNameWith(strings.TrimPrefix(trimmed, "<-chan "), pkg, typeParams)
 												var __mygo_expr_36 Result[ast2.MonoType, ast2.Diagnostic]
 												if __mygo_match___mygo_expr_38, ok := __mygo_expr_35.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 													__mygo_expr_36 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("RecvChan")}[0], []ast2.MonoType{__mygo_match___mygo_expr_38.F0}))
- /*line zz_types.gen.go:2978:1*/												} else {
- /*line types.mygo:5002:15*/													if __mygo_match___mygo_expr_37, ok := __mygo_expr_35.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:2990:1*/												} else {
+ /*line types.mygo:5036:15*/													if __mygo_match___mygo_expr_37, ok := __mygo_expr_35.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 														__mygo_expr_36 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_37.F0)
 													} else {
- /*line zz_types.gen.go:2982:1*/													}
+ /*line zz_types.gen.go:2994:1*/													}
 												}
- /*line types.mygo:5001:19*/												__mygo_expr_55 = __mygo_expr_36
- /*line zz_types.gen.go:2985:1*/											} else {
- /*line types.mygo:5008:19*/												var __mygo_expr_54 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5008:19*/												if strings.HasPrefix(trimmed, "chan<- ") {
- /*line types.mygo:5009:15*/													__mygo_expr_39 := goTypeNameWith(strings.TrimPrefix(trimmed, "chan<- "), pkg, typeParams)
+ /*line types.mygo:5035:19*/												__mygo_expr_55 = __mygo_expr_36
+ /*line zz_types.gen.go:2997:1*/											} else {
+ /*line types.mygo:5042:19*/												var __mygo_expr_54 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5042:19*/												if strings.HasPrefix(trimmed, "chan<- ") {
+ /*line types.mygo:5043:15*/													__mygo_expr_39 := goTypeNameWith(strings.TrimPrefix(trimmed, "chan<- "), pkg, typeParams)
 													var __mygo_expr_40 Result[ast2.MonoType, ast2.Diagnostic]
 													if __mygo_match___mygo_expr_42, ok := __mygo_expr_39.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 														__mygo_expr_40 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("SendChan")}[0], []ast2.MonoType{__mygo_match___mygo_expr_42.F0}))
- /*line zz_types.gen.go:2992:1*/													} else {
- /*line types.mygo:5009:15*/														if __mygo_match___mygo_expr_41, ok := __mygo_expr_39.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:3004:1*/													} else {
+ /*line types.mygo:5043:15*/														if __mygo_match___mygo_expr_41, ok := __mygo_expr_39.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 															__mygo_expr_40 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_41.F0)
 														} else {
- /*line zz_types.gen.go:2996:1*/														}
+ /*line zz_types.gen.go:3008:1*/														}
 													}
- /*line types.mygo:5008:19*/													__mygo_expr_54 = __mygo_expr_40
- /*line zz_types.gen.go:2999:1*/												} else {
- /*line types.mygo:5015:19*/													var __mygo_expr_53 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5015:19*/													if strings.HasPrefix(trimmed, "chan ") {
- /*line types.mygo:5016:15*/														__mygo_expr_43 := goTypeNameWith(strings.TrimPrefix(trimmed, "chan "), pkg, typeParams)
+ /*line types.mygo:5042:19*/													__mygo_expr_54 = __mygo_expr_40
+ /*line zz_types.gen.go:3011:1*/												} else {
+ /*line types.mygo:5049:19*/													var __mygo_expr_53 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5049:19*/													if strings.HasPrefix(trimmed, "chan ") {
+ /*line types.mygo:5050:15*/														__mygo_expr_43 := goTypeNameWith(strings.TrimPrefix(trimmed, "chan "), pkg, typeParams)
 														var __mygo_expr_44 Result[ast2.MonoType, ast2.Diagnostic]
 														if __mygo_match___mygo_expr_46, ok := __mygo_expr_43.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 															__mygo_expr_44 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Chan")}[0], []ast2.MonoType{__mygo_match___mygo_expr_46.F0}))
- /*line zz_types.gen.go:3006:1*/														} else {
- /*line types.mygo:5016:15*/															if __mygo_match___mygo_expr_45, ok := __mygo_expr_43.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:3018:1*/														} else {
+ /*line types.mygo:5050:15*/															if __mygo_match___mygo_expr_45, ok := __mygo_expr_43.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 																__mygo_expr_44 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_45.F0)
 															} else {
- /*line zz_types.gen.go:3010:1*/															}
+ /*line zz_types.gen.go:3022:1*/															}
 														}
- /*line types.mygo:5015:19*/														__mygo_expr_53 = __mygo_expr_44
- /*line zz_types.gen.go:3013:1*/													} else {
- /*line types.mygo:5022:19*/														var __mygo_expr_52 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5022:19*/														if trimmed == "interface{}" {
- /*line types.mygo:5022:19*/															__mygo_expr_52 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TCon__Ctor("Any"))
- /*line zz_types.gen.go:3017:1*/														} else {
- /*line types.mygo:5025:15*/															__mygo_expr_47 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(typeParams, trimmed)
+ /*line types.mygo:5049:19*/														__mygo_expr_53 = __mygo_expr_44
+ /*line zz_types.gen.go:3025:1*/													} else {
+ /*line types.mygo:5056:19*/														var __mygo_expr_52 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5056:19*/														if trimmed == "interface{}" {
+ /*line types.mygo:5056:19*/															__mygo_expr_52 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TCon__Ctor("Any"))
+ /*line zz_types.gen.go:3029:1*/														} else {
+ /*line types.mygo:5059:15*/															__mygo_expr_47 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(typeParams, trimmed)
 															var __mygo_expr_48 Result[ast2.MonoType, ast2.Diagnostic]
 															if __mygo_match___mygo_expr_51, ok := __mygo_expr_47.(Option__Some[int]); ok {
 																__mygo_expr_48 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TParam__Ctor(__mygo_match___mygo_expr_51.F0))
- /*line zz_types.gen.go:3022:1*/															} else {
- /*line types.mygo:5025:15*/																if _, ok := __mygo_expr_47.(Option__None[int]); ok {
- /*line types.mygo:5028:19*/																	var __mygo_expr_49 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line zz_types.gen.go:3034:1*/															} else {
+ /*line types.mygo:5059:15*/																if _, ok := __mygo_expr_47.(Option__None[int]); ok {
+ /*line types.mygo:5062:19*/																	var __mygo_expr_49 Result[ast2.MonoType, ast2.Diagnostic]
 																	if __mygo_match___mygo_expr_50, ok := pkg.(Option__Some[GoPackageEntry]); ok {
 																		__mygo_expr_49 = goPackageTypeForNameWith(trimmed, __mygo_match___mygo_expr_50.F0, typeParams)
 																	} else {
 																		if _, ok := pkg.(Option__None[GoPackageEntry]); ok {
 																			__mygo_expr_49 = goUnqualifiedGoTypeName(trimmed, typeParams)
 																		} else {
- /*line zz_types.gen.go:3031:1*/																		}
+ /*line zz_types.gen.go:3043:1*/																		}
 																	}
- /*line types.mygo:5025:15*/																	__mygo_expr_48 = __mygo_expr_49
+ /*line types.mygo:5059:15*/																	__mygo_expr_48 = __mygo_expr_49
 																} else {
- /*line zz_types.gen.go:3035:1*/																}
+ /*line zz_types.gen.go:3047:1*/																}
 															}
- /*line types.mygo:5022:19*/															__mygo_expr_52 = __mygo_expr_48
- /*line zz_types.gen.go:3038:1*/														}
- /*line types.mygo:5015:19*/														__mygo_expr_53 = __mygo_expr_52
- /*line zz_types.gen.go:3040:1*/													}
- /*line types.mygo:5008:19*/													__mygo_expr_54 = __mygo_expr_53
- /*line zz_types.gen.go:3042:1*/												}
- /*line types.mygo:5001:19*/												__mygo_expr_55 = __mygo_expr_54
- /*line zz_types.gen.go:3044:1*/											}
- /*line types.mygo:4996:13*/											__mygo_expr_56 = __mygo_expr_55
- /*line zz_types.gen.go:3046:1*/										}
- /*line types.mygo:4993:9*/										__mygo_expr_30 = __mygo_expr_56
+ /*line types.mygo:5056:19*/															__mygo_expr_52 = __mygo_expr_48
+ /*line zz_types.gen.go:3050:1*/														}
+ /*line types.mygo:5049:19*/														__mygo_expr_53 = __mygo_expr_52
+ /*line zz_types.gen.go:3052:1*/													}
+ /*line types.mygo:5042:19*/													__mygo_expr_54 = __mygo_expr_53
+ /*line zz_types.gen.go:3054:1*/												}
+ /*line types.mygo:5035:19*/												__mygo_expr_55 = __mygo_expr_54
+ /*line zz_types.gen.go:3056:1*/											}
+ /*line types.mygo:5030:13*/											__mygo_expr_56 = __mygo_expr_55
+ /*line zz_types.gen.go:3058:1*/										}
+ /*line types.mygo:5027:9*/										__mygo_expr_30 = __mygo_expr_56
 									} else {
- /*line zz_types.gen.go:3049:1*/									}
+ /*line zz_types.gen.go:3061:1*/									}
 								}
- /*line types.mygo:4993:9*/								return __mygo_expr_30
- /*line zz_types.gen.go:3052:1*/							}
+ /*line types.mygo:5027:9*/								return __mygo_expr_30
+ /*line zz_types.gen.go:3064:1*/							}
 						}
 					}
 				}
@@ -3057,85 +3069,85 @@ import . "github.com/mygo-lang/mygo/prelude"
 		}
 	}
 }
- /*line types.mygo:5047:1*/func isAnonymousGoTypeSpelling(trimmed string) bool {
- /*line types.mygo:5048:3*/	if strings.HasPrefix(trimmed, "interface{") {
- /*line types.mygo:5049:5*/		if trimmed == "interface{}" {
- /*line types.mygo:5050:7*/			return false
- /*line types.mygo:5049:5*/		} else {
- /*line types.mygo:5052:7*/			return matchingCloseIndex(trimmed, 9) == MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed)-1
- /*line zz_types.gen.go:3066:1*/		}
- /*line types.mygo:5048:3*/	} else {
- /*line types.mygo:5054:9*/		if strings.HasPrefix(trimmed, "struct{") && !isGoUnitStructSpelling(trimmed) {
- /*line types.mygo:5055:5*/			return matchingCloseIndex(trimmed, 6) == MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed)-1
- /*line types.mygo:5054:9*/		} else {
- /*line types.mygo:5057:5*/			return false
- /*line zz_types.gen.go:3072:1*/		}
+ /*line types.mygo:5081:1*/func isAnonymousGoTypeSpelling(trimmed string) bool {
+ /*line types.mygo:5082:3*/	if strings.HasPrefix(trimmed, "interface{") {
+ /*line types.mygo:5083:5*/		if trimmed == "interface{}" {
+ /*line types.mygo:5084:7*/			return false
+ /*line types.mygo:5083:5*/		} else {
+ /*line types.mygo:5086:7*/			return matchingCloseIndex(trimmed, 9) == MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed)-1
+ /*line zz_types.gen.go:3078:1*/		}
+ /*line types.mygo:5082:3*/	} else {
+ /*line types.mygo:5088:9*/		if strings.HasPrefix(trimmed, "struct{") && !isGoUnitStructSpelling(trimmed) {
+ /*line types.mygo:5089:5*/			return matchingCloseIndex(trimmed, 6) == MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed)-1
+ /*line types.mygo:5088:9*/		} else {
+ /*line types.mygo:5091:5*/			return false
+ /*line zz_types.gen.go:3084:1*/		}
 	}
 }
- /*line types.mygo:5061:1*/func goAnonymousOwnerPath(pkg Option[GoPackageEntry]) string {
- /*line types.mygo:5062:3*/	var __mygo_expr_0 string
+ /*line types.mygo:5095:1*/func goAnonymousOwnerPath(pkg Option[GoPackageEntry]) string {
+ /*line types.mygo:5096:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_1, ok := pkg.(Option__Some[GoPackageEntry]); ok {
 		__mygo_expr_0 = strings.TrimPrefix(__mygo_match___mygo_expr_1.F0.Path, "go:")
 	} else {
 		if _, ok := pkg.(Option__None[GoPackageEntry]); ok {
 			__mygo_expr_0 = ""
 		} else {
- /*line zz_types.gen.go:3083:1*/		}
+ /*line zz_types.gen.go:3095:1*/		}
 	}
- /*line types.mygo:5062:3*/	return __mygo_expr_0
- /*line zz_types.gen.go:3086:1*/}
- /*line types.mygo:5068:1*/func goAnonymousMonoType(spelling string, ownerPath string) ast2.MonoType {
- /*line types.mygo:5384:1*/	return ast2.MonoType__TQualifiedName__Ctor("go:anonymous:"+ownerPath, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(spelling)}[0])
- /*line zz_types.gen.go:3089:1*/}
- /*line types.mygo:5081:1*/func goUnqualifiedGoTypeName(name string, typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5096:3*/	return __mygo_expr_0
+ /*line zz_types.gen.go:3098:1*/}
+ /*line types.mygo:5102:1*/func goAnonymousMonoType(spelling string, ownerPath string) ast2.MonoType {
+ /*line types.mygo:5418:1*/	return ast2.MonoType__TQualifiedName__Ctor("go:anonymous:"+ownerPath, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(spelling)}[0])
+ /*line zz_types.gen.go:3101:1*/}
+ /*line types.mygo:5115:1*/func goUnqualifiedGoTypeName(name string, typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
 	dot := strings.Index(name, ".")
- /*line types.mygo:5086:6*/	if dot > 0 && dot+1 < MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) {
- /*line types.mygo:5087:5*/		__mygo_expr_0 := struct {
- /*line types.mygo:5087:12*/			F0 Option[string]
+ /*line types.mygo:5120:6*/	if dot > 0 && dot+1 < MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name) {
+ /*line types.mygo:5121:5*/		__mygo_expr_0 := struct {
+ /*line types.mygo:5121:12*/			F0 Option[string]
 			F1 Option[string]
 		}{F0: substring(name, 0, dot), F1: substring(name, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name))}
- /*line types.mygo:5087:5*/		var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5121:5*/		var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.F0.(Option__Some[string]); ok {
 			if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.F1.(Option__Some[string]); ok {
 				__mygo_expr_1 = goQualifiedGoTypeName(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_3.F0, None[string](), None[GoPackageEntry](), typeParams)
 			} else {
 				__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
- /*line zz_types.gen.go:3103:1*/			}
- /*line types.mygo:5087:5*/		} else {
+ /*line zz_types.gen.go:3115:1*/			}
+ /*line types.mygo:5121:5*/		} else {
 			__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
- /*line zz_types.gen.go:3106:1*/		}
- /*line types.mygo:5087:5*/		return __mygo_expr_1
- /*line types.mygo:5086:3*/	} else {
- /*line types.mygo:5094:5*/		return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
- /*line zz_types.gen.go:3110:1*/	}
+ /*line zz_types.gen.go:3118:1*/		}
+ /*line types.mygo:5121:5*/		return __mygo_expr_1
+ /*line types.mygo:5120:3*/	} else {
+ /*line types.mygo:5128:5*/		return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
+ /*line zz_types.gen.go:3122:1*/	}
 }
- /*line types.mygo:5105:1*/func goQualifiedGoTypeName(qualifier string, member string, ownPath Option[string], pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5139:1*/func goQualifiedGoTypeName(qualifier string, member string, ownPath Option[string], pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
 	memberTrimmed := strings.TrimSpace(member)
 	opened := strings.Index(memberTrimmed, "[")
- /*line types.mygo:5114:6*/	if opened < 0 {
- /*line types.mygo:5115:16*/		var __mygo_expr_0 string
+ /*line types.mygo:5148:6*/	if opened < 0 {
+ /*line types.mygo:5149:16*/		var __mygo_expr_0 string
 		if __mygo_match___mygo_expr_2, ok := ownPath.(Option__Some[string]); ok {
 			__mygo_expr_0 = __mygo_match___mygo_expr_2.F0
 		} else {
 			if _, ok := ownPath.(Option__None[string]); ok {
- /*line types.mygo:5118:9*/				var __mygo_expr_1 string
+ /*line types.mygo:5152:9*/				var __mygo_expr_1 string
 				if strings.HasPrefix(qualifier, "go:") {
 					__mygo_expr_1 = "go:" + strings.ReplaceAll(strings.TrimPrefix(qualifier, "go:"), "%2E", ".")
 				} else {
 					__mygo_expr_1 = "go:" + qualifier
- /*line zz_types.gen.go:3126:1*/				}
- /*line types.mygo:5115:16*/				__mygo_expr_0 = __mygo_expr_1
+ /*line zz_types.gen.go:3138:1*/				}
+ /*line types.mygo:5149:16*/				__mygo_expr_0 = __mygo_expr_1
 			} else {
- /*line zz_types.gen.go:3129:1*/			}
+ /*line zz_types.gen.go:3141:1*/			}
 		}
- /*line types.mygo:5114:3*/		path := __mygo_expr_0
- /*line types.mygo:5129:5*/		return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TQualifiedName__Ctor(path, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(memberTrimmed)}[0]))
- /*line zz_types.gen.go:3133:1*/	} else {
- /*line types.mygo:5114:3*/		close := matchingCloseIndex(memberTrimmed, opened)
- /*line types.mygo:5132:8*/		if close < 0 {
- /*line types.mygo:5133:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated generic type argument: " + memberTrimmed))
- /*line zz_types.gen.go:3137:1*/		} else {
- /*line types.mygo:5135:18*/			__mygo_expr_3 := substring(memberTrimmed, 0, opened)
+ /*line types.mygo:5148:3*/		path := __mygo_expr_0
+ /*line types.mygo:5163:5*/		return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TQualifiedName__Ctor(path, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(memberTrimmed)}[0]))
+ /*line zz_types.gen.go:3145:1*/	} else {
+ /*line types.mygo:5148:3*/		close := matchingCloseIndex(memberTrimmed, opened)
+ /*line types.mygo:5166:8*/		if close < 0 {
+ /*line types.mygo:5167:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated generic type argument: " + memberTrimmed))
+ /*line zz_types.gen.go:3149:1*/		} else {
+ /*line types.mygo:5169:18*/			__mygo_expr_3 := substring(memberTrimmed, 0, opened)
 			var __mygo_expr_4 string
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[string]); ok {
 				__mygo_expr_4 = strings.TrimSpace(__mygo_match___mygo_expr_5.F0)
@@ -3143,10 +3155,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_3.(Option__None[string]); ok {
 					__mygo_expr_4 = ""
 				} else {
- /*line zz_types.gen.go:3146:1*/				}
+ /*line zz_types.gen.go:3158:1*/				}
 			}
- /*line types.mygo:5132:5*/			base := __mygo_expr_4
- /*line types.mygo:5139:19*/			__mygo_expr_6 := substring(memberTrimmed, opened+1, close)
+ /*line types.mygo:5166:5*/			base := __mygo_expr_4
+ /*line types.mygo:5173:19*/			__mygo_expr_6 := substring(memberTrimmed, opened+1, close)
 			var __mygo_expr_7 string
 			if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[string]); ok {
 				__mygo_expr_7 = __mygo_match___mygo_expr_8.F0
@@ -3154,47 +3166,47 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_6.(Option__None[string]); ok {
 					__mygo_expr_7 = ""
 				} else {
- /*line zz_types.gen.go:3157:1*/				}
+ /*line zz_types.gen.go:3169:1*/				}
 			}
- /*line types.mygo:5132:5*/			inner := __mygo_expr_7
+ /*line types.mygo:5166:5*/			inner := __mygo_expr_7
 			argParts := splitGoTopLevelCommas(inner)
- /*line types.mygo:5144:7*/			__mygo_expr_9 := goFuncPartTypes(argParts, pkg, typeParams, 0, []ast2.MonoType{})
+ /*line types.mygo:5178:7*/			__mygo_expr_9 := goFuncPartTypes(argParts, pkg, typeParams, 0, []ast2.MonoType{})
 			var __mygo_expr_10 Result[ast2.MonoType, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_12, ok := __mygo_expr_9.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5146:22*/				var __mygo_expr_13 string
+ /*line types.mygo:5180:22*/				var __mygo_expr_13 string
 				if __mygo_match___mygo_expr_15, ok := ownPath.(Option__Some[string]); ok {
 					__mygo_expr_13 = __mygo_match___mygo_expr_15.F0
 				} else {
 					if _, ok := ownPath.(Option__None[string]); ok {
- /*line types.mygo:5149:15*/						var __mygo_expr_14 string
+ /*line types.mygo:5183:15*/						var __mygo_expr_14 string
 						if strings.HasPrefix(qualifier, "go:") {
 							__mygo_expr_14 = "go:" + strings.ReplaceAll(strings.TrimPrefix(qualifier, "go:"), "%2E", ".")
 						} else {
 							__mygo_expr_14 = "go:" + qualifier
- /*line zz_types.gen.go:3174:1*/						}
- /*line types.mygo:5146:22*/						__mygo_expr_13 = __mygo_expr_14
+ /*line zz_types.gen.go:3186:1*/						}
+ /*line types.mygo:5180:22*/						__mygo_expr_13 = __mygo_expr_14
 					} else {
- /*line zz_types.gen.go:3177:1*/					}
+ /*line zz_types.gen.go:3189:1*/					}
 				}
- /*line types.mygo:5146:11*/				path_1 := __mygo_expr_13
- /*line types.mygo:5144:7*/				__mygo_expr_10 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TQualifiedName__Ctor(path_1, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(base)}[0])}[0], __mygo_match___mygo_expr_12.F0))
- /*line zz_types.gen.go:3181:1*/			} else {
- /*line types.mygo:5144:7*/				if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5180:11*/				path_1 := __mygo_expr_13
+ /*line types.mygo:5178:7*/				__mygo_expr_10 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TQualifiedName__Ctor(path_1, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(base)}[0])}[0], __mygo_match___mygo_expr_12.F0))
+ /*line zz_types.gen.go:3193:1*/			} else {
+ /*line types.mygo:5178:7*/				if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_10 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_11.F0)
 				} else {
- /*line zz_types.gen.go:3185:1*/				}
+ /*line zz_types.gen.go:3197:1*/				}
 			}
- /*line types.mygo:5144:7*/			return __mygo_expr_10
- /*line zz_types.gen.go:3188:1*/		}
+ /*line types.mygo:5178:7*/			return __mygo_expr_10
+ /*line zz_types.gen.go:3200:1*/		}
 	}
 }
- /*line types.mygo:5169:1*/func goQualifiedMemberInPackage(pkg GoPackageEntry, member string) bool {
+ /*line types.mygo:5203:1*/func goQualifiedMemberInPackage(pkg GoPackageEntry, member string) bool {
 	opened := strings.Index(member, "[")
 	var __mygo_expr_3 string
- /*line types.mygo:5171:17*/	if opened < 0 {
- /*line types.mygo:5169:1*/		__mygo_expr_3 = member
- /*line zz_types.gen.go:3196:1*/	} else {
- /*line types.mygo:5174:5*/		__mygo_expr_0 := substring(member, 0, opened)
+ /*line types.mygo:5205:17*/	if opened < 0 {
+ /*line types.mygo:5203:1*/		__mygo_expr_3 = member
+ /*line zz_types.gen.go:3208:1*/	} else {
+ /*line types.mygo:5208:5*/		__mygo_expr_0 := substring(member, 0, opened)
 		var __mygo_expr_1 string
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3202,27 +3214,27 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				__mygo_expr_1 = member
 			} else {
- /*line zz_types.gen.go:3205:1*/			}
+ /*line zz_types.gen.go:3217:1*/			}
 		}
- /*line types.mygo:5169:1*/		__mygo_expr_3 = __mygo_expr_1
- /*line zz_types.gen.go:3208:1*/	}
- /*line types.mygo:5169:1*/	base := __mygo_expr_3
- /*line types.mygo:5179:3*/	return goPackageHasType(pkg, strings.TrimSpace(base))
- /*line zz_types.gen.go:3211:1*/}
- /*line types.mygo:5182:1*/func goTypeParamMap(params []string) map[string]int {
- /*line types.mygo:5183:3*/	return goTypeParamMapInto(params, 0, map[string]int{})
- /*line zz_types.gen.go:3214:1*/}
- /*line types.mygo:5186:1*/func goTypeParamMapInto(params []string, position int, out map[string]int) map[string]int {
+ /*line types.mygo:5203:1*/		__mygo_expr_3 = __mygo_expr_1
+ /*line zz_types.gen.go:3220:1*/	}
+ /*line types.mygo:5203:1*/	base := __mygo_expr_3
+ /*line types.mygo:5213:3*/	return goPackageHasType(pkg, strings.TrimSpace(base))
+ /*line zz_types.gen.go:3223:1*/}
+ /*line types.mygo:5216:1*/func goTypeParamMap(params []string) map[string]int {
+ /*line types.mygo:5217:3*/	return goTypeParamMapInto(params, 0, map[string]int{})
+ /*line zz_types.gen.go:3226:1*/}
+ /*line types.mygo:5220:1*/func goTypeParamMapInto(params []string, position int, out map[string]int) map[string]int {
 	return __mygo_mt_typeinference2_goTypeParamMapInto(params, position, out, 0)
- /*line zz_types.gen.go:3217:1*/}
- /*line types.mygo:5208:1*/func goPackageOwnName(pkg GoPackageEntry) string {
- /*line types.mygo:5209:6*/	if pkg.GoName != "" {
- /*line types.mygo:5210:5*/		return pkg.GoName
- /*line zz_types.gen.go:3221:1*/	} else {
- /*line types.mygo:5209:3*/		path := MygoIN6StringM10TrimPrefix(pkg.Path, "go:")
+ /*line zz_types.gen.go:3229:1*/}
+ /*line types.mygo:5242:1*/func goPackageOwnName(pkg GoPackageEntry) string {
+ /*line types.mygo:5243:6*/	if pkg.GoName != "" {
+ /*line types.mygo:5244:5*/		return pkg.GoName
+ /*line zz_types.gen.go:3233:1*/	} else {
+ /*line types.mygo:5243:3*/		path := MygoIN6StringM10TrimPrefix(pkg.Path, "go:")
 		slash := strings.LastIndex(path, "/")
- /*line types.mygo:5214:8*/		if slash >= 0 {
- /*line types.mygo:5215:7*/			__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(path, slash+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(path))
+ /*line types.mygo:5248:8*/		if slash >= 0 {
+ /*line types.mygo:5249:7*/			__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(path, slash+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(path))
 			var __mygo_expr_1 string
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 				__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3230,16 +3242,16 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 					__mygo_expr_1 = path
 				} else {
- /*line zz_types.gen.go:3233:1*/				}
+ /*line zz_types.gen.go:3245:1*/				}
 			}
- /*line types.mygo:5215:7*/			return __mygo_expr_1
- /*line types.mygo:5214:5*/		} else {
- /*line types.mygo:5220:7*/			return path
- /*line zz_types.gen.go:3238:1*/		}
+ /*line types.mygo:5249:7*/			return __mygo_expr_1
+ /*line types.mygo:5248:5*/		} else {
+ /*line types.mygo:5254:7*/			return path
+ /*line zz_types.gen.go:3250:1*/		}
 	}
 }
- /*line types.mygo:5226:1*/func goCharAt(s string, index int) string {
- /*line types.mygo:5227:3*/	__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(s, index, index+1)
+ /*line types.mygo:5260:1*/func goCharAt(s string, index int) string {
+ /*line types.mygo:5261:3*/	__mygo_expr_0 := MygoIT10IIndexableFN15StringByteIndexGN6StringN3IntN4ByteEM5Slice(s, index, index+1)
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3247,41 +3259,41 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 			__mygo_expr_1 = ""
 		} else {
- /*line zz_types.gen.go:3250:1*/		}
+ /*line zz_types.gen.go:3262:1*/		}
 	}
- /*line types.mygo:5227:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:3253:1*/}
- /*line types.mygo:5233:1*/func isGoOpenBracket(ch string) bool {
- /*line types.mygo:5234:3*/	return ch == "(" || ch == "[" || ch == "{"
- /*line zz_types.gen.go:3256:1*/}
- /*line types.mygo:5237:1*/func isGoCloseBracket(ch string) bool {
- /*line types.mygo:5238:3*/	return ch == ")" || ch == "]" || ch == "}"
- /*line zz_types.gen.go:3259:1*/}
- /*line types.mygo:5243:1*/func matchingCloseIndex(s string, open int) int {
- /*line types.mygo:5244:3*/	return matchingCloseIndexAt(s, open+1, 1)
- /*line zz_types.gen.go:3262:1*/}
- /*line types.mygo:5247:1*/func matchingCloseIndexAt(s string, index int, depth int) int {
-	return __mygo_mt_typeinference2_matchingCloseIndexAt(s, index, depth, 0)
+ /*line types.mygo:5261:3*/	return __mygo_expr_1
  /*line zz_types.gen.go:3265:1*/}
- /*line types.mygo:5269:1*/func firstTopLevelSpace(s string) int {
- /*line types.mygo:5270:3*/	return firstTopLevelSpaceAt(s, 0, 0)
+ /*line types.mygo:5267:1*/func isGoOpenBracket(ch string) bool {
+ /*line types.mygo:5268:3*/	return ch == "(" || ch == "[" || ch == "{"
  /*line zz_types.gen.go:3268:1*/}
- /*line types.mygo:5273:1*/func firstTopLevelSpaceAt(s string, index int, depth int) int {
-	return __mygo_mt_typeinference2_firstTopLevelSpaceAt(s, index, depth, 0)
+ /*line types.mygo:5271:1*/func isGoCloseBracket(ch string) bool {
+ /*line types.mygo:5272:3*/	return ch == ")" || ch == "]" || ch == "}"
  /*line zz_types.gen.go:3271:1*/}
- /*line types.mygo:5295:1*/func splitGoTopLevelCommas(s string) []string {
- /*line types.mygo:5296:3*/	return splitGoTopLevelCommasFrom(s, 0, 0, 0, []string{})
+ /*line types.mygo:5277:1*/func matchingCloseIndex(s string, open int) int {
+ /*line types.mygo:5278:3*/	return matchingCloseIndexAt(s, open+1, 1)
  /*line zz_types.gen.go:3274:1*/}
- /*line types.mygo:5299:1*/func splitGoTopLevelCommasFrom(s string, elemStart int, index int, depth int, out []string) []string {
-	return __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(s, elemStart, index, depth, out, 0)
+ /*line types.mygo:5281:1*/func matchingCloseIndexAt(s string, index int, depth int) int {
+	return __mygo_mt_typeinference2_matchingCloseIndexAt(s, index, depth, 0)
  /*line zz_types.gen.go:3277:1*/}
- /*line types.mygo:5345:1*/func goFuncPartTypeText(part string) string {
+ /*line types.mygo:5303:1*/func firstTopLevelSpace(s string) int {
+ /*line types.mygo:5304:3*/	return firstTopLevelSpaceAt(s, 0, 0)
+ /*line zz_types.gen.go:3280:1*/}
+ /*line types.mygo:5307:1*/func firstTopLevelSpaceAt(s string, index int, depth int) int {
+	return __mygo_mt_typeinference2_firstTopLevelSpaceAt(s, index, depth, 0)
+ /*line zz_types.gen.go:3283:1*/}
+ /*line types.mygo:5329:1*/func splitGoTopLevelCommas(s string) []string {
+ /*line types.mygo:5330:3*/	return splitGoTopLevelCommasFrom(s, 0, 0, 0, []string{})
+ /*line zz_types.gen.go:3286:1*/}
+ /*line types.mygo:5333:1*/func splitGoTopLevelCommasFrom(s string, elemStart int, index int, depth int, out []string) []string {
+	return __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(s, elemStart, index, depth, out, 0)
+ /*line zz_types.gen.go:3289:1*/}
+ /*line types.mygo:5379:1*/func goFuncPartTypeText(part string) string {
 	trimmed := strings.TrimSpace(part)
 	sep := firstTopLevelSpace(trimmed)
- /*line types.mygo:5348:6*/	if sep < 0 {
- /*line types.mygo:5349:5*/		return trimmed
- /*line zz_types.gen.go:3283:1*/	} else {
- /*line types.mygo:5351:23*/		__mygo_expr_0 := substring(trimmed, sep+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))
+ /*line types.mygo:5382:6*/	if sep < 0 {
+ /*line types.mygo:5383:5*/		return trimmed
+ /*line zz_types.gen.go:3295:1*/	} else {
+ /*line types.mygo:5385:23*/		__mygo_expr_0 := substring(trimmed, sep+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))
 		var __mygo_expr_1 string
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3289,24 +3301,24 @@ import . "github.com/mygo-lang/mygo/prelude"
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				__mygo_expr_1 = trimmed
 			} else {
- /*line zz_types.gen.go:3292:1*/			}
+ /*line zz_types.gen.go:3304:1*/			}
 		}
- /*line types.mygo:5351:5*/		return strings.TrimSpace(__mygo_expr_1)
- /*line zz_types.gen.go:3295:1*/	}
+ /*line types.mygo:5385:5*/		return strings.TrimSpace(__mygo_expr_1)
+ /*line zz_types.gen.go:3307:1*/	}
 }
- /*line types.mygo:5359:1*/func goFuncPartTypes(parts []string, pkg Option[GoPackageEntry], typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5393:1*/func goFuncPartTypes(parts []string, pkg Option[GoPackageEntry], typeParams map[string]int, index int, out []ast2.MonoType) Result[[]ast2.MonoType, ast2.Diagnostic] {
 	return __mygo_mt_typeinference2_goFuncPartTypes(parts, pkg, typeParams, index, out, 0)
- /*line zz_types.gen.go:3299:1*/}
- /*line types.mygo:5384:1*/func goFuncResultTypeName(resultsText string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:5389:6*/	if resultsText == "" {
- /*line types.mygo:5390:5*/		return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
- /*line zz_types.gen.go:3303:1*/	} else {
- /*line types.mygo:5392:8*/		if strings.HasPrefix(resultsText, "(") {
- /*line types.mygo:5392:5*/			close := matchingCloseIndex(resultsText, 0)
- /*line types.mygo:5394:10*/			if close < 0 {
- /*line types.mygo:5395:9*/				return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated Go func results: " + resultsText))
- /*line zz_types.gen.go:3308:1*/			} else {
- /*line types.mygo:5397:21*/				__mygo_expr_0 := substring(resultsText, 1, close)
+ /*line zz_types.gen.go:3311:1*/}
+ /*line types.mygo:5418:1*/func goFuncResultTypeName(resultsText string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5423:6*/	if resultsText == "" {
+ /*line types.mygo:5424:5*/		return Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TUnit__Ctor())
+ /*line zz_types.gen.go:3315:1*/	} else {
+ /*line types.mygo:5426:8*/		if strings.HasPrefix(resultsText, "(") {
+ /*line types.mygo:5426:5*/			close := matchingCloseIndex(resultsText, 0)
+ /*line types.mygo:5428:10*/			if close < 0 {
+ /*line types.mygo:5429:9*/				return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated Go func results: " + resultsText))
+ /*line zz_types.gen.go:3320:1*/			} else {
+ /*line types.mygo:5431:21*/				__mygo_expr_0 := substring(resultsText, 1, close)
 				var __mygo_expr_1 string
 				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 					__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3314,14 +3326,14 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 						__mygo_expr_1 = ""
 					} else {
- /*line zz_types.gen.go:3317:1*/					}
+ /*line zz_types.gen.go:3329:1*/					}
 				}
- /*line types.mygo:5394:7*/				inner := __mygo_expr_1
+ /*line types.mygo:5428:7*/				inner := __mygo_expr_1
 				parts := splitGoTopLevelCommas(inner)
- /*line types.mygo:5402:9*/				__mygo_expr_3 := goFuncPartTypes(parts, pkg, typeParams, 0, []ast2.MonoType{})
+ /*line types.mygo:5436:9*/				__mygo_expr_3 := goFuncPartTypes(parts, pkg, typeParams, 0, []ast2.MonoType{})
 				var __mygo_expr_4 Result[ast2.MonoType, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5404:13*/					__mygo_expr_7 := goSignatureResultShape(__mygo_match___mygo_expr_6.F0)
+ /*line types.mygo:5438:13*/					__mygo_expr_7 := goSignatureResultShape(__mygo_match___mygo_expr_6.F0)
 					var __mygo_expr_8 Result[ast2.MonoType, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[ast2.MonoType]); ok {
 						__mygo_expr_8 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_9.F0)
@@ -3329,22 +3341,22 @@ import . "github.com/mygo-lang/mygo/prelude"
 						if _, ok := __mygo_expr_7.(Option__None[ast2.MonoType]); ok {
 							__mygo_expr_8 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go func results"))
 						} else {
- /*line zz_types.gen.go:3332:1*/						}
+ /*line zz_types.gen.go:3344:1*/						}
 					}
- /*line types.mygo:5402:9*/					__mygo_expr_4 = __mygo_expr_8
- /*line zz_types.gen.go:3335:1*/				} else {
- /*line types.mygo:5402:9*/					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5436:9*/					__mygo_expr_4 = __mygo_expr_8
+ /*line zz_types.gen.go:3347:1*/				} else {
+ /*line types.mygo:5436:9*/					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 						__mygo_expr_4 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_5.F0)
 					} else {
- /*line zz_types.gen.go:3339:1*/					}
+ /*line zz_types.gen.go:3351:1*/					}
 				}
- /*line types.mygo:5402:9*/				return __mygo_expr_4
- /*line zz_types.gen.go:3342:1*/			}
+ /*line types.mygo:5436:9*/				return __mygo_expr_4
+ /*line zz_types.gen.go:3354:1*/			}
 		} else {
- /*line types.mygo:5413:7*/			__mygo_expr_10 := goTypeNameWith(resultsText, pkg, typeParams)
+ /*line types.mygo:5447:7*/			__mygo_expr_10 := goTypeNameWith(resultsText, pkg, typeParams)
 			var __mygo_expr_11 Result[ast2.MonoType, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_13, ok := __mygo_expr_10.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5415:11*/				__mygo_expr_14 := goSignatureResultShape([]ast2.MonoType{__mygo_match___mygo_expr_13.F0})
+ /*line types.mygo:5449:11*/				__mygo_expr_14 := goSignatureResultShape([]ast2.MonoType{__mygo_match___mygo_expr_13.F0})
 				var __mygo_expr_15 Result[ast2.MonoType, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_15 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_16.F0)
@@ -3352,33 +3364,33 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_14.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_15 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go func result"))
 					} else {
- /*line zz_types.gen.go:3355:1*/					}
+ /*line zz_types.gen.go:3367:1*/					}
 				}
- /*line types.mygo:5413:7*/				__mygo_expr_11 = __mygo_expr_15
- /*line zz_types.gen.go:3358:1*/			} else {
- /*line types.mygo:5413:7*/				if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5447:7*/				__mygo_expr_11 = __mygo_expr_15
+ /*line zz_types.gen.go:3370:1*/			} else {
+ /*line types.mygo:5447:7*/				if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_11 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_12.F0)
 				} else {
- /*line zz_types.gen.go:3362:1*/				}
+ /*line zz_types.gen.go:3374:1*/				}
 			}
- /*line types.mygo:5413:7*/			return __mygo_expr_11
- /*line zz_types.gen.go:3365:1*/		}
+ /*line types.mygo:5447:7*/			return __mygo_expr_11
+ /*line zz_types.gen.go:3377:1*/		}
 	}
 }
- /*line types.mygo:5426:1*/func isGoUnitStructSpelling(name string) bool {
+ /*line types.mygo:5460:1*/func isGoUnitStructSpelling(name string) bool {
 	compact := strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(name), " ", ""), "\t", "")
- /*line types.mygo:5428:3*/	return compact == "struct{}"
- /*line zz_types.gen.go:3371:1*/}
- /*line types.mygo:5435:1*/func goFuncTypeName(name string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5462:3*/	return compact == "struct{}"
+ /*line zz_types.gen.go:3383:1*/}
+ /*line types.mygo:5469:1*/func goFuncTypeName(name string, pkg Option[GoPackageEntry], typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
 	open := strings.Index(name, "(")
- /*line types.mygo:5441:6*/	if open < 0 {
- /*line types.mygo:5442:5*/		return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go func type: " + name))
- /*line zz_types.gen.go:3376:1*/	} else {
- /*line types.mygo:5441:3*/		close := matchingCloseIndex(name, open)
- /*line types.mygo:5445:8*/		if close < 0 {
- /*line types.mygo:5446:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated Go func type: " + name))
- /*line zz_types.gen.go:3380:1*/		} else {
- /*line types.mygo:5448:24*/			__mygo_expr_0 := substring(name, open+1, close)
+ /*line types.mygo:5475:6*/	if open < 0 {
+ /*line types.mygo:5476:5*/		return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go func type: " + name))
+ /*line zz_types.gen.go:3388:1*/	} else {
+ /*line types.mygo:5475:3*/		close := matchingCloseIndex(name, open)
+ /*line types.mygo:5479:8*/		if close < 0 {
+ /*line types.mygo:5480:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unterminated Go func type: " + name))
+ /*line zz_types.gen.go:3392:1*/		} else {
+ /*line types.mygo:5482:24*/			__mygo_expr_0 := substring(name, open+1, close)
 			var __mygo_expr_1 string
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 				__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
@@ -3386,10 +3398,10 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 					__mygo_expr_1 = ""
 				} else {
- /*line zz_types.gen.go:3389:1*/				}
+ /*line zz_types.gen.go:3401:1*/				}
 			}
- /*line types.mygo:5445:5*/			paramsText := __mygo_expr_1
- /*line types.mygo:5452:43*/			__mygo_expr_3 := substring(name, close+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name))
+ /*line types.mygo:5479:5*/			paramsText := __mygo_expr_1
+ /*line types.mygo:5486:43*/			__mygo_expr_3 := substring(name, close+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(name))
 			var __mygo_expr_4 string
 			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[string]); ok {
 				__mygo_expr_4 = __mygo_match___mygo_expr_5.F0
@@ -3397,98 +3409,98 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_3.(Option__None[string]); ok {
 					__mygo_expr_4 = ""
 				} else {
- /*line zz_types.gen.go:3400:1*/				}
+ /*line zz_types.gen.go:3412:1*/				}
 			}
- /*line types.mygo:5445:5*/			resultsText := strings.TrimSpace(__mygo_expr_4)
+ /*line types.mygo:5479:5*/			resultsText := strings.TrimSpace(__mygo_expr_4)
 			paramParts := splitGoTopLevelCommas(paramsText)
- /*line types.mygo:5458:7*/			__mygo_expr_6 := goFuncPartTypes(paramParts, pkg, typeParams, 0, []ast2.MonoType{})
+ /*line types.mygo:5492:7*/			__mygo_expr_6 := goFuncPartTypes(paramParts, pkg, typeParams, 0, []ast2.MonoType{})
 			var __mygo_expr_7 Result[ast2.MonoType, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_9, ok := __mygo_expr_6.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5460:11*/				__mygo_expr_10 := goFuncResultTypeName(resultsText, pkg, typeParams)
+ /*line types.mygo:5494:11*/				__mygo_expr_10 := goFuncResultTypeName(resultsText, pkg, typeParams)
 				var __mygo_expr_11 Result[ast2.MonoType, ast2.Diagnostic]
 				if __mygo_match___mygo_expr_13, ok := __mygo_expr_10.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_11 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_9.F0, &__mygo_match___mygo_expr_13.F0))
- /*line zz_types.gen.go:3411:1*/				} else {
- /*line types.mygo:5460:11*/					if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:3423:1*/				} else {
+ /*line types.mygo:5494:11*/					if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 						__mygo_expr_11 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_12.F0)
 					} else {
- /*line zz_types.gen.go:3415:1*/					}
+ /*line zz_types.gen.go:3427:1*/					}
 				}
- /*line types.mygo:5458:7*/				__mygo_expr_7 = __mygo_expr_11
- /*line zz_types.gen.go:3418:1*/			} else {
- /*line types.mygo:5458:7*/				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5492:7*/				__mygo_expr_7 = __mygo_expr_11
+ /*line zz_types.gen.go:3430:1*/			} else {
+ /*line types.mygo:5492:7*/				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_7 = Err[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_8.F0)
 				} else {
- /*line zz_types.gen.go:3422:1*/				}
+ /*line zz_types.gen.go:3434:1*/				}
 			}
- /*line types.mygo:5458:7*/			return __mygo_expr_7
- /*line zz_types.gen.go:3425:1*/		}
+ /*line types.mygo:5492:7*/			return __mygo_expr_7
+ /*line zz_types.gen.go:3437:1*/		}
 	}
 }
- /*line types.mygo:5471:1*/func goPackageTypeForNameWith(name string, pkg GoPackageEntry, typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5505:1*/func goPackageTypeForNameWith(name string, pkg GoPackageEntry, typeParams map[string]int) Result[ast2.MonoType, ast2.Diagnostic] {
 	trimmed := strings.TrimSpace(name)
 	dot := strings.Index(trimmed, ".")
- /*line types.mygo:5478:6*/	if dot > 0 && dot+1 < MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed) {
- /*line types.mygo:5479:5*/		__mygo_expr_0 := struct {
- /*line types.mygo:5479:12*/			F0 Option[string]
+ /*line types.mygo:5512:6*/	if dot > 0 && dot+1 < MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed) {
+ /*line types.mygo:5513:5*/		__mygo_expr_0 := struct {
+ /*line types.mygo:5513:12*/			F0 Option[string]
 			F1 Option[string]
 		}{F0: substring(trimmed, 0, dot), F1: substring(trimmed, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))}
- /*line types.mygo:5479:5*/		var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5513:5*/		var __mygo_expr_1 Result[ast2.MonoType, ast2.Diagnostic]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.F0.(Option__Some[string]); ok {
 			if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.F1.(Option__Some[string]); ok {
- /*line types.mygo:5481:9*/				var __mygo_expr_7 Result[ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5481:25*/				if __mygo_match___mygo_expr_2.F0 == goPackageOwnName(pkg) && goQualifiedMemberInPackage(pkg, __mygo_match___mygo_expr_3.F0) {
- /*line types.mygo:5485:11*/					__mygo_expr_4 := goPackageOwnMemberType(pkg, __mygo_match___mygo_expr_3.F0, typeParams)
+ /*line types.mygo:5515:9*/				var __mygo_expr_7 Result[ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5515:25*/				if __mygo_match___mygo_expr_2.F0 == goPackageOwnName(pkg) && goQualifiedMemberInPackage(pkg, __mygo_match___mygo_expr_3.F0) {
+ /*line types.mygo:5519:11*/					__mygo_expr_4 := goPackageOwnMemberType(pkg, __mygo_match___mygo_expr_3.F0, typeParams)
 					var __mygo_expr_5 Result[ast2.MonoType, ast2.Diagnostic]
 					if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
 						__mygo_expr_5 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:3445:1*/					} else {
- /*line types.mygo:5485:11*/						if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:3457:1*/					} else {
+ /*line types.mygo:5519:11*/						if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
 							__mygo_expr_5 = goQualifiedGoTypeName(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_3.F0, Some[string](pkg.Path), Some[GoPackageEntry](pkg), typeParams)
 						} else {
- /*line zz_types.gen.go:3449:1*/						}
+ /*line zz_types.gen.go:3461:1*/						}
 					}
- /*line types.mygo:5481:9*/					__mygo_expr_7 = __mygo_expr_5
- /*line zz_types.gen.go:3452:1*/				} else {
- /*line types.mygo:5481:9*/					__mygo_expr_7 = goQualifiedGoTypeName(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_3.F0, None[string](), None[GoPackageEntry](), typeParams)
- /*line zz_types.gen.go:3454:1*/				}
- /*line types.mygo:5479:5*/				__mygo_expr_1 = __mygo_expr_7
+ /*line types.mygo:5515:9*/					__mygo_expr_7 = __mygo_expr_5
+ /*line zz_types.gen.go:3464:1*/				} else {
+ /*line types.mygo:5515:9*/					__mygo_expr_7 = goQualifiedGoTypeName(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_3.F0, None[string](), None[GoPackageEntry](), typeParams)
+ /*line zz_types.gen.go:3466:1*/				}
+ /*line types.mygo:5513:5*/				__mygo_expr_1 = __mygo_expr_7
 			} else {
 				__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
- /*line zz_types.gen.go:3458:1*/			}
- /*line types.mygo:5479:5*/		} else {
+ /*line zz_types.gen.go:3470:1*/			}
+ /*line types.mygo:5513:5*/		} else {
 			__mygo_expr_1 = Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unresolved Go type name: " + name))
- /*line zz_types.gen.go:3461:1*/		}
- /*line types.mygo:5479:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:3463:1*/	} else {
- /*line types.mygo:5500:8*/		if goPackageHasType(pkg, trimmed) {
- /*line types.mygo:5501:7*/			__mygo_expr_8 := goPackageOwnMemberType(pkg, trimmed, typeParams)
+ /*line zz_types.gen.go:3473:1*/		}
+ /*line types.mygo:5513:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:3475:1*/	} else {
+ /*line types.mygo:5534:8*/		if goPackageHasType(pkg, trimmed) {
+ /*line types.mygo:5535:7*/			__mygo_expr_8 := goPackageOwnMemberType(pkg, trimmed, typeParams)
 			var __mygo_expr_9 Result[ast2.MonoType, ast2.Diagnostic]
 			if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Option__Some[ast2.MonoType]); ok {
 				__mygo_expr_9 = Ok[ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_10.F0)
- /*line zz_types.gen.go:3469:1*/			} else {
- /*line types.mygo:5501:7*/				if _, ok := __mygo_expr_8.(Option__None[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:3481:1*/			} else {
+ /*line types.mygo:5535:7*/				if _, ok := __mygo_expr_8.(Option__None[ast2.MonoType]); ok {
 					__mygo_expr_9 = Ok[ast2.MonoType, ast2.Diagnostic](ast2.MonoType__TQualifiedName__Ctor(pkg.Path, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor(trimmed)}[0]))
 				} else {
- /*line zz_types.gen.go:3473:1*/				}
+ /*line zz_types.gen.go:3485:1*/				}
 			}
- /*line types.mygo:5501:7*/			return __mygo_expr_9
- /*line types.mygo:5500:5*/		} else {
- /*line types.mygo:5508:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unknown type " + trimmed + " in package " + pkg.Path))
- /*line zz_types.gen.go:3478:1*/		}
+ /*line types.mygo:5535:7*/			return __mygo_expr_9
+ /*line types.mygo:5534:5*/		} else {
+ /*line types.mygo:5542:7*/			return Err[ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("unknown type " + trimmed + " in package " + pkg.Path))
+ /*line zz_types.gen.go:3490:1*/		}
 	}
 }
- /*line types.mygo:5519:1*/func goPackageOwnMemberType(pkg GoPackageEntry, member string, typeParams map[string]int) Option[ast2.MonoType] {
+ /*line types.mygo:5553:1*/func goPackageOwnMemberType(pkg GoPackageEntry, member string, typeParams map[string]int) Option[ast2.MonoType] {
 	opened := strings.Index(member, "[")
- /*line types.mygo:5525:6*/	if opened >= 0 {
- /*line types.mygo:5526:5*/		return None[ast2.MonoType]()
- /*line zz_types.gen.go:3485:1*/	} else {
- /*line types.mygo:5528:5*/		__mygo_expr_0 := goPackageTypeUnderlying(pkg, member)
+ /*line types.mygo:5559:6*/	if opened >= 0 {
+ /*line types.mygo:5560:5*/		return None[ast2.MonoType]()
+ /*line zz_types.gen.go:3497:1*/	} else {
+ /*line types.mygo:5562:5*/		__mygo_expr_0 := goPackageTypeUnderlying(pkg, member)
 		var __mygo_expr_1 Option[ast2.MonoType]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:5530:9*/			var __mygo_expr_6 Option[ast2.MonoType]
- /*line types.mygo:5530:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "func(") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "chan ") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "chan<- ") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "<-chan ") {
- /*line types.mygo:5534:11*/				__mygo_expr_3 := goTypeNameWith(__mygo_match___mygo_expr_2.F0, Some[GoPackageEntry](pkg), typeParams)
+ /*line types.mygo:5564:9*/			var __mygo_expr_6 Option[ast2.MonoType]
+ /*line types.mygo:5564:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "func(") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "chan ") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "chan<- ") || strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "<-chan ") {
+ /*line types.mygo:5568:11*/				__mygo_expr_3 := goTypeNameWith(__mygo_match___mygo_expr_2.F0, Some[GoPackageEntry](pkg), typeParams)
 				var __mygo_expr_4 Option[ast2.MonoType]
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
 					__mygo_expr_4 = Some[ast2.MonoType](__mygo_match___mygo_expr_5.F0)
@@ -3496,47 +3508,47 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_3.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
 						__mygo_expr_4 = None[ast2.MonoType]()
 					} else {
- /*line zz_types.gen.go:3499:1*/					}
+ /*line zz_types.gen.go:3511:1*/					}
 				}
- /*line types.mygo:5530:9*/				__mygo_expr_6 = __mygo_expr_4
+ /*line types.mygo:5564:9*/				__mygo_expr_6 = __mygo_expr_4
 			} else {
 				__mygo_expr_6 = None[ast2.MonoType]()
- /*line zz_types.gen.go:3504:1*/			}
- /*line types.mygo:5528:5*/			__mygo_expr_1 = __mygo_expr_6
+ /*line zz_types.gen.go:3516:1*/			}
+ /*line types.mygo:5562:5*/			__mygo_expr_1 = __mygo_expr_6
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 				__mygo_expr_1 = None[ast2.MonoType]()
 			} else {
- /*line zz_types.gen.go:3510:1*/			}
+ /*line zz_types.gen.go:3522:1*/			}
 		}
- /*line types.mygo:5528:5*/		return __mygo_expr_1
- /*line zz_types.gen.go:3513:1*/	}
+ /*line types.mygo:5562:5*/		return __mygo_expr_1
+ /*line zz_types.gen.go:3525:1*/	}
 }
- /*line types.mygo:5547:1*/func goPackageHasType(pkg GoPackageEntry, name string) bool {
- /*line types.mygo:5548:3*/	return goPackageHasTypeInto(pkg.Types, name, 0)
- /*line zz_types.gen.go:3517:1*/}
- /*line types.mygo:5551:1*/func goPackageHasTypeInto(types []GoTypeSignature, name string, index int) bool {
+ /*line types.mygo:5581:1*/func goPackageHasType(pkg GoPackageEntry, name string) bool {
+ /*line types.mygo:5582:3*/	return goPackageHasTypeInto(pkg.Types, name, 0)
+ /*line zz_types.gen.go:3529:1*/}
+ /*line types.mygo:5585:1*/func goPackageHasTypeInto(types []GoTypeSignature, name string, index int) bool {
 	return __mygo_mt_typeinference2_goPackageHasTypeInto(types, name, index, 0)
- /*line zz_types.gen.go:3520:1*/}
- /*line types.mygo:5573:1*/func goPackageTypeUnderlying(pkg GoPackageEntry, name string) Option[string] {
- /*line types.mygo:5574:3*/	return goPackageTypeUnderlyingInto(pkg.Types, name, 0)
- /*line zz_types.gen.go:3523:1*/}
- /*line types.mygo:5580:1*/func GoCallbackErrorReturnArity(typeName string, pkg GoPackageEntry) int {
+ /*line zz_types.gen.go:3532:1*/}
+ /*line types.mygo:5607:1*/func goPackageTypeUnderlying(pkg GoPackageEntry, name string) Option[string] {
+ /*line types.mygo:5608:3*/	return goPackageTypeUnderlyingInto(pkg.Types, name, 0)
+ /*line zz_types.gen.go:3535:1*/}
+ /*line types.mygo:5614:1*/func GoCallbackErrorReturnArity(typeName string, pkg GoPackageEntry) int {
 	trimmed := strings.TrimSpace(typeName)
 	var __mygo_expr_7 Option[string]
- /*line types.mygo:5582:23*/	if strings.HasPrefix(trimmed, "func(") {
- /*line types.mygo:5580:1*/		__mygo_expr_7 = Some[string](trimmed)
- /*line zz_types.gen.go:3529:1*/	} else {
- /*line types.mygo:5585:5*/		__mygo_expr_0 := goPackageTypeUnderlying(pkg, trimmed)
+ /*line types.mygo:5616:23*/	if strings.HasPrefix(trimmed, "func(") {
+ /*line types.mygo:5614:1*/		__mygo_expr_7 = Some[string](trimmed)
+ /*line zz_types.gen.go:3541:1*/	} else {
+ /*line types.mygo:5619:5*/		__mygo_expr_0 := goPackageTypeUnderlying(pkg, trimmed)
 		var __mygo_expr_1 Option[string]
 		if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Option__Some[string]); ok {
 			__mygo_expr_1 = Some[string](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:3534:1*/		} else {
- /*line types.mygo:5585:5*/			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:5588:9*/				dot := strings.LastIndex(trimmed, ".")
- /*line types.mygo:5589:9*/				var __mygo_expr_5 Option[string]
- /*line types.mygo:5589:12*/				if dot >= 0 {
- /*line types.mygo:5590:11*/					__mygo_expr_2 := substring(trimmed, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))
+ /*line zz_types.gen.go:3546:1*/		} else {
+ /*line types.mygo:5619:5*/			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
+ /*line types.mygo:5622:9*/				dot := strings.LastIndex(trimmed, ".")
+ /*line types.mygo:5623:9*/				var __mygo_expr_5 Option[string]
+ /*line types.mygo:5623:12*/				if dot >= 0 {
+ /*line types.mygo:5624:11*/					__mygo_expr_2 := substring(trimmed, dot+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(trimmed))
 					var __mygo_expr_3 Option[string]
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[string]); ok {
 						__mygo_expr_3 = goPackageTypeUnderlying(pkg, __mygo_match___mygo_expr_4.F0)
@@ -3544,37 +3556,37 @@ import . "github.com/mygo-lang/mygo/prelude"
 						if _, ok := __mygo_expr_2.(Option__None[string]); ok {
 							__mygo_expr_3 = None[string]()
 						} else {
- /*line zz_types.gen.go:3547:1*/						}
+ /*line zz_types.gen.go:3559:1*/						}
 					}
- /*line types.mygo:5589:9*/					__mygo_expr_5 = __mygo_expr_3
+ /*line types.mygo:5623:9*/					__mygo_expr_5 = __mygo_expr_3
 				} else {
 					__mygo_expr_5 = None[string]()
- /*line zz_types.gen.go:3552:1*/				}
- /*line types.mygo:5585:5*/				__mygo_expr_1 = __mygo_expr_5
+ /*line zz_types.gen.go:3564:1*/				}
+ /*line types.mygo:5619:5*/				__mygo_expr_1 = __mygo_expr_5
 			} else {
- /*line zz_types.gen.go:3555:1*/			}
+ /*line zz_types.gen.go:3567:1*/			}
 		}
- /*line types.mygo:5580:1*/		__mygo_expr_7 = __mygo_expr_1
- /*line zz_types.gen.go:3558:1*/	}
- /*line types.mygo:5580:1*/	underlying := __mygo_expr_7
- /*line types.mygo:5600:3*/	var __mygo_expr_8 int
+ /*line types.mygo:5614:1*/		__mygo_expr_7 = __mygo_expr_1
+ /*line zz_types.gen.go:3570:1*/	}
+ /*line types.mygo:5614:1*/	underlying := __mygo_expr_7
+ /*line types.mygo:5634:3*/	var __mygo_expr_8 int
 	if _, ok := underlying.(Option__None[string]); ok {
 		__mygo_expr_8 = 0
- /*line zz_types.gen.go:3563:1*/	} else {
- /*line types.mygo:5600:3*/		if __mygo_match___mygo_expr_9, ok := underlying.(Option__Some[string]); ok {
- /*line types.mygo:5603:7*/			open := strings.Index(__mygo_match___mygo_expr_9.F0, "(")
+ /*line zz_types.gen.go:3575:1*/	} else {
+ /*line types.mygo:5634:3*/		if __mygo_match___mygo_expr_9, ok := underlying.(Option__Some[string]); ok {
+ /*line types.mygo:5637:7*/			open := strings.Index(__mygo_match___mygo_expr_9.F0, "(")
 			var __mygo_expr_10 int
- /*line types.mygo:5604:22*/			if open < 0 {
- /*line types.mygo:5603:7*/				__mygo_expr_10 = -1
- /*line zz_types.gen.go:3569:1*/			} else {
- /*line types.mygo:5603:7*/				__mygo_expr_10 = matchingCloseIndex(__mygo_match___mygo_expr_9.F0, open)
- /*line zz_types.gen.go:3571:1*/			}
- /*line types.mygo:5603:7*/			close := __mygo_expr_10
- /*line types.mygo:5609:7*/			var __mygo_expr_21 int
- /*line types.mygo:5609:10*/			if close < 0 {
- /*line types.mygo:5609:7*/				__mygo_expr_21 = 0
- /*line zz_types.gen.go:3576:1*/			} else {
- /*line types.mygo:5612:41*/				__mygo_expr_11 := substring(__mygo_match___mygo_expr_9.F0, close+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_9.F0))
+ /*line types.mygo:5638:22*/			if open < 0 {
+ /*line types.mygo:5637:7*/				__mygo_expr_10 = -1
+ /*line zz_types.gen.go:3581:1*/			} else {
+ /*line types.mygo:5637:7*/				__mygo_expr_10 = matchingCloseIndex(__mygo_match___mygo_expr_9.F0, open)
+ /*line zz_types.gen.go:3583:1*/			}
+ /*line types.mygo:5637:7*/			close := __mygo_expr_10
+ /*line types.mygo:5643:7*/			var __mygo_expr_21 int
+ /*line types.mygo:5643:10*/			if close < 0 {
+ /*line types.mygo:5643:7*/				__mygo_expr_21 = 0
+ /*line zz_types.gen.go:3588:1*/			} else {
+ /*line types.mygo:5646:41*/				__mygo_expr_11 := substring(__mygo_match___mygo_expr_9.F0, close+1, MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_match___mygo_expr_9.F0))
 				var __mygo_expr_12 string
 				if __mygo_match___mygo_expr_13, ok := __mygo_expr_11.(Option__Some[string]); ok {
 					__mygo_expr_12 = __mygo_match___mygo_expr_13.F0
@@ -3582,21 +3594,21 @@ import . "github.com/mygo-lang/mygo/prelude"
 					if _, ok := __mygo_expr_11.(Option__None[string]); ok {
 						__mygo_expr_12 = ""
 					} else {
- /*line zz_types.gen.go:3585:1*/					}
+ /*line zz_types.gen.go:3597:1*/					}
 				}
- /*line types.mygo:5612:9*/				results := strings.TrimSpace(__mygo_expr_12)
- /*line types.mygo:5617:9*/				var __mygo_expr_20 int
- /*line types.mygo:5617:12*/				if results == "error" {
- /*line types.mygo:5617:9*/					__mygo_expr_20 = 1
- /*line zz_types.gen.go:3591:1*/				} else {
- /*line types.mygo:5619:15*/					var __mygo_expr_19 int
- /*line types.mygo:5619:15*/					if strings.HasPrefix(results, "(") {
- /*line types.mygo:5620:11*/						resultClose := matchingCloseIndex(results, 0)
- /*line types.mygo:5621:11*/						var __mygo_expr_18 int
- /*line types.mygo:5621:14*/						if resultClose < 0 {
- /*line types.mygo:5621:11*/							__mygo_expr_18 = 0
- /*line zz_types.gen.go:3598:1*/						} else {
- /*line types.mygo:5624:25*/							__mygo_expr_14 := substring(results, 1, resultClose)
+ /*line types.mygo:5646:9*/				results := strings.TrimSpace(__mygo_expr_12)
+ /*line types.mygo:5651:9*/				var __mygo_expr_20 int
+ /*line types.mygo:5651:12*/				if results == "error" {
+ /*line types.mygo:5651:9*/					__mygo_expr_20 = 1
+ /*line zz_types.gen.go:3603:1*/				} else {
+ /*line types.mygo:5653:15*/					var __mygo_expr_19 int
+ /*line types.mygo:5653:15*/					if strings.HasPrefix(results, "(") {
+ /*line types.mygo:5654:11*/						resultClose := matchingCloseIndex(results, 0)
+ /*line types.mygo:5655:11*/						var __mygo_expr_18 int
+ /*line types.mygo:5655:14*/						if resultClose < 0 {
+ /*line types.mygo:5655:11*/							__mygo_expr_18 = 0
+ /*line zz_types.gen.go:3610:1*/						} else {
+ /*line types.mygo:5658:25*/							__mygo_expr_14 := substring(results, 1, resultClose)
 							var __mygo_expr_15 string
 							if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Option__Some[string]); ok {
 								__mygo_expr_15 = strings.ReplaceAll(strings.ReplaceAll(strings.TrimSpace(__mygo_match___mygo_expr_16.F0), " ", ""), "\t", "")
@@ -3604,167 +3616,167 @@ import . "github.com/mygo-lang/mygo/prelude"
 								if _, ok := __mygo_expr_14.(Option__None[string]); ok {
 									__mygo_expr_15 = ""
 								} else {
- /*line zz_types.gen.go:3607:1*/								}
+ /*line zz_types.gen.go:3619:1*/								}
 							}
- /*line types.mygo:5624:13*/							inner := __mygo_expr_15
- /*line types.mygo:5630:13*/							var __mygo_expr_17 int
+ /*line types.mygo:5658:13*/							inner := __mygo_expr_15
+ /*line types.mygo:5664:13*/							var __mygo_expr_17 int
 							if inner == "struct{},error" {
 								__mygo_expr_17 = 2
 							} else {
 								__mygo_expr_17 = 0
- /*line zz_types.gen.go:3615:1*/							}
- /*line types.mygo:5621:11*/							__mygo_expr_18 = __mygo_expr_17
- /*line zz_types.gen.go:3617:1*/						}
- /*line types.mygo:5619:15*/						__mygo_expr_19 = __mygo_expr_18
+ /*line zz_types.gen.go:3627:1*/							}
+ /*line types.mygo:5655:11*/							__mygo_expr_18 = __mygo_expr_17
+ /*line zz_types.gen.go:3629:1*/						}
+ /*line types.mygo:5653:15*/						__mygo_expr_19 = __mygo_expr_18
 					} else {
 						__mygo_expr_19 = 0
- /*line zz_types.gen.go:3621:1*/					}
- /*line types.mygo:5617:9*/					__mygo_expr_20 = __mygo_expr_19
- /*line zz_types.gen.go:3623:1*/				}
- /*line types.mygo:5609:7*/				__mygo_expr_21 = __mygo_expr_20
- /*line zz_types.gen.go:3625:1*/			}
- /*line types.mygo:5600:3*/			__mygo_expr_8 = __mygo_expr_21
+ /*line zz_types.gen.go:3633:1*/					}
+ /*line types.mygo:5651:9*/					__mygo_expr_20 = __mygo_expr_19
+ /*line zz_types.gen.go:3635:1*/				}
+ /*line types.mygo:5643:7*/				__mygo_expr_21 = __mygo_expr_20
+ /*line zz_types.gen.go:3637:1*/			}
+ /*line types.mygo:5634:3*/			__mygo_expr_8 = __mygo_expr_21
 		} else {
- /*line zz_types.gen.go:3628:1*/		}
+ /*line zz_types.gen.go:3640:1*/		}
 	}
- /*line types.mygo:5600:3*/	return __mygo_expr_8
- /*line zz_types.gen.go:3631:1*/}
- /*line types.mygo:5646:1*/func goPackageTypeSignatureFor(pkg GoPackageEntry, name string, index int) Option[GoTypeSignature] {
+ /*line types.mygo:5634:3*/	return __mygo_expr_8
+ /*line zz_types.gen.go:3643:1*/}
+ /*line types.mygo:5680:1*/func goPackageTypeSignatureFor(pkg GoPackageEntry, name string, index int) Option[GoTypeSignature] {
 	return __mygo_mt_typeinference2_goPackageTypeSignatureFor(pkg, name, index, 0)
- /*line zz_types.gen.go:3634:1*/}
- /*line types.mygo:5667:1*/func goPackageTypeUnderlyingInto(types []GoTypeSignature, name string, index int) Option[string] {
+ /*line zz_types.gen.go:3646:1*/}
+ /*line types.mygo:5701:1*/func goPackageTypeUnderlyingInto(types []GoTypeSignature, name string, index int) Option[string] {
 	return __mygo_mt_typeinference2_goPackageTypeUnderlyingInto(types, name, index, 0)
- /*line zz_types.gen.go:3637:1*/}
- /*line types.mygo:5692:1*/func goVariadicParamTypesWithPackage(names []string, pkg GoPackageEntry, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
- /*line types.mygo:5697:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(names, pkg, typeParams)
+ /*line zz_types.gen.go:3649:1*/}
+ /*line types.mygo:5726:1*/func goVariadicParamTypesWithPackage(names []string, pkg GoPackageEntry, typeParams map[string]int) Result[[]ast2.MonoType, ast2.Diagnostic] {
+ /*line types.mygo:5731:3*/	__mygo_expr_0 := goSignatureTypesWithPackage(names, pkg, typeParams)
 	var __mygo_expr_1 Result[[]ast2.MonoType, ast2.Diagnostic]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5699:7*/		var __mygo_expr_7 Result[[]ast2.MonoType, ast2.Diagnostic]
- /*line types.mygo:5699:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
- /*line types.mygo:5699:7*/			__mygo_expr_7 = Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line zz_types.gen.go:3645:1*/		} else {
- /*line types.mygo:5702:9*/			lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) - 1
- /*line types.mygo:5703:9*/			__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, lastIndex)
+ /*line types.mygo:5733:7*/		var __mygo_expr_7 Result[[]ast2.MonoType, ast2.Diagnostic]
+ /*line types.mygo:5733:10*/		if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
+ /*line types.mygo:5733:7*/			__mygo_expr_7 = Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line zz_types.gen.go:3657:1*/		} else {
+ /*line types.mygo:5736:9*/			lastIndex := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) - 1
+ /*line types.mygo:5737:9*/			__mygo_expr_4 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, lastIndex)
 			var __mygo_expr_5 Result[[]ast2.MonoType, ast2.Diagnostic]
 			if _, ok := __mygo_expr_4.(Option__None[ast2.MonoType]); ok {
 				__mygo_expr_5 = Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("malformed Go variadic signature: missing final parameter type"))
- /*line zz_types.gen.go:3651:1*/			} else {
- /*line types.mygo:5703:9*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_types.gen.go:3663:1*/			} else {
+ /*line types.mygo:5737:9*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.MonoType]); ok {
 					__mygo_expr_5 = Ok[[]ast2.MonoType, ast2.Diagnostic](replaceGoParamTypes(__mygo_match___mygo_expr_3.F0, lastIndex, goVariadicElementType(__mygo_match___mygo_expr_6.F0)))
 				} else {
- /*line zz_types.gen.go:3655:1*/				}
+ /*line zz_types.gen.go:3667:1*/				}
 			}
- /*line types.mygo:5699:7*/			__mygo_expr_7 = __mygo_expr_5
- /*line zz_types.gen.go:3658:1*/		}
- /*line types.mygo:5697:3*/		__mygo_expr_1 = __mygo_expr_7
- /*line zz_types.gen.go:3660:1*/	} else {
- /*line types.mygo:5697:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5733:7*/			__mygo_expr_7 = __mygo_expr_5
+ /*line zz_types.gen.go:3670:1*/		}
+ /*line types.mygo:5731:3*/		__mygo_expr_1 = __mygo_expr_7
+ /*line zz_types.gen.go:3672:1*/	} else {
+ /*line types.mygo:5731:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]ast2.MonoType, ast2.Diagnostic]); ok {
 			__mygo_expr_1 = Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:3664:1*/		}
+ /*line zz_types.gen.go:3676:1*/		}
 	}
- /*line types.mygo:5697:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:3667:1*/}
- /*line types.mygo:5716:1*/func flattenPkgDecls(files []PkgDeclSource, index int, out []ast2.Decl) []ast2.Decl {
+ /*line types.mygo:5731:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:3679:1*/}
+ /*line types.mygo:5750:1*/func flattenPkgDecls(files []PkgDeclSource, index int, out []ast2.Decl) []ast2.Decl {
 	return __mygo_mt_typeinference2_flattenPkgDecls(files, index, out, 0)
- /*line zz_types.gen.go:3670:1*/}
- /*line types.mygo:5731:1*/func namedImplNames(decls []ast2.Decl, index int, out []string) []string {
+ /*line zz_types.gen.go:3682:1*/}
+ /*line types.mygo:5765:1*/func namedImplNames(decls []ast2.Decl, index int, out []string) []string {
 	return __mygo_mt_typeinference2_namedImplNames(decls, index, out, 0)
- /*line zz_types.gen.go:3673:1*/}
- /*line types.mygo:5758:1*/func predeclareAllFunctions(decls []ast2.Decl, env Env) Option[Env] {
- /*line types.mygo:5763:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, NewInferState())
+ /*line zz_types.gen.go:3685:1*/}
+ /*line types.mygo:5792:1*/func predeclareAllFunctions(decls []ast2.Decl, env Env) Option[Env] {
+ /*line types.mygo:5797:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, NewInferState())
 	var __mygo_expr_1 Option[Env]
 	if _, ok := __mygo_expr_0.(Option__None[Env]); ok {
 		__mygo_expr_1 = None[Env]()
- /*line zz_types.gen.go:3679:1*/	} else {
- /*line types.mygo:5763:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
- /*line types.mygo:5766:7*/			__mygo_expr_3 := predeclareFunctionsWithState(decls, __mygo_match___mygo_expr_2.F0, NewInferState())
+ /*line zz_types.gen.go:3691:1*/	} else {
+ /*line types.mygo:5797:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
+ /*line types.mygo:5800:7*/			__mygo_expr_3 := predeclareFunctionsWithState(decls, __mygo_match___mygo_expr_2.F0, NewInferState())
 			var __mygo_expr_4 Option[Env]
 			if _, ok := __mygo_expr_3.(Option__None[Env]); ok {
 				__mygo_expr_4 = None[Env]()
- /*line zz_types.gen.go:3685:1*/			} else {
- /*line types.mygo:5766:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
+ /*line zz_types.gen.go:3697:1*/			} else {
+ /*line types.mygo:5800:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
 					__mygo_expr_4 = predeclareImplMethods(decls, __mygo_match___mygo_expr_5.F0)
 				} else {
- /*line zz_types.gen.go:3689:1*/				}
+ /*line zz_types.gen.go:3701:1*/				}
 			}
- /*line types.mygo:5763:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:5797:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:3693:1*/		}
+ /*line zz_types.gen.go:3705:1*/		}
 	}
- /*line types.mygo:5763:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:3696:1*/}
- /*line types.mygo:5774:1*/func predeclareAllFunctionsWithGoPackages(decls []ast2.Decl, env Env, goPkgs []GoPackageEntry) Option[Env] {
+ /*line types.mygo:5797:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:3708:1*/}
+ /*line types.mygo:5808:1*/func predeclareAllFunctionsWithGoPackages(decls []ast2.Decl, env Env, goPkgs []GoPackageEntry) Option[Env] {
 	state := inferStateWithGoPackages(NewInferState(), goPkgs)
- /*line types.mygo:5780:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, state)
+ /*line types.mygo:5814:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, state)
 	var __mygo_expr_1 Option[Env]
 	if _, ok := __mygo_expr_0.(Option__None[Env]); ok {
 		__mygo_expr_1 = None[Env]()
- /*line zz_types.gen.go:3703:1*/	} else {
- /*line types.mygo:5780:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
- /*line types.mygo:5783:7*/			__mygo_expr_3 := predeclareFunctionsWithState(decls, __mygo_match___mygo_expr_2.F0, state)
+ /*line zz_types.gen.go:3715:1*/	} else {
+ /*line types.mygo:5814:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
+ /*line types.mygo:5817:7*/			__mygo_expr_3 := predeclareFunctionsWithState(decls, __mygo_match___mygo_expr_2.F0, state)
 			var __mygo_expr_4 Option[Env]
 			if _, ok := __mygo_expr_3.(Option__None[Env]); ok {
 				__mygo_expr_4 = None[Env]()
- /*line zz_types.gen.go:3709:1*/			} else {
- /*line types.mygo:5783:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
+ /*line zz_types.gen.go:3721:1*/			} else {
+ /*line types.mygo:5817:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[Env]); ok {
 					__mygo_expr_4 = predeclareImplMethods(decls, __mygo_match___mygo_expr_5.F0)
 				} else {
- /*line zz_types.gen.go:3713:1*/				}
+ /*line zz_types.gen.go:3725:1*/				}
 			}
- /*line types.mygo:5780:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line types.mygo:5814:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_types.gen.go:3717:1*/		}
+ /*line zz_types.gen.go:3729:1*/		}
 	}
- /*line types.mygo:5780:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:3720:1*/}
- /*line types.mygo:5794:1*/func predeclareAllFunctionsWithGoPackagesSinglePass(decls []ast2.Decl, env Env, goPkgs []GoPackageEntry) Option[Env] {
+ /*line types.mygo:5814:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:3732:1*/}
+ /*line types.mygo:5828:1*/func predeclareAllFunctionsWithGoPackagesSinglePass(decls []ast2.Decl, env Env, goPkgs []GoPackageEntry) Option[Env] {
 	state := inferStateWithGoPackages(NewInferState(), goPkgs)
- /*line types.mygo:5800:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, state)
+ /*line types.mygo:5834:3*/	__mygo_expr_0 := predeclareFunctionsWithState(decls, env, state)
 	var __mygo_expr_1 Option[Env]
 	if _, ok := __mygo_expr_0.(Option__None[Env]); ok {
 		__mygo_expr_1 = None[Env]()
- /*line zz_types.gen.go:3727:1*/	} else {
- /*line types.mygo:5800:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
+ /*line zz_types.gen.go:3739:1*/	} else {
+ /*line types.mygo:5834:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[Env]); ok {
 			__mygo_expr_1 = predeclareImplMethods(decls, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_types.gen.go:3731:1*/		}
+ /*line zz_types.gen.go:3743:1*/		}
 	}
- /*line types.mygo:5800:3*/	return __mygo_expr_1
- /*line zz_types.gen.go:3734:1*/}
- /*line types.mygo:5806:1*/func inferStateWithGoPackages(state InferState, goPkgs []GoPackageEntry) InferState {
- /*line types.mygo:5807:3*/	return InferState{FreshVarID: state.FreshVarID, PkgInfo: state.PkgInfo, GoPackages: goPkgs, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: state.ActiveConstraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
- /*line zz_types.gen.go:3737:1*/}
- /*line types.mygo:5821:1*/func appendDecls(acc []ast2.Decl, items []ast2.Decl) []ast2.Decl {
+ /*line types.mygo:5834:3*/	return __mygo_expr_1
+ /*line zz_types.gen.go:3746:1*/}
+ /*line types.mygo:5840:1*/func inferStateWithGoPackages(state InferState, goPkgs []GoPackageEntry) InferState {
+ /*line types.mygo:5841:3*/	return InferState{FreshVarID: state.FreshVarID, PkgInfo: state.PkgInfo, GoPackages: goPkgs, MyGoPackages: state.MyGoPackages, MyGoPackageCache: state.MyGoPackageCache, Symbols: state.Symbols, SymbolIndex: state.SymbolIndex, ActiveConstraints: state.ActiveConstraints, NamedImpls: state.NamedImpls, ResolvedConstraintArgs: state.ResolvedConstraintArgs}
+ /*line zz_types.gen.go:3749:1*/}
+ /*line types.mygo:5855:1*/func appendDecls(acc []ast2.Decl, items []ast2.Decl) []ast2.Decl {
 	return __mygo_mt_typeinference2_appendDecls(acc, items, 0)
- /*line zz_types.gen.go:3740:1*/}
- /*line types.mygo:5832:1*/func appendPkgDeclSources(left []PkgDeclSource, right []PkgDeclSource) []PkgDeclSource {
+ /*line zz_types.gen.go:3752:1*/}
+ /*line types.mygo:5866:1*/func appendPkgDeclSources(left []PkgDeclSource, right []PkgDeclSource) []PkgDeclSource {
 	return __mygo_mt_typeinference2_appendPkgDeclSources(left, right, 0)
- /*line zz_types.gen.go:3743:1*/}
+ /*line zz_types.gen.go:3755:1*/}
 func __mygo_mt_typeinference2_appendDecls(__mygo_mt_p0 []ast2.Decl, __mygo_mt_p1 []ast2.Decl, __mygo_state int) []ast2.Decl {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5822:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:5823:5*/				return __mygo_mt_p0
- /*line zz_types.gen.go:3750:1*/			} else {
- /*line types.mygo:5825:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:5856:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:5857:5*/				return __mygo_mt_p0
+ /*line zz_types.gen.go:3762:1*/			} else {
+ /*line types.mygo:5859:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:5826:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5860:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:3758:1*/				} else {
- /*line types.mygo:5825:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:5827:26*/						__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line zz_types.gen.go:3770:1*/				} else {
+ /*line types.mygo:5859:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:5861:26*/						__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line types.mygo:5825:5*/					} else {
+ /*line types.mygo:5859:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3767:1*/					}
+ /*line zz_types.gen.go:3779:1*/					}
 				}
 			}
 		default:
@@ -3776,26 +3788,26 @@ func __mygo_mt_typeinference2_appendPkgDeclSources(__mygo_mt_p0 []PkgDeclSource,
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5836:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:5837:5*/				return __mygo_mt_p0
- /*line zz_types.gen.go:3781:1*/			} else {
- /*line types.mygo:5839:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:5870:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:5871:5*/				return __mygo_mt_p0
+ /*line zz_types.gen.go:3793:1*/			} else {
+ /*line types.mygo:5873:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[PkgDeclSource]); ok {
- /*line types.mygo:5840:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5874:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:3789:1*/				} else {
- /*line types.mygo:5839:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
- /*line types.mygo:5841:28*/						__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
+ /*line zz_types.gen.go:3801:1*/				} else {
+ /*line types.mygo:5873:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
+ /*line types.mygo:5875:28*/						__tail_0 := MygoIN5SliceM6Append(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0)
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line types.mygo:5839:5*/					} else {
+ /*line types.mygo:5873:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3798:1*/					}
+ /*line zz_types.gen.go:3810:1*/					}
 				}
 			}
 		default:
@@ -3807,26 +3819,26 @@ func __mygo_mt_typeinference2_batchFreeVars(__mygo_mt_p0 []EnvEntry, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2628:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2629:5*/				return Some[[]int](__mygo_mt_p1)
- /*line zz_types.gen.go:3812:1*/			} else {
- /*line types.mygo:2631:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2662:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2663:5*/				return Some[[]int](__mygo_mt_p1)
+ /*line zz_types.gen.go:3824:1*/			} else {
+ /*line types.mygo:2665:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:2633:9*/					bodyFree := removeInts(freeVars(__mygo_match___mygo_expr_1.F0.Scheme.Body, []int{}), __mygo_match___mygo_expr_1.F0.Scheme.Bound)
+ /*line types.mygo:2667:9*/					bodyFree := removeInts(freeVars(__mygo_match___mygo_expr_1.F0.Scheme.Body, []int{}), __mygo_match___mygo_expr_1.F0.Scheme.Bound)
 					withPredicates := freeVarsPredicates(__mygo_match___mygo_expr_1.F0.Scheme.Predicates, bodyFree)
 					combined := unionInts(__mygo_mt_p1, withPredicates)
- /*line types.mygo:2636:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2670:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := combined
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:2631:5*/				} else {
+ /*line types.mygo:2665:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
- /*line types.mygo:2638:20*/						return None[[]int]()
- /*line types.mygo:2631:5*/					} else {
+ /*line types.mygo:2672:20*/						return None[[]int]()
+ /*line types.mygo:2665:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3829:1*/					}
+ /*line zz_types.gen.go:3841:1*/					}
 				}
 			}
 		default:
@@ -3838,24 +3850,24 @@ func __mygo_mt_typeinference2_batchIndexFromEntries(__mygo_mt_p0 []EnvEntry, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2590:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2591:5*/				return Some[map[string]Scheme](__mygo_mt_p1)
- /*line zz_types.gen.go:3843:1*/			} else {
- /*line types.mygo:2593:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2624:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2625:5*/				return Some[map[string]Scheme](__mygo_mt_p1)
+ /*line zz_types.gen.go:3855:1*/			} else {
+ /*line types.mygo:2627:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:2595:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
- /*line types.mygo:2596:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2629:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
+ /*line types.mygo:2630:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:2593:5*/				} else {
+ /*line types.mygo:2627:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
- /*line types.mygo:2598:20*/						return None[map[string]Scheme]()
- /*line types.mygo:2593:5*/					} else {
+ /*line types.mygo:2632:20*/						return None[map[string]Scheme]()
+ /*line types.mygo:2627:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3858:1*/					}
+ /*line zz_types.gen.go:3870:1*/					}
 				}
 			}
 		default:
@@ -3867,31 +3879,31 @@ func __mygo_mt_typeinference2_batchIndexFromEntriesLatest(__mygo_mt_p0 []EnvEntr
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2608:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2609:5*/				return Some[map[string]Scheme](__mygo_mt_p1)
- /*line zz_types.gen.go:3872:1*/			} else {
- /*line types.mygo:2611:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2642:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2643:5*/				return Some[map[string]Scheme](__mygo_mt_p1)
+ /*line zz_types.gen.go:3884:1*/			} else {
+ /*line types.mygo:2645:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:2613:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name)
+ /*line types.mygo:2647:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name)
 					if _, ok := __mygo_expr_2.(Option__None[Scheme]); ok {
- /*line types.mygo:2614:24*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
- /*line types.mygo:2613:9*/					} else {
+ /*line types.mygo:2648:24*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
+ /*line types.mygo:2647:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__Some[Scheme]); ok {
 						} else {
- /*line zz_types.gen.go:3881:1*/						}
+ /*line zz_types.gen.go:3893:1*/						}
 					}
- /*line types.mygo:2617:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2651:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:2611:5*/				} else {
+ /*line types.mygo:2645:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
- /*line types.mygo:2619:20*/						return None[map[string]Scheme]()
- /*line types.mygo:2611:5*/					} else {
+ /*line types.mygo:2653:20*/						return None[map[string]Scheme]()
+ /*line types.mygo:2645:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3894:1*/					}
+ /*line zz_types.gen.go:3906:1*/					}
 				}
 			}
 		default:
@@ -3903,42 +3915,42 @@ func __mygo_mt_typeinference2_buildGoImportOverlay(__mygo_mt_p0 []GoPackageEntry
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1195:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1196:5*/				return Ok[SourceImportOverlay, ast2.Diagnostic](SourceImportOverlay{Batches: __mygo_mt_p2})
- /*line zz_types.gen.go:3908:1*/			} else {
- /*line types.mygo:1198:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:1227:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1228:5*/				return Ok[SourceImportOverlay, ast2.Diagnostic](SourceImportOverlay{Batches: __mygo_mt_p2})
+ /*line zz_types.gen.go:3920:1*/			} else {
+ /*line types.mygo:1230:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:1199:20*/					return Err[SourceImportOverlay, ast2.Diagnostic](inferenceDiagnostic("malformed Go import list: missing package entry"))
- /*line zz_types.gen.go:3912:1*/				} else {
- /*line types.mygo:1198:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:1201:9*/						__mygo_expr_2 := cachedGoPackageBatch(__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:1231:20*/					return Err[SourceImportOverlay, ast2.Diagnostic](inferenceDiagnostic("malformed Go import list: missing package entry"))
+ /*line zz_types.gen.go:3924:1*/				} else {
+ /*line types.mygo:1230:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:1233:9*/						__mygo_expr_2 := cachedGoPackageBatch(__mygo_match___mygo_expr_1.F0)
 						if __mygo_match___mygo_expr_6, ok := __mygo_expr_2.(Result__Err[Option[BatchBindings], ast2.Diagnostic]); ok {
- /*line types.mygo:1202:28*/							return Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:3917:1*/						} else {
- /*line types.mygo:1201:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[Option[BatchBindings], ast2.Diagnostic]); ok {
- /*line types.mygo:1204:24*/								var __mygo_expr_4 []BatchBindings
+ /*line types.mygo:1234:28*/							return Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
+ /*line zz_types.gen.go:3929:1*/						} else {
+ /*line types.mygo:1233:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[Option[BatchBindings], ast2.Diagnostic]); ok {
+ /*line types.mygo:1236:24*/								var __mygo_expr_4 []BatchBindings
 								if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_3.F0.(Option__Some[BatchBindings]); ok {
 									__mygo_expr_4 = MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_5.F0)
- /*line zz_types.gen.go:3922:1*/								} else {
- /*line types.mygo:1204:24*/									if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[BatchBindings]); ok {
+ /*line zz_types.gen.go:3934:1*/								} else {
+ /*line types.mygo:1236:24*/									if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[BatchBindings]); ok {
 										__mygo_expr_4 = __mygo_mt_p2
 									} else {
- /*line zz_types.gen.go:3926:1*/									}
+ /*line zz_types.gen.go:3938:1*/									}
 								}
- /*line types.mygo:1204:13*/								next := __mygo_expr_4
- /*line types.mygo:1208:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1236:13*/								next := __mygo_expr_4
+ /*line types.mygo:1240:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := next
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line types.mygo:1201:9*/							} else {
+ /*line types.mygo:1233:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:3937:1*/							}
+ /*line zz_types.gen.go:3949:1*/							}
 						}
- /*line types.mygo:1198:5*/					} else {
+ /*line types.mygo:1230:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:3941:1*/					}
+ /*line zz_types.gen.go:3953:1*/					}
 				}
 			}
 		default:
@@ -3953,42 +3965,42 @@ func __mygo_mt_typeinference2_buildMyGoImportOverlay(__mygo_mt_p0 []struct {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1223:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1224:5*/				return Ok[SourceImportOverlay, ast2.Diagnostic](SourceImportOverlay{Batches: __mygo_mt_p4})
- /*line zz_types.gen.go:3958:1*/			} else {
- /*line types.mygo:1226:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:1255:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1256:5*/				return Ok[SourceImportOverlay, ast2.Diagnostic](SourceImportOverlay{Batches: __mygo_mt_p4})
+ /*line zz_types.gen.go:3970:1*/			} else {
+ /*line types.mygo:1258:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
- /*line types.mygo:1227:20*/					return Err[SourceImportOverlay, ast2.Diagnostic](inferenceDiagnostic("malformed MyGO import list: missing indexed entry"))
- /*line zz_types.gen.go:3965:1*/				} else {
- /*line types.mygo:1226:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
+ /*line types.mygo:1259:20*/					return Err[SourceImportOverlay, ast2.Diagnostic](inferenceDiagnostic("malformed MyGO import list: missing indexed entry"))
+ /*line zz_types.gen.go:3977:1*/				} else {
+ /*line types.mygo:1258:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
 						F0 string
 						F1 string
 					}]); ok {
- /*line types.mygo:1229:9*/						var __mygo_expr_2 struct {
+ /*line types.mygo:1261:9*/						var __mygo_expr_2 struct {
 							F0 string
 							F1 string
- /*line zz_types.gen.go:3973:1*/						}
- /*line types.mygo:1229:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
+ /*line zz_types.gen.go:3985:1*/						}
+ /*line types.mygo:1261:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
 						var alias string
 						alias = __mygo_expr_2.F0
 						var path string
 						path = __mygo_expr_2.F1
 						pkg := findMyGoPackageForImport(__mygo_mt_p1, alias, path)
- /*line types.mygo:1231:9*/						__mygo_expr_3 := cachedImportedPackageDiagnostic(pkg, alias, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:1263:9*/						__mygo_expr_3 := cachedImportedPackageDiagnostic(pkg, alias, __mygo_mt_p1, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_11, ok := __mygo_expr_3.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:1232:28*/							return Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_11.F0)
- /*line zz_types.gen.go:3983:1*/						} else {
- /*line types.mygo:1231:9*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Result__Ok[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:1234:24*/								__mygo_expr_5 := __mygo_match___mygo_expr_4.F0.ExportedBatch
+ /*line types.mygo:1264:28*/							return Err[SourceImportOverlay, ast2.Diagnostic](__mygo_match___mygo_expr_11.F0)
+ /*line zz_types.gen.go:3995:1*/						} else {
+ /*line types.mygo:1263:9*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Result__Ok[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
+ /*line types.mygo:1266:24*/								__mygo_expr_5 := __mygo_match___mygo_expr_4.F0.ExportedBatch
 								var __mygo_expr_6 []BatchBindings
 								if __mygo_match___mygo_expr_10, ok := __mygo_expr_5.(Option__Some[BatchBindings]); ok {
 									__mygo_expr_6 = MygoIN5SliceM6Append(__mygo_mt_p4, __mygo_match___mygo_expr_10.F0)
- /*line zz_types.gen.go:3989:1*/								} else {
- /*line types.mygo:1234:24*/									if _, ok := __mygo_expr_5.(Option__None[BatchBindings]); ok {
- /*line types.mygo:1237:17*/										__mygo_expr_7 := makeBatchBindings(__mygo_match___mygo_expr_4.F0.Exported)
+ /*line zz_types.gen.go:4001:1*/								} else {
+ /*line types.mygo:1266:24*/									if _, ok := __mygo_expr_5.(Option__None[BatchBindings]); ok {
+ /*line types.mygo:1269:17*/										__mygo_expr_7 := makeBatchBindings(__mygo_match___mygo_expr_4.F0.Exported)
 										var __mygo_expr_8 []BatchBindings
 										if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Option__Some[BatchBindings]); ok {
 											__mygo_expr_8 = MygoIN5SliceM6Append(__mygo_mt_p4, __mygo_match___mygo_expr_9.F0)
@@ -3996,14 +4008,14 @@ func __mygo_mt_typeinference2_buildMyGoImportOverlay(__mygo_mt_p0 []struct {
 											if _, ok := __mygo_expr_7.(Option__None[BatchBindings]); ok {
 												__mygo_expr_8 = __mygo_mt_p4
 											} else {
- /*line zz_types.gen.go:3999:1*/											}
+ /*line zz_types.gen.go:4011:1*/											}
 										}
- /*line types.mygo:1234:24*/										__mygo_expr_6 = __mygo_expr_8
+ /*line types.mygo:1266:24*/										__mygo_expr_6 = __mygo_expr_8
 									} else {
- /*line zz_types.gen.go:4003:1*/									}
+ /*line zz_types.gen.go:4015:1*/									}
 								}
- /*line types.mygo:1234:13*/								next := __mygo_expr_6
- /*line types.mygo:1243:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1266:13*/								next := __mygo_expr_6
+ /*line types.mygo:1275:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3 + 1
@@ -4011,13 +4023,13 @@ func __mygo_mt_typeinference2_buildMyGoImportOverlay(__mygo_mt_p0 []struct {
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 								__mygo_state = 0
 								continue
- /*line types.mygo:1231:9*/							} else {
+ /*line types.mygo:1263:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:4016:1*/							}
+ /*line zz_types.gen.go:4028:1*/							}
 						}
- /*line types.mygo:1226:5*/					} else {
+ /*line types.mygo:1258:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4020:1*/					}
+ /*line zz_types.gen.go:4032:1*/					}
 				}
 			}
 		default:
@@ -4029,22 +4041,22 @@ func __mygo_mt_typeinference2_buildSourceDeclSymbols(__mygo_mt_p0 []PkgDeclSourc
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1610:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1611:5*/				return Ok[[]Symbol, ast2.Diagnostic](__mygo_mt_p6)
- /*line zz_types.gen.go:4034:1*/			} else {
- /*line types.mygo:1610:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p4)
+ /*line types.mygo:1642:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1643:5*/				return Ok[[]Symbol, ast2.Diagnostic](__mygo_mt_p6)
+ /*line zz_types.gen.go:4046:1*/			} else {
+ /*line types.mygo:1642:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p4)
 				localEnv := applySourceImportOverlay(__mygo_mt_p5, sourceImportOverlayAt(__mygo_mt_p3, __mygo_mt_p4))
- /*line types.mygo:1615:5*/				__mygo_expr_0 := collectDeclSymbols(source.Decls, localEnv, []Symbol{})
+ /*line types.mygo:1647:5*/				__mygo_expr_0 := collectDeclSymbols(source.Decls, localEnv, []Symbol{})
 				if _, ok := __mygo_expr_0.(Option__None[[]Symbol]); ok {
- /*line types.mygo:1617:9*/					return Err[[]Symbol, ast2.Diagnostic](inferenceSourceContext(inferenceDiagnostic("malformed declaration symbol list: missing index"), source.Path))
- /*line zz_types.gen.go:4040:1*/				} else {
- /*line types.mygo:1615:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:1623:9*/						__mygo_expr_2 := concatSymbols(__mygo_mt_p6, __mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:1649:9*/					return Err[[]Symbol, ast2.Diagnostic](inferenceSourceContext(inferenceDiagnostic("malformed declaration symbol list: missing index"), source.Path))
+ /*line zz_types.gen.go:4052:1*/				} else {
+ /*line types.mygo:1647:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:1655:9*/						__mygo_expr_2 := concatSymbols(__mygo_mt_p6, __mygo_match___mygo_expr_1.F0)
 						if _, ok := __mygo_expr_2.(Option__None[[]Symbol]); ok {
- /*line types.mygo:1624:24*/							return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed source symbol list: missing index"))
- /*line zz_types.gen.go:4045:1*/						} else {
- /*line types.mygo:1623:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:1626:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1656:24*/							return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed source symbol list: missing index"))
+ /*line zz_types.gen.go:4057:1*/						} else {
+ /*line types.mygo:1655:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:1658:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
@@ -4054,13 +4066,13 @@ func __mygo_mt_typeinference2_buildSourceDeclSymbols(__mygo_mt_p0 []PkgDeclSourc
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 								__mygo_state = 0
 								continue
- /*line types.mygo:1623:9*/							} else {
+ /*line types.mygo:1655:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:4059:1*/							}
+ /*line zz_types.gen.go:4071:1*/							}
 						}
- /*line types.mygo:1615:5*/					} else {
+ /*line types.mygo:1647:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4063:1*/					}
+ /*line zz_types.gen.go:4075:1*/					}
 				}
 			}
 		default:
@@ -4072,16 +4084,16 @@ func __mygo_mt_typeinference2_buildSourceImportOverlays(__mygo_mt_p0 []PkgDeclSo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1265:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1266:5*/				return Ok[[]SourceImportOverlay, ast2.Diagnostic](__mygo_mt_p4)
- /*line zz_types.gen.go:4077:1*/			} else {
- /*line types.mygo:1265:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p3)
- /*line types.mygo:1269:5*/				__mygo_expr_0 := buildSourceImportOverlay(source.Decls, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:1297:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1298:5*/				return Ok[[]SourceImportOverlay, ast2.Diagnostic](__mygo_mt_p4)
+ /*line zz_types.gen.go:4089:1*/			} else {
+ /*line types.mygo:1297:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:1301:5*/				__mygo_expr_0 := buildSourceImportOverlay(source.Decls, __mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[SourceImportOverlay, ast2.Diagnostic]); ok {
- /*line types.mygo:1270:24*/					return Err[[]SourceImportOverlay, ast2.Diagnostic](inferenceSourceContext(__mygo_match___mygo_expr_2.F0, source.Path))
- /*line zz_types.gen.go:4082:1*/				} else {
- /*line types.mygo:1269:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[SourceImportOverlay, ast2.Diagnostic]); ok {
- /*line types.mygo:1272:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1302:24*/					return Err[[]SourceImportOverlay, ast2.Diagnostic](inferenceSourceContext(__mygo_match___mygo_expr_2.F0, source.Path))
+ /*line zz_types.gen.go:4094:1*/				} else {
+ /*line types.mygo:1301:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[SourceImportOverlay, ast2.Diagnostic]); ok {
+ /*line types.mygo:1304:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
@@ -4089,9 +4101,9 @@ func __mygo_mt_typeinference2_buildSourceImportOverlays(__mygo_mt_p0 []PkgDeclSo
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:1269:5*/					} else {
+ /*line types.mygo:1301:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4094:1*/					}
+ /*line zz_types.gen.go:4106:1*/					}
 				}
 			}
 		default:
@@ -4103,16 +4115,16 @@ func __mygo_mt_typeinference2_buildTypedDeclFile(__mygo_mt_p0 []ast2.Decl, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3165:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:3166:5*/				return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
- /*line zz_types.gen.go:4108:1*/			} else {
- /*line types.mygo:3168:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:3199:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:3200:5*/				return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
+ /*line zz_types.gen.go:4120:1*/			} else {
+ /*line types.mygo:3202:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3169:20*/					return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
- /*line zz_types.gen.go:4112:1*/				} else {
- /*line types.mygo:3168:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3171:9*/						if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:3173:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3203:20*/					return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
+ /*line zz_types.gen.go:4124:1*/				} else {
+ /*line types.mygo:3202:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3205:9*/						if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:3207:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := __mygo_mt_p3
@@ -4120,13 +4132,13 @@ func __mygo_mt_typeinference2_buildTypedDeclFile(__mygo_mt_p0 []ast2.Decl, __myg
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4123:1*/						} else {
- /*line types.mygo:3176:13*/							__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p3)
+ /*line zz_types.gen.go:4135:1*/						} else {
+ /*line types.mygo:3210:13*/							__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p3)
 							if _, ok := __mygo_expr_2.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3177:28*/								return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
- /*line zz_types.gen.go:4127:1*/							} else {
- /*line types.mygo:3176:13*/								if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3179:17*/									__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3211:28*/								return TypedDeclFileBuild{Decls: __mygo_mt_p4, Next: __mygo_mt_p3}
+ /*line zz_types.gen.go:4139:1*/							} else {
+ /*line types.mygo:3210:13*/								if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3213:17*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := __mygo_mt_p2 + 1
 									__tail_3 := __mygo_mt_p3 + 1
@@ -4134,14 +4146,14 @@ func __mygo_mt_typeinference2_buildTypedDeclFile(__mygo_mt_p0 []ast2.Decl, __myg
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 									__mygo_state = 0
 									continue
- /*line types.mygo:3176:13*/								} else {
+ /*line types.mygo:3210:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:4139:1*/								}
+ /*line zz_types.gen.go:4151:1*/								}
 							}
 						}
- /*line types.mygo:3168:5*/					} else {
+ /*line types.mygo:3202:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4144:1*/					}
+ /*line zz_types.gen.go:4156:1*/					}
 				}
 			}
 		default:
@@ -4153,17 +4165,17 @@ func __mygo_mt_typeinference2_buildTypedDeclSourcesLoop(__mygo_mt_p0 []PkgDeclSo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3139:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:3140:5*/				return TypedDeclSourcesBuild{Sources: __mygo_mt_p4, Next: __mygo_mt_p3}
- /*line zz_types.gen.go:4158:1*/			} else {
- /*line types.mygo:3142:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:3173:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:3174:5*/				return TypedDeclSourcesBuild{Sources: __mygo_mt_p4, Next: __mygo_mt_p3}
+ /*line zz_types.gen.go:4170:1*/			} else {
+ /*line types.mygo:3176:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[PkgDeclSource]); ok {
- /*line types.mygo:3143:20*/					return TypedDeclSourcesBuild{Sources: __mygo_mt_p4, Next: __mygo_mt_p3}
- /*line zz_types.gen.go:4162:1*/				} else {
- /*line types.mygo:3142:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
- /*line types.mygo:3145:9*/						built := buildTypedDeclFile(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0, __mygo_mt_p3, []ast2.Decl{})
+ /*line types.mygo:3177:20*/					return TypedDeclSourcesBuild{Sources: __mygo_mt_p4, Next: __mygo_mt_p3}
+ /*line zz_types.gen.go:4174:1*/				} else {
+ /*line types.mygo:3176:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
+ /*line types.mygo:3179:9*/						built := buildTypedDeclFile(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0, __mygo_mt_p3, []ast2.Decl{})
 						source := PkgDeclSource{Path: __mygo_match___mygo_expr_1.F0.Path, PackageImportPath: __mygo_match___mygo_expr_1.F0.PackageImportPath, Decls: built.Decls, DeclPositions: typedDeclarationPositions(__mygo_match___mygo_expr_1.F0.Decls, __mygo_match___mygo_expr_1.F0.DeclPositions)}
- /*line types.mygo:3152:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3186:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := built.Next
@@ -4171,9 +4183,9 @@ func __mygo_mt_typeinference2_buildTypedDeclSourcesLoop(__mygo_mt_p0 []PkgDeclSo
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:3142:5*/					} else {
+ /*line types.mygo:3176:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4176:1*/					}
+ /*line zz_types.gen.go:4188:1*/					}
 				}
 			}
 		default:
@@ -4185,62 +4197,62 @@ func __mygo_mt_typeinference2_collectMyGoTypeNames(__mygo_mt_p0 []ast2.Decl, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4008:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4009:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:4190:1*/			} else {
- /*line types.mygo:4011:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:4042:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4043:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:4202:1*/			} else {
+ /*line types.mygo:4045:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:4012:20*/					return __mygo_mt_p2
- /*line zz_types.gen.go:4194:1*/				} else {
- /*line types.mygo:4011:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:4014:20*/						var __mygo_expr_2 string
+ /*line types.mygo:4046:20*/					return __mygo_mt_p2
+ /*line zz_types.gen.go:4206:1*/				} else {
+ /*line types.mygo:4045:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:4048:20*/						var __mygo_expr_2 string
 						if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeAliasDecl); ok {
 							__mygo_expr_2 = __mygo_match___mygo_expr_7.F0
- /*line zz_types.gen.go:4199:1*/						} else {
- /*line types.mygo:4014:20*/							if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
+ /*line zz_types.gen.go:4211:1*/						} else {
+ /*line types.mygo:4048:20*/							if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
 								__mygo_expr_2 = __mygo_match___mygo_expr_6.F0
- /*line zz_types.gen.go:4202:1*/							} else {
- /*line types.mygo:4014:20*/								if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
+ /*line zz_types.gen.go:4214:1*/							} else {
+ /*line types.mygo:4048:20*/								if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
 									__mygo_expr_2 = __mygo_match___mygo_expr_5.F0
- /*line zz_types.gen.go:4205:1*/								} else {
- /*line types.mygo:4014:20*/									if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
+ /*line zz_types.gen.go:4217:1*/								} else {
+ /*line types.mygo:4048:20*/									if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
 										__mygo_expr_2 = __mygo_match___mygo_expr_4.F0
- /*line zz_types.gen.go:4208:1*/									} else {
- /*line types.mygo:4014:20*/										if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
+ /*line zz_types.gen.go:4220:1*/									} else {
+ /*line types.mygo:4048:20*/										if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
 											__mygo_expr_2 = __mygo_match___mygo_expr_3.F0
 										} else {
 											__mygo_expr_2 = ""
- /*line zz_types.gen.go:4213:1*/										}
+ /*line zz_types.gen.go:4225:1*/										}
 									}
 								}
 							}
 						}
- /*line types.mygo:4014:9*/						name := __mygo_expr_2
+ /*line types.mygo:4048:9*/						name := __mygo_expr_2
 						var __mygo_expr_9 []string
 						if name == "" {
 							__mygo_expr_9 = __mygo_mt_p2
 						} else {
- /*line types.mygo:4025:11*/							exists := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_mt_p2, false, func(found bool, item string) bool {
- /*line types.mygo:4025:80*/								return found || item == name
- /*line zz_types.gen.go:4225:1*/							})
- /*line types.mygo:4026:11*/							var __mygo_expr_8 []string
+ /*line types.mygo:4059:11*/							exists := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(__mygo_mt_p2, false, func(found bool, item string) bool {
+ /*line types.mygo:4059:80*/								return found || item == name
+ /*line zz_types.gen.go:4237:1*/							})
+ /*line types.mygo:4060:11*/							var __mygo_expr_8 []string
 							if exists {
 								__mygo_expr_8 = __mygo_mt_p2
 							} else {
 								__mygo_expr_8 = MygoIN5SliceM6Append(__mygo_mt_p2, name)
- /*line zz_types.gen.go:4231:1*/							}
- /*line types.mygo:4014:9*/							__mygo_expr_9 = __mygo_expr_8
- /*line zz_types.gen.go:4233:1*/						}
- /*line types.mygo:4014:9*/						next := __mygo_expr_9
- /*line types.mygo:4032:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:4243:1*/							}
+ /*line types.mygo:4048:9*/							__mygo_expr_9 = __mygo_expr_8
+ /*line zz_types.gen.go:4245:1*/						}
+ /*line types.mygo:4048:9*/						next := __mygo_expr_9
+ /*line types.mygo:4066:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := next
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line types.mygo:4011:5*/					} else {
+ /*line types.mygo:4045:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4243:1*/					}
+ /*line zz_types.gen.go:4255:1*/					}
 				}
 			}
 		default:
@@ -4252,21 +4264,21 @@ func __mygo_mt_typeinference2_declaredEnvEntries(__mygo_mt_p0 []string, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1448:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1449:5*/				return __mygo_mt_p3
- /*line zz_types.gen.go:4257:1*/			} else {
- /*line types.mygo:1451:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:1480:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1481:5*/				return __mygo_mt_p3
+ /*line zz_types.gen.go:4269:1*/			} else {
+ /*line types.mygo:1483:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:1452:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1484:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:4267:1*/				} else {
- /*line types.mygo:1451:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:1454:20*/						__mygo_expr_2 := envGet(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0)
+ /*line zz_types.gen.go:4279:1*/				} else {
+ /*line types.mygo:1483:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line types.mygo:1486:20*/						__mygo_expr_2 := envGet(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0)
 						var __mygo_expr_3 []EnvEntry
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[Scheme]); ok {
 							__mygo_expr_3 = MygoIN5SliceM6Append(__mygo_mt_p3, EnvEntry{Name: __mygo_match___mygo_expr_1.F0, Scheme: __mygo_match___mygo_expr_4.F0})
@@ -4274,19 +4286,19 @@ func __mygo_mt_typeinference2_declaredEnvEntries(__mygo_mt_p0 []string, __mygo_m
 							if _, ok := __mygo_expr_2.(Option__None[Scheme]); ok {
 								__mygo_expr_3 = __mygo_mt_p3
 							} else {
- /*line zz_types.gen.go:4277:1*/							}
+ /*line zz_types.gen.go:4289:1*/							}
 						}
- /*line types.mygo:1454:9*/						next := __mygo_expr_3
- /*line types.mygo:1458:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1486:9*/						next := __mygo_expr_3
+ /*line types.mygo:1490:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := next
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line types.mygo:1451:5*/					} else {
+ /*line types.mygo:1483:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4289:1*/					}
+ /*line zz_types.gen.go:4301:1*/					}
 				}
 			}
 		default:
@@ -4298,23 +4310,23 @@ func __mygo_mt_typeinference2_enumVariantSymbolsInEnv(__mygo_mt_p0 string, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:954:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:955:5*/				return Some[[]Symbol](__mygo_mt_p4)
- /*line zz_types.gen.go:4303:1*/			} else {
- /*line types.mygo:957:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:986:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:987:5*/				return Some[[]Symbol](__mygo_mt_p4)
+ /*line zz_types.gen.go:4315:1*/			} else {
+ /*line types.mygo:989:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Variant]); ok {
- /*line types.mygo:958:20*/					return None[[]Symbol]()
- /*line zz_types.gen.go:4307:1*/				} else {
- /*line types.mygo:957:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
- /*line types.mygo:960:9*/						enumType := tCon(__mygo_mt_p0, typeParamsAsTypes(__mygo_mt_p2, 1))
+ /*line types.mygo:990:20*/					return None[[]Symbol]()
+ /*line zz_types.gen.go:4319:1*/				} else {
+ /*line types.mygo:989:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
+ /*line types.mygo:992:9*/						enumType := tCon(__mygo_mt_p0, typeParamsAsTypes(__mygo_mt_p2, 1))
 						var __mygo_expr_2 ast2.MonoType
- /*line types.mygo:961:34*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
- /*line types.mygo:960:9*/							__mygo_expr_2 = enumType
- /*line zz_types.gen.go:4313:1*/						} else {
- /*line types.mygo:960:9*/							__mygo_expr_2 = ast2.MonoType__TFunc__Ctor(typeArgsFromASTInEnvWithParamsList(__mygo_match___mygo_expr_1.F0.Fields, __mygo_mt_p2, __mygo_mt_p3, NewInferState()), &enumType)
- /*line zz_types.gen.go:4315:1*/						}
- /*line types.mygo:960:9*/						constructorType := __mygo_expr_2
- /*line types.mygo:969:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:993:34*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
+ /*line types.mygo:992:9*/							__mygo_expr_2 = enumType
+ /*line zz_types.gen.go:4325:1*/						} else {
+ /*line types.mygo:992:9*/							__mygo_expr_2 = ast2.MonoType__TFunc__Ctor(typeArgsFromASTInEnvWithParamsList(__mygo_match___mygo_expr_1.F0.Fields, __mygo_mt_p2, __mygo_mt_p3, NewInferState()), &enumType)
+ /*line zz_types.gen.go:4327:1*/						}
+ /*line types.mygo:992:9*/						constructorType := __mygo_expr_2
+ /*line types.mygo:1001:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -4322,9 +4334,9 @@ func __mygo_mt_typeinference2_enumVariantSymbolsInEnv(__mygo_mt_p0 string, __myg
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:957:5*/					} else {
+ /*line types.mygo:989:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4327:1*/					}
+ /*line zz_types.gen.go:4339:1*/					}
 				}
 			}
 		default:
@@ -4336,24 +4348,24 @@ func __mygo_mt_typeinference2_envEntryChunks(__mygo_mt_p0 Env, __mygo_mt_p1 [][]
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:154:19*/			__mygo_expr_0 := __mygo_mt_p0.Batch
+ /*line types.mygo:176:19*/			__mygo_expr_0 := __mygo_mt_p0.Batch
 			var __mygo_expr_1 [][]EnvEntry
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[BatchBindings]); ok {
- /*line types.mygo:156:7*/				var __mygo_expr_3 [][]EnvEntry
- /*line types.mygo:156:10*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0.Entries) == 0 {
- /*line types.mygo:156:7*/					__mygo_expr_3 = __mygo_mt_p1
- /*line zz_types.gen.go:4345:1*/				} else {
- /*line types.mygo:156:7*/					__mygo_expr_3 = MygoIN5SliceM6Append(__mygo_mt_p1, __mygo_match___mygo_expr_2.F0.Entries)
- /*line zz_types.gen.go:4347:1*/				}
- /*line types.mygo:154:19*/				__mygo_expr_1 = __mygo_expr_3
+ /*line types.mygo:178:7*/				var __mygo_expr_3 [][]EnvEntry
+ /*line types.mygo:178:10*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_2.F0.Entries) == 0 {
+ /*line types.mygo:178:7*/					__mygo_expr_3 = __mygo_mt_p1
+ /*line zz_types.gen.go:4357:1*/				} else {
+ /*line types.mygo:178:7*/					__mygo_expr_3 = MygoIN5SliceM6Append(__mygo_mt_p1, __mygo_match___mygo_expr_2.F0.Entries)
+ /*line zz_types.gen.go:4359:1*/				}
+ /*line types.mygo:176:19*/				__mygo_expr_1 = __mygo_expr_3
 			} else {
 				if _, ok := __mygo_expr_0.(Option__None[BatchBindings]); ok {
 					__mygo_expr_1 = __mygo_mt_p1
 				} else {
- /*line zz_types.gen.go:4353:1*/				}
+ /*line zz_types.gen.go:4365:1*/				}
 			}
 			withBatch := __mygo_expr_1
- /*line types.mygo:160:19*/			__mygo_expr_4 := __mygo_mt_p0.Entry
+ /*line types.mygo:182:19*/			__mygo_expr_4 := __mygo_mt_p0.Entry
 			var __mygo_expr_5 [][]EnvEntry
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[EnvEntry]); ok {
 				__mygo_expr_5 = MygoIN5SliceM6Append(withBatch, []EnvEntry{__mygo_match___mygo_expr_6.F0})
@@ -4361,22 +4373,22 @@ func __mygo_mt_typeinference2_envEntryChunks(__mygo_mt_p0 Env, __mygo_mt_p1 [][]
 				if _, ok := __mygo_expr_4.(Option__None[EnvEntry]); ok {
 					__mygo_expr_5 = withBatch
 				} else {
- /*line zz_types.gen.go:4364:1*/				}
+ /*line zz_types.gen.go:4376:1*/				}
 			}
 			withEntry := __mygo_expr_5
- /*line types.mygo:166:3*/			__mygo_expr_7 := __mygo_mt_p0.Parent
+ /*line types.mygo:188:3*/			__mygo_expr_7 := __mygo_mt_p0.Parent
 			if __mygo_match___mygo_expr_8, ok := __mygo_expr_7.(Option__Some[*Env]); ok {
- /*line types.mygo:167:26*/				__tail_0 := *__mygo_match___mygo_expr_8.F0
+ /*line types.mygo:189:26*/				__tail_0 := *__mygo_match___mygo_expr_8.F0
 				__tail_1 := withEntry
 				__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 				__mygo_state = 0
 				continue
- /*line types.mygo:166:3*/			} else {
+ /*line types.mygo:188:3*/			} else {
 				if _, ok := __mygo_expr_7.(Option__None[*Env]); ok {
- /*line types.mygo:168:18*/					return withEntry
- /*line types.mygo:166:3*/				} else {
+ /*line types.mygo:190:18*/					return withEntry
+ /*line types.mygo:188:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_types.gen.go:4379:1*/				}
+ /*line zz_types.gen.go:4391:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -4417,12 +4429,12 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 			_ = __mygo_mt_s0_p4
 			__mygo_mt_s0_p5 := __mygo_frame.__mygo_mt_s0_p5
 			_ = __mygo_mt_s0_p5
- /*line types.mygo:3544:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0) == 0 {
- /*line types.mygo:3545:5*/				return __mygo_mt_s0_p2
- /*line zz_types.gen.go:4422:1*/			} else {
- /*line types.mygo:3547:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0, 0)
+ /*line types.mygo:3578:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0) == 0 {
+ /*line types.mygo:3579:5*/				return __mygo_mt_s0_p2
+ /*line zz_types.gen.go:4434:1*/			} else {
+ /*line types.mygo:3581:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3549:9*/					__tail_0 := common2.SliceDrop(__mygo_mt_s0_p0, 1)
+ /*line types.mygo:3583:9*/					__tail_0 := common2.SliceDrop(__mygo_mt_s0_p0, 1)
 					__tail_1 := __mygo_mt_s0_p1
 					__tail_2 := __mygo_mt_s0_p2
 					__tail_3 := __mygo_mt_s0_p3
@@ -4431,9 +4443,9 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 					__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 					__mygo_frame.state = 0
 					continue
- /*line zz_types.gen.go:4434:1*/				} else {
- /*line types.mygo:3547:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3551:26*/						__tail_0 := __mygo_mt_s0_p0
+ /*line zz_types.gen.go:4446:1*/				} else {
+ /*line types.mygo:3581:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3585:26*/						__tail_0 := __mygo_mt_s0_p0
 						__tail_1 := __mygo_match___mygo_expr_1.F0
 						__tail_2 := __mygo_mt_s0_p1
 						__tail_3 := __mygo_mt_s0_p2
@@ -4443,13 +4455,13 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 						__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4, __mygo_frame.__mygo_mt_s1_p5, __mygo_frame.__mygo_mt_s1_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_frame.state = 1
 						continue
- /*line types.mygo:3547:5*/					} else {
+ /*line types.mygo:3581:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4448:1*/					}
+ /*line zz_types.gen.go:4460:1*/					}
 				}
 			}
- /*line types.mygo:3582:55*/		case 1:
- /*line zz_types.gen.go:4452:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:3616:55*/		case 1:
+ /*line zz_types.gen.go:4464:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -4463,33 +4475,33 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 			_ = __mygo_mt_s1_p5
 			__mygo_mt_s1_p6 := __mygo_frame.__mygo_mt_s1_p6
 			_ = __mygo_mt_s1_p6
- /*line types.mygo:3565:14*/			var __mygo_expr_0 string
+ /*line types.mygo:3599:14*/			var __mygo_expr_0 string
 			if __mygo_match___mygo_expr_8, ok := __mygo_mt_s1_p1.(ast2.Decl__FuncDecl); ok {
 				__mygo_expr_0 = __mygo_match___mygo_expr_8.F0
- /*line zz_types.gen.go:4469:1*/			} else {
- /*line types.mygo:3565:14*/				if __mygo_match___mygo_expr_7, ok := __mygo_mt_s1_p1.(ast2.Decl__TypeAliasDecl); ok {
+ /*line zz_types.gen.go:4481:1*/			} else {
+ /*line types.mygo:3599:14*/				if __mygo_match___mygo_expr_7, ok := __mygo_mt_s1_p1.(ast2.Decl__TypeAliasDecl); ok {
 					__mygo_expr_0 = __mygo_match___mygo_expr_7.F0
- /*line zz_types.gen.go:4472:1*/				} else {
- /*line types.mygo:3565:14*/					if __mygo_match___mygo_expr_6, ok := __mygo_mt_s1_p1.(ast2.Decl__TypeDecl); ok {
+ /*line zz_types.gen.go:4484:1*/				} else {
+ /*line types.mygo:3599:14*/					if __mygo_match___mygo_expr_6, ok := __mygo_mt_s1_p1.(ast2.Decl__TypeDecl); ok {
 						__mygo_expr_0 = __mygo_match___mygo_expr_6.F0
- /*line zz_types.gen.go:4475:1*/					} else {
- /*line types.mygo:3565:14*/						if __mygo_match___mygo_expr_5, ok := __mygo_mt_s1_p1.(ast2.Decl__StructDecl); ok {
+ /*line zz_types.gen.go:4487:1*/					} else {
+ /*line types.mygo:3599:14*/						if __mygo_match___mygo_expr_5, ok := __mygo_mt_s1_p1.(ast2.Decl__StructDecl); ok {
 							__mygo_expr_0 = __mygo_match___mygo_expr_5.F0
- /*line zz_types.gen.go:4478:1*/						} else {
- /*line types.mygo:3565:14*/							if __mygo_match___mygo_expr_4, ok := __mygo_mt_s1_p1.(ast2.Decl__EnumDecl); ok {
+ /*line zz_types.gen.go:4490:1*/						} else {
+ /*line types.mygo:3599:14*/							if __mygo_match___mygo_expr_4, ok := __mygo_mt_s1_p1.(ast2.Decl__EnumDecl); ok {
 								__mygo_expr_0 = __mygo_match___mygo_expr_4.F0
- /*line zz_types.gen.go:4481:1*/							} else {
- /*line types.mygo:3565:14*/								if __mygo_match___mygo_expr_3, ok := __mygo_mt_s1_p1.(ast2.Decl__InterfaceDecl); ok {
+ /*line zz_types.gen.go:4493:1*/							} else {
+ /*line types.mygo:3599:14*/								if __mygo_match___mygo_expr_3, ok := __mygo_mt_s1_p1.(ast2.Decl__InterfaceDecl); ok {
 									__mygo_expr_0 = __mygo_match___mygo_expr_3.F0
- /*line zz_types.gen.go:4484:1*/								} else {
- /*line types.mygo:3565:14*/									if __mygo_match___mygo_expr_2, ok := __mygo_mt_s1_p1.(ast2.Decl__LetDecl); ok {
+ /*line zz_types.gen.go:4496:1*/								} else {
+ /*line types.mygo:3599:14*/									if __mygo_match___mygo_expr_2, ok := __mygo_mt_s1_p1.(ast2.Decl__LetDecl); ok {
 										__mygo_expr_0 = __mygo_match___mygo_expr_2.F0.Name
- /*line zz_types.gen.go:4487:1*/									} else {
- /*line types.mygo:3565:14*/										if __mygo_match___mygo_expr_1, ok := __mygo_mt_s1_p1.(ast2.Decl__VarDecl); ok {
+ /*line zz_types.gen.go:4499:1*/									} else {
+ /*line types.mygo:3599:14*/										if __mygo_match___mygo_expr_1, ok := __mygo_mt_s1_p1.(ast2.Decl__VarDecl); ok {
 											__mygo_expr_0 = __mygo_match___mygo_expr_1.F0.Name
 										} else {
 											__mygo_expr_0 = ""
- /*line zz_types.gen.go:4492:1*/										}
+ /*line zz_types.gen.go:4504:1*/										}
 									}
 								}
 							}
@@ -4498,7 +4510,7 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 				}
 			}
 			name := __mygo_expr_0
- /*line types.mygo:3576:19*/			var __mygo_expr_9 bool
+ /*line types.mygo:3610:19*/			var __mygo_expr_9 bool
 			if _, ok := __mygo_mt_s1_p1.(ast2.Decl__LetDecl); ok {
 				__mygo_expr_9 = true
 			} else {
@@ -4506,11 +4518,11 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 					__mygo_expr_9 = true
 				} else {
 					__mygo_expr_9 = false
- /*line zz_types.gen.go:4509:1*/				}
+ /*line zz_types.gen.go:4521:1*/				}
 			}
 			valueDecl := __mygo_expr_9
- /*line types.mygo:3581:6*/			if name == "" || valueDecl && !isExportedPackageBindingName(name) {
- /*line types.mygo:3582:5*/				__tail_0 := common2.SliceDrop(__mygo_mt_s1_p0, 1)
+ /*line types.mygo:3615:6*/			if name == "" || valueDecl && !isExportedPackageBindingName(name) {
+ /*line types.mygo:3616:5*/				__tail_0 := common2.SliceDrop(__mygo_mt_s1_p0, 1)
 				__tail_1 := __mygo_mt_s1_p2
 				__tail_2 := __mygo_mt_s1_p3
 				__tail_3 := __mygo_mt_s1_p4
@@ -4519,47 +4531,47 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 				__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 				__mygo_frame.state = 0
 				continue
- /*line zz_types.gen.go:4522:1*/			} else {
- /*line types.mygo:3584:16*/				__mygo_expr_10 := envGet(__mygo_mt_s1_p2, name)
+ /*line zz_types.gen.go:4534:1*/			} else {
+ /*line types.mygo:3618:16*/				__mygo_expr_10 := envGet(__mygo_mt_s1_p2, name)
 				var __mygo_expr_11 []EnvEntry
 				if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Option__Some[Scheme]); ok {
- /*line types.mygo:3586:7*/					__mygo_expr_13 := wrapPkgTypesInMonoType(__mygo_match___mygo_expr_12.F0.Body, __mygo_mt_s1_p5, __mygo_mt_s1_p6)
+ /*line types.mygo:3620:7*/					__mygo_expr_13 := wrapPkgTypesInMonoType(__mygo_match___mygo_expr_12.F0.Body, __mygo_mt_s1_p5, __mygo_mt_s1_p6)
 					var __mygo_expr_14 []EnvEntry
 					if _, ok := __mygo_expr_13.(Option__None[ast2.MonoType]); ok {
 						__mygo_expr_14 = __mygo_mt_s1_p3
- /*line zz_types.gen.go:4530:1*/					} else {
- /*line types.mygo:3586:7*/						if __mygo_match___mygo_expr_15, ok := __mygo_expr_13.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:3589:22*/							var __mygo_expr_16 ast2.MonoType
+ /*line zz_types.gen.go:4542:1*/					} else {
+ /*line types.mygo:3620:7*/						if __mygo_match___mygo_expr_15, ok := __mygo_expr_13.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:3623:22*/							var __mygo_expr_16 ast2.MonoType
 							if _, ok := __mygo_mt_s1_p1.(ast2.Decl__FuncDecl); ok {
 								__mygo_expr_16 = ast2.MonoType__TQualifiedName__Ctor(__mygo_mt_s1_p5, &__mygo_match___mygo_expr_15.F0)
- /*line zz_types.gen.go:4535:1*/							} else {
- /*line types.mygo:3589:22*/								__mygo_expr_16 = __mygo_match___mygo_expr_15.F0
- /*line zz_types.gen.go:4537:1*/							}
- /*line types.mygo:3589:11*/							body := __mygo_expr_16
+ /*line zz_types.gen.go:4547:1*/							} else {
+ /*line types.mygo:3623:22*/								__mygo_expr_16 = __mygo_match___mygo_expr_15.F0
+ /*line zz_types.gen.go:4549:1*/							}
+ /*line types.mygo:3623:11*/							body := __mygo_expr_16
 							withMember := MygoIN5SliceM6Append(__mygo_mt_s1_p3, EnvEntry{Name: __mygo_mt_s1_p4 + "." + name, Scheme: Scheme{Bound: __mygo_match___mygo_expr_12.F0.Bound, Predicates: __mygo_match___mygo_expr_12.F0.Predicates, Body: body}})
- /*line types.mygo:3601:11*/							var __mygo_expr_17 []EnvEntry
+ /*line types.mygo:3635:11*/							var __mygo_expr_17 []EnvEntry
 							if __mygo_match___mygo_expr_19, ok := __mygo_mt_s1_p1.(ast2.Decl__EnumDecl); ok {
 								__mygo_expr_17 = exportMyGoPackageEnumVariantEntries(__mygo_mt_s1_p4, __mygo_mt_s1_p5, __mygo_match___mygo_expr_19.F0, __mygo_match___mygo_expr_19.F1, __mygo_match___mygo_expr_19.F2, __mygo_mt_s1_p6, __mygo_mt_s1_p2, withMember)
- /*line zz_types.gen.go:4543:1*/							} else {
- /*line types.mygo:3601:11*/								if __mygo_match___mygo_expr_18, ok := __mygo_mt_s1_p1.(ast2.Decl__InterfaceDecl); ok {
+ /*line zz_types.gen.go:4555:1*/							} else {
+ /*line types.mygo:3635:11*/								if __mygo_match___mygo_expr_18, ok := __mygo_mt_s1_p1.(ast2.Decl__InterfaceDecl); ok {
 									__mygo_expr_17 = MygoIN5SliceM6Append(withMember, EnvEntry{Name: __mygo_mt_s1_p4 + "." + dynamicInterfaceMarkerName(__mygo_match___mygo_expr_18.F0), Scheme: Scheme{Bound: []int{}, Predicates: []Predicate{}, Body: ast2.MonoType__TCon__Ctor("MygoDynamic" + __mygo_match___mygo_expr_18.F0)}})
 								} else {
 									__mygo_expr_17 = withMember
- /*line zz_types.gen.go:4548:1*/								}
+ /*line zz_types.gen.go:4560:1*/								}
 							}
- /*line types.mygo:3586:7*/							__mygo_expr_14 = __mygo_expr_17
+ /*line types.mygo:3620:7*/							__mygo_expr_14 = __mygo_expr_17
 						} else {
- /*line zz_types.gen.go:4552:1*/						}
+ /*line zz_types.gen.go:4564:1*/						}
 					}
- /*line types.mygo:3584:16*/					__mygo_expr_11 = __mygo_expr_14
+ /*line types.mygo:3618:16*/					__mygo_expr_11 = __mygo_expr_14
 				} else {
 					if _, ok := __mygo_expr_10.(Option__None[Scheme]); ok {
 						__mygo_expr_11 = __mygo_mt_s1_p3
 					} else {
- /*line zz_types.gen.go:4559:1*/					}
+ /*line zz_types.gen.go:4571:1*/					}
 				}
- /*line types.mygo:3581:3*/				next := __mygo_expr_11
- /*line types.mygo:3631:3*/				__tail_0 := common2.SliceDrop(__mygo_mt_s1_p0, 1)
+ /*line types.mygo:3615:3*/				next := __mygo_expr_11
+ /*line types.mygo:3665:3*/				__tail_0 := common2.SliceDrop(__mygo_mt_s1_p0, 1)
 				__tail_1 := __mygo_mt_s1_p2
 				__tail_2 := next
 				__tail_3 := __mygo_mt_s1_p4
@@ -4568,7 +4580,7 @@ func __mygo_mt_typeinference2_exportMyGoPackageEntries_exportMyGoPackageEntry(__
 				__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 				__mygo_frame.state = 0
 				continue
- /*line zz_types.gen.go:4571:1*/			}
+ /*line zz_types.gen.go:4583:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -4578,18 +4590,18 @@ func __mygo_mt_typeinference2_exportMyGoPackageEnumVariantEntries(__mygo_mt_p0 s
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3651:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p4) == 0 {
- /*line types.mygo:3652:5*/				return __mygo_mt_p7
- /*line zz_types.gen.go:4583:1*/			} else {
- /*line types.mygo:3654:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p4, 0)
+ /*line types.mygo:3685:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p4) == 0 {
+ /*line types.mygo:3686:5*/				return __mygo_mt_p7
+ /*line zz_types.gen.go:4595:1*/			} else {
+ /*line types.mygo:3688:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p4, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Variant]); ok {
- /*line types.mygo:3655:20*/					return __mygo_mt_p7
- /*line zz_types.gen.go:4587:1*/				} else {
- /*line types.mygo:3654:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
- /*line types.mygo:3657:9*/						enumType := ast2.MonoType__TQualifiedName__Ctor(__mygo_mt_p1, &[]ast2.MonoType{declaredType(__mygo_mt_p2, __mygo_mt_p3)}[0])
+ /*line types.mygo:3689:20*/					return __mygo_mt_p7
+ /*line zz_types.gen.go:4599:1*/				} else {
+ /*line types.mygo:3688:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
+ /*line types.mygo:3691:9*/						enumType := ast2.MonoType__TQualifiedName__Ctor(__mygo_mt_p1, &[]ast2.MonoType{declaredType(__mygo_mt_p2, __mygo_mt_p3)}[0])
 						fieldTypes := wrapPkgTypesInSlice(typeArgsFromASTInEnvWithParamsList(__mygo_match___mygo_expr_1.F0.Fields, __mygo_mt_p3, __mygo_mt_p6, NewInferState()), __mygo_mt_p1, __mygo_mt_p5)
- /*line types.mygo:3663:9*/						if _, ok := fieldTypes.(Option__None[[]ast2.MonoType]); ok {
- /*line types.mygo:3665:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3697:9*/						if _, ok := fieldTypes.(Option__None[[]ast2.MonoType]); ok {
+ /*line types.mygo:3699:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
@@ -4600,18 +4612,18 @@ func __mygo_mt_typeinference2_exportMyGoPackageEnumVariantEntries(__mygo_mt_p0 s
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4603:1*/						} else {
- /*line types.mygo:3663:9*/							if __mygo_match___mygo_expr_2, ok := fieldTypes.(Option__Some[[]ast2.MonoType]); ok {
- /*line types.mygo:3677:13*/								var __mygo_expr_3 ast2.MonoType
- /*line types.mygo:3677:27*/								if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
- /*line types.mygo:3677:13*/									__mygo_expr_3 = enumType
- /*line zz_types.gen.go:4608:1*/								} else {
- /*line types.mygo:3677:13*/									__mygo_expr_3 = ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_2.F0, &enumType)
- /*line zz_types.gen.go:4610:1*/								}
- /*line types.mygo:3677:13*/								body := __mygo_expr_3
+ /*line zz_types.gen.go:4615:1*/						} else {
+ /*line types.mygo:3697:9*/							if __mygo_match___mygo_expr_2, ok := fieldTypes.(Option__Some[[]ast2.MonoType]); ok {
+ /*line types.mygo:3711:13*/								var __mygo_expr_3 ast2.MonoType
+ /*line types.mygo:3711:27*/								if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
+ /*line types.mygo:3711:13*/									__mygo_expr_3 = enumType
+ /*line zz_types.gen.go:4620:1*/								} else {
+ /*line types.mygo:3711:13*/									__mygo_expr_3 = ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_2.F0, &enumType)
+ /*line zz_types.gen.go:4622:1*/								}
+ /*line types.mygo:3711:13*/								body := __mygo_expr_3
 								scheme := Scheme{Bound: typeParamIDs(__mygo_mt_p3, 1), Predicates: []Predicate{}, Body: body}
 								withQualified := MygoIN5SliceM6Append(__mygo_mt_p7, EnvEntry{Name: __mygo_mt_p0 + "." + __mygo_mt_p2 + "." + __mygo_match___mygo_expr_1.F0.Name, Scheme: scheme})
- /*line types.mygo:3690:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3724:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
@@ -4622,13 +4634,13 @@ func __mygo_mt_typeinference2_exportMyGoPackageEnumVariantEntries(__mygo_mt_p0 s
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 								__mygo_state = 0
 								continue
- /*line types.mygo:3663:9*/							} else {
+ /*line types.mygo:3697:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:4627:1*/							}
+ /*line zz_types.gen.go:4639:1*/							}
 						}
- /*line types.mygo:3654:5*/					} else {
+ /*line types.mygo:3688:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4631:1*/					}
+ /*line zz_types.gen.go:4643:1*/					}
 				}
 			}
 		default:
@@ -4640,34 +4652,34 @@ func __mygo_mt_typeinference2_filterDeclsAgainst(__mygo_mt_p0 []ast2.Decl, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3212:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:3213:5*/				return __mygo_mt_p3
- /*line zz_types.gen.go:4645:1*/			} else {
- /*line types.mygo:3215:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:3246:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:3247:5*/				return __mygo_mt_p3
+ /*line zz_types.gen.go:4657:1*/			} else {
+ /*line types.mygo:3249:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3216:20*/					return __mygo_mt_p3
- /*line zz_types.gen.go:4649:1*/				} else {
- /*line types.mygo:3215:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3218:12*/						if typedDeclInSource(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, 0) {
- /*line types.mygo:3219:11*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3250:20*/					return __mygo_mt_p3
+ /*line zz_types.gen.go:4661:1*/				} else {
+ /*line types.mygo:3249:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3252:12*/						if typedDeclInSource(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, 0) {
+ /*line types.mygo:3253:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line types.mygo:3218:9*/						} else {
- /*line types.mygo:3221:11*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3252:9*/						} else {
+ /*line types.mygo:3255:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := __mygo_mt_p3
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4667:1*/						}
- /*line types.mygo:3215:5*/					} else {
+ /*line zz_types.gen.go:4679:1*/						}
+ /*line types.mygo:3249:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4670:1*/					}
+ /*line zz_types.gen.go:4682:1*/					}
 				}
 			}
 		default:
@@ -4679,34 +4691,34 @@ func __mygo_mt_typeinference2_findGoPackageEntry(__mygo_mt_p0 []GoPackageEntry, 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1131:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1132:5*/				return None[GoPackageEntry]()
- /*line zz_types.gen.go:4684:1*/			} else {
- /*line types.mygo:1134:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:1163:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1164:5*/				return None[GoPackageEntry]()
+ /*line zz_types.gen.go:4696:1*/			} else {
+ /*line types.mygo:1166:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:1135:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1167:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:4694:1*/				} else {
- /*line types.mygo:1134:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:1137:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 && __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p2 {
- /*line types.mygo:1138:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:1137:9*/						} else {
- /*line types.mygo:1140:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:4706:1*/				} else {
+ /*line types.mygo:1166:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:1169:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 && __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p2 {
+ /*line types.mygo:1170:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:1169:9*/						} else {
+ /*line types.mygo:1172:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4706:1*/						}
- /*line types.mygo:1134:5*/					} else {
+ /*line zz_types.gen.go:4718:1*/						}
+ /*line types.mygo:1166:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4709:1*/					}
+ /*line zz_types.gen.go:4721:1*/					}
 				}
 			}
 		default:
@@ -4718,27 +4730,27 @@ func __mygo_mt_typeinference2_findGoPackageEntryByPath(__mygo_mt_p0 []GoPackageE
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3095:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:3096:5*/				return None[GoPackageEntry]()
- /*line zz_types.gen.go:4723:1*/			} else {
- /*line types.mygo:3098:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:3129:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:3130:5*/				return None[GoPackageEntry]()
+ /*line zz_types.gen.go:4735:1*/			} else {
+ /*line types.mygo:3132:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:3099:20*/					return None[GoPackageEntry]()
- /*line zz_types.gen.go:4727:1*/				} else {
- /*line types.mygo:3098:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:3101:12*/						if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
- /*line types.mygo:3102:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:3101:9*/						} else {
- /*line types.mygo:3104:11*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3133:20*/					return None[GoPackageEntry]()
+ /*line zz_types.gen.go:4739:1*/				} else {
+ /*line types.mygo:3132:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:3135:12*/						if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
+ /*line types.mygo:3136:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:3135:9*/						} else {
+ /*line types.mygo:3138:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4738:1*/						}
- /*line types.mygo:3098:5*/					} else {
+ /*line zz_types.gen.go:4750:1*/						}
+ /*line types.mygo:3132:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4741:1*/					}
+ /*line zz_types.gen.go:4753:1*/					}
 				}
 			}
 		default:
@@ -4750,30 +4762,30 @@ func __mygo_mt_typeinference2_findMyGoPackage(__mygo_mt_p0 []MyGoPackageInfo, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3711:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:3712:5*/				return MyGoPackageInfo{Alias: __mygo_mt_p1, Path: __mygo_mt_p1, Decls: []ast2.Decl{}, DynamicMetadataJSON: "", EnumIndex: None[map[string]EnumDeclIndexEntry](), ValueIndex: None[map[string]PackageValueIndexEntry]()}
- /*line zz_types.gen.go:4755:1*/			} else {
- /*line types.mygo:3721:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:3745:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:3746:5*/				return MyGoPackageInfo{Alias: __mygo_mt_p1, Path: __mygo_mt_p1, Decls: []ast2.Decl{}, DynamicMetadataJSON: "", EnumIndex: None[map[string]EnumDeclIndexEntry](), ValueIndex: None[map[string]PackageValueIndexEntry]()}
+ /*line zz_types.gen.go:4767:1*/			} else {
+ /*line types.mygo:3755:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:3722:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:3756:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 					__tail_1 := __mygo_mt_p1
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:4763:1*/				} else {
- /*line types.mygo:3721:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:3724:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
- /*line zz_types.gen.go:4766:1*/							return __mygo_match___mygo_expr_1.F0
- /*line types.mygo:3724:9*/						} else {
- /*line types.mygo:3727:11*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line zz_types.gen.go:4775:1*/				} else {
+ /*line types.mygo:3755:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:3758:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
+ /*line zz_types.gen.go:4778:1*/							return __mygo_match___mygo_expr_1.F0
+ /*line types.mygo:3758:9*/						} else {
+ /*line types.mygo:3761:11*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 							__tail_1 := __mygo_mt_p1
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:4773:1*/						}
- /*line types.mygo:3721:5*/					} else {
+ /*line zz_types.gen.go:4785:1*/						}
+ /*line types.mygo:3755:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:4776:1*/					}
+ /*line zz_types.gen.go:4788:1*/					}
 				}
 			}
 		default:
@@ -4868,11 +4880,11 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			_ = __mygo_mt_s0_p10
 			__mygo_mt_s0_p11 := __mygo_frame.__mygo_mt_s0_p11
 			_ = __mygo_mt_s0_p11
- /*line types.mygo:1648:3*/			if __mygo_mt_s0_p9 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0) {
- /*line types.mygo:1649:5*/				return Ok[SourceInferenceAcc, ast2.Diagnostic](__mygo_mt_s0_p10)
- /*line types.mygo:1648:3*/			} else {
+ /*line types.mygo:1680:3*/			if __mygo_mt_s0_p9 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0) {
+ /*line types.mygo:1681:5*/				return Ok[SourceInferenceAcc, ast2.Diagnostic](__mygo_mt_s0_p10)
+ /*line types.mygo:1680:3*/			} else {
 				source := sourceAt(__mygo_mt_s0_p0, __mygo_mt_s0_p9)
- /*line types.mygo:1652:5*/				__tail_0 := source
+ /*line types.mygo:1684:5*/				__tail_0 := source
 				__tail_1 := __mygo_mt_s0_p0
 				__tail_2 := __mygo_mt_s0_p1
 				__tail_3 := __mygo_mt_s0_p2
@@ -4888,7 +4900,7 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 				__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4, __mygo_frame.__mygo_mt_s1_p5, __mygo_frame.__mygo_mt_s1_p6, __mygo_frame.__mygo_mt_s1_p7, __mygo_frame.__mygo_mt_s1_p8, __mygo_frame.__mygo_mt_s1_p9, __mygo_frame.__mygo_mt_s1_p10, __mygo_frame.__mygo_mt_s1_p11, __mygo_frame.__mygo_mt_s1_p12 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7, __tail_8, __tail_9, __tail_10, __tail_11, __tail_12
 				__mygo_frame.state = 1
 				continue
- /*line zz_types.gen.go:4891:1*/			}
+ /*line zz_types.gen.go:4903:1*/			}
 		case 1:
 			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
@@ -4917,7 +4929,7 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			__mygo_mt_s1_p12 := __mygo_frame.__mygo_mt_s1_p12
 			_ = __mygo_mt_s1_p12
 			localEnv := applySourceImportOverlay(__mygo_mt_s1_p11.Env, sourceImportOverlayAt(__mygo_mt_s1_p7, __mygo_mt_s1_p10))
- /*line types.mygo:1686:3*/			__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:1718:3*/			__tail_0 := __mygo_mt_s1_p0
 			__tail_1 := __mygo_mt_s1_p1
 			__tail_2 := __mygo_mt_s1_p2
 			__tail_3 := __mygo_mt_s1_p3
@@ -4934,7 +4946,7 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			__mygo_frame.__mygo_mt_s2_p0, __mygo_frame.__mygo_mt_s2_p1, __mygo_frame.__mygo_mt_s2_p2, __mygo_frame.__mygo_mt_s2_p3, __mygo_frame.__mygo_mt_s2_p4, __mygo_frame.__mygo_mt_s2_p5, __mygo_frame.__mygo_mt_s2_p6, __mygo_frame.__mygo_mt_s2_p7, __mygo_frame.__mygo_mt_s2_p8, __mygo_frame.__mygo_mt_s2_p9, __mygo_frame.__mygo_mt_s2_p10, __mygo_frame.__mygo_mt_s2_p11, __mygo_frame.__mygo_mt_s2_p12, __mygo_frame.__mygo_mt_s2_p13 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7, __tail_8, __tail_9, __tail_10, __tail_11, __tail_12, __tail_13
 			__mygo_frame.state = 2
 			continue
- /*line zz_types.gen.go:4937:1*/		case 2:
+ /*line zz_types.gen.go:4949:1*/		case 2:
 			__mygo_mt_s2_p0 := __mygo_frame.__mygo_mt_s2_p0
 			_ = __mygo_mt_s2_p0
 			__mygo_mt_s2_p1 := __mygo_frame.__mygo_mt_s2_p1
@@ -4964,7 +4976,7 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			__mygo_mt_s2_p13 := __mygo_frame.__mygo_mt_s2_p13
 			_ = __mygo_mt_s2_p13
 			state := InferState{FreshVarID: 1, PkgInfo: Some[PkgInfo](PkgInfo{Dir: "", Name: "", ImportPath: __mygo_mt_s2_p0.PackageImportPath, Decls: __mygo_mt_s2_p2, EnumIndex: __mygo_mt_s2_p8}), GoPackages: __mygo_mt_s2_p3, MyGoPackages: __mygo_mt_s2_p4, MyGoPackageCache: __mygo_mt_s2_p4, Symbols: __mygo_mt_s2_p5, SymbolIndex: __mygo_mt_s2_p6, ActiveConstraints: []Predicate{}, NamedImpls: __mygo_mt_s2_p9, ResolvedConstraintArgs: __mygo_mt_s2_p12}
- /*line types.mygo:1738:3*/			__tail_0 := __mygo_mt_s2_p0
+ /*line types.mygo:1770:3*/			__tail_0 := __mygo_mt_s2_p0
 			__tail_1 := __mygo_mt_s2_p1
 			__tail_2 := __mygo_mt_s2_p2
 			__tail_3 := __mygo_mt_s2_p3
@@ -4982,7 +4994,7 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			__mygo_frame.__mygo_mt_s3_p0, __mygo_frame.__mygo_mt_s3_p1, __mygo_frame.__mygo_mt_s3_p2, __mygo_frame.__mygo_mt_s3_p3, __mygo_frame.__mygo_mt_s3_p4, __mygo_frame.__mygo_mt_s3_p5, __mygo_frame.__mygo_mt_s3_p6, __mygo_frame.__mygo_mt_s3_p7, __mygo_frame.__mygo_mt_s3_p8, __mygo_frame.__mygo_mt_s3_p9, __mygo_frame.__mygo_mt_s3_p10, __mygo_frame.__mygo_mt_s3_p11, __mygo_frame.__mygo_mt_s3_p12, __mygo_frame.__mygo_mt_s3_p13, __mygo_frame.__mygo_mt_s3_p14 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7, __tail_8, __tail_9, __tail_10, __tail_11, __tail_12, __tail_13, __tail_14
 			__mygo_frame.state = 3
 			continue
- /*line zz_types.gen.go:4985:1*/		case 3:
+ /*line zz_types.gen.go:4997:1*/		case 3:
 			__mygo_mt_s3_p0 := __mygo_frame.__mygo_mt_s3_p0
 			_ = __mygo_mt_s3_p0
 			__mygo_mt_s3_p1 := __mygo_frame.__mygo_mt_s3_p1
@@ -5013,23 +5025,23 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 			_ = __mygo_mt_s3_p13
 			__mygo_mt_s3_p14 := __mygo_frame.__mygo_mt_s3_p14
 			_ = __mygo_mt_s3_p14
- /*line types.mygo:1774:3*/			__mygo_expr_0 := inferDeclsAt(__mygo_mt_s3_p0.Decls, __mygo_mt_s3_p0.DeclPositions, __mygo_mt_s3_p13, __mygo_mt_s3_p11.Fields, __mygo_mt_s3_p14)
+ /*line types.mygo:1806:3*/			__mygo_expr_0 := inferDeclsAt(__mygo_mt_s3_p0.Decls, __mygo_mt_s3_p0.DeclPositions, __mygo_mt_s3_p13, __mygo_mt_s3_p11.Fields, __mygo_mt_s3_p14)
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_0.(Result__Err[PackageInfo, ast2.Diagnostic]); ok {
- /*line types.mygo:1775:22*/				return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceSourceContext(__mygo_match___mygo_expr_6.F0, __mygo_mt_s3_p0.Path))
- /*line zz_types.gen.go:5019:1*/			} else {
- /*line types.mygo:1774:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[PackageInfo, ast2.Diagnostic]); ok {
- /*line types.mygo:1777:7*/					__mygo_expr_2 := envPutBatchLatest(initialEnv(), __mygo_match___mygo_expr_1.F0.Env)
+ /*line types.mygo:1807:22*/				return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceSourceContext(__mygo_match___mygo_expr_6.F0, __mygo_mt_s3_p0.Path))
+ /*line zz_types.gen.go:5031:1*/			} else {
+ /*line types.mygo:1806:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[PackageInfo, ast2.Diagnostic]); ok {
+ /*line types.mygo:1809:7*/					__mygo_expr_2 := envPutBatchLatest(initialEnv(), __mygo_match___mygo_expr_1.F0.Env)
 					if _, ok := __mygo_expr_2.(Option__None[Env]); ok {
- /*line types.mygo:1778:22*/						return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceDiagnostic("malformed inferred source environment"))
- /*line zz_types.gen.go:5024:1*/					} else {
- /*line types.mygo:1777:7*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[Env]); ok {
- /*line types.mygo:1780:11*/							__mygo_expr_4 := mergeSourceDeclarations(__mygo_mt_s3_p11.Env, __mygo_mt_s3_p0.Decls, __mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:1810:22*/						return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceDiagnostic("malformed inferred source environment"))
+ /*line zz_types.gen.go:5036:1*/					} else {
+ /*line types.mygo:1809:7*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[Env]); ok {
+ /*line types.mygo:1812:11*/							__mygo_expr_4 := mergeSourceDeclarations(__mygo_mt_s3_p11.Env, __mygo_mt_s3_p0.Decls, __mygo_match___mygo_expr_3.F0)
 							if _, ok := __mygo_expr_4.(Option__None[Env]); ok {
- /*line types.mygo:1781:26*/								return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceDiagnostic("malformed inferred source environment"))
- /*line zz_types.gen.go:5029:1*/							} else {
- /*line types.mygo:1780:11*/								if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[Env]); ok {
- /*line types.mygo:1783:15*/									typed := PkgDeclSource{Path: __mygo_mt_s3_p0.Path, PackageImportPath: __mygo_mt_s3_p0.PackageImportPath, Decls: __mygo_match___mygo_expr_1.F0.TypedDecls, DeclPositions: typedDeclarationPositions(__mygo_mt_s3_p0.Decls, __mygo_mt_s3_p0.DeclPositions)}
- /*line types.mygo:1789:15*/									__tail_0 := __mygo_mt_s3_p1
+ /*line types.mygo:1813:26*/								return Err[SourceInferenceAcc, ast2.Diagnostic](inferenceDiagnostic("malformed inferred source environment"))
+ /*line zz_types.gen.go:5041:1*/							} else {
+ /*line types.mygo:1812:11*/								if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[Env]); ok {
+ /*line types.mygo:1815:15*/									typed := PkgDeclSource{Path: __mygo_mt_s3_p0.Path, PackageImportPath: __mygo_mt_s3_p0.PackageImportPath, Decls: __mygo_match___mygo_expr_1.F0.TypedDecls, DeclPositions: typedDeclarationPositions(__mygo_mt_s3_p0.Decls, __mygo_mt_s3_p0.DeclPositions)}
+ /*line types.mygo:1821:15*/									__tail_0 := __mygo_mt_s3_p1
 									__tail_1 := __mygo_mt_s3_p2
 									__tail_2 := __mygo_mt_s3_p3
 									__tail_3 := __mygo_mt_s3_p4
@@ -5044,17 +5056,17 @@ func __mygo_mt_typeinference2_inferSourceFilesLoop_inferSourceFile_inferSourceFi
 									__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5, __mygo_frame.__mygo_mt_s0_p6, __mygo_frame.__mygo_mt_s0_p7, __mygo_frame.__mygo_mt_s0_p8, __mygo_frame.__mygo_mt_s0_p9, __mygo_frame.__mygo_mt_s0_p10, __mygo_frame.__mygo_mt_s0_p11 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7, __tail_8, __tail_9, __tail_10, __tail_11
 									__mygo_frame.state = 0
 									continue
- /*line types.mygo:1780:11*/								} else {
+ /*line types.mygo:1812:11*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:5049:1*/								}
+ /*line zz_types.gen.go:5061:1*/								}
 							}
- /*line types.mygo:1777:7*/						} else {
+ /*line types.mygo:1809:7*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:5053:1*/						}
+ /*line zz_types.gen.go:5065:1*/						}
 					}
- /*line types.mygo:1774:3*/				} else {
+ /*line types.mygo:1806:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_types.gen.go:5057:1*/				}
+ /*line zz_types.gen.go:5069:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -5065,45 +5077,45 @@ func __mygo_mt_typeinference2_firstTopLevelSpaceAt(__mygo_mt_p0 string, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5274:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5281:50*/				return -1
- /*line types.mygo:5274:3*/			} else {
+ /*line types.mygo:5308:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5315:50*/				return -1
+ /*line types.mygo:5308:3*/			} else {
 				ch := goCharAt(__mygo_mt_p0, __mygo_mt_p1)
- /*line types.mygo:5278:5*/				if ch == " " && __mygo_mt_p2 == 0 {
- /*line types.mygo:5279:7*/					return __mygo_mt_p1
- /*line types.mygo:5278:5*/				} else {
- /*line types.mygo:5280:11*/					if isGoOpenBracket(ch) {
- /*line types.mygo:5281:7*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5312:5*/				if ch == " " && __mygo_mt_p2 == 0 {
+ /*line types.mygo:5313:7*/					return __mygo_mt_p1
+ /*line types.mygo:5312:5*/				} else {
+ /*line types.mygo:5314:11*/					if isGoOpenBracket(ch) {
+ /*line types.mygo:5315:7*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line types.mygo:5280:11*/					} else {
- /*line types.mygo:5282:11*/						if isGoCloseBracket(ch) {
- /*line types.mygo:5283:7*/							if __mygo_mt_p2 > 0 {
- /*line types.mygo:5284:9*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5314:11*/					} else {
+ /*line types.mygo:5316:11*/						if isGoCloseBracket(ch) {
+ /*line types.mygo:5317:7*/							if __mygo_mt_p2 > 0 {
+ /*line types.mygo:5318:9*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2 - 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line types.mygo:5283:7*/							} else {
- /*line types.mygo:5286:9*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5317:7*/							} else {
+ /*line types.mygo:5320:9*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1 + 1
 								__tail_2 := __mygo_mt_p2
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:5098:1*/							}
- /*line types.mygo:5282:11*/						} else {
- /*line types.mygo:5289:7*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5110:1*/							}
+ /*line types.mygo:5316:11*/						} else {
+ /*line types.mygo:5323:7*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5106:1*/						}
+ /*line zz_types.gen.go:5118:1*/						}
 					}
 				}
 			}
@@ -5116,28 +5128,28 @@ func __mygo_mt_typeinference2_flattenPkgDecls(__mygo_mt_p0 []PkgDeclSource, __my
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5721:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5722:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:5121:1*/			} else {
- /*line types.mygo:5724:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:5755:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5756:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:5133:1*/			} else {
+ /*line types.mygo:5758:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[PkgDeclSource]); ok {
- /*line types.mygo:5725:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5759:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5130:1*/				} else {
- /*line types.mygo:5724:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
- /*line types.mygo:5726:26*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5142:1*/				} else {
+ /*line types.mygo:5758:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[PkgDeclSource]); ok {
+ /*line types.mygo:5760:26*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := appendDecls(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0.Decls)
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line types.mygo:5724:5*/					} else {
+ /*line types.mygo:5758:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5140:1*/					}
+ /*line zz_types.gen.go:5152:1*/					}
 				}
 			}
 		default:
@@ -5149,14 +5161,14 @@ func __mygo_mt_typeinference2_goFieldsFromSigsInto(__mygo_mt_p0 string, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:616:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p3) {
- /*line types.mygo:617:5*/				return Some[[]Symbol](__mygo_mt_p5)
- /*line zz_types.gen.go:5154:1*/			} else {
- /*line types.mygo:619:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p3, __mygo_mt_p4)
+ /*line types.mygo:648:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p3) {
+ /*line types.mygo:649:5*/				return Some[[]Symbol](__mygo_mt_p5)
+ /*line zz_types.gen.go:5166:1*/			} else {
+ /*line types.mygo:651:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p3, __mygo_mt_p4)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoFieldSignature]); ok {
- /*line types.mygo:621:9*/					__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0.Type, Some[GoPackageEntry](__mygo_mt_p1), __mygo_mt_p2)
+ /*line types.mygo:653:9*/					__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0.Type, Some[GoPackageEntry](__mygo_mt_p1), __mygo_mt_p2)
 					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:623:13*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:655:13*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -5165,9 +5177,9 @@ func __mygo_mt_typeinference2_goFieldsFromSigsInto(__mygo_mt_p0 string, __mygo_m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 						__mygo_state = 0
 						continue
- /*line types.mygo:621:9*/					} else {
+ /*line types.mygo:653:9*/					} else {
 						if _, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:632:26*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:664:26*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
@@ -5176,16 +5188,16 @@ func __mygo_mt_typeinference2_goFieldsFromSigsInto(__mygo_mt_p0 string, __mygo_m
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 							__mygo_state = 0
 							continue
- /*line types.mygo:621:9*/						} else {
+ /*line types.mygo:653:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:5181:1*/						}
+ /*line zz_types.gen.go:5193:1*/						}
 					}
- /*line types.mygo:619:5*/				} else {
+ /*line types.mygo:651:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[GoFieldSignature]); ok {
- /*line types.mygo:635:20*/						return None[[]Symbol]()
- /*line types.mygo:619:5*/					} else {
+ /*line types.mygo:667:20*/						return None[[]Symbol]()
+ /*line types.mygo:651:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5188:1*/					}
+ /*line zz_types.gen.go:5200:1*/					}
 				}
 			}
 		default:
@@ -5197,18 +5209,18 @@ func __mygo_mt_typeinference2_goFuncPartTypes(__mygo_mt_p0 []string, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5366:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5367:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p4)
- /*line zz_types.gen.go:5202:1*/			} else {
- /*line types.mygo:5369:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:5400:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5401:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p4)
+ /*line zz_types.gen.go:5214:1*/			} else {
+ /*line types.mygo:5403:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:5371:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go function type part at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p3)))
- /*line zz_types.gen.go:5206:1*/				} else {
- /*line types.mygo:5369:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:5374:9*/						typeText := goFuncPartTypeText(__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:5375:9*/						__mygo_expr_2 := goTypeNameWith(typeText, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:5405:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go function type part at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p3)))
+ /*line zz_types.gen.go:5218:1*/				} else {
+ /*line types.mygo:5403:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line types.mygo:5408:9*/						typeText := goFuncPartTypeText(__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:5409:9*/						__mygo_expr_2 := goTypeNameWith(typeText, __mygo_mt_p1, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5376:26*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5410:26*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
@@ -5216,16 +5228,16 @@ func __mygo_mt_typeinference2_goFuncPartTypes(__mygo_mt_p0 []string, __mygo_mt_p
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5219:1*/						} else {
- /*line types.mygo:5375:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:5377:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line types.mygo:5375:9*/							} else {
+ /*line zz_types.gen.go:5231:1*/						} else {
+ /*line types.mygo:5409:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:5411:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:5409:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:5224:1*/							}
+ /*line zz_types.gen.go:5236:1*/							}
 						}
- /*line types.mygo:5369:5*/					} else {
+ /*line types.mygo:5403:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5228:1*/					}
+ /*line zz_types.gen.go:5240:1*/					}
 				}
 			}
 		default:
@@ -5237,23 +5249,23 @@ func __mygo_mt_typeinference2_goMethodsFromSigs(__mygo_mt_p0 string, __mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:655:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:656:5*/				return Some[[]Symbol](__mygo_mt_p2)
- /*line zz_types.gen.go:5242:1*/			} else {
- /*line types.mygo:658:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:687:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:688:5*/				return Some[[]Symbol](__mygo_mt_p2)
+ /*line zz_types.gen.go:5254:1*/			} else {
+ /*line types.mygo:690:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoFuncSignature]); ok {
- /*line types.mygo:660:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:692:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 					__tail_2 := MygoIN5SliceM7Prepend(__mygo_mt_p2, Symbol__GoMethod__Ctor(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:658:5*/				} else {
+ /*line types.mygo:690:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[GoFuncSignature]); ok {
- /*line types.mygo:666:20*/						return None[[]Symbol]()
- /*line types.mygo:658:5*/					} else {
+ /*line types.mygo:698:20*/						return None[[]Symbol]()
+ /*line types.mygo:690:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5256:1*/					}
+ /*line zz_types.gen.go:5268:1*/					}
 				}
 			}
 		default:
@@ -5265,12 +5277,12 @@ func __mygo_mt_typeinference2_goMultiErrorResultType(__mygo_mt_p0 []ast2.MonoTyp
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4599:6*/			if __mygo_mt_p3 >= __mygo_mt_p1 {
- /*line types.mygo:4600:5*/				return tCon("Result", []ast2.MonoType{ast2.MonoType__TTuple__Ctor(__mygo_mt_p4), __mygo_mt_p2})
- /*line zz_types.gen.go:5270:1*/			} else {
- /*line types.mygo:4602:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:4633:6*/			if __mygo_mt_p3 >= __mygo_mt_p1 {
+ /*line types.mygo:4634:5*/				return tCon("Result", []ast2.MonoType{ast2.MonoType__TTuple__Ctor(__mygo_mt_p4), __mygo_mt_p2})
+ /*line zz_types.gen.go:5282:1*/			} else {
+ /*line types.mygo:4636:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4604:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4638:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -5278,12 +5290,12 @@ func __mygo_mt_typeinference2_goMultiErrorResultType(__mygo_mt_p0 []ast2.MonoTyp
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5281:1*/				} else {
- /*line types.mygo:4602:5*/					if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:4606:20*/						return tCon("Result", []ast2.MonoType{ast2.MonoType__TTuple__Ctor(__mygo_mt_p4), __mygo_mt_p2})
- /*line types.mygo:4602:5*/					} else {
+ /*line zz_types.gen.go:5293:1*/				} else {
+ /*line types.mygo:4636:5*/					if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
+ /*line types.mygo:4640:20*/						return tCon("Result", []ast2.MonoType{ast2.MonoType__TTuple__Ctor(__mygo_mt_p4), __mygo_mt_p2})
+ /*line types.mygo:4636:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5286:1*/					}
+ /*line zz_types.gen.go:5298:1*/					}
 				}
 			}
 		default:
@@ -5295,34 +5307,34 @@ func __mygo_mt_typeinference2_goPackageAliasIsUnambiguous(__mygo_mt_p0 []GoPacka
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:353:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:354:5*/				return true
- /*line zz_types.gen.go:5300:1*/			} else {
- /*line types.mygo:356:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:385:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:386:5*/				return true
+ /*line zz_types.gen.go:5312:1*/			} else {
+ /*line types.mygo:388:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:357:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:389:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5310:1*/				} else {
- /*line types.mygo:356:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:359:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 && __mygo_match___mygo_expr_1.F0.Path != __mygo_mt_p2 {
- /*line types.mygo:360:11*/							return false
- /*line types.mygo:359:9*/						} else {
- /*line types.mygo:362:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5322:1*/				} else {
+ /*line types.mygo:388:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:391:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 && __mygo_match___mygo_expr_1.F0.Path != __mygo_mt_p2 {
+ /*line types.mygo:392:11*/							return false
+ /*line types.mygo:391:9*/						} else {
+ /*line types.mygo:394:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5322:1*/						}
- /*line types.mygo:356:5*/					} else {
+ /*line zz_types.gen.go:5334:1*/						}
+ /*line types.mygo:388:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5325:1*/					}
+ /*line zz_types.gen.go:5337:1*/					}
 				}
 			}
 		default:
@@ -5334,32 +5346,32 @@ func __mygo_mt_typeinference2_goPackageEntryForAlias(__mygo_mt_p0 []GoPackageEnt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:331:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:332:5*/				return None[GoPackageEntry]()
- /*line zz_types.gen.go:5339:1*/			} else {
- /*line types.mygo:334:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:363:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:364:5*/				return None[GoPackageEntry]()
+ /*line zz_types.gen.go:5351:1*/			} else {
+ /*line types.mygo:366:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:335:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:367:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5348:1*/				} else {
- /*line types.mygo:334:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:337:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
- /*line types.mygo:338:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:337:9*/						} else {
- /*line types.mygo:340:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5360:1*/				} else {
+ /*line types.mygo:366:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:369:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
+ /*line types.mygo:370:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:369:9*/						} else {
+ /*line types.mygo:372:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5359:1*/						}
- /*line types.mygo:334:5*/					} else {
+ /*line zz_types.gen.go:5371:1*/						}
+ /*line types.mygo:366:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5362:1*/					}
+ /*line zz_types.gen.go:5374:1*/					}
 				}
 			}
 		default:
@@ -5371,32 +5383,32 @@ func __mygo_mt_typeinference2_goPackageEntryForType(__mygo_mt_p0 string, __mygo_
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4439:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line types.mygo:4440:5*/				return None[GoPackageEntry]()
- /*line zz_types.gen.go:5376:1*/			} else {
- /*line types.mygo:4442:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:4473:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line types.mygo:4474:5*/				return None[GoPackageEntry]()
+ /*line zz_types.gen.go:5388:1*/			} else {
+ /*line types.mygo:4476:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:4443:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4477:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5385:1*/				} else {
- /*line types.mygo:4442:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:4445:12*/						if goPackageEntryHasType(__mygo_match___mygo_expr_1.F0, __mygo_mt_p0) {
- /*line types.mygo:4446:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:4445:9*/						} else {
- /*line types.mygo:4448:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5397:1*/				} else {
+ /*line types.mygo:4476:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:4479:12*/						if goPackageEntryHasType(__mygo_match___mygo_expr_1.F0, __mygo_mt_p0) {
+ /*line types.mygo:4480:11*/							return Some[GoPackageEntry](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:4479:9*/						} else {
+ /*line types.mygo:4482:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5396:1*/						}
- /*line types.mygo:4442:5*/					} else {
+ /*line zz_types.gen.go:5408:1*/						}
+ /*line types.mygo:4476:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5399:1*/					}
+ /*line zz_types.gen.go:5411:1*/					}
 				}
 			}
 		default:
@@ -5408,34 +5420,34 @@ func __mygo_mt_typeinference2_goPackageEntryHasTypeInto(__mygo_mt_p0 []GoTypeSig
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4465:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4466:5*/				return false
- /*line zz_types.gen.go:5413:1*/			} else {
- /*line types.mygo:4468:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:4499:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4500:5*/				return false
+ /*line zz_types.gen.go:5425:1*/			} else {
+ /*line types.mygo:4502:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:4469:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4503:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5423:1*/				} else {
- /*line types.mygo:4468:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:4471:12*/						if goPackageMemberName(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.TypeName) == __mygo_mt_p2 {
- /*line types.mygo:4472:11*/							return true
- /*line types.mygo:4471:9*/						} else {
- /*line types.mygo:4474:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5435:1*/				} else {
+ /*line types.mygo:4502:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
+ /*line types.mygo:4505:12*/						if goPackageMemberName(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.TypeName) == __mygo_mt_p2 {
+ /*line types.mygo:4506:11*/							return true
+ /*line types.mygo:4505:9*/						} else {
+ /*line types.mygo:4508:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5435:1*/						}
- /*line types.mygo:4468:5*/					} else {
+ /*line zz_types.gen.go:5447:1*/						}
+ /*line types.mygo:4502:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5438:1*/					}
+ /*line zz_types.gen.go:5450:1*/					}
 				}
 			}
 		default:
@@ -5447,32 +5459,32 @@ func __mygo_mt_typeinference2_goPackageHasTypeInto(__mygo_mt_p0 []GoTypeSignatur
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5552:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5553:5*/				return false
- /*line zz_types.gen.go:5452:1*/			} else {
- /*line types.mygo:5555:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:5586:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5587:5*/				return false
+ /*line zz_types.gen.go:5464:1*/			} else {
+ /*line types.mygo:5589:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:5556:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5590:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5461:1*/				} else {
- /*line types.mygo:5555:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:5558:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
- /*line types.mygo:5559:11*/							return true
- /*line types.mygo:5558:9*/						} else {
- /*line types.mygo:5561:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5473:1*/				} else {
+ /*line types.mygo:5589:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
+ /*line types.mygo:5592:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
+ /*line types.mygo:5593:11*/							return true
+ /*line types.mygo:5592:9*/						} else {
+ /*line types.mygo:5595:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5472:1*/						}
- /*line types.mygo:5555:5*/					} else {
+ /*line zz_types.gen.go:5484:1*/						}
+ /*line types.mygo:5589:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5475:1*/					}
+ /*line zz_types.gen.go:5487:1*/					}
 				}
 			}
 		default:
@@ -5484,32 +5496,32 @@ func __mygo_mt_typeinference2_goPackageTypeSignatureFor(__mygo_mt_p0 GoPackageEn
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5651:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0.Types) {
- /*line types.mygo:5652:5*/				return None[GoTypeSignature]()
- /*line zz_types.gen.go:5489:1*/			} else {
- /*line types.mygo:5654:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0.Types, __mygo_mt_p2)
+ /*line types.mygo:5685:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0.Types) {
+ /*line types.mygo:5686:5*/				return None[GoTypeSignature]()
+ /*line zz_types.gen.go:5501:1*/			} else {
+ /*line types.mygo:5688:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0.Types, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:5655:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5689:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5498:1*/				} else {
- /*line types.mygo:5654:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:5657:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
- /*line types.mygo:5658:11*/							return Some[GoTypeSignature](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:5657:9*/						} else {
- /*line types.mygo:5660:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5510:1*/				} else {
+ /*line types.mygo:5688:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
+ /*line types.mygo:5691:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
+ /*line types.mygo:5692:11*/							return Some[GoTypeSignature](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:5691:9*/						} else {
+ /*line types.mygo:5694:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5509:1*/						}
- /*line types.mygo:5654:5*/					} else {
+ /*line zz_types.gen.go:5521:1*/						}
+ /*line types.mygo:5688:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5512:1*/					}
+ /*line zz_types.gen.go:5524:1*/					}
 				}
 			}
 		default:
@@ -5521,36 +5533,36 @@ func __mygo_mt_typeinference2_goPackageTypeUnderlyingInto(__mygo_mt_p0 []GoTypeS
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5672:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5673:5*/				return None[string]()
- /*line zz_types.gen.go:5526:1*/			} else {
- /*line types.mygo:5675:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:5706:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5707:5*/				return None[string]()
+ /*line zz_types.gen.go:5538:1*/			} else {
+ /*line types.mygo:5709:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:5676:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5710:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5535:1*/				} else {
- /*line types.mygo:5675:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:5678:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
- /*line types.mygo:5679:14*/							if __mygo_match___mygo_expr_1.F0.Underlying == "" {
- /*line types.mygo:5680:13*/								return None[string]()
- /*line zz_types.gen.go:5540:1*/							} else {
- /*line types.mygo:5682:13*/								return Some[string](__mygo_match___mygo_expr_1.F0.Underlying)
- /*line zz_types.gen.go:5542:1*/							}
- /*line types.mygo:5678:9*/						} else {
- /*line types.mygo:5685:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5547:1*/				} else {
+ /*line types.mygo:5709:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
+ /*line types.mygo:5712:12*/						if __mygo_match___mygo_expr_1.F0.TypeName == __mygo_mt_p1 {
+ /*line types.mygo:5713:14*/							if __mygo_match___mygo_expr_1.F0.Underlying == "" {
+ /*line types.mygo:5714:13*/								return None[string]()
+ /*line zz_types.gen.go:5552:1*/							} else {
+ /*line types.mygo:5716:13*/								return Some[string](__mygo_match___mygo_expr_1.F0.Underlying)
+ /*line zz_types.gen.go:5554:1*/							}
+ /*line types.mygo:5712:9*/						} else {
+ /*line types.mygo:5719:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5550:1*/						}
- /*line types.mygo:5675:5*/					} else {
+ /*line zz_types.gen.go:5562:1*/						}
+ /*line types.mygo:5709:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5553:1*/					}
+ /*line zz_types.gen.go:5565:1*/					}
 				}
 			}
 		default:
@@ -5562,45 +5574,45 @@ func __mygo_mt_typeinference2_goPackagesForSourceLoop(__mygo_mt_p0 []GoPackageEn
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1108:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1109:5*/				return __mygo_mt_p3
- /*line zz_types.gen.go:5567:1*/			} else {
- /*line types.mygo:1111:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:1140:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1141:5*/				return __mygo_mt_p3
+ /*line zz_types.gen.go:5579:1*/			} else {
+ /*line types.mygo:1143:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:1112:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1144:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5577:1*/				} else {
- /*line types.mygo:1111:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:1114:9*/						__mygo_expr_2 := findGoPackageEntry(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Alias, __mygo_match___mygo_expr_1.F0.Path, 0)
+ /*line zz_types.gen.go:5589:1*/				} else {
+ /*line types.mygo:1143:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:1146:9*/						__mygo_expr_2 := findGoPackageEntry(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Alias, __mygo_match___mygo_expr_1.F0.Path, 0)
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:1116:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1148:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_3.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5588:1*/						} else {
- /*line types.mygo:1114:9*/							if _, ok := __mygo_expr_2.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:1118:24*/								__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:5600:1*/						} else {
+ /*line types.mygo:1146:9*/							if _, ok := __mygo_expr_2.(Option__None[GoPackageEntry]); ok {
+ /*line types.mygo:1150:24*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0)
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_state = 0
 								continue
- /*line types.mygo:1114:9*/							} else {
+ /*line types.mygo:1146:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:5599:1*/							}
+ /*line zz_types.gen.go:5611:1*/							}
 						}
- /*line types.mygo:1111:5*/					} else {
+ /*line types.mygo:1143:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5603:1*/					}
+ /*line zz_types.gen.go:5615:1*/					}
 				}
 			}
 		default:
@@ -5612,33 +5624,33 @@ func __mygo_mt_typeinference2_goSignatureTypesInto(__mygo_mt_p0 []string, __mygo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4752:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4753:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p3)
- /*line zz_types.gen.go:5617:1*/			} else {
- /*line types.mygo:4755:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:4786:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4787:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p3)
+ /*line zz_types.gen.go:5629:1*/			} else {
+ /*line types.mygo:4789:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:4757:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go signature type at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2)))
- /*line zz_types.gen.go:5621:1*/				} else {
- /*line types.mygo:4755:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:4760:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0, None[GoPackageEntry](), __mygo_mt_p1)
+ /*line types.mygo:4791:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go signature type at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2)))
+ /*line zz_types.gen.go:5633:1*/				} else {
+ /*line types.mygo:4789:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line types.mygo:4794:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0, None[GoPackageEntry](), __mygo_mt_p1)
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4761:26*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4795:26*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, __mygo_match___mygo_expr_4.F0)
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5632:1*/						} else {
- /*line types.mygo:4760:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4762:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line types.mygo:4760:9*/							} else {
+ /*line zz_types.gen.go:5644:1*/						} else {
+ /*line types.mygo:4794:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4796:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:4794:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:5637:1*/							}
+ /*line zz_types.gen.go:5649:1*/							}
 						}
- /*line types.mygo:4755:5*/					} else {
+ /*line types.mygo:4789:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5641:1*/					}
+ /*line zz_types.gen.go:5653:1*/					}
 				}
 			}
 		default:
@@ -5650,17 +5662,17 @@ func __mygo_mt_typeinference2_goSignatureTypesWithPackageInto(__mygo_mt_p0 []str
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4784:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4785:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p4)
- /*line zz_types.gen.go:5655:1*/			} else {
- /*line types.mygo:4787:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:4818:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4819:5*/				return Ok[[]ast2.MonoType, ast2.Diagnostic](__mygo_mt_p4)
+ /*line zz_types.gen.go:5667:1*/			} else {
+ /*line types.mygo:4821:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:4789:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go signature type at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p3)))
- /*line zz_types.gen.go:5659:1*/				} else {
- /*line types.mygo:4787:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:4792:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0, Some[GoPackageEntry](__mygo_mt_p1), __mygo_mt_p2)
+ /*line types.mygo:4823:9*/					return Err[[]ast2.MonoType, ast2.Diagnostic](inferenceDiagnostic("missing Go signature type at index " + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p3)))
+ /*line zz_types.gen.go:5671:1*/				} else {
+ /*line types.mygo:4821:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line types.mygo:4826:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0, Some[GoPackageEntry](__mygo_mt_p1), __mygo_mt_p2)
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4794:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4828:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3 + 1
@@ -5668,16 +5680,16 @@ func __mygo_mt_typeinference2_goSignatureTypesWithPackageInto(__mygo_mt_p0 []str
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:5671:1*/						} else {
- /*line types.mygo:4792:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4796:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line types.mygo:4792:9*/							} else {
+ /*line zz_types.gen.go:5683:1*/						} else {
+ /*line types.mygo:4826:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4830:28*/								return Err[[]ast2.MonoType, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:4826:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:5676:1*/							}
+ /*line zz_types.gen.go:5688:1*/							}
 						}
- /*line types.mygo:4787:5*/					} else {
+ /*line types.mygo:4821:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5680:1*/					}
+ /*line zz_types.gen.go:5692:1*/					}
 				}
 			}
 		default:
@@ -5689,31 +5701,31 @@ func __mygo_mt_typeinference2_goSymbolsFromPackages(__mygo_mt_p0 []GoPackageEntr
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:546:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:547:5*/				return Some[[]Symbol](__mygo_mt_p1)
- /*line zz_types.gen.go:5694:1*/			} else {
- /*line types.mygo:549:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:578:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:579:5*/				return Some[[]Symbol](__mygo_mt_p1)
+ /*line zz_types.gen.go:5706:1*/			} else {
+ /*line types.mygo:581:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:551:9*/					__mygo_expr_2 := goSymbolsFromTypes(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F0.Types, __mygo_mt_p1)
+ /*line types.mygo:583:9*/					__mygo_expr_2 := goSymbolsFromTypes(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F0.Types, __mygo_mt_p1)
 					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:552:35*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:584:35*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 						__tail_1 := __mygo_match___mygo_expr_3.F0
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line types.mygo:551:9*/					} else {
+ /*line types.mygo:583:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__None[[]Symbol]); ok {
- /*line types.mygo:553:24*/							return None[[]Symbol]()
- /*line types.mygo:551:9*/						} else {
+ /*line types.mygo:585:24*/							return None[[]Symbol]()
+ /*line types.mygo:583:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:5709:1*/						}
+ /*line zz_types.gen.go:5721:1*/						}
 					}
- /*line types.mygo:549:5*/				} else {
+ /*line types.mygo:581:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:556:20*/						return None[[]Symbol]()
- /*line types.mygo:549:5*/					} else {
+ /*line types.mygo:588:20*/						return None[[]Symbol]()
+ /*line types.mygo:581:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5716:1*/					}
+ /*line zz_types.gen.go:5728:1*/					}
 				}
 			}
 		default:
@@ -5725,42 +5737,42 @@ func __mygo_mt_typeinference2_goSymbolsFromTypes(__mygo_mt_p0 GoPackageEntry, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:572:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:573:5*/				return Some[[]Symbol](__mygo_mt_p2)
- /*line zz_types.gen.go:5730:1*/			} else {
- /*line types.mygo:575:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:604:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:605:5*/				return Some[[]Symbol](__mygo_mt_p2)
+ /*line zz_types.gen.go:5742:1*/			} else {
+ /*line types.mygo:607:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:577:9*/					typeName := goPackageMemberName(__mygo_mt_p0.Alias, __mygo_match___mygo_expr_1.F0.TypeName)
- /*line types.mygo:578:9*/					__mygo_expr_2 := goMethodsFromSigs(typeName, __mygo_match___mygo_expr_1.F0.Methods, __mygo_mt_p2)
+ /*line types.mygo:609:9*/					typeName := goPackageMemberName(__mygo_mt_p0.Alias, __mygo_match___mygo_expr_1.F0.TypeName)
+ /*line types.mygo:610:9*/					__mygo_expr_2 := goMethodsFromSigs(typeName, __mygo_match___mygo_expr_1.F0.Methods, __mygo_mt_p2)
 					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:580:13*/						__mygo_expr_4 := goFieldsFromSigs(typeName, __mygo_mt_p0, __mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:612:13*/						__mygo_expr_4 := goFieldsFromSigs(typeName, __mygo_mt_p0, __mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_3.F0)
 						if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:582:17*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:614:17*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 							__tail_2 := __mygo_match___mygo_expr_5.F0
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line types.mygo:580:13*/						} else {
+ /*line types.mygo:612:13*/						} else {
 							if _, ok := __mygo_expr_4.(Option__None[[]Symbol]); ok {
- /*line types.mygo:584:28*/								return None[[]Symbol]()
- /*line types.mygo:580:13*/							} else {
+ /*line types.mygo:616:28*/								return None[[]Symbol]()
+ /*line types.mygo:612:13*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:5749:1*/							}
+ /*line zz_types.gen.go:5761:1*/							}
 						}
- /*line types.mygo:578:9*/					} else {
+ /*line types.mygo:610:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__None[[]Symbol]); ok {
- /*line types.mygo:587:24*/							return None[[]Symbol]()
- /*line types.mygo:578:9*/						} else {
+ /*line types.mygo:619:24*/							return None[[]Symbol]()
+ /*line types.mygo:610:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:5756:1*/						}
+ /*line zz_types.gen.go:5768:1*/						}
 					}
- /*line types.mygo:575:5*/				} else {
+ /*line types.mygo:607:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:590:20*/						return None[[]Symbol]()
- /*line types.mygo:575:5*/					} else {
+ /*line types.mygo:622:20*/						return None[[]Symbol]()
+ /*line types.mygo:607:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5763:1*/					}
+ /*line zz_types.gen.go:5775:1*/					}
 				}
 			}
 		default:
@@ -5772,24 +5784,24 @@ func __mygo_mt_typeinference2_goTypeParamMapInto(__mygo_mt_p0 []string, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5191:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5192:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:5777:1*/			} else {
- /*line types.mygo:5194:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:5225:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5226:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:5789:1*/			} else {
+ /*line types.mygo:5228:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line types.mygo:5196:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0, -(__mygo_mt_p1 + 1))
- /*line types.mygo:5197:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5230:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0, -(__mygo_mt_p1 + 1))
+ /*line types.mygo:5231:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:5194:5*/				} else {
+ /*line types.mygo:5228:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line types.mygo:5199:20*/						return __mygo_mt_p2
- /*line types.mygo:5194:5*/					} else {
+ /*line types.mygo:5233:20*/						return __mygo_mt_p2
+ /*line types.mygo:5228:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5792:1*/					}
+ /*line zz_types.gen.go:5804:1*/					}
 				}
 			}
 		default:
@@ -5801,24 +5813,24 @@ func __mygo_mt_typeinference2_importedEnumVariantSignatureInto(__mygo_mt_p0 []as
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2395:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2396:5*/				return
- /*line zz_types.gen.go:5806:1*/			} else {
- /*line types.mygo:2398:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2427:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2428:5*/				return
+ /*line zz_types.gen.go:5818:1*/			} else {
+ /*line types.mygo:2430:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Variant]); ok {
- /*line zz_types.gen.go:5809:1*/				} else {
- /*line types.mygo:2398:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
- /*line types.mygo:2401:17*/						__mygo_mt_p1.WriteString("," + __mygo_match___mygo_expr_1.F0.Name + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields)) + ":")
- /*line types.mygo:2408:9*/						MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_1.F0.Names, func(field string) {
- /*line types.mygo:2408:28*/							__mygo_mt_p1.WriteString("." + field)
+ /*line zz_types.gen.go:5821:1*/				} else {
+ /*line types.mygo:2430:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
+ /*line types.mygo:2433:17*/						__mygo_mt_p1.WriteString("," + __mygo_match___mygo_expr_1.F0.Name + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields)) + ":")
+ /*line types.mygo:2440:9*/						MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_1.F0.Names, func(field string) {
+ /*line types.mygo:2440:28*/							__mygo_mt_p1.WriteString("." + field)
 							return
- /*line zz_types.gen.go:5815:1*/						})
- /*line types.mygo:2398:5*/						importedEnumVariantSignatureInto(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
+ /*line zz_types.gen.go:5827:1*/						})
+ /*line types.mygo:2430:5*/						importedEnumVariantSignatureInto(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
 					} else {
- /*line zz_types.gen.go:5818:1*/					}
+ /*line zz_types.gen.go:5830:1*/					}
 				}
- /*line types.mygo:2398:5*/				return
- /*line zz_types.gen.go:5821:1*/			}
+ /*line types.mygo:2430:5*/				return
+ /*line zz_types.gen.go:5833:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -5828,24 +5840,24 @@ func __mygo_mt_typeinference2_importedGoPackageEntries(__mygo_mt_p0 []ast2.Decl,
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3055:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:3056:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:5833:1*/			} else {
- /*line types.mygo:3058:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:3089:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:3090:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:5845:1*/			} else {
+ /*line types.mygo:3092:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3059:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:3093:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:5842:1*/				} else {
- /*line types.mygo:3058:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3061:20*/						var __mygo_expr_2 []GoPackageEntry
+ /*line zz_types.gen.go:5854:1*/				} else {
+ /*line types.mygo:3092:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3095:20*/						var __mygo_expr_2 []GoPackageEntry
 						if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:3063:13*/							var __mygo_expr_7 []GoPackageEntry
- /*line types.mygo:3063:16*/							if strings.HasPrefix(__mygo_match___mygo_expr_3.F1, "go:") {
- /*line types.mygo:3064:15*/								__mygo_expr_4 := findGoPackageEntryByPath(__mygo_mt_p1, __mygo_match___mygo_expr_3.F1, 0)
+ /*line types.mygo:3097:13*/							var __mygo_expr_7 []GoPackageEntry
+ /*line types.mygo:3097:16*/							if strings.HasPrefix(__mygo_match___mygo_expr_3.F1, "go:") {
+ /*line types.mygo:3098:15*/								__mygo_expr_4 := findGoPackageEntryByPath(__mygo_mt_p1, __mygo_match___mygo_expr_3.F1, 0)
 								var __mygo_expr_5 []GoPackageEntry
 								if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[GoPackageEntry]); ok {
 									__mygo_expr_5 = MygoIN5SliceM6Append(__mygo_mt_p2, GoPackageEntry{Alias: __mygo_match___mygo_expr_3.F0, Path: __mygo_match___mygo_expr_3.F1, Origin: __mygo_match___mygo_expr_6.F0.Origin, GoName: __mygo_match___mygo_expr_6.F0.GoName, Funcs: __mygo_match___mygo_expr_6.F0.Funcs, Types: __mygo_match___mygo_expr_6.F0.Types, Constants: __mygo_match___mygo_expr_6.F0.Constants})
@@ -5853,26 +5865,26 @@ func __mygo_mt_typeinference2_importedGoPackageEntries(__mygo_mt_p0 []ast2.Decl,
 									if _, ok := __mygo_expr_4.(Option__None[GoPackageEntry]); ok {
 										__mygo_expr_5 = __mygo_mt_p2
 									} else {
- /*line zz_types.gen.go:5856:1*/									}
+ /*line zz_types.gen.go:5868:1*/									}
 								}
- /*line types.mygo:3063:13*/								__mygo_expr_7 = __mygo_expr_5
+ /*line types.mygo:3097:13*/								__mygo_expr_7 = __mygo_expr_5
 							} else {
 								__mygo_expr_7 = __mygo_mt_p2
- /*line zz_types.gen.go:5861:1*/							}
- /*line types.mygo:3061:20*/							__mygo_expr_2 = __mygo_expr_7
+ /*line zz_types.gen.go:5873:1*/							}
+ /*line types.mygo:3095:20*/							__mygo_expr_2 = __mygo_expr_7
 						} else {
 							__mygo_expr_2 = __mygo_mt_p2
- /*line zz_types.gen.go:5865:1*/						}
- /*line types.mygo:3061:9*/						next := __mygo_expr_2
- /*line types.mygo:3084:9*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line zz_types.gen.go:5877:1*/						}
+ /*line types.mygo:3095:9*/						next := __mygo_expr_2
+ /*line types.mygo:3118:9*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := next
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line types.mygo:3058:5*/					} else {
+ /*line types.mygo:3092:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5875:1*/					}
+ /*line zz_types.gen.go:5887:1*/					}
 				}
 			}
 		default:
@@ -5884,47 +5896,47 @@ func __mygo_mt_typeinference2_importedPackageDeclSignatureInto(__mygo_mt_p0 []as
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2354:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2355:5*/				return
- /*line zz_types.gen.go:5889:1*/			} else {
- /*line types.mygo:2357:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2386:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2387:5*/				return
+ /*line zz_types.gen.go:5901:1*/			} else {
+ /*line types.mygo:2389:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
 					importedPackageDeclSignatureInto(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
- /*line zz_types.gen.go:5893:1*/				} else {
- /*line types.mygo:2357:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line zz_types.gen.go:5905:1*/				} else {
+ /*line types.mygo:2389:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
 						__mygo_mt_p1.WriteString("|")
- /*line types.mygo:2361:9*/						if __mygo_match___mygo_expr_11, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__FuncDecl); ok {
- /*line types.mygo:2363:21*/							__mygo_mt_p1.WriteString("f:" + __mygo_match___mygo_expr_11.F0)
- /*line zz_types.gen.go:5898:1*/						} else {
- /*line types.mygo:2361:9*/							if __mygo_match___mygo_expr_10, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeAliasDecl); ok {
- /*line types.mygo:2365:21*/								__mygo_mt_p1.WriteString("a:" + __mygo_match___mygo_expr_10.F0)
- /*line zz_types.gen.go:5901:1*/							} else {
- /*line types.mygo:2361:9*/								if __mygo_match___mygo_expr_9, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
- /*line types.mygo:2367:21*/									__mygo_mt_p1.WriteString("t:" + __mygo_match___mygo_expr_9.F0)
- /*line zz_types.gen.go:5904:1*/								} else {
- /*line types.mygo:2361:9*/									if __mygo_match___mygo_expr_8, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
- /*line types.mygo:2369:21*/										__mygo_mt_p1.WriteString("s:" + __mygo_match___mygo_expr_8.F0 + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F2)))
- /*line zz_types.gen.go:5907:1*/									} else {
- /*line types.mygo:2361:9*/										if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
- /*line types.mygo:2371:21*/											__mygo_mt_p1.WriteString("i:" + __mygo_match___mygo_expr_7.F0 + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_7.F2)))
- /*line zz_types.gen.go:5910:1*/										} else {
- /*line types.mygo:2361:9*/											if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
- /*line types.mygo:2373:21*/												__mygo_mt_p1.WriteString("e:" + __mygo_match___mygo_expr_6.F0 + ":")
- /*line types.mygo:2374:13*/												importedEnumVariantSignatureInto(__mygo_match___mygo_expr_6.F2, __mygo_mt_p1, 0)
- /*line zz_types.gen.go:5914:1*/											} else {
- /*line types.mygo:2361:9*/												if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:2376:21*/													__mygo_mt_p1.WriteString("m:" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F3)))
- /*line zz_types.gen.go:5917:1*/												} else {
- /*line types.mygo:2361:9*/													if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
- /*line types.mygo:2378:21*/														__mygo_mt_p1.WriteString("l:" + __mygo_match___mygo_expr_4.F0.Name)
- /*line zz_types.gen.go:5920:1*/													} else {
- /*line types.mygo:2361:9*/														if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
- /*line types.mygo:2380:21*/															__mygo_mt_p1.WriteString("v:" + __mygo_match___mygo_expr_3.F0.Name)
- /*line zz_types.gen.go:5923:1*/														} else {
- /*line types.mygo:2361:9*/															if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:2382:21*/																__mygo_mt_p1.WriteString("p:" + __mygo_match___mygo_expr_2.F0 + ":" + __mygo_match___mygo_expr_2.F1)
- /*line types.mygo:2361:9*/															} else {
- /*line zz_types.gen.go:5927:1*/															}
+ /*line types.mygo:2393:9*/						if __mygo_match___mygo_expr_11, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__FuncDecl); ok {
+ /*line types.mygo:2395:21*/							__mygo_mt_p1.WriteString("f:" + __mygo_match___mygo_expr_11.F0)
+ /*line zz_types.gen.go:5910:1*/						} else {
+ /*line types.mygo:2393:9*/							if __mygo_match___mygo_expr_10, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeAliasDecl); ok {
+ /*line types.mygo:2397:21*/								__mygo_mt_p1.WriteString("a:" + __mygo_match___mygo_expr_10.F0)
+ /*line zz_types.gen.go:5913:1*/							} else {
+ /*line types.mygo:2393:9*/								if __mygo_match___mygo_expr_9, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
+ /*line types.mygo:2399:21*/									__mygo_mt_p1.WriteString("t:" + __mygo_match___mygo_expr_9.F0)
+ /*line zz_types.gen.go:5916:1*/								} else {
+ /*line types.mygo:2393:9*/									if __mygo_match___mygo_expr_8, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
+ /*line types.mygo:2401:21*/										__mygo_mt_p1.WriteString("s:" + __mygo_match___mygo_expr_8.F0 + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F2)))
+ /*line zz_types.gen.go:5919:1*/									} else {
+ /*line types.mygo:2393:9*/										if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
+ /*line types.mygo:2403:21*/											__mygo_mt_p1.WriteString("i:" + __mygo_match___mygo_expr_7.F0 + ":" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_7.F2)))
+ /*line zz_types.gen.go:5922:1*/										} else {
+ /*line types.mygo:2393:9*/											if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
+ /*line types.mygo:2405:21*/												__mygo_mt_p1.WriteString("e:" + __mygo_match___mygo_expr_6.F0 + ":")
+ /*line types.mygo:2406:13*/												importedEnumVariantSignatureInto(__mygo_match___mygo_expr_6.F2, __mygo_mt_p1, 0)
+ /*line zz_types.gen.go:5926:1*/											} else {
+ /*line types.mygo:2393:9*/												if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:2408:21*/													__mygo_mt_p1.WriteString("m:" + MygoIT8ToStringFN3IntGN3IntEM8ToString(MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F3)))
+ /*line zz_types.gen.go:5929:1*/												} else {
+ /*line types.mygo:2393:9*/													if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
+ /*line types.mygo:2410:21*/														__mygo_mt_p1.WriteString("l:" + __mygo_match___mygo_expr_4.F0.Name)
+ /*line zz_types.gen.go:5932:1*/													} else {
+ /*line types.mygo:2393:9*/														if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
+ /*line types.mygo:2412:21*/															__mygo_mt_p1.WriteString("v:" + __mygo_match___mygo_expr_3.F0.Name)
+ /*line zz_types.gen.go:5935:1*/														} else {
+ /*line types.mygo:2393:9*/															if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:2414:21*/																__mygo_mt_p1.WriteString("p:" + __mygo_match___mygo_expr_2.F0 + ":" + __mygo_match___mygo_expr_2.F1)
+ /*line types.mygo:2393:9*/															} else {
+ /*line zz_types.gen.go:5939:1*/															}
 														}
 													}
 												}
@@ -5934,12 +5946,12 @@ func __mygo_mt_typeinference2_importedPackageDeclSignatureInto(__mygo_mt_p0 []as
 								}
 							}
 						}
- /*line types.mygo:2357:5*/						importedPackageDeclSignatureInto(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
+ /*line types.mygo:2389:5*/						importedPackageDeclSignatureInto(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2+1)
 					} else {
- /*line zz_types.gen.go:5939:1*/					}
+ /*line zz_types.gen.go:5951:1*/					}
 				}
- /*line types.mygo:2357:5*/				return
- /*line zz_types.gen.go:5942:1*/			}
+ /*line types.mygo:2389:5*/				return
+ /*line zz_types.gen.go:5954:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -5949,31 +5961,31 @@ func __mygo_mt_typeinference2_localBatchIndex(__mygo_mt_p0 []EnvEntry, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2556:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2557:5*/				return __mygo_mt_p1
- /*line zz_types.gen.go:5954:1*/			} else {
- /*line types.mygo:2559:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2588:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2589:5*/				return __mygo_mt_p1
+ /*line zz_types.gen.go:5966:1*/			} else {
+ /*line types.mygo:2591:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:2561:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name)
+ /*line types.mygo:2593:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name)
 					if _, ok := __mygo_expr_2.(Option__None[Scheme]); ok {
- /*line types.mygo:2562:24*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
- /*line types.mygo:2561:9*/					} else {
+ /*line types.mygo:2594:24*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name, __mygo_match___mygo_expr_1.F0.Scheme)
+ /*line types.mygo:2593:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__Some[Scheme]); ok {
 						} else {
- /*line zz_types.gen.go:5963:1*/						}
+ /*line zz_types.gen.go:5975:1*/						}
 					}
- /*line types.mygo:2565:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2597:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:2559:5*/				} else {
+ /*line types.mygo:2591:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
- /*line types.mygo:2567:20*/						return __mygo_mt_p1
- /*line types.mygo:2559:5*/					} else {
+ /*line types.mygo:2599:20*/						return __mygo_mt_p1
+ /*line types.mygo:2591:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:5976:1*/					}
+ /*line zz_types.gen.go:5988:1*/					}
 				}
 			}
 		default:
@@ -5985,37 +5997,37 @@ func __mygo_mt_typeinference2_matchingCloseIndexAt(__mygo_mt_p0 string, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5248:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5255:19*/				return -1
- /*line types.mygo:5248:3*/			} else {
+ /*line types.mygo:5282:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5289:19*/				return -1
+ /*line types.mygo:5282:3*/			} else {
 				ch := goCharAt(__mygo_mt_p0, __mygo_mt_p1)
- /*line types.mygo:5252:5*/				if isGoOpenBracket(ch) {
- /*line types.mygo:5253:7*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5286:5*/				if isGoOpenBracket(ch) {
+ /*line types.mygo:5287:7*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line types.mygo:5252:5*/				} else {
- /*line types.mygo:5254:11*/					if isGoCloseBracket(ch) {
- /*line types.mygo:5255:7*/						if __mygo_mt_p2 == 1 {
- /*line types.mygo:5256:9*/							return __mygo_mt_p1
- /*line types.mygo:5255:7*/						} else {
- /*line types.mygo:5258:9*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5286:5*/				} else {
+ /*line types.mygo:5288:11*/					if isGoCloseBracket(ch) {
+ /*line types.mygo:5289:7*/						if __mygo_mt_p2 == 1 {
+ /*line types.mygo:5290:9*/							return __mygo_mt_p1
+ /*line types.mygo:5289:7*/						} else {
+ /*line types.mygo:5292:9*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2 - 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6010:1*/						}
- /*line types.mygo:5254:11*/					} else {
- /*line types.mygo:5261:7*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6022:1*/						}
+ /*line types.mygo:5288:11*/					} else {
+ /*line types.mygo:5295:7*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_types.gen.go:6018:1*/					}
+ /*line zz_types.gen.go:6030:1*/					}
 				}
 			}
 		default:
@@ -6061,15 +6073,15 @@ func __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne
 			_ = __mygo_mt_s0_p5
 			__mygo_mt_s0_p6 := __mygo_frame.__mygo_mt_s0_p6
 			_ = __mygo_mt_s0_p6
- /*line types.mygo:2804:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
- /*line types.mygo:2805:5*/				return Some[[]Symbol](__mygo_mt_s0_p6)
- /*line zz_types.gen.go:6066:1*/			} else {
- /*line types.mygo:2807:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
+ /*line types.mygo:2838:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
+ /*line types.mygo:2839:5*/				return Some[[]Symbol](__mygo_mt_s0_p6)
+ /*line zz_types.gen.go:6078:1*/			} else {
+ /*line types.mygo:2841:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.ImplMethod]); ok {
- /*line types.mygo:2808:20*/					return None[[]Symbol]()
- /*line zz_types.gen.go:6070:1*/				} else {
- /*line types.mygo:2807:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
- /*line types.mygo:2809:23*/						__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:2842:20*/					return None[[]Symbol]()
+ /*line zz_types.gen.go:6082:1*/				} else {
+ /*line types.mygo:2841:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
+ /*line types.mygo:2843:23*/						__tail_0 := __mygo_mt_s0_p0
 						__tail_1 := __mygo_mt_s0_p1
 						__tail_2 := __mygo_match___mygo_expr_1.F0
 						__tail_3 := __mygo_mt_s0_p2
@@ -6080,13 +6092,13 @@ func __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne
 						__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4, __mygo_frame.__mygo_mt_s1_p5, __mygo_frame.__mygo_mt_s1_p6, __mygo_frame.__mygo_mt_s1_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 						__mygo_frame.state = 1
 						continue
- /*line types.mygo:2807:5*/					} else {
+ /*line types.mygo:2841:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6085:1*/					}
+ /*line zz_types.gen.go:6097:1*/					}
 				}
 			}
- /*line types.mygo:2848:44*/		case 1:
- /*line zz_types.gen.go:6089:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:2882:44*/		case 1:
+ /*line zz_types.gen.go:6101:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -6102,32 +6114,32 @@ func __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne
 			_ = __mygo_mt_s1_p6
 			__mygo_mt_s1_p7 := __mygo_frame.__mygo_mt_s1_p7
 			_ = __mygo_mt_s1_p7
- /*line types.mygo:2824:3*/			__mygo_expr_0 := appendStringSlice(__mygo_mt_s1_p0, __mygo_mt_s1_p2.Sig.TypeParams)
+ /*line types.mygo:2858:3*/			__mygo_expr_0 := appendStringSlice(__mygo_mt_s1_p0, __mygo_mt_s1_p2.Sig.TypeParams)
 			if _, ok := __mygo_expr_0.(Option__None[[]string]); ok {
- /*line types.mygo:2825:18*/				return None[[]Symbol]()
- /*line zz_types.gen.go:6108:1*/			} else {
- /*line types.mygo:2824:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[[]string]); ok {
- /*line types.mygo:2827:7*/					__mygo_expr_2 := paramsToTypesWithParamsInEnv(__mygo_mt_s1_p2.Sig.Params, __mygo_match___mygo_expr_1.F0, __mygo_mt_s1_p6, NewInferState())
+ /*line types.mygo:2859:18*/				return None[[]Symbol]()
+ /*line zz_types.gen.go:6120:1*/			} else {
+ /*line types.mygo:2858:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[[]string]); ok {
+ /*line types.mygo:2861:7*/					__mygo_expr_2 := paramsToTypesWithParamsInEnv(__mygo_mt_s1_p2.Sig.Params, __mygo_match___mygo_expr_1.F0, __mygo_mt_s1_p6, NewInferState())
 					if _, ok := __mygo_expr_2.(Option__None[[]ast2.MonoType]); ok {
- /*line types.mygo:2828:22*/						return None[[]Symbol]()
- /*line zz_types.gen.go:6113:1*/					} else {
- /*line types.mygo:2827:7*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]ast2.MonoType]); ok {
- /*line types.mygo:2830:25*/							__mygo_expr_4 := __mygo_mt_s1_p2.Sig.Ret
+ /*line types.mygo:2862:22*/						return None[[]Symbol]()
+ /*line zz_types.gen.go:6125:1*/					} else {
+ /*line types.mygo:2861:7*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[[]ast2.MonoType]); ok {
+ /*line types.mygo:2864:25*/							__mygo_expr_4 := __mygo_mt_s1_p2.Sig.Ret
 							var __mygo_expr_5 ast2.MonoType
 							if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Option__Some[ast2.TypeExpr]); ok {
 								__mygo_expr_5 = typeFromASTInEnvWithParams(__mygo_match___mygo_expr_6.F0, __mygo_match___mygo_expr_1.F0, __mygo_mt_s1_p6, NewInferState())
- /*line zz_types.gen.go:6119:1*/							} else {
- /*line types.mygo:2830:25*/								if _, ok := __mygo_expr_4.(Option__None[ast2.TypeExpr]); ok {
+ /*line zz_types.gen.go:6131:1*/							} else {
+ /*line types.mygo:2864:25*/								if _, ok := __mygo_expr_4.(Option__None[ast2.TypeExpr]); ok {
 									__mygo_expr_5 = ast2.MonoType__TUnit__Ctor()
 								} else {
- /*line zz_types.gen.go:6123:1*/								}
+ /*line zz_types.gen.go:6135:1*/								}
 							}
- /*line types.mygo:2830:11*/							retType := __mygo_expr_5
+ /*line types.mygo:2864:11*/							retType := __mygo_expr_5
 							predicates := predicatesFromConstraintsWithParams(__mygo_mt_s1_p2.Sig.Using, __mygo_match___mygo_expr_1.F0)
 							body := ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_3.F0, &retType)
- /*line types.mygo:2836:11*/							__mygo_expr_7 := wrapPkgTypesInMonoType(body, __mygo_mt_s1_p4, __mygo_mt_s1_p5)
+ /*line types.mygo:2870:11*/							__mygo_expr_7 := wrapPkgTypesInMonoType(body, __mygo_mt_s1_p4, __mygo_mt_s1_p5)
 							if _, ok := __mygo_expr_7.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:2838:15*/								__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:2872:15*/								__tail_0 := __mygo_mt_s1_p0
 								__tail_1 := common2.SliceDrop(__mygo_mt_s1_p1, 1)
 								__tail_2 := __mygo_mt_s1_p3
 								__tail_3 := __mygo_mt_s1_p4
@@ -6137,10 +6149,10 @@ func __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne
 								__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5, __mygo_frame.__mygo_mt_s0_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 								__mygo_frame.state = 0
 								continue
- /*line zz_types.gen.go:6140:1*/							} else {
- /*line types.mygo:2836:11*/								if __mygo_match___mygo_expr_8, ok := __mygo_expr_7.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:2841:15*/									scheme := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_1.F0, 1), Predicates: predicates, Body: __mygo_match___mygo_expr_8.F0}
- /*line types.mygo:2846:15*/									__tail_0 := __mygo_mt_s1_p0
+ /*line zz_types.gen.go:6152:1*/							} else {
+ /*line types.mygo:2870:11*/								if __mygo_match___mygo_expr_8, ok := __mygo_expr_7.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:2875:15*/									scheme := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_1.F0, 1), Predicates: predicates, Body: __mygo_match___mygo_expr_8.F0}
+ /*line types.mygo:2880:15*/									__tail_0 := __mygo_mt_s1_p0
 									__tail_1 := common2.SliceDrop(__mygo_mt_s1_p1, 1)
 									__tail_2 := __mygo_mt_s1_p3
 									__tail_3 := __mygo_mt_s1_p4
@@ -6150,17 +6162,17 @@ func __mygo_mt_typeinference2_myGoImplMethodSymbolsLoop_myGoImplMethodSymbolsOne
 									__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3, __mygo_frame.__mygo_mt_s0_p4, __mygo_frame.__mygo_mt_s0_p5, __mygo_frame.__mygo_mt_s0_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 									__mygo_frame.state = 0
 									continue
- /*line types.mygo:2836:11*/								} else {
+ /*line types.mygo:2870:11*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:6155:1*/								}
+ /*line zz_types.gen.go:6167:1*/								}
 							}
- /*line types.mygo:2827:7*/						} else {
+ /*line types.mygo:2861:7*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:6159:1*/						}
+ /*line zz_types.gen.go:6171:1*/						}
 					}
- /*line types.mygo:2824:3*/				} else {
+ /*line types.mygo:2858:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_types.gen.go:6163:1*/				}
+ /*line zz_types.gen.go:6175:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -6171,32 +6183,32 @@ func __mygo_mt_typeinference2_myGoPackageAliasForPath(__mygo_mt_p0 []MyGoPackage
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2864:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2865:5*/				return ""
- /*line zz_types.gen.go:6176:1*/			} else {
- /*line types.mygo:2867:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2898:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2899:5*/				return ""
+ /*line zz_types.gen.go:6188:1*/			} else {
+ /*line types.mygo:2901:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:2868:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2902:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6185:1*/				} else {
- /*line types.mygo:2867:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:2870:12*/						if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
- /*line types.mygo:2871:11*/							return __mygo_match___mygo_expr_1.F0.Alias
- /*line types.mygo:2870:9*/						} else {
- /*line types.mygo:2873:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6197:1*/				} else {
+ /*line types.mygo:2901:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:2904:12*/						if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
+ /*line types.mygo:2905:11*/							return __mygo_match___mygo_expr_1.F0.Alias
+ /*line types.mygo:2904:9*/						} else {
+ /*line types.mygo:2907:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6196:1*/						}
- /*line types.mygo:2867:5*/					} else {
+ /*line zz_types.gen.go:6208:1*/						}
+ /*line types.mygo:2901:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6199:1*/					}
+ /*line zz_types.gen.go:6211:1*/					}
 				}
 			}
 		default:
@@ -6208,46 +6220,46 @@ func __mygo_mt_typeinference2_myGoPackageGoAliasForPath(__mygo_mt_p0 []MyGoPacka
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2885:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2886:5*/				return ""
- /*line zz_types.gen.go:6213:1*/			} else {
- /*line types.mygo:2888:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2919:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2920:5*/				return ""
+ /*line zz_types.gen.go:6225:1*/			} else {
+ /*line types.mygo:2922:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:2889:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2923:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6222:1*/				} else {
- /*line types.mygo:2888:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:2891:9*/						__mygo_expr_2 := myGoPackageGoAliasInDecls(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0)
+ /*line zz_types.gen.go:6234:1*/				} else {
+ /*line types.mygo:2922:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:2925:9*/						__mygo_expr_2 := myGoPackageGoAliasInDecls(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0)
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[string]); ok {
- /*line types.mygo:2893:25*/							if __mygo_match___mygo_expr_3.F0 != "" {
- /*line zz_types.gen.go:6227:1*/								return __mygo_match___mygo_expr_3.F0
- /*line types.mygo:2893:13*/							} else {
- /*line types.mygo:2896:15*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2927:25*/							if __mygo_match___mygo_expr_3.F0 != "" {
+ /*line zz_types.gen.go:6239:1*/								return __mygo_match___mygo_expr_3.F0
+ /*line types.mygo:2927:13*/							} else {
+ /*line types.mygo:2930:15*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:6235:1*/							}
- /*line types.mygo:2891:9*/						} else {
+ /*line zz_types.gen.go:6247:1*/							}
+ /*line types.mygo:2925:9*/						} else {
 							if _, ok := __mygo_expr_2.(Option__None[string]); ok {
- /*line types.mygo:2899:24*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2933:24*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line types.mygo:2891:9*/							} else {
+ /*line types.mygo:2925:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6246:1*/							}
+ /*line zz_types.gen.go:6258:1*/							}
 						}
- /*line types.mygo:2888:5*/					} else {
+ /*line types.mygo:2922:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6250:1*/					}
+ /*line zz_types.gen.go:6262:1*/					}
 				}
 			}
 		default:
@@ -6259,36 +6271,36 @@ func __mygo_mt_typeinference2_myGoPackageGoAliasInDecls(__mygo_mt_p0 []ast2.Decl
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2907:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2908:5*/				return None[string]()
- /*line zz_types.gen.go:6264:1*/			} else {
- /*line types.mygo:2910:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2941:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2942:5*/				return None[string]()
+ /*line zz_types.gen.go:6276:1*/			} else {
+ /*line types.mygo:2944:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:2911:20*/					return None[string]()
- /*line zz_types.gen.go:6268:1*/				} else {
- /*line types.mygo:2910:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:2913:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:2915:32*/							if __mygo_match___mygo_expr_2.F1 == __mygo_mt_p1 {
- /*line types.mygo:2916:15*/								return Some[string](__mygo_match___mygo_expr_2.F0)
- /*line types.mygo:2915:13*/							} else {
- /*line types.mygo:2918:15*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2945:20*/					return None[string]()
+ /*line zz_types.gen.go:6280:1*/				} else {
+ /*line types.mygo:2944:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:2947:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:2949:32*/							if __mygo_match___mygo_expr_2.F1 == __mygo_mt_p1 {
+ /*line types.mygo:2950:15*/								return Some[string](__mygo_match___mygo_expr_2.F0)
+ /*line types.mygo:2949:13*/							} else {
+ /*line types.mygo:2952:15*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:6280:1*/							}
- /*line types.mygo:2913:9*/						} else {
- /*line types.mygo:2921:21*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6292:1*/							}
+ /*line types.mygo:2947:9*/						} else {
+ /*line types.mygo:2955:21*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6288:1*/						}
- /*line types.mygo:2910:5*/					} else {
+ /*line zz_types.gen.go:6300:1*/						}
+ /*line types.mygo:2944:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6291:1*/					}
+ /*line zz_types.gen.go:6303:1*/					}
 				}
 			}
 		default:
@@ -6300,18 +6312,18 @@ func __mygo_mt_typeinference2_myGoPackageImplMethodDeclSymbols(__mygo_mt_p0 []as
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2746:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:2747:5*/				return Some[[]Symbol](__mygo_mt_p5)
- /*line zz_types.gen.go:6305:1*/			} else {
- /*line types.mygo:2749:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:2780:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:2781:5*/				return Some[[]Symbol](__mygo_mt_p5)
+ /*line zz_types.gen.go:6317:1*/			} else {
+ /*line types.mygo:2783:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:2750:20*/					return None[[]Symbol]()
- /*line zz_types.gen.go:6309:1*/				} else {
- /*line types.mygo:2749:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:2752:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:2754:13*/							__mygo_expr_3 := myGoImplMethodSymbols(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, __mygo_match___mygo_expr_2.F3, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5)
+ /*line types.mygo:2784:20*/					return None[[]Symbol]()
+ /*line zz_types.gen.go:6321:1*/				} else {
+ /*line types.mygo:2783:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:2786:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:2788:13*/							__mygo_expr_3 := myGoImplMethodSymbols(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, __mygo_match___mygo_expr_2.F3, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5)
 							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:2756:17*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:2790:17*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
@@ -6320,15 +6332,15 @@ func __mygo_mt_typeinference2_myGoPackageImplMethodDeclSymbols(__mygo_mt_p0 []as
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 								__mygo_state = 0
 								continue
- /*line types.mygo:2754:13*/							} else {
+ /*line types.mygo:2788:13*/							} else {
 								if _, ok := __mygo_expr_3.(Option__None[[]Symbol]); ok {
- /*line types.mygo:2758:28*/									return None[[]Symbol]()
- /*line types.mygo:2754:13*/								} else {
+ /*line types.mygo:2792:28*/									return None[[]Symbol]()
+ /*line types.mygo:2788:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:6328:1*/								}
+ /*line zz_types.gen.go:6340:1*/								}
 							}
- /*line types.mygo:2752:9*/						} else {
- /*line types.mygo:2762:13*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:2786:9*/						} else {
+ /*line types.mygo:2796:13*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
@@ -6337,10 +6349,10 @@ func __mygo_mt_typeinference2_myGoPackageImplMethodDeclSymbols(__mygo_mt_p0 []as
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6340:1*/						}
- /*line types.mygo:2749:5*/					} else {
+ /*line zz_types.gen.go:6352:1*/						}
+ /*line types.mygo:2783:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6343:1*/					}
+ /*line zz_types.gen.go:6355:1*/					}
 				}
 			}
 		default:
@@ -6352,46 +6364,46 @@ func __mygo_mt_typeinference2_myGoPackageImportPathForAlias(__mygo_mt_p0 []MyGoP
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2933:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2934:5*/				return ""
- /*line zz_types.gen.go:6357:1*/			} else {
- /*line types.mygo:2936:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2967:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2968:5*/				return ""
+ /*line zz_types.gen.go:6369:1*/			} else {
+ /*line types.mygo:2970:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:2937:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2971:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6366:1*/				} else {
- /*line types.mygo:2936:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:2939:9*/						__mygo_expr_2 := myGoPackageImportPathInDecls(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0)
+ /*line zz_types.gen.go:6378:1*/				} else {
+ /*line types.mygo:2970:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:2973:9*/						__mygo_expr_2 := myGoPackageImportPathInDecls(__mygo_match___mygo_expr_1.F0.Decls, __mygo_mt_p1, 0)
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[string]); ok {
- /*line types.mygo:2941:24*/							if __mygo_match___mygo_expr_3.F0 != "" {
- /*line zz_types.gen.go:6371:1*/								return __mygo_match___mygo_expr_3.F0
- /*line types.mygo:2941:13*/							} else {
- /*line types.mygo:2944:15*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2975:24*/							if __mygo_match___mygo_expr_3.F0 != "" {
+ /*line zz_types.gen.go:6383:1*/								return __mygo_match___mygo_expr_3.F0
+ /*line types.mygo:2975:13*/							} else {
+ /*line types.mygo:2978:15*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:6379:1*/							}
- /*line types.mygo:2939:9*/						} else {
+ /*line zz_types.gen.go:6391:1*/							}
+ /*line types.mygo:2973:9*/						} else {
 							if _, ok := __mygo_expr_2.(Option__None[string]); ok {
- /*line types.mygo:2947:24*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2981:24*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line types.mygo:2939:9*/							} else {
+ /*line types.mygo:2973:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6390:1*/							}
+ /*line zz_types.gen.go:6402:1*/							}
 						}
- /*line types.mygo:2936:5*/					} else {
+ /*line types.mygo:2970:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6394:1*/					}
+ /*line zz_types.gen.go:6406:1*/					}
 				}
 			}
 		default:
@@ -6403,36 +6415,36 @@ func __mygo_mt_typeinference2_myGoPackageImportPathInDecls(__mygo_mt_p0 []ast2.D
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2959:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:2960:5*/				return None[string]()
- /*line zz_types.gen.go:6408:1*/			} else {
- /*line types.mygo:2962:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2993:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2994:5*/				return None[string]()
+ /*line zz_types.gen.go:6420:1*/			} else {
+ /*line types.mygo:2996:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:2963:20*/					return None[string]()
- /*line zz_types.gen.go:6412:1*/				} else {
- /*line types.mygo:2962:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:2965:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:2967:31*/							if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 && !strings.HasPrefix(__mygo_match___mygo_expr_2.F1, "go:") {
- /*line types.mygo:2968:15*/								return Some[string](__mygo_match___mygo_expr_2.F1)
- /*line types.mygo:2967:13*/							} else {
- /*line types.mygo:2970:15*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2997:20*/					return None[string]()
+ /*line zz_types.gen.go:6424:1*/				} else {
+ /*line types.mygo:2996:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:2999:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:3001:31*/							if __mygo_match___mygo_expr_2.F0 == __mygo_mt_p1 && !strings.HasPrefix(__mygo_match___mygo_expr_2.F1, "go:") {
+ /*line types.mygo:3002:15*/								return Some[string](__mygo_match___mygo_expr_2.F1)
+ /*line types.mygo:3001:13*/							} else {
+ /*line types.mygo:3004:15*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:6424:1*/							}
- /*line types.mygo:2965:9*/						} else {
- /*line types.mygo:2973:21*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6436:1*/							}
+ /*line types.mygo:2999:9*/						} else {
+ /*line types.mygo:3007:21*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6432:1*/						}
- /*line types.mygo:2962:5*/					} else {
+ /*line zz_types.gen.go:6444:1*/						}
+ /*line types.mygo:2996:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6435:1*/					}
+ /*line zz_types.gen.go:6447:1*/					}
 				}
 			}
 		default:
@@ -6444,30 +6456,30 @@ func __mygo_mt_typeinference2_myGoPackagePath(__mygo_mt_p0 []MyGoPackageInfo, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4167:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:4168:5*/				return __mygo_mt_p1
- /*line zz_types.gen.go:6449:1*/			} else {
- /*line types.mygo:4170:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:4201:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:4202:5*/				return __mygo_mt_p1
+ /*line zz_types.gen.go:6461:1*/			} else {
+ /*line types.mygo:4204:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:4171:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:4205:20*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 					__tail_1 := __mygo_mt_p1
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6457:1*/				} else {
- /*line types.mygo:4170:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:4173:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
- /*line types.mygo:4174:11*/							return __mygo_match___mygo_expr_1.F0.Path
- /*line types.mygo:4173:9*/						} else {
- /*line types.mygo:4176:11*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line zz_types.gen.go:6469:1*/				} else {
+ /*line types.mygo:4204:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:4207:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
+ /*line types.mygo:4208:11*/							return __mygo_match___mygo_expr_1.F0.Path
+ /*line types.mygo:4207:9*/						} else {
+ /*line types.mygo:4210:11*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 							__tail_1 := __mygo_mt_p1
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6467:1*/						}
- /*line types.mygo:4170:5*/					} else {
+ /*line zz_types.gen.go:6479:1*/						}
+ /*line types.mygo:4204:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6470:1*/					}
+ /*line zz_types.gen.go:6482:1*/					}
 				}
 			}
 		default:
@@ -6479,12 +6491,12 @@ func __mygo_mt_typeinference2_myGoPackageStructDeclSymbols(__mygo_mt_p0 []ast2.D
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2709:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:2710:5*/				return __mygo_mt_p6
- /*line zz_types.gen.go:6484:1*/			} else {
- /*line types.mygo:2712:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:2743:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:2744:5*/				return __mygo_mt_p6
+ /*line zz_types.gen.go:6496:1*/			} else {
+ /*line types.mygo:2746:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:2714:9*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:2748:9*/					__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
@@ -6494,16 +6506,16 @@ func __mygo_mt_typeinference2_myGoPackageStructDeclSymbols(__mygo_mt_p0 []ast2.D
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6497:1*/				} else {
- /*line types.mygo:2712:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:2717:20*/						var __mygo_expr_2 []Symbol
+ /*line zz_types.gen.go:6509:1*/				} else {
+ /*line types.mygo:2746:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:2751:20*/						var __mygo_expr_2 []Symbol
 						if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
 							__mygo_expr_2 = myGoStructFieldSymbols(__mygo_mt_p1+"."+__mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_3.F2, __mygo_match___mygo_expr_3.F1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6)
 						} else {
 							__mygo_expr_2 = __mygo_mt_p6
- /*line zz_types.gen.go:6504:1*/						}
- /*line types.mygo:2717:9*/						next := __mygo_expr_2
- /*line types.mygo:2723:9*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line zz_types.gen.go:6516:1*/						}
+ /*line types.mygo:2751:9*/						next := __mygo_expr_2
+ /*line types.mygo:2757:9*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -6513,9 +6525,9 @@ func __mygo_mt_typeinference2_myGoPackageStructDeclSymbols(__mygo_mt_p0 []ast2.D
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 						__mygo_state = 0
 						continue
- /*line types.mygo:2712:5*/					} else {
+ /*line types.mygo:2746:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6518:1*/					}
+ /*line zz_types.gen.go:6530:1*/					}
 				}
 			}
 		default:
@@ -6527,51 +6539,51 @@ func __mygo_mt_typeinference2_myGoPackageStructSymbolsLoop(__mygo_mt_p0 []MyGoPa
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2669:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:2670:5*/				return Ok[[]Symbol, ast2.Diagnostic](__mygo_mt_p3)
- /*line zz_types.gen.go:6532:1*/			} else {
- /*line types.mygo:2672:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:2703:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:2704:5*/				return Ok[[]Symbol, ast2.Diagnostic](__mygo_mt_p3)
+ /*line zz_types.gen.go:6544:1*/			} else {
+ /*line types.mygo:2706:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:2673:20*/					return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("imported MyGO package index is missing"))
- /*line zz_types.gen.go:6536:1*/				} else {
- /*line types.mygo:2672:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:2675:9*/						__mygo_expr_2 := cachedImportedPackageDiagnostic(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F0.Alias, __mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:2707:20*/					return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("imported MyGO package index is missing"))
+ /*line zz_types.gen.go:6548:1*/				} else {
+ /*line types.mygo:2706:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:2709:9*/						__mygo_expr_2 := cachedImportedPackageDiagnostic(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F0.Alias, __mygo_mt_p0, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:2677:13*/							__mygo_expr_5 := concatSymbols(__mygo_mt_p3, __mygo_match___mygo_expr_4.F0.StructSymbols)
+ /*line types.mygo:2711:13*/							__mygo_expr_5 := concatSymbols(__mygo_mt_p3, __mygo_match___mygo_expr_4.F0.StructSymbols)
 							if _, ok := __mygo_expr_5.(Option__None[[]Symbol]); ok {
- /*line types.mygo:2679:17*/								return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed imported struct symbols: missing index"))
- /*line zz_types.gen.go:6543:1*/							} else {
- /*line types.mygo:2677:13*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:2682:17*/									__mygo_expr_7 := concatSymbols(__mygo_match___mygo_expr_6.F0, __mygo_match___mygo_expr_4.F0.ImplMethodSymbols)
+ /*line types.mygo:2713:17*/								return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed imported struct symbols: missing index"))
+ /*line zz_types.gen.go:6555:1*/							} else {
+ /*line types.mygo:2711:13*/								if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:2716:17*/									__mygo_expr_7 := concatSymbols(__mygo_match___mygo_expr_6.F0, __mygo_match___mygo_expr_4.F0.ImplMethodSymbols)
 									if _, ok := __mygo_expr_7.(Option__None[[]Symbol]); ok {
- /*line types.mygo:2684:21*/										return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed imported implementation symbols: missing index"))
- /*line zz_types.gen.go:6548:1*/									} else {
- /*line types.mygo:2682:17*/										if __mygo_match___mygo_expr_8, ok := __mygo_expr_7.(Option__Some[[]Symbol]); ok {
- /*line types.mygo:2687:21*/											__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2718:21*/										return Err[[]Symbol, ast2.Diagnostic](inferenceDiagnostic("malformed imported implementation symbols: missing index"))
+ /*line zz_types.gen.go:6560:1*/									} else {
+ /*line types.mygo:2716:17*/										if __mygo_match___mygo_expr_8, ok := __mygo_expr_7.(Option__Some[[]Symbol]); ok {
+ /*line types.mygo:2721:21*/											__tail_0 := __mygo_mt_p0
 											__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 											__tail_2 := __mygo_mt_p2
 											__tail_3 := __mygo_match___mygo_expr_8.F0
 											__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 											__mygo_state = 0
 											continue
- /*line types.mygo:2682:17*/										} else {
+ /*line types.mygo:2716:17*/										} else {
 											panic("non-exhaustive switch")
- /*line zz_types.gen.go:6559:1*/										}
+ /*line zz_types.gen.go:6571:1*/										}
 									}
- /*line types.mygo:2677:13*/								} else {
+ /*line types.mygo:2711:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:6563:1*/								}
+ /*line zz_types.gen.go:6575:1*/								}
 							}
 						} else {
- /*line types.mygo:2675:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:2693:28*/								return Err[[]Symbol, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
- /*line types.mygo:2675:9*/							} else {
+ /*line types.mygo:2709:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
+ /*line types.mygo:2727:28*/								return Err[[]Symbol, ast2.Diagnostic](__mygo_match___mygo_expr_3.F0)
+ /*line types.mygo:2709:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6570:1*/							}
+ /*line zz_types.gen.go:6582:1*/							}
 						}
- /*line types.mygo:2672:5*/					} else {
+ /*line types.mygo:2706:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6574:1*/					}
+ /*line zz_types.gen.go:6586:1*/					}
 				}
 			}
 		default:
@@ -6583,32 +6595,32 @@ func __mygo_mt_typeinference2_myGoPackageValueIndexForAlias(__mygo_mt_p0 []MyGoP
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4188:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4189:5*/				return None[map[string]PackageValueIndexEntry]()
- /*line zz_types.gen.go:6588:1*/			} else {
- /*line types.mygo:4191:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:4222:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4223:5*/				return None[map[string]PackageValueIndexEntry]()
+ /*line zz_types.gen.go:6600:1*/			} else {
+ /*line types.mygo:4225:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[MyGoPackageInfo]); ok {
- /*line types.mygo:4192:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4226:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6597:1*/				} else {
- /*line types.mygo:4191:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
- /*line types.mygo:4194:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
- /*line types.mygo:4195:11*/							return __mygo_match___mygo_expr_1.F0.ValueIndex
- /*line types.mygo:4194:9*/						} else {
- /*line types.mygo:4197:11*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6609:1*/				} else {
+ /*line types.mygo:4225:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[MyGoPackageInfo]); ok {
+ /*line types.mygo:4228:12*/						if __mygo_match___mygo_expr_1.F0.Alias == __mygo_mt_p1 {
+ /*line types.mygo:4229:11*/							return __mygo_match___mygo_expr_1.F0.ValueIndex
+ /*line types.mygo:4228:9*/						} else {
+ /*line types.mygo:4231:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6608:1*/						}
- /*line types.mygo:4191:5*/					} else {
+ /*line zz_types.gen.go:6620:1*/						}
+ /*line types.mygo:4225:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6611:1*/					}
+ /*line zz_types.gen.go:6623:1*/					}
 				}
 			}
 		default:
@@ -6620,18 +6632,18 @@ func __mygo_mt_typeinference2_myGoStructFieldSymbols(__mygo_mt_p0 string, __mygo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:2990:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:2991:5*/				return __mygo_mt_p7
- /*line zz_types.gen.go:6625:1*/			} else {
- /*line types.mygo:2993:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:3024:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:3025:5*/				return __mygo_mt_p7
+ /*line zz_types.gen.go:6637:1*/			} else {
+ /*line types.mygo:3027:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Field]); ok {
- /*line types.mygo:2994:20*/					return __mygo_mt_p7
- /*line zz_types.gen.go:6629:1*/				} else {
- /*line types.mygo:2993:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Field]); ok {
- /*line types.mygo:2996:9*/						rawType := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_1.F0.Type, __mygo_mt_p2, __mygo_mt_p5, __mygo_mt_p6)
- /*line types.mygo:2997:9*/						__mygo_expr_2 := wrapPkgTypesInMonoType(rawType, __mygo_mt_p3, __mygo_mt_p4)
+ /*line types.mygo:3028:20*/					return __mygo_mt_p7
+ /*line zz_types.gen.go:6641:1*/				} else {
+ /*line types.mygo:3027:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Field]); ok {
+ /*line types.mygo:3030:9*/						rawType := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_1.F0.Type, __mygo_mt_p2, __mygo_mt_p5, __mygo_mt_p6)
+ /*line types.mygo:3031:9*/						__mygo_expr_2 := wrapPkgTypesInMonoType(rawType, __mygo_mt_p3, __mygo_mt_p4)
 						if _, ok := __mygo_expr_2.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:2999:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3033:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 							__tail_2 := __mygo_mt_p2
 							__tail_3 := __mygo_mt_p3
@@ -6642,9 +6654,9 @@ func __mygo_mt_typeinference2_myGoStructFieldSymbols(__mygo_mt_p0 string, __mygo
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6645:1*/						} else {
- /*line types.mygo:2997:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:3011:13*/								__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6657:1*/						} else {
+ /*line types.mygo:3031:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:3045:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
@@ -6655,13 +6667,13 @@ func __mygo_mt_typeinference2_myGoStructFieldSymbols(__mygo_mt_p0 string, __mygo
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6, __mygo_mt_p7 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6, __tail_7
 								__mygo_state = 0
 								continue
- /*line types.mygo:2997:9*/							} else {
+ /*line types.mygo:3031:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6660:1*/							}
+ /*line zz_types.gen.go:6672:1*/							}
 						}
- /*line types.mygo:2993:5*/					} else {
+ /*line types.mygo:3027:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6664:1*/					}
+ /*line zz_types.gen.go:6676:1*/					}
 				}
 			}
 		default:
@@ -6673,59 +6685,59 @@ func __mygo_mt_typeinference2_namedImplNames(__mygo_mt_p0 []ast2.Decl, __mygo_mt
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5732:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5733:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:6678:1*/			} else {
- /*line types.mygo:5735:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:5766:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5767:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:6690:1*/			} else {
+ /*line types.mygo:5769:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:5736:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5770:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6687:1*/				} else {
- /*line types.mygo:5735:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:5738:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
- /*line types.mygo:5740:13*/							if _, ok := __mygo_match___mygo_expr_2.F2.(Option__Some[ast2.TypeExpr]); ok {
- /*line types.mygo:5742:17*/								if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F1.(ast2.TypeExpr__NamedType); ok {
- /*line types.mygo:5743:46*/									__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:6699:1*/				} else {
+ /*line types.mygo:5769:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:5772:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
+ /*line types.mygo:5774:13*/							if _, ok := __mygo_match___mygo_expr_2.F2.(Option__Some[ast2.TypeExpr]); ok {
+ /*line types.mygo:5776:17*/								if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_2.F1.(ast2.TypeExpr__NamedType); ok {
+ /*line types.mygo:5777:46*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, __mygo_match___mygo_expr_3.F0)
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line types.mygo:5742:17*/								} else {
- /*line types.mygo:5744:29*/									__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5776:17*/								} else {
+ /*line types.mygo:5778:29*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := __mygo_mt_p2
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line zz_types.gen.go:6705:1*/								}
+ /*line zz_types.gen.go:6717:1*/								}
 							} else {
- /*line types.mygo:5740:13*/								if _, ok := __mygo_match___mygo_expr_2.F2.(Option__None[ast2.TypeExpr]); ok {
- /*line types.mygo:5747:28*/									__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5774:13*/								if _, ok := __mygo_match___mygo_expr_2.F2.(Option__None[ast2.TypeExpr]); ok {
+ /*line types.mygo:5781:28*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := __mygo_mt_p2
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line types.mygo:5740:13*/								} else {
+ /*line types.mygo:5774:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:6716:1*/								}
+ /*line zz_types.gen.go:6728:1*/								}
 							}
- /*line types.mygo:5738:9*/						} else {
- /*line types.mygo:5750:21*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5772:9*/						} else {
+ /*line types.mygo:5784:21*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:6725:1*/						}
- /*line types.mygo:5735:5*/					} else {
+ /*line zz_types.gen.go:6737:1*/						}
+ /*line types.mygo:5769:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6728:1*/					}
+ /*line zz_types.gen.go:6740:1*/					}
 				}
 			}
 		default:
@@ -6737,17 +6749,17 @@ func __mygo_mt_typeinference2_pkgDeclSourcesTake(__mygo_mt_p0 []PkgDeclSource, _
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1996:3*/			if __mygo_mt_p2 >= __mygo_mt_p1 || __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1997:5*/				return __mygo_mt_p3
- /*line types.mygo:1996:3*/			} else {
- /*line types.mygo:1999:5*/				__tail_0 := __mygo_mt_p0
+ /*line types.mygo:2028:3*/			if __mygo_mt_p2 >= __mygo_mt_p1 || __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:2029:5*/				return __mygo_mt_p3
+ /*line types.mygo:2028:3*/			} else {
+ /*line types.mygo:2031:5*/				__tail_0 := __mygo_mt_p0
 				__tail_1 := __mygo_mt_p1
 				__tail_2 := __mygo_mt_p2 + 1
 				__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, sourceAt(__mygo_mt_p0, __mygo_mt_p2))
 				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 				__mygo_state = 0
 				continue
- /*line zz_types.gen.go:6750:1*/			}
+ /*line zz_types.gen.go:6762:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -6757,28 +6769,28 @@ func __mygo_mt_typeinference2_predeclareSourceFiles(__mygo_mt_p0 []PkgDeclSource
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1477:6*/			if __mygo_mt_p5 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1478:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p6)
- /*line zz_types.gen.go:6762:1*/			} else {
- /*line types.mygo:1477:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p5)
+ /*line types.mygo:1509:6*/			if __mygo_mt_p5 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1510:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p6)
+ /*line zz_types.gen.go:6774:1*/			} else {
+ /*line types.mygo:1509:3*/				source := sourceAt(__mygo_mt_p0, __mygo_mt_p5)
 				localImports := applySourceImportOverlay(__mygo_mt_p6, sourceImportOverlayAt(__mygo_mt_p3, __mygo_mt_p5))
 				var __mygo_expr_0 Option[Env]
 				if __mygo_mt_p4 {
 					__mygo_expr_0 = predeclareAllFunctionsWithGoPackages(source.Decls, localImports, __mygo_mt_p1)
 				} else {
 					__mygo_expr_0 = predeclareAllFunctionsWithGoPackagesSinglePass(source.Decls, localImports, __mygo_mt_p1)
- /*line zz_types.gen.go:6770:1*/				}
- /*line types.mygo:1477:3*/				predeclaredResult := __mygo_expr_0
- /*line types.mygo:1487:5*/				if _, ok := predeclaredResult.(Option__None[Env]); ok {
- /*line types.mygo:1488:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed source declarations while predeclaring"))
- /*line zz_types.gen.go:6774:1*/				} else {
- /*line types.mygo:1487:5*/					if __mygo_match___mygo_expr_1, ok := predeclaredResult.(Option__Some[Env]); ok {
- /*line types.mygo:1490:9*/						__mygo_expr_2 := mergeSourceDeclarations(__mygo_mt_p6, source.Decls, __mygo_match___mygo_expr_1.F0)
+ /*line zz_types.gen.go:6782:1*/				}
+ /*line types.mygo:1509:3*/				predeclaredResult := __mygo_expr_0
+ /*line types.mygo:1519:5*/				if _, ok := predeclaredResult.(Option__None[Env]); ok {
+ /*line types.mygo:1520:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed source declarations while predeclaring"))
+ /*line zz_types.gen.go:6786:1*/				} else {
+ /*line types.mygo:1519:5*/					if __mygo_match___mygo_expr_1, ok := predeclaredResult.(Option__Some[Env]); ok {
+ /*line types.mygo:1522:9*/						__mygo_expr_2 := mergeSourceDeclarations(__mygo_mt_p6, source.Decls, __mygo_match___mygo_expr_1.F0)
 						if _, ok := __mygo_expr_2.(Option__None[Env]); ok {
- /*line types.mygo:1492:13*/							return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed source environment while merging declarations"))
- /*line zz_types.gen.go:6779:1*/						} else {
- /*line types.mygo:1490:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[Env]); ok {
- /*line types.mygo:1495:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1524:13*/							return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed source environment while merging declarations"))
+ /*line zz_types.gen.go:6791:1*/						} else {
+ /*line types.mygo:1522:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[Env]); ok {
+ /*line types.mygo:1527:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3
@@ -6788,13 +6800,13 @@ func __mygo_mt_typeinference2_predeclareSourceFiles(__mygo_mt_p0 []PkgDeclSource
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5, __mygo_mt_p6 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5, __tail_6
 								__mygo_state = 0
 								continue
- /*line types.mygo:1490:9*/							} else {
+ /*line types.mygo:1522:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6793:1*/							}
+ /*line zz_types.gen.go:6805:1*/							}
 						}
- /*line types.mygo:1487:5*/					} else {
+ /*line types.mygo:1519:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6797:1*/					}
+ /*line zz_types.gen.go:6809:1*/					}
 				}
 			}
 		default:
@@ -6806,41 +6818,41 @@ func __mygo_mt_typeinference2_resolveEnvironmentInto(__mygo_mt_p0 Solver, __mygo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3337:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line types.mygo:3338:5*/				return __mygo_mt_p3
- /*line zz_types.gen.go:6811:1*/			} else {
- /*line types.mygo:3340:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:3371:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line types.mygo:3372:5*/				return __mygo_mt_p3
+ /*line zz_types.gen.go:6823:1*/			} else {
+ /*line types.mygo:3374:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[EnvEntry]); ok {
- /*line types.mygo:3341:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3375:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6821:1*/				} else {
- /*line types.mygo:3340:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
- /*line types.mygo:3343:9*/						resolved := solverResolve(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Scheme.Predicates, emptySubst())
- /*line types.mygo:3344:26*/						var __mygo_expr_2 []Predicate
+ /*line zz_types.gen.go:6833:1*/				} else {
+ /*line types.mygo:3374:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[EnvEntry]); ok {
+ /*line types.mygo:3377:9*/						resolved := solverResolve(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Scheme.Predicates, emptySubst())
+ /*line types.mygo:3378:26*/						var __mygo_expr_2 []Predicate
 						if __mygo_match___mygo_expr_3, ok := resolved.(Result__Ok[[]Predicate, ast2.Diagnostic]); ok {
 							__mygo_expr_2 = __mygo_match___mygo_expr_3.F0
- /*line zz_types.gen.go:6827:1*/						} else {
- /*line types.mygo:3344:26*/							if _, ok := resolved.(Result__Err[[]Predicate, ast2.Diagnostic]); ok {
+ /*line zz_types.gen.go:6839:1*/						} else {
+ /*line types.mygo:3378:26*/							if _, ok := resolved.(Result__Err[[]Predicate, ast2.Diagnostic]); ok {
 								__mygo_expr_2 = __mygo_match___mygo_expr_1.F0.Scheme.Predicates
 							} else {
- /*line zz_types.gen.go:6831:1*/							}
+ /*line zz_types.gen.go:6843:1*/							}
 						}
- /*line types.mygo:3343:9*/						predicates := __mygo_expr_2
- /*line types.mygo:3348:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3377:9*/						predicates := __mygo_expr_2
+ /*line types.mygo:3382:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, EnvEntry{Name: __mygo_match___mygo_expr_1.F0.Name, Scheme: Scheme{Bound: __mygo_match___mygo_expr_1.F0.Scheme.Bound, Predicates: predicates, Body: __mygo_match___mygo_expr_1.F0.Scheme.Body}})
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line types.mygo:3340:5*/					} else {
+ /*line types.mygo:3374:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6843:1*/					}
+ /*line zz_types.gen.go:6855:1*/					}
 				}
 			}
 		default:
@@ -6852,42 +6864,42 @@ func __mygo_mt_typeinference2_seedGoPackageConstants(__mygo_mt_p0 GoPackageEntry
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4308:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:4309:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:6857:1*/			} else {
- /*line types.mygo:4311:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:4342:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:4343:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:6869:1*/			} else {
+ /*line types.mygo:4345:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[GoConstSignature]); ok {
- /*line types.mygo:4312:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4346:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:6866:1*/				} else {
- /*line types.mygo:4311:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoConstSignature]); ok {
- /*line types.mygo:4314:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0.Type, Some[GoPackageEntry](__mygo_mt_p0), map[string]int{})
+ /*line zz_types.gen.go:6878:1*/				} else {
+ /*line types.mygo:4345:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoConstSignature]); ok {
+ /*line types.mygo:4348:9*/						__mygo_expr_2 := goTypeNameWith(__mygo_match___mygo_expr_1.F0.Type, Some[GoPackageEntry](__mygo_mt_p0), map[string]int{})
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4316:13*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4350:13*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 							__tail_2 := envPut(__mygo_mt_p2, goPackageMemberName(__mygo_mt_p0.Alias, __mygo_match___mygo_expr_1.F0.Name), Scheme{Bound: []int{}, Predicates: []Predicate{}, Body: __mygo_match___mygo_expr_3.F0})
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line types.mygo:4314:9*/						} else {
+ /*line types.mygo:4348:9*/						} else {
 							if _, ok := __mygo_expr_2.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4330:26*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4364:26*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 								__tail_2 := __mygo_mt_p2
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 								__mygo_state = 0
 								continue
- /*line types.mygo:4314:9*/							} else {
+ /*line types.mygo:4348:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6886:1*/							}
+ /*line zz_types.gen.go:6898:1*/							}
 						}
- /*line types.mygo:4311:5*/					} else {
+ /*line types.mygo:4345:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6890:1*/					}
+ /*line zz_types.gen.go:6902:1*/					}
 				}
 			}
 		default:
@@ -6899,41 +6911,41 @@ func __mygo_mt_typeinference2_seedGoPackageEnv(__mygo_mt_p0 []GoPackageEntry, __
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4209:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:4210:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p1)
- /*line zz_types.gen.go:6904:1*/			} else {
- /*line types.mygo:4212:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:4243:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:4244:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p1)
+ /*line zz_types.gen.go:6916:1*/			} else {
+ /*line types.mygo:4246:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[GoPackageEntry]); ok {
- /*line types.mygo:4213:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed Go package list: missing package entry"))
- /*line zz_types.gen.go:6908:1*/				} else {
- /*line types.mygo:4212:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
- /*line types.mygo:4215:9*/						__mygo_expr_2 := cachedGoPackageBatch(__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:4247:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed Go package list: missing package entry"))
+ /*line zz_types.gen.go:6920:1*/				} else {
+ /*line types.mygo:4246:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoPackageEntry]); ok {
+ /*line types.mygo:4249:9*/						__mygo_expr_2 := cachedGoPackageBatch(__mygo_match___mygo_expr_1.F0)
 						if __mygo_match___mygo_expr_6, ok := __mygo_expr_2.(Result__Err[Option[BatchBindings], ast2.Diagnostic]); ok {
- /*line types.mygo:4216:28*/							return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
- /*line zz_types.gen.go:6913:1*/						} else {
- /*line types.mygo:4215:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[Option[BatchBindings], ast2.Diagnostic]); ok {
- /*line types.mygo:4218:27*/								var __mygo_expr_4 Env
+ /*line types.mygo:4250:28*/							return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_6.F0)
+ /*line zz_types.gen.go:6925:1*/						} else {
+ /*line types.mygo:4249:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[Option[BatchBindings], ast2.Diagnostic]); ok {
+ /*line types.mygo:4252:27*/								var __mygo_expr_4 Env
 								if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_3.F0.(Option__Some[BatchBindings]); ok {
 									__mygo_expr_4 = envPutBatchBindings(__mygo_mt_p1, __mygo_match___mygo_expr_5.F0)
- /*line zz_types.gen.go:6918:1*/								} else {
- /*line types.mygo:4218:27*/									if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[BatchBindings]); ok {
+ /*line zz_types.gen.go:6930:1*/								} else {
+ /*line types.mygo:4252:27*/									if _, ok := __mygo_match___mygo_expr_3.F0.(Option__None[BatchBindings]); ok {
 										__mygo_expr_4 = __mygo_mt_p1
 									} else {
- /*line zz_types.gen.go:6922:1*/									}
+ /*line zz_types.gen.go:6934:1*/									}
 								}
- /*line types.mygo:4218:13*/								nextEnv := __mygo_expr_4
- /*line types.mygo:4222:13*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:4252:13*/								nextEnv := __mygo_expr_4
+ /*line types.mygo:4256:13*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 								__tail_1 := nextEnv
 								__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 								__mygo_state = 0
 								continue
- /*line types.mygo:4215:9*/							} else {
+ /*line types.mygo:4249:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:6932:1*/							}
+ /*line zz_types.gen.go:6944:1*/							}
 						}
- /*line types.mygo:4212:5*/					} else {
+ /*line types.mygo:4246:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6936:1*/					}
+ /*line zz_types.gen.go:6948:1*/					}
 				}
 			}
 		default:
@@ -6963,33 +6975,33 @@ func __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(__mygo_frame 
 			_ = __mygo_mt_s0_p1
 			__mygo_mt_s0_p2 := __mygo_frame.__mygo_mt_s0_p2
 			_ = __mygo_mt_s0_p2
- /*line types.mygo:4342:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
- /*line types.mygo:4343:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_s0_p2)
- /*line zz_types.gen.go:6968:1*/			} else {
- /*line types.mygo:4345:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
+ /*line types.mygo:4376:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
+ /*line types.mygo:4377:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_s0_p2)
+ /*line zz_types.gen.go:6980:1*/			} else {
+ /*line types.mygo:4379:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[GoFuncSignature]); ok {
- /*line types.mygo:4346:20*/					__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:4380:20*/					__tail_0 := __mygo_mt_s0_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_s0_p1, 1)
 					__tail_2 := __mygo_mt_s0_p2
 					__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_frame.state = 0
 					continue
- /*line zz_types.gen.go:6977:1*/				} else {
- /*line types.mygo:4345:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoFuncSignature]); ok {
- /*line types.mygo:4347:24*/						__tail_0 := __mygo_mt_s0_p0
+ /*line zz_types.gen.go:6989:1*/				} else {
+ /*line types.mygo:4379:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoFuncSignature]); ok {
+ /*line types.mygo:4381:24*/						__tail_0 := __mygo_mt_s0_p0
 						__tail_1 := __mygo_mt_s0_p1
 						__tail_2 := __mygo_match___mygo_expr_1.F0
 						__tail_3 := __mygo_mt_s0_p2
 						__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_frame.state = 1
 						continue
- /*line types.mygo:4345:5*/					} else {
+ /*line types.mygo:4379:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:6988:1*/					}
+ /*line zz_types.gen.go:7000:1*/					}
 				}
 			}
- /*line types.mygo:4394:69*/		case 1:
- /*line zz_types.gen.go:6992:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:4428:69*/		case 1:
+ /*line zz_types.gen.go:7004:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -6997,21 +7009,21 @@ func __mygo_mt_typeinference2_seedGoPackageFuncs_seedGoPackageFunc(__mygo_frame 
 			_ = __mygo_mt_s1_p2
 			__mygo_mt_s1_p3 := __mygo_frame.__mygo_mt_s1_p3
 			_ = __mygo_mt_s1_p3
- /*line types.mygo:4364:3*/			__mygo_expr_0 := GoSignatureTypeWithPackageDiagnostic(__mygo_mt_s1_p2, __mygo_mt_s1_p0)
+ /*line types.mygo:4398:3*/			__mygo_expr_0 := GoSignatureTypeWithPackageDiagnostic(__mygo_mt_s1_p2, __mygo_mt_s1_p0)
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4366:7*/				bound := typeParamIDs(__mygo_mt_s1_p2.TypeParams, 1)
- /*line types.mygo:4367:7*/				__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:4400:7*/				bound := typeParamIDs(__mygo_mt_s1_p2.TypeParams, 1)
+ /*line types.mygo:4401:7*/				__tail_0 := __mygo_mt_s1_p0
 				__tail_1 := common2.SliceDrop(__mygo_mt_s1_p1, 1)
 				__tail_2 := envPut(__mygo_mt_s1_p3, goPackageMemberName(__mygo_mt_s1_p0.Alias, __mygo_mt_s1_p2.Name), Scheme{Bound: bound, Predicates: []Predicate{}, Body: __mygo_match___mygo_expr_2.F0})
 				__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2 = __tail_0, __tail_1, __tail_2
 				__mygo_frame.state = 0
 				continue
- /*line zz_types.gen.go:7009:1*/			} else {
- /*line types.mygo:4364:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
- /*line types.mygo:4381:22*/					return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_1.F0)
- /*line types.mygo:4364:3*/				} else {
+ /*line zz_types.gen.go:7021:1*/			} else {
+ /*line types.mygo:4398:3*/				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[ast2.MonoType, ast2.Diagnostic]); ok {
+ /*line types.mygo:4415:22*/					return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:4398:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_types.gen.go:7014:1*/				}
+ /*line zz_types.gen.go:7026:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -7040,33 +7052,33 @@ func __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(__mygo_frame 
 			_ = __mygo_mt_s0_p1
 			__mygo_mt_s0_p2 := __mygo_frame.__mygo_mt_s0_p2
 			_ = __mygo_mt_s0_p2
- /*line types.mygo:4390:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
- /*line types.mygo:4391:5*/				return __mygo_mt_s0_p2
- /*line zz_types.gen.go:7045:1*/			} else {
- /*line types.mygo:4393:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
+ /*line types.mygo:4424:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p1) == 0 {
+ /*line types.mygo:4425:5*/				return __mygo_mt_s0_p2
+ /*line zz_types.gen.go:7057:1*/			} else {
+ /*line types.mygo:4427:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[GoTypeSignature]); ok {
- /*line types.mygo:4394:20*/					__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:4428:20*/					__tail_0 := __mygo_mt_s0_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_s0_p1, 1)
 					__tail_2 := __mygo_mt_s0_p2
 					__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_frame.state = 0
 					continue
- /*line zz_types.gen.go:7054:1*/				} else {
- /*line types.mygo:4393:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
- /*line types.mygo:4395:23*/						__tail_0 := __mygo_mt_s0_p0
+ /*line zz_types.gen.go:7066:1*/				} else {
+ /*line types.mygo:4427:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[GoTypeSignature]); ok {
+ /*line types.mygo:4429:23*/						__tail_0 := __mygo_mt_s0_p0
 						__tail_1 := __mygo_mt_s0_p1
 						__tail_2 := __mygo_match___mygo_expr_1.F0
 						__tail_3 := __mygo_mt_s0_p2
 						__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_frame.state = 1
 						continue
- /*line types.mygo:4393:5*/					} else {
+ /*line types.mygo:4427:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7065:1*/					}
+ /*line zz_types.gen.go:7077:1*/					}
 				}
 			}
- /*line types.mygo:4415:52*/		case 1:
- /*line zz_types.gen.go:7069:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:4449:52*/		case 1:
+ /*line zz_types.gen.go:7081:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -7079,13 +7091,13 @@ func __mygo_mt_typeinference2_seedGoPackageTypes_seedGoPackageType(__mygo_frame 
 			inner := tCon(__mygo_mt_s1_p2.TypeName, typeParamsAsTypes(__mygo_mt_s1_p2.TypeParams, 1))
 			body := ast2.MonoType__TQualifiedName__Ctor(__mygo_mt_s1_p0.Path, &inner)
 			withType := envPut(__mygo_mt_s1_p3, qualifiedName, Scheme{Bound: bound, Predicates: []Predicate{}, Body: body})
- /*line types.mygo:4415:3*/			__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:4449:3*/			__tail_0 := __mygo_mt_s1_p0
 			__tail_1 := common2.SliceDrop(__mygo_mt_s1_p1, 1)
 			__tail_2 := withType
 			__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2 = __tail_0, __tail_1, __tail_2
 			__mygo_frame.state = 0
 			continue
- /*line zz_types.gen.go:7088:1*/		default:
+ /*line zz_types.gen.go:7100:1*/		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
 	}
@@ -7116,15 +7128,15 @@ func __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(__mygo_fr
 			_ = __mygo_mt_s0_p2
 			__mygo_mt_s0_p3 := __mygo_frame.__mygo_mt_s0_p3
 			_ = __mygo_mt_s0_p3
- /*line types.mygo:3743:6*/			if __mygo_mt_s0_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0.Decls) {
- /*line types.mygo:3744:5*/				return Some[Env](__mygo_mt_s0_p2)
- /*line zz_types.gen.go:7121:1*/			} else {
- /*line types.mygo:3746:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0.Decls, __mygo_mt_s0_p1)
+ /*line types.mygo:3777:6*/			if __mygo_mt_s0_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0.Decls) {
+ /*line types.mygo:3778:5*/				return Some[Env](__mygo_mt_s0_p2)
+ /*line zz_types.gen.go:7133:1*/			} else {
+ /*line types.mygo:3780:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0.Decls, __mygo_mt_s0_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3747:20*/					return None[Env]()
- /*line zz_types.gen.go:7125:1*/				} else {
- /*line types.mygo:3746:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3748:26*/						__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:3781:20*/					return None[Env]()
+ /*line zz_types.gen.go:7137:1*/				} else {
+ /*line types.mygo:3780:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3782:26*/						__tail_0 := __mygo_mt_s0_p0
 						__tail_1 := __mygo_mt_s0_p1
 						__tail_2 := __mygo_match___mygo_expr_1.F0
 						__tail_3 := __mygo_mt_s0_p2
@@ -7132,13 +7144,13 @@ func __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(__mygo_fr
 						__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_frame.state = 1
 						continue
- /*line types.mygo:3746:5*/					} else {
+ /*line types.mygo:3780:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7137:1*/					}
+ /*line zz_types.gen.go:7149:1*/					}
 				}
 			}
- /*line types.mygo:3794:42*/		case 1:
- /*line zz_types.gen.go:7141:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:3828:42*/		case 1:
+ /*line zz_types.gen.go:7153:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -7149,106 +7161,106 @@ func __mygo_mt_typeinference2_seedMyGoPackageDecls_seedMyGoPackageDecl(__mygo_fr
 			__mygo_mt_s1_p4 := __mygo_frame.__mygo_mt_s1_p4
 			_ = __mygo_mt_s1_p4
 			state := InferState{FreshVarID: 1, PkgInfo: None[PkgInfo](), GoPackages: []GoPackageEntry{}, MyGoPackages: __mygo_mt_s1_p4, MyGoPackageCache: __mygo_mt_s1_p4, Symbols: []Symbol{}, SymbolIndex: map[string]Symbol{}, ActiveConstraints: []Predicate{}, NamedImpls: []string{}, ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
- /*line types.mygo:3777:3*/			if __mygo_match___mygo_expr_7, ok := __mygo_mt_s1_p2.(ast2.Decl__FuncDecl); ok {
- /*line types.mygo:3779:7*/				__mygo_expr_8 := paramsToTypesWithParamsInEnv(__mygo_match___mygo_expr_7.F2, __mygo_match___mygo_expr_7.F1, __mygo_mt_s1_p3, state)
+ /*line types.mygo:3811:3*/			if __mygo_match___mygo_expr_7, ok := __mygo_mt_s1_p2.(ast2.Decl__FuncDecl); ok {
+ /*line types.mygo:3813:7*/				__mygo_expr_8 := paramsToTypesWithParamsInEnv(__mygo_match___mygo_expr_7.F2, __mygo_match___mygo_expr_7.F1, __mygo_mt_s1_p3, state)
 				if _, ok := __mygo_expr_8.(Option__None[[]ast2.MonoType]); ok {
- /*line types.mygo:3780:22*/					return None[Env]()
- /*line zz_types.gen.go:7156:1*/				} else {
- /*line types.mygo:3779:7*/					if __mygo_match___mygo_expr_9, ok := __mygo_expr_8.(Option__Some[[]ast2.MonoType]); ok {
- /*line types.mygo:3782:25*/						var __mygo_expr_10 ast2.MonoType
+ /*line types.mygo:3814:22*/					return None[Env]()
+ /*line zz_types.gen.go:7168:1*/				} else {
+ /*line types.mygo:3813:7*/					if __mygo_match___mygo_expr_9, ok := __mygo_expr_8.(Option__Some[[]ast2.MonoType]); ok {
+ /*line types.mygo:3816:25*/						var __mygo_expr_10 ast2.MonoType
 						if __mygo_match___mygo_expr_11, ok := __mygo_match___mygo_expr_7.F3.(Option__Some[ast2.TypeExpr]); ok {
 							__mygo_expr_10 = typeFromASTInEnvWithParams(__mygo_match___mygo_expr_11.F0, __mygo_match___mygo_expr_7.F1, __mygo_mt_s1_p3, state)
- /*line zz_types.gen.go:7161:1*/						} else {
- /*line types.mygo:3782:25*/							if _, ok := __mygo_match___mygo_expr_7.F3.(Option__None[ast2.TypeExpr]); ok {
+ /*line zz_types.gen.go:7173:1*/						} else {
+ /*line types.mygo:3816:25*/							if _, ok := __mygo_match___mygo_expr_7.F3.(Option__None[ast2.TypeExpr]); ok {
 								__mygo_expr_10 = ast2.MonoType__TUnit__Ctor()
 							} else {
- /*line zz_types.gen.go:7165:1*/							}
+ /*line zz_types.gen.go:7177:1*/							}
 						}
- /*line types.mygo:3782:11*/						retType := __mygo_expr_10
+ /*line types.mygo:3816:11*/						retType := __mygo_expr_10
 						body_1 := ast2.MonoType__TFunc__Ctor(__mygo_match___mygo_expr_9.F0, &retType)
- /*line types.mygo:3787:11*/						__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3821:11*/						__tail_0 := __mygo_mt_s1_p0
 						__tail_1 := __mygo_mt_s1_p1 + 1
 						__tail_2 := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_7.F0, Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_7.F1, 1), Predicates: predicatesFromConstraintsWithParams(__mygo_match___mygo_expr_7.F5, __mygo_match___mygo_expr_7.F1), Body: body_1})
 						__tail_3 := __mygo_mt_s1_p4
 						__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_frame.state = 0
 						continue
- /*line types.mygo:3779:7*/					} else {
+ /*line types.mygo:3813:7*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7178:1*/					}
+ /*line zz_types.gen.go:7190:1*/					}
 				}
 			} else {
- /*line types.mygo:3777:3*/				if __mygo_match___mygo_expr_6, ok := __mygo_mt_s1_p2.(ast2.Decl__TypeAliasDecl); ok {
- /*line types.mygo:3812:7*/					body := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_6.F2, __mygo_match___mygo_expr_6.F1, __mygo_mt_s1_p3, state)
+ /*line types.mygo:3811:3*/				if __mygo_match___mygo_expr_6, ok := __mygo_mt_s1_p2.(ast2.Decl__TypeAliasDecl); ok {
+ /*line types.mygo:3846:7*/					body := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_6.F2, __mygo_match___mygo_expr_6.F1, __mygo_mt_s1_p3, state)
 					scheme_4 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_6.F1, 1), Predicates: []Predicate{}, Body: body}
- /*line types.mygo:3814:7*/					__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3848:7*/					__tail_0 := __mygo_mt_s1_p0
 					__tail_1 := __mygo_mt_s1_p1 + 1
 					__tail_2 := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_6.F0, scheme_4)
 					__tail_3 := __mygo_mt_s1_p4
 					__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_frame.state = 0
 					continue
- /*line zz_types.gen.go:7191:1*/				} else {
- /*line types.mygo:3777:3*/					if __mygo_match___mygo_expr_5, ok := __mygo_mt_s1_p2.(ast2.Decl__TypeDecl); ok {
- /*line types.mygo:3817:7*/						scheme_3 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_5.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_5.F0, __mygo_match___mygo_expr_5.F1)}
- /*line types.mygo:3822:7*/						__tail_0 := __mygo_mt_s1_p0
+ /*line zz_types.gen.go:7203:1*/				} else {
+ /*line types.mygo:3811:3*/					if __mygo_match___mygo_expr_5, ok := __mygo_mt_s1_p2.(ast2.Decl__TypeDecl); ok {
+ /*line types.mygo:3851:7*/						scheme_3 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_5.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_5.F0, __mygo_match___mygo_expr_5.F1)}
+ /*line types.mygo:3856:7*/						__tail_0 := __mygo_mt_s1_p0
 						__tail_1 := __mygo_mt_s1_p1 + 1
 						__tail_2 := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_5.F0, scheme_3)
 						__tail_3 := __mygo_mt_s1_p4
 						__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_frame.state = 0
 						continue
- /*line zz_types.gen.go:7201:1*/					} else {
- /*line types.mygo:3777:3*/						if __mygo_match___mygo_expr_4, ok := __mygo_mt_s1_p2.(ast2.Decl__StructDecl); ok {
- /*line types.mygo:3830:7*/							scheme_2 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_4.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F1)}
- /*line types.mygo:3835:7*/							__tail_0 := __mygo_mt_s1_p0
+ /*line zz_types.gen.go:7213:1*/					} else {
+ /*line types.mygo:3811:3*/						if __mygo_match___mygo_expr_4, ok := __mygo_mt_s1_p2.(ast2.Decl__StructDecl); ok {
+ /*line types.mygo:3864:7*/							scheme_2 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_4.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_4.F0, __mygo_match___mygo_expr_4.F1)}
+ /*line types.mygo:3869:7*/							__tail_0 := __mygo_mt_s1_p0
 							__tail_1 := __mygo_mt_s1_p1 + 1
 							__tail_2 := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_4.F0, scheme_2)
 							__tail_3 := __mygo_mt_s1_p4
 							__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 							__mygo_frame.state = 0
 							continue
- /*line zz_types.gen.go:7211:1*/						} else {
- /*line types.mygo:3777:3*/							if __mygo_match___mygo_expr_1, ok := __mygo_mt_s1_p2.(ast2.Decl__EnumDecl); ok {
- /*line types.mygo:3842:7*/								scheme_1 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_1.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F1)}
+ /*line zz_types.gen.go:7223:1*/						} else {
+ /*line types.mygo:3811:3*/							if __mygo_match___mygo_expr_1, ok := __mygo_mt_s1_p2.(ast2.Decl__EnumDecl); ok {
+ /*line types.mygo:3876:7*/								scheme_1 := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_1.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F1)}
 								withEnum := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_1.F0, scheme_1)
- /*line types.mygo:3848:7*/								__mygo_expr_2 := seedMyGoPackageEnumVariants(__mygo_mt_s1_p0, __mygo_match___mygo_expr_1.F2, __mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F1, withEnum)
+ /*line types.mygo:3882:7*/								__mygo_expr_2 := seedMyGoPackageEnumVariants(__mygo_mt_s1_p0, __mygo_match___mygo_expr_1.F2, __mygo_match___mygo_expr_1.F0, __mygo_match___mygo_expr_1.F1, withEnum)
 								if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[Env]); ok {
- /*line types.mygo:3850:11*/									__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3884:11*/									__tail_0 := __mygo_mt_s1_p0
 									__tail_1 := __mygo_mt_s1_p1 + 1
 									__tail_2 := __mygo_match___mygo_expr_3.F0
 									__tail_3 := __mygo_mt_s1_p4
 									__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_frame.state = 0
 									continue
- /*line types.mygo:3848:7*/								} else {
+ /*line types.mygo:3882:7*/								} else {
 									if _, ok := __mygo_expr_2.(Option__None[Env]); ok {
- /*line types.mygo:3852:22*/										return None[Env]()
- /*line types.mygo:3848:7*/									} else {
+ /*line types.mygo:3886:22*/										return None[Env]()
+ /*line types.mygo:3882:7*/									} else {
 										panic("non-exhaustive switch")
- /*line zz_types.gen.go:7229:1*/									}
+ /*line zz_types.gen.go:7241:1*/									}
 								}
 							} else {
- /*line types.mygo:3777:3*/								if __mygo_match___mygo_expr_0, ok := __mygo_mt_s1_p2.(ast2.Decl__InterfaceDecl); ok {
- /*line types.mygo:3857:7*/									scheme := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_0.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_0.F0, __mygo_match___mygo_expr_0.F1)}
+ /*line types.mygo:3811:3*/								if __mygo_match___mygo_expr_0, ok := __mygo_mt_s1_p2.(ast2.Decl__InterfaceDecl); ok {
+ /*line types.mygo:3891:7*/									scheme := Scheme{Bound: typeParamIDs(__mygo_match___mygo_expr_0.F1, 1), Predicates: []Predicate{}, Body: declaredType(__mygo_match___mygo_expr_0.F0, __mygo_match___mygo_expr_0.F1)}
 									withInterface := envPut(__mygo_mt_s1_p3, __mygo_match___mygo_expr_0.F0, scheme)
 									dynamicScheme := Scheme{Bound: []int{}, Predicates: []Predicate{}, Body: ast2.MonoType__TCon__Ctor("MygoDynamic" + __mygo_match___mygo_expr_0.F0)}
- /*line types.mygo:3868:7*/									__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3902:7*/									__tail_0 := __mygo_mt_s1_p0
 									__tail_1 := __mygo_mt_s1_p1 + 1
 									__tail_2 := envPut(withInterface, dynamicInterfaceMarkerName(__mygo_match___mygo_expr_0.F0), dynamicScheme)
 									__tail_3 := __mygo_mt_s1_p4
 									__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_frame.state = 0
 									continue
- /*line types.mygo:3777:3*/								} else {
- /*line types.mygo:3875:15*/									__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3811:3*/								} else {
+ /*line types.mygo:3909:15*/									__tail_0 := __mygo_mt_s1_p0
 									__tail_1 := __mygo_mt_s1_p1 + 1
 									__tail_2 := __mygo_mt_s1_p3
 									__tail_3 := __mygo_mt_s1_p4
 									__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_frame.state = 0
 									continue
- /*line zz_types.gen.go:7251:1*/								}
+ /*line zz_types.gen.go:7263:1*/								}
 							}
 						}
 					}
@@ -7263,26 +7275,26 @@ func __mygo_mt_typeinference2_seedMyGoPackageEnumVariants(__mygo_mt_p0 MyGoPacka
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3969:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:3970:5*/				return Some[Env](__mygo_mt_p4)
- /*line zz_types.gen.go:7268:1*/			} else {
- /*line types.mygo:3972:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:4003:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:4004:5*/				return Some[Env](__mygo_mt_p4)
+ /*line zz_types.gen.go:7280:1*/			} else {
+ /*line types.mygo:4006:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Variant]); ok {
- /*line types.mygo:3973:20*/					return None[Env]()
- /*line zz_types.gen.go:7272:1*/				} else {
- /*line types.mygo:3972:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
- /*line types.mygo:3975:9*/						enumType := declaredType(__mygo_mt_p2, __mygo_mt_p3)
+ /*line types.mygo:4007:20*/					return None[Env]()
+ /*line zz_types.gen.go:7284:1*/				} else {
+ /*line types.mygo:4006:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
+ /*line types.mygo:4009:9*/						enumType := declaredType(__mygo_mt_p2, __mygo_mt_p3)
 						var __mygo_expr_2 ast2.MonoType
- /*line types.mygo:3976:34*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
- /*line types.mygo:3975:9*/							__mygo_expr_2 = enumType
- /*line zz_types.gen.go:7278:1*/						} else {
- /*line types.mygo:3979:11*/							fieldTypes := typeArgsFromASTWithParams(__mygo_match___mygo_expr_1.F0.Fields, __mygo_mt_p3)
- /*line types.mygo:3975:9*/							__mygo_expr_2 = ast2.MonoType__TFunc__Ctor(fieldTypes, &enumType)
- /*line zz_types.gen.go:7281:1*/						}
- /*line types.mygo:3975:9*/						constructorType := __mygo_expr_2
+ /*line types.mygo:4010:34*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_1.F0.Fields) == 0 {
+ /*line types.mygo:4009:9*/							__mygo_expr_2 = enumType
+ /*line zz_types.gen.go:7290:1*/						} else {
+ /*line types.mygo:4013:11*/							fieldTypes := typeArgsFromASTWithParams(__mygo_match___mygo_expr_1.F0.Fields, __mygo_mt_p3)
+ /*line types.mygo:4009:9*/							__mygo_expr_2 = ast2.MonoType__TFunc__Ctor(fieldTypes, &enumType)
+ /*line zz_types.gen.go:7293:1*/						}
+ /*line types.mygo:4009:9*/						constructorType := __mygo_expr_2
 						scheme := Scheme{Bound: typeParamIDs(__mygo_mt_p3, 1), Predicates: []Predicate{}, Body: constructorType}
 						qualifiedName := __mygo_mt_p0.Alias + "." + __mygo_mt_p2 + "." + __mygo_match___mygo_expr_1.F0.Name
- /*line types.mygo:3988:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4022:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -7290,9 +7302,9 @@ func __mygo_mt_typeinference2_seedMyGoPackageEnumVariants(__mygo_mt_p0 MyGoPacka
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:3972:5*/					} else {
+ /*line types.mygo:4006:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7295:1*/					}
+ /*line zz_types.gen.go:7307:1*/					}
 				}
 			}
 		default:
@@ -7307,68 +7319,68 @@ func __mygo_mt_typeinference2_seedMyGoPackageEnvDiagnostic(__mygo_mt_p0 []struct
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3483:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:3484:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p3)
- /*line zz_types.gen.go:7312:1*/			} else {
- /*line types.mygo:3486:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:3517:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:3518:5*/				return Ok[Env, ast2.Diagnostic](__mygo_mt_p3)
+ /*line zz_types.gen.go:7324:1*/			} else {
+ /*line types.mygo:3520:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if _, ok := __mygo_expr_0.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
- /*line types.mygo:3487:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed import list: missing indexed entry"))
- /*line zz_types.gen.go:7319:1*/				} else {
- /*line types.mygo:3486:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
+ /*line types.mygo:3521:20*/					return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed import list: missing indexed entry"))
+ /*line zz_types.gen.go:7331:1*/				} else {
+ /*line types.mygo:3520:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
 						F0 string
 						F1 string
 					}]); ok {
- /*line types.mygo:3489:9*/						var __mygo_expr_2 struct {
+ /*line types.mygo:3523:9*/						var __mygo_expr_2 struct {
 							F0 string
 							F1 string
- /*line zz_types.gen.go:7327:1*/						}
- /*line types.mygo:3489:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
+ /*line zz_types.gen.go:7339:1*/						}
+ /*line types.mygo:3523:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
 						var alias string
 						alias = __mygo_expr_2.F0
 						var path string
 						path = __mygo_expr_2.F1
 						pkg := findMyGoPackageForImport(__mygo_mt_p1, alias, path)
- /*line types.mygo:3496:9*/						__mygo_expr_3 := cachedImportedPackageDiagnostic(pkg, alias, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:3530:9*/						__mygo_expr_3 := cachedImportedPackageDiagnostic(pkg, alias, __mygo_mt_p1, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:3498:27*/							__mygo_expr_6 := __mygo_match___mygo_expr_5.F0.ExportedBatch
+ /*line types.mygo:3532:27*/							__mygo_expr_6 := __mygo_match___mygo_expr_5.F0.ExportedBatch
 							var __mygo_expr_7 Option[Env]
 							if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Option__Some[BatchBindings]); ok {
 								__mygo_expr_7 = Some[Env](envPutBatchBindings(__mygo_mt_p3, __mygo_match___mygo_expr_8.F0))
- /*line zz_types.gen.go:7340:1*/							} else {
- /*line types.mygo:3498:27*/								if _, ok := __mygo_expr_6.(Option__None[BatchBindings]); ok {
+ /*line zz_types.gen.go:7352:1*/							} else {
+ /*line types.mygo:3532:27*/								if _, ok := __mygo_expr_6.(Option__None[BatchBindings]); ok {
 									__mygo_expr_7 = envPutBatch(__mygo_mt_p3, __mygo_match___mygo_expr_5.F0.Exported)
 								} else {
- /*line zz_types.gen.go:7344:1*/								}
+ /*line zz_types.gen.go:7356:1*/								}
 							}
- /*line types.mygo:3498:13*/							layered := __mygo_expr_7
- /*line types.mygo:3502:13*/							if __mygo_match___mygo_expr_9, ok := layered.(Option__Some[Env]); ok {
- /*line types.mygo:3504:17*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:3532:13*/							layered := __mygo_expr_7
+ /*line types.mygo:3536:13*/							if __mygo_match___mygo_expr_9, ok := layered.(Option__Some[Env]); ok {
+ /*line types.mygo:3538:17*/								__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_match___mygo_expr_9.F0
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_state = 0
 								continue
- /*line types.mygo:3502:13*/							} else {
+ /*line types.mygo:3536:13*/							} else {
 								if _, ok := layered.(Option__None[Env]); ok {
- /*line types.mygo:3507:17*/									return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed imported environment: missing indexed entry"))
- /*line types.mygo:3502:13*/								} else {
+ /*line types.mygo:3541:17*/									return Err[Env, ast2.Diagnostic](inferenceDiagnostic("malformed imported environment: missing indexed entry"))
+ /*line types.mygo:3536:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:7360:1*/								}
+ /*line zz_types.gen.go:7372:1*/								}
 							}
 						} else {
- /*line types.mygo:3496:9*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
- /*line types.mygo:3511:28*/								return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_4.F0)
- /*line types.mygo:3496:9*/							} else {
+ /*line types.mygo:3530:9*/							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Result__Err[ImportedPackageCacheEntry, ast2.Diagnostic]); ok {
+ /*line types.mygo:3545:28*/								return Err[Env, ast2.Diagnostic](__mygo_match___mygo_expr_4.F0)
+ /*line types.mygo:3530:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:7367:1*/							}
+ /*line zz_types.gen.go:7379:1*/							}
 						}
- /*line types.mygo:3486:5*/					} else {
+ /*line types.mygo:3520:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7371:1*/					}
+ /*line zz_types.gen.go:7383:1*/					}
 				}
 			}
 		default:
@@ -7402,16 +7414,16 @@ func __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(__mygo_
 			_ = __mygo_mt_s0_p2
 			__mygo_mt_s0_p3 := __mygo_frame.__mygo_mt_s0_p3
 			_ = __mygo_mt_s0_p3
- /*line types.mygo:3905:6*/			if __mygo_mt_s0_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0.Decls) {
- /*line types.mygo:3906:5*/				return Some[Env](__mygo_mt_s0_p2)
- /*line zz_types.gen.go:7407:1*/			} else {
- /*line types.mygo:3908:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0.Decls, __mygo_mt_s0_p1)
+ /*line types.mygo:3939:6*/			if __mygo_mt_s0_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_s0_p0.Decls) {
+ /*line types.mygo:3940:5*/				return Some[Env](__mygo_mt_s0_p2)
+ /*line zz_types.gen.go:7419:1*/			} else {
+ /*line types.mygo:3942:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_s0_p0.Decls, __mygo_mt_s0_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3909:20*/					return None[Env]()
- /*line zz_types.gen.go:7411:1*/				} else {
- /*line types.mygo:3908:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3911:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
- /*line types.mygo:3912:33*/							__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:3943:20*/					return None[Env]()
+ /*line zz_types.gen.go:7423:1*/				} else {
+ /*line types.mygo:3942:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3945:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
+ /*line types.mygo:3946:33*/							__tail_0 := __mygo_mt_s0_p0
 							__tail_1 := __mygo_mt_s0_p1
 							__tail_2 := __mygo_match___mygo_expr_3.F0
 							__tail_3 := __mygo_mt_s0_p2
@@ -7419,9 +7431,9 @@ func __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(__mygo_
 							__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							__mygo_frame.state = 1
 							continue
- /*line zz_types.gen.go:7422:1*/						} else {
- /*line types.mygo:3911:9*/							if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
- /*line types.mygo:3913:33*/								__tail_0 := __mygo_mt_s0_p0
+ /*line zz_types.gen.go:7434:1*/						} else {
+ /*line types.mygo:3945:9*/							if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
+ /*line types.mygo:3947:33*/								__tail_0 := __mygo_mt_s0_p0
 								__tail_1 := __mygo_mt_s0_p1
 								__tail_2 := __mygo_match___mygo_expr_2.F0
 								__tail_3 := __mygo_mt_s0_p2
@@ -7429,23 +7441,23 @@ func __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(__mygo_
 								__mygo_frame.__mygo_mt_s1_p0, __mygo_frame.__mygo_mt_s1_p1, __mygo_frame.__mygo_mt_s1_p2, __mygo_frame.__mygo_mt_s1_p3, __mygo_frame.__mygo_mt_s1_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 								__mygo_frame.state = 1
 								continue
- /*line types.mygo:3911:9*/							} else {
- /*line types.mygo:3914:21*/								__tail_0 := __mygo_mt_s0_p0
+ /*line types.mygo:3945:9*/							} else {
+ /*line types.mygo:3948:21*/								__tail_0 := __mygo_mt_s0_p0
 								__tail_1 := __mygo_mt_s0_p1 + 1
 								__tail_2 := __mygo_mt_s0_p2
 								__tail_3 := __mygo_mt_s0_p3
 								__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_frame.state = 0
 								continue
- /*line zz_types.gen.go:7440:1*/							}
+ /*line zz_types.gen.go:7452:1*/							}
 						}
- /*line types.mygo:3908:5*/					} else {
+ /*line types.mygo:3942:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7444:1*/					}
+ /*line zz_types.gen.go:7456:1*/					}
 				}
 			}
- /*line types.mygo:3949:17*/		case 1:
- /*line zz_types.gen.go:7448:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
+ /*line types.mygo:3983:17*/		case 1:
+ /*line zz_types.gen.go:7460:1*/			__mygo_mt_s1_p0 := __mygo_frame.__mygo_mt_s1_p0
 			_ = __mygo_mt_s1_p0
 			__mygo_mt_s1_p1 := __mygo_frame.__mygo_mt_s1_p1
 			_ = __mygo_mt_s1_p1
@@ -7456,7 +7468,7 @@ func __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(__mygo_
 			__mygo_mt_s1_p4 := __mygo_frame.__mygo_mt_s1_p4
 			_ = __mygo_mt_s1_p4
 			state := InferState{FreshVarID: 1, PkgInfo: None[PkgInfo](), GoPackages: []GoPackageEntry{}, MyGoPackages: __mygo_mt_s1_p4, MyGoPackageCache: __mygo_mt_s1_p4, Symbols: []Symbol{}, SymbolIndex: map[string]Symbol{}, ActiveConstraints: []Predicate{}, NamedImpls: []string{}, ResolvedConstraintArgs: map[MethodConstraintKey][]ast2.MonoType{}}
- /*line types.mygo:3940:13*/			__mygo_expr_0 := __mygo_mt_s1_p2.Type
+ /*line types.mygo:3974:13*/			__mygo_expr_0 := __mygo_mt_s1_p2.Type
 			var __mygo_expr_1 Option[ast2.MonoType]
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ast2.TypeExpr]); ok {
 				__mygo_expr_1 = Some[ast2.MonoType](typeFromASTInEnvWithParams(__mygo_match___mygo_expr_2.F0, []string{}, __mygo_mt_s1_p3, state))
@@ -7464,29 +7476,29 @@ func __mygo_mt_typeinference2_seedMyGoPackageValues_seedMyGoPackageValue(__mygo_
 				if _, ok := __mygo_expr_0.(Option__None[ast2.TypeExpr]); ok {
 					__mygo_expr_1 = __mygo_mt_s1_p2.Value.Type
 				} else {
- /*line zz_types.gen.go:7467:1*/				}
+ /*line zz_types.gen.go:7479:1*/				}
 			}
 			typ := __mygo_expr_1
- /*line types.mygo:3944:3*/			if _, ok := typ.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:3945:18*/				__tail_0 := __mygo_mt_s1_p0
+ /*line types.mygo:3978:3*/			if _, ok := typ.(Option__None[ast2.MonoType]); ok {
+ /*line types.mygo:3979:18*/				__tail_0 := __mygo_mt_s1_p0
 				__tail_1 := __mygo_mt_s1_p1 + 1
 				__tail_2 := __mygo_mt_s1_p3
 				__tail_3 := __mygo_mt_s1_p4
 				__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 				__mygo_frame.state = 0
 				continue
- /*line zz_types.gen.go:7478:1*/			} else {
- /*line types.mygo:3944:3*/				if __mygo_match___mygo_expr_3, ok := typ.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:3947:7*/					__tail_0 := __mygo_mt_s1_p0
+ /*line zz_types.gen.go:7490:1*/			} else {
+ /*line types.mygo:3978:3*/				if __mygo_match___mygo_expr_3, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:3981:7*/					__tail_0 := __mygo_mt_s1_p0
 					__tail_1 := __mygo_mt_s1_p1 + 1
 					__tail_2 := envPut(__mygo_mt_s1_p3, __mygo_mt_s1_p2.Name, Scheme{Bound: []int{}, Predicates: []Predicate{}, Body: __mygo_match___mygo_expr_3.F0})
 					__tail_3 := __mygo_mt_s1_p4
 					__mygo_frame.__mygo_mt_s0_p0, __mygo_frame.__mygo_mt_s0_p1, __mygo_frame.__mygo_mt_s0_p2, __mygo_frame.__mygo_mt_s0_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_frame.state = 0
 					continue
- /*line types.mygo:3944:3*/				} else {
+ /*line types.mygo:3978:3*/				} else {
 					panic("non-exhaustive switch")
- /*line zz_types.gen.go:7489:1*/				}
+ /*line zz_types.gen.go:7501:1*/				}
 			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
@@ -7497,50 +7509,50 @@ func __mygo_mt_typeinference2_sourceDeclNames(__mygo_mt_p0 []ast2.Decl, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1339:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1340:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:7502:1*/			} else {
- /*line types.mygo:1342:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:1371:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1372:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:7514:1*/			} else {
+ /*line types.mygo:1374:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:1343:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1375:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:7512:1*/				} else {
- /*line types.mygo:1342:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:1345:21*/						var __mygo_expr_2 []string
+ /*line zz_types.gen.go:7524:1*/				} else {
+ /*line types.mygo:1374:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:1377:21*/						var __mygo_expr_2 []string
 						if __mygo_match___mygo_expr_11, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__FuncDecl); ok {
 							__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_11.F0, __mygo_mt_p3)
- /*line zz_types.gen.go:7517:1*/						} else {
- /*line types.mygo:1345:21*/							if __mygo_match___mygo_expr_10, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeAliasDecl); ok {
+ /*line zz_types.gen.go:7529:1*/						} else {
+ /*line types.mygo:1377:21*/							if __mygo_match___mygo_expr_10, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeAliasDecl); ok {
 								__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_10.F0, __mygo_mt_p3)
- /*line zz_types.gen.go:7520:1*/							} else {
- /*line types.mygo:1345:21*/								if __mygo_match___mygo_expr_9, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
+ /*line zz_types.gen.go:7532:1*/							} else {
+ /*line types.mygo:1377:21*/								if __mygo_match___mygo_expr_9, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__TypeDecl); ok {
 									__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_9.F0, __mygo_mt_p3)
- /*line zz_types.gen.go:7523:1*/								} else {
- /*line types.mygo:1345:21*/									if __mygo_match___mygo_expr_8, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
+ /*line zz_types.gen.go:7535:1*/								} else {
+ /*line types.mygo:1377:21*/									if __mygo_match___mygo_expr_8, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__StructDecl); ok {
 										__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_8.F0, __mygo_mt_p3)
- /*line zz_types.gen.go:7526:1*/									} else {
- /*line types.mygo:1345:21*/										if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
+ /*line zz_types.gen.go:7538:1*/									} else {
+ /*line types.mygo:1377:21*/										if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__InterfaceDecl); ok {
 											__mygo_expr_2 = appendUniqueName(appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_7.F0, __mygo_mt_p3), dynamicInterfaceMarkerName(__mygo_match___mygo_expr_7.F0), __mygo_mt_p3)
- /*line zz_types.gen.go:7529:1*/										} else {
- /*line types.mygo:1345:21*/											if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
+ /*line zz_types.gen.go:7541:1*/										} else {
+ /*line types.mygo:1377:21*/											if __mygo_match___mygo_expr_6, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__EnumDecl); ok {
 												__mygo_expr_2 = sourceEnumNames(__mygo_match___mygo_expr_6.F2, __mygo_match___mygo_expr_6.F0, appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_6.F0, __mygo_mt_p3), 0, __mygo_mt_p3)
- /*line zz_types.gen.go:7532:1*/											} else {
- /*line types.mygo:1345:21*/												if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
+ /*line zz_types.gen.go:7544:1*/											} else {
+ /*line types.mygo:1377:21*/												if __mygo_match___mygo_expr_5, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__LetDecl); ok {
 													__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_5.F0.Name, __mygo_mt_p3)
- /*line zz_types.gen.go:7535:1*/												} else {
- /*line types.mygo:1345:21*/													if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
+ /*line zz_types.gen.go:7547:1*/												} else {
+ /*line types.mygo:1377:21*/													if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__VarDecl); ok {
 														__mygo_expr_2 = appendUniqueName(__mygo_mt_p2, __mygo_match___mygo_expr_4.F0.Name, __mygo_mt_p3)
- /*line zz_types.gen.go:7538:1*/													} else {
- /*line types.mygo:1345:21*/														if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
+ /*line zz_types.gen.go:7550:1*/													} else {
+ /*line types.mygo:1377:21*/														if __mygo_match___mygo_expr_3, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImplDecl); ok {
 															__mygo_expr_2 = sourceImplNames(__mygo_match___mygo_expr_3.F1, __mygo_match___mygo_expr_3.F2, __mygo_match___mygo_expr_3.F3, __mygo_mt_p2, __mygo_mt_p3)
 														} else {
 															__mygo_expr_2 = __mygo_mt_p2
- /*line zz_types.gen.go:7543:1*/														}
+ /*line zz_types.gen.go:7555:1*/														}
 													}
 												}
 											}
@@ -7549,17 +7561,17 @@ func __mygo_mt_typeinference2_sourceDeclNames(__mygo_mt_p0 []ast2.Decl, __mygo_m
 								}
 							}
 						}
- /*line types.mygo:1345:9*/						names := __mygo_expr_2
- /*line types.mygo:1361:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1377:9*/						names := __mygo_expr_2
+ /*line types.mygo:1393:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := names
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line types.mygo:1342:5*/					} else {
+ /*line types.mygo:1374:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7562:1*/					}
+ /*line zz_types.gen.go:7574:1*/					}
 				}
 			}
 		default:
@@ -7571,12 +7583,12 @@ func __mygo_mt_typeinference2_sourceEnumNames(__mygo_mt_p0 []ast2.Variant, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1392:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1393:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:7576:1*/			} else {
- /*line types.mygo:1395:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:1424:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1425:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:7588:1*/			} else {
+ /*line types.mygo:1427:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Variant]); ok {
- /*line types.mygo:1396:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1428:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -7584,9 +7596,9 @@ func __mygo_mt_typeinference2_sourceEnumNames(__mygo_mt_p0 []ast2.Variant, __myg
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:7587:1*/				} else {
- /*line types.mygo:1395:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
- /*line types.mygo:1398:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:7599:1*/				} else {
+ /*line types.mygo:1427:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Variant]); ok {
+ /*line types.mygo:1430:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := appendUniqueName(__mygo_mt_p2, __mygo_mt_p1+"."+__mygo_match___mygo_expr_1.F0.Name, __mygo_mt_p4)
 						__tail_3 := __mygo_mt_p3 + 1
@@ -7594,9 +7606,9 @@ func __mygo_mt_typeinference2_sourceEnumNames(__mygo_mt_p0 []ast2.Variant, __myg
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:1395:5*/					} else {
+ /*line types.mygo:1427:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7599:1*/					}
+ /*line zz_types.gen.go:7611:1*/					}
 				}
 			}
 		default:
@@ -7608,12 +7620,12 @@ func __mygo_mt_typeinference2_sourceImplMethodNames(__mygo_mt_p0 []ast2.ImplMeth
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1424:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1425:5*/				return __mygo_mt_p2
- /*line zz_types.gen.go:7613:1*/			} else {
- /*line types.mygo:1427:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:1456:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1457:5*/				return __mygo_mt_p2
+ /*line zz_types.gen.go:7625:1*/			} else {
+ /*line types.mygo:1459:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.ImplMethod]); ok {
- /*line types.mygo:1428:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1460:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
@@ -7621,9 +7633,9 @@ func __mygo_mt_typeinference2_sourceImplMethodNames(__mygo_mt_p0 []ast2.ImplMeth
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:7624:1*/				} else {
- /*line types.mygo:1427:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
- /*line types.mygo:1430:9*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:7636:1*/				} else {
+ /*line types.mygo:1459:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.ImplMethod]); ok {
+ /*line types.mygo:1462:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := appendUniqueName(__mygo_mt_p2, __mygo_mt_p1+"."+__mygo_match___mygo_expr_1.F0.Sig.Name, __mygo_mt_p4)
 						__tail_3 := __mygo_mt_p3 + 1
@@ -7631,9 +7643,9 @@ func __mygo_mt_typeinference2_sourceImplMethodNames(__mygo_mt_p0 []ast2.ImplMeth
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:1427:5*/					} else {
+ /*line types.mygo:1459:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7636:1*/					}
+ /*line zz_types.gen.go:7648:1*/					}
 				}
 			}
 		default:
@@ -7648,58 +7660,58 @@ func __mygo_mt_typeinference2_sourceImportConflict(__mygo_mt_p0 []ast2.Decl, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1290:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1291:5*/				return None[ast2.Diagnostic]()
- /*line zz_types.gen.go:7653:1*/			} else {
- /*line types.mygo:1293:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line types.mygo:1322:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1323:5*/				return None[ast2.Diagnostic]()
+ /*line zz_types.gen.go:7665:1*/			} else {
+ /*line types.mygo:1325:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:1294:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1326:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := __mygo_mt_p2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:7662:1*/				} else {
- /*line types.mygo:1293:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:1296:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
- /*line types.mygo:1298:13*/							__mygo_expr_3 := sourceImportPathForAlias(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0, 0)
+ /*line zz_types.gen.go:7674:1*/				} else {
+ /*line types.mygo:1325:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:1328:9*/						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.Decl__ImportDecl); ok {
+ /*line types.mygo:1330:13*/							__mygo_expr_3 := sourceImportPathForAlias(__mygo_mt_p2, __mygo_match___mygo_expr_2.F0, 0)
 							if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Option__Some[string]); ok {
- /*line types.mygo:1300:17*/								if __mygo_match___mygo_expr_4.F0 == __mygo_match___mygo_expr_2.F1 {
- /*line types.mygo:1301:19*/									__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1332:17*/								if __mygo_match___mygo_expr_4.F0 == __mygo_match___mygo_expr_2.F1 {
+ /*line types.mygo:1333:19*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := __mygo_mt_p2
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line zz_types.gen.go:7674:1*/								} else {
- /*line types.mygo:1303:19*/									return Some[ast2.Diagnostic](inferenceDiagnostic("import alias " + __mygo_match___mygo_expr_2.F0 + " refers to both " + __mygo_match___mygo_expr_4.F0 + " and " + __mygo_match___mygo_expr_2.F1))
- /*line zz_types.gen.go:7676:1*/								}
+ /*line zz_types.gen.go:7686:1*/								} else {
+ /*line types.mygo:1335:19*/									return Some[ast2.Diagnostic](inferenceDiagnostic("import alias " + __mygo_match___mygo_expr_2.F0 + " refers to both " + __mygo_match___mygo_expr_4.F0 + " and " + __mygo_match___mygo_expr_2.F1))
+ /*line zz_types.gen.go:7688:1*/								}
 							} else {
- /*line types.mygo:1298:13*/								if _, ok := __mygo_expr_3.(Option__None[string]); ok {
- /*line types.mygo:1306:28*/									__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1330:13*/								if _, ok := __mygo_expr_3.(Option__None[string]); ok {
+ /*line types.mygo:1338:28*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1 + 1
 									__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, struct {
- /*line types.mygo:1306:82*/										F0 string
+ /*line types.mygo:1338:82*/										F0 string
 										F1 string
- /*line zz_types.gen.go:7684:1*/									}{F0: __mygo_match___mygo_expr_2.F0, F1: __mygo_match___mygo_expr_2.F1})
- /*line types.mygo:1306:28*/									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+ /*line zz_types.gen.go:7696:1*/									}{F0: __mygo_match___mygo_expr_2.F0, F1: __mygo_match___mygo_expr_2.F1})
+ /*line types.mygo:1338:28*/									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 									__mygo_state = 0
 									continue
- /*line types.mygo:1298:13*/								} else {
+ /*line types.mygo:1330:13*/								} else {
 									panic("non-exhaustive switch")
- /*line zz_types.gen.go:7690:1*/								}
+ /*line zz_types.gen.go:7702:1*/								}
 							}
- /*line types.mygo:1296:9*/						} else {
- /*line types.mygo:1309:21*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1328:9*/						} else {
+ /*line types.mygo:1341:21*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1 + 1
 							__tail_2 := __mygo_mt_p2
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:7699:1*/						}
- /*line types.mygo:1293:5*/					} else {
+ /*line zz_types.gen.go:7711:1*/						}
+ /*line types.mygo:1325:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7702:1*/					}
+ /*line zz_types.gen.go:7714:1*/					}
 				}
 			}
 		default:
@@ -7714,47 +7726,47 @@ func __mygo_mt_typeinference2_sourceImportPathForAlias(__mygo_mt_p0 []struct {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:1321:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:1322:5*/				return None[string]()
- /*line zz_types.gen.go:7719:1*/			} else {
- /*line types.mygo:1324:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:1353:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:1354:5*/				return None[string]()
+ /*line zz_types.gen.go:7731:1*/			} else {
+ /*line types.mygo:1356:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
- /*line types.mygo:1325:20*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1357:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line zz_types.gen.go:7731:1*/				} else {
- /*line types.mygo:1324:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
+ /*line zz_types.gen.go:7743:1*/				} else {
+ /*line types.mygo:1356:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[struct {
 						F0 string
 						F1 string
 					}]); ok {
- /*line types.mygo:1327:9*/						var __mygo_expr_2 struct {
+ /*line types.mygo:1359:9*/						var __mygo_expr_2 struct {
 							F0 string
 							F1 string
- /*line zz_types.gen.go:7739:1*/						}
- /*line types.mygo:1327:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
+ /*line zz_types.gen.go:7751:1*/						}
+ /*line types.mygo:1359:9*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
 						var existingAlias string
 						existingAlias = __mygo_expr_2.F0
 						var path string
 						path = __mygo_expr_2.F1
- /*line types.mygo:1328:9*/						if existingAlias == __mygo_mt_p1 {
- /*line types.mygo:1329:11*/							return Some[string](path)
- /*line types.mygo:1328:9*/						} else {
- /*line types.mygo:1331:11*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1360:9*/						if existingAlias == __mygo_mt_p1 {
+ /*line types.mygo:1361:11*/							return Some[string](path)
+ /*line types.mygo:1360:9*/						} else {
+ /*line types.mygo:1363:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:7754:1*/						}
- /*line types.mygo:1324:5*/					} else {
+ /*line zz_types.gen.go:7766:1*/						}
+ /*line types.mygo:1356:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7757:1*/					}
+ /*line zz_types.gen.go:7769:1*/					}
 				}
 			}
 		default:
@@ -7766,8 +7778,8 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:5306:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
- /*line types.mygo:5307:16*/				__mygo_expr_0 := substring(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:5340:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:5341:16*/				__mygo_expr_0 := substring(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2)
 				var __mygo_expr_1 string
 				if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 					__mygo_expr_1 = strings.TrimSpace(__mygo_match___mygo_expr_2.F0)
@@ -7775,18 +7787,18 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 						__mygo_expr_1 = ""
 					} else {
- /*line zz_types.gen.go:7778:1*/					}
+ /*line zz_types.gen.go:7790:1*/					}
 				}
- /*line types.mygo:5306:3*/				elem := __mygo_expr_1
- /*line types.mygo:5311:5*/				if elem == "" {
- /*line types.mygo:5312:7*/					return __mygo_mt_p4
- /*line types.mygo:5311:5*/				} else {
- /*line types.mygo:5314:7*/					return MygoIN5SliceM6Append(__mygo_mt_p4, elem)
- /*line zz_types.gen.go:7785:1*/				}
+ /*line types.mygo:5340:3*/				elem := __mygo_expr_1
+ /*line types.mygo:5345:5*/				if elem == "" {
+ /*line types.mygo:5346:7*/					return __mygo_mt_p4
+ /*line types.mygo:5345:5*/				} else {
+ /*line types.mygo:5348:7*/					return MygoIN5SliceM6Append(__mygo_mt_p4, elem)
+ /*line zz_types.gen.go:7797:1*/				}
 			} else {
- /*line types.mygo:5306:3*/				ch := goCharAt(__mygo_mt_p0, __mygo_mt_p2)
- /*line types.mygo:5318:8*/				if ch == "," && __mygo_mt_p3 == 0 {
- /*line types.mygo:5319:18*/					__mygo_expr_3 := substring(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:5340:3*/				ch := goCharAt(__mygo_mt_p0, __mygo_mt_p2)
+ /*line types.mygo:5352:8*/				if ch == "," && __mygo_mt_p3 == 0 {
+ /*line types.mygo:5353:18*/					__mygo_expr_3 := substring(__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2)
 					var __mygo_expr_4 string
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Option__Some[string]); ok {
 						__mygo_expr_4 = strings.TrimSpace(__mygo_match___mygo_expr_5.F0)
@@ -7794,11 +7806,11 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 						if _, ok := __mygo_expr_3.(Option__None[string]); ok {
 							__mygo_expr_4 = ""
 						} else {
- /*line zz_types.gen.go:7797:1*/						}
+ /*line zz_types.gen.go:7809:1*/						}
 					}
- /*line types.mygo:5318:5*/					elem_1 := __mygo_expr_4
- /*line types.mygo:5323:7*/					if elem_1 == "" {
- /*line types.mygo:5324:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5352:5*/					elem_1 := __mygo_expr_4
+ /*line types.mygo:5357:7*/					if elem_1 == "" {
+ /*line types.mygo:5358:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p2 + 1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
@@ -7806,8 +7818,8 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:5323:7*/					} else {
- /*line types.mygo:5326:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5357:7*/					} else {
+ /*line types.mygo:5360:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p2 + 1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
@@ -7815,10 +7827,10 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line zz_types.gen.go:7818:1*/					}
- /*line types.mygo:5318:5*/				} else {
- /*line types.mygo:5328:11*/					if isGoOpenBracket(ch) {
- /*line types.mygo:5329:7*/						__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:7830:1*/					}
+ /*line types.mygo:5352:5*/				} else {
+ /*line types.mygo:5362:11*/					if isGoOpenBracket(ch) {
+ /*line types.mygo:5363:7*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3 + 1
@@ -7826,10 +7838,10 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:5328:11*/					} else {
- /*line types.mygo:5330:11*/						if isGoCloseBracket(ch) {
- /*line types.mygo:5331:7*/							if __mygo_mt_p3 > 0 {
- /*line types.mygo:5332:9*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5362:11*/					} else {
+ /*line types.mygo:5364:11*/						if isGoCloseBracket(ch) {
+ /*line types.mygo:5365:7*/							if __mygo_mt_p3 > 0 {
+ /*line types.mygo:5366:9*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__tail_3 := __mygo_mt_p3 - 1
@@ -7837,8 +7849,8 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 								__mygo_state = 0
 								continue
- /*line types.mygo:5331:7*/							} else {
- /*line types.mygo:5334:9*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:5365:7*/							} else {
+ /*line types.mygo:5368:9*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2 + 1
 								__tail_3 := __mygo_mt_p3
@@ -7846,9 +7858,9 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 								__mygo_state = 0
 								continue
- /*line zz_types.gen.go:7849:1*/							}
- /*line types.mygo:5330:11*/						} else {
- /*line types.mygo:5337:7*/							__tail_0 := __mygo_mt_p0
+ /*line zz_types.gen.go:7861:1*/							}
+ /*line types.mygo:5364:11*/						} else {
+ /*line types.mygo:5371:7*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__tail_3 := __mygo_mt_p3
@@ -7856,7 +7868,7 @@ func __mygo_mt_typeinference2_splitGoTopLevelCommasFrom(__mygo_mt_p0 string, __m
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:7859:1*/						}
+ /*line zz_types.gen.go:7871:1*/						}
 					}
 				}
 			}
@@ -7869,16 +7881,16 @@ func __mygo_mt_typeinference2_structFieldSymbolsInEnv(__mygo_mt_p0 string, __myg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:988:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:989:5*/				return Some[[]Symbol](__mygo_mt_p4)
- /*line zz_types.gen.go:7874:1*/			} else {
- /*line types.mygo:991:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:1020:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:1021:5*/				return Some[[]Symbol](__mygo_mt_p4)
+ /*line zz_types.gen.go:7886:1*/			} else {
+ /*line types.mygo:1023:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Field]); ok {
- /*line types.mygo:992:20*/					return None[[]Symbol]()
- /*line zz_types.gen.go:7878:1*/				} else {
- /*line types.mygo:991:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Field]); ok {
- /*line types.mygo:994:9*/						fieldType := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_1.F0.Type, __mygo_mt_p2, __mygo_mt_p3, NewInferState())
- /*line types.mygo:995:9*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:1024:20*/					return None[[]Symbol]()
+ /*line zz_types.gen.go:7890:1*/				} else {
+ /*line types.mygo:1023:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Field]); ok {
+ /*line types.mygo:1026:9*/						fieldType := typeFromASTInEnvWithParams(__mygo_match___mygo_expr_1.F0.Type, __mygo_mt_p2, __mygo_mt_p3, NewInferState())
+ /*line types.mygo:1027:9*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3
@@ -7886,9 +7898,9 @@ func __mygo_mt_typeinference2_structFieldSymbolsInEnv(__mygo_mt_p0 string, __myg
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line types.mygo:991:5*/					} else {
+ /*line types.mygo:1023:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7891:1*/					}
+ /*line zz_types.gen.go:7903:1*/					}
 				}
 			}
 		default:
@@ -7900,37 +7912,37 @@ func __mygo_mt_typeinference2_symbolIndexAppendAt(__mygo_mt_p0 map[string]Symbol
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:845:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:846:5*/				return Some[map[string]Symbol](__mygo_mt_p0)
- /*line zz_types.gen.go:7905:1*/			} else {
- /*line types.mygo:848:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:877:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:878:5*/				return Some[map[string]Symbol](__mygo_mt_p0)
+ /*line zz_types.gen.go:7917:1*/			} else {
+ /*line types.mygo:880:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Symbol]); ok {
- /*line types.mygo:850:9*/					key := symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0))
- /*line types.mygo:851:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p0, key)
+ /*line types.mygo:882:9*/					key := symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0))
+ /*line types.mygo:883:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p0, key)
 					if _, ok := __mygo_expr_2.(Option__None[Symbol]); ok {
- /*line types.mygo:853:13*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p0, key, __mygo_match___mygo_expr_1.F0)
- /*line types.mygo:854:13*/						__tail_0 := __mygo_mt_p0
+ /*line types.mygo:885:13*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p0, key, __mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:886:13*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line types.mygo:851:9*/					} else {
+ /*line types.mygo:883:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__Some[Symbol]); ok {
- /*line types.mygo:855:27*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:887:27*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line types.mygo:851:9*/						} else {
+ /*line types.mygo:883:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:7926:1*/						}
+ /*line zz_types.gen.go:7938:1*/						}
 					}
- /*line types.mygo:848:5*/				} else {
+ /*line types.mygo:880:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Symbol]); ok {
- /*line types.mygo:858:20*/						return None[map[string]Symbol]()
- /*line types.mygo:848:5*/					} else {
+ /*line types.mygo:890:20*/						return None[map[string]Symbol]()
+ /*line types.mygo:880:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7933:1*/					}
+ /*line zz_types.gen.go:7945:1*/					}
 				}
 			}
 		default:
@@ -7942,37 +7954,37 @@ func __mygo_mt_typeinference2_symbolIndexFromSliceAt(__mygo_mt_p0 []Symbol, __my
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:787:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
- /*line types.mygo:788:5*/				return Some[map[string]Symbol](__mygo_mt_p1)
- /*line zz_types.gen.go:7947:1*/			} else {
- /*line types.mygo:790:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
+ /*line types.mygo:819:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) == 0 {
+ /*line types.mygo:820:5*/				return Some[map[string]Symbol](__mygo_mt_p1)
+ /*line zz_types.gen.go:7959:1*/			} else {
+ /*line types.mygo:822:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Symbol]); ok {
- /*line types.mygo:792:9*/					key := symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0))
- /*line types.mygo:793:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, key)
+ /*line types.mygo:824:9*/					key := symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0))
+ /*line types.mygo:825:9*/					__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_mt_p1, key)
 					if _, ok := __mygo_expr_2.(Option__None[Symbol]); ok {
- /*line types.mygo:795:13*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, key, __mygo_match___mygo_expr_1.F0)
- /*line types.mygo:796:13*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:827:13*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p1, key, __mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:828:13*/						__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 						__tail_1 := __mygo_mt_p1
 						__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 						__mygo_state = 0
 						continue
- /*line types.mygo:793:9*/					} else {
+ /*line types.mygo:825:9*/					} else {
 						if _, ok := __mygo_expr_2.(Option__Some[Symbol]); ok {
- /*line types.mygo:798:27*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
+ /*line types.mygo:830:27*/							__tail_0 := common2.SliceDrop(__mygo_mt_p0, 1)
 							__tail_1 := __mygo_mt_p1
 							__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 							__mygo_state = 0
 							continue
- /*line types.mygo:793:9*/						} else {
+ /*line types.mygo:825:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_types.gen.go:7968:1*/						}
+ /*line zz_types.gen.go:7980:1*/						}
 					}
- /*line types.mygo:790:5*/				} else {
+ /*line types.mygo:822:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Symbol]); ok {
- /*line types.mygo:801:20*/						return None[map[string]Symbol]()
- /*line types.mygo:790:5*/					} else {
+ /*line types.mygo:833:20*/						return None[map[string]Symbol]()
+ /*line types.mygo:822:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:7975:1*/					}
+ /*line zz_types.gen.go:7987:1*/					}
 				}
 			}
 		default:
@@ -7984,23 +7996,23 @@ func __mygo_mt_typeinference2_symbolIndexPrependAt(__mygo_mt_p0 map[string]Symbo
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:819:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
- /*line types.mygo:820:5*/				return Some[map[string]Symbol](__mygo_mt_p0)
- /*line zz_types.gen.go:7989:1*/			} else {
- /*line types.mygo:822:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
+ /*line types.mygo:851:6*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) == 0 {
+ /*line types.mygo:852:5*/				return Some[map[string]Symbol](__mygo_mt_p0)
+ /*line zz_types.gen.go:8001:1*/			} else {
+ /*line types.mygo:854:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, 0)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[Symbol]); ok {
- /*line types.mygo:824:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p0, symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0)), __mygo_match___mygo_expr_1.F0)
- /*line types.mygo:825:9*/					__tail_0 := __mygo_mt_p0
+ /*line types.mygo:856:9*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(__mygo_mt_p0, symbolKey(symbolTypeName(__mygo_match___mygo_expr_1.F0), symbolFieldName(__mygo_match___mygo_expr_1.F0)), __mygo_match___mygo_expr_1.F0)
+ /*line types.mygo:857:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := common2.SliceDrop(__mygo_mt_p1, 1)
 					__mygo_mt_p0, __mygo_mt_p1 = __tail_0, __tail_1
 					__mygo_state = 0
 					continue
- /*line types.mygo:822:5*/				} else {
+ /*line types.mygo:854:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[Symbol]); ok {
- /*line types.mygo:827:20*/						return None[map[string]Symbol]()
- /*line types.mygo:822:5*/					} else {
+ /*line types.mygo:859:20*/						return None[map[string]Symbol]()
+ /*line types.mygo:854:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:8003:1*/					}
+ /*line zz_types.gen.go:8015:1*/					}
 				}
 			}
 		default:
@@ -8012,27 +8024,27 @@ func __mygo_mt_typeinference2_typedDeclInSource(__mygo_mt_p0 ast2.Decl, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:3229:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line types.mygo:3230:5*/				return false
- /*line zz_types.gen.go:8017:1*/			} else {
- /*line types.mygo:3232:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:3263:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line types.mygo:3264:5*/				return false
+ /*line zz_types.gen.go:8029:1*/			} else {
+ /*line types.mygo:3266:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
- /*line types.mygo:3233:20*/					return false
- /*line zz_types.gen.go:8021:1*/				} else {
- /*line types.mygo:3232:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
- /*line types.mygo:3235:12*/						if typedDeclEq(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) {
- /*line types.mygo:3236:11*/							return true
- /*line types.mygo:3235:9*/						} else {
- /*line types.mygo:3238:11*/							__tail_0 := __mygo_mt_p0
+ /*line types.mygo:3267:20*/					return false
+ /*line zz_types.gen.go:8033:1*/				} else {
+ /*line types.mygo:3266:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
+ /*line types.mygo:3269:12*/						if typedDeclEq(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0) {
+ /*line types.mygo:3270:11*/							return true
+ /*line types.mygo:3269:9*/						} else {
+ /*line types.mygo:3272:11*/							__tail_0 := __mygo_mt_p0
 							__tail_1 := __mygo_mt_p1
 							__tail_2 := __mygo_mt_p2 + 1
 							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 							__mygo_state = 0
 							continue
- /*line zz_types.gen.go:8032:1*/						}
- /*line types.mygo:3232:5*/					} else {
+ /*line zz_types.gen.go:8044:1*/						}
+ /*line types.mygo:3266:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:8035:1*/					}
+ /*line zz_types.gen.go:8047:1*/					}
 				}
 			}
 		default:
@@ -8044,20 +8056,20 @@ func __mygo_mt_typeinference2_wrapPkgTypesInSliceInto(__mygo_mt_p0 []ast2.MonoTy
 	for {
 		switch __mygo_state {
 		case 0:
- /*line types.mygo:4056:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line types.mygo:4057:5*/				return Some[[]ast2.MonoType](__mygo_mt_p4)
- /*line zz_types.gen.go:8049:1*/			} else {
- /*line types.mygo:4059:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
+ /*line types.mygo:4090:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line types.mygo:4091:5*/				return Some[[]ast2.MonoType](__mygo_mt_p4)
+ /*line zz_types.gen.go:8061:1*/			} else {
+ /*line types.mygo:4093:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:4060:20*/					return None[[]ast2.MonoType]()
- /*line zz_types.gen.go:8053:1*/				} else {
- /*line types.mygo:4059:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4062:9*/						__mygo_expr_2 := wrapPkgTypesInMonoType(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, __mygo_mt_p2)
+ /*line types.mygo:4094:20*/					return None[[]ast2.MonoType]()
+ /*line zz_types.gen.go:8065:1*/				} else {
+ /*line types.mygo:4093:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4096:9*/						__mygo_expr_2 := wrapPkgTypesInMonoType(__mygo_match___mygo_expr_1.F0, __mygo_mt_p1, __mygo_mt_p2)
 						if _, ok := __mygo_expr_2.(Option__None[ast2.MonoType]); ok {
- /*line types.mygo:4063:24*/							return None[[]ast2.MonoType]()
- /*line zz_types.gen.go:8058:1*/						} else {
- /*line types.mygo:4062:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.MonoType]); ok {
- /*line types.mygo:4065:13*/								__tail_0 := __mygo_mt_p0
+ /*line types.mygo:4097:24*/							return None[[]ast2.MonoType]()
+ /*line zz_types.gen.go:8070:1*/						} else {
+ /*line types.mygo:4096:9*/							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ast2.MonoType]); ok {
+ /*line types.mygo:4099:13*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3 + 1
@@ -8065,13 +8077,13 @@ func __mygo_mt_typeinference2_wrapPkgTypesInSliceInto(__mygo_mt_p0 []ast2.MonoTy
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 								__mygo_state = 0
 								continue
- /*line types.mygo:4062:9*/							} else {
+ /*line types.mygo:4096:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_types.gen.go:8070:1*/							}
+ /*line zz_types.gen.go:8082:1*/							}
 						}
- /*line types.mygo:4059:5*/					} else {
+ /*line types.mygo:4093:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_types.gen.go:8074:1*/					}
+ /*line zz_types.gen.go:8086:1*/					}
 				}
 			}
 		default:

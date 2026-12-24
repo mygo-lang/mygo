@@ -4,12 +4,12 @@
 
 ### Requirement: Name lookup during expression inference stays proportional to binding count
 
-Resolving a name against the environment of an expression under inference SHALL take
-time proportional to the lexical scopes that must be consulted, and that per-lookup
-cost SHALL NOT grow with the number of bindings already introduced in enclosing
-scopes of the same function body. Lookup SHALL preserve the existing newest-first
-precedence, shadowing, and the distinct handling of type-level versus value-level
-bindings.
+Resolving a name against the environment of an expression under inference SHALL
+consult a per-layer cache of ancestor resolutions after the layer's own binding
+misses, so repeated lookups of a name bound in an enclosing scope do not walk a chain
+whose length grows with the number of bindings already introduced in the same
+function body. Lookup SHALL preserve the existing newest-first precedence, shadowing,
+and the distinct handling of type-level versus value-level bindings.
 
 #### Scenario: A long binding chain with a base-scope reference stays proportional
 - **WHEN** a function body declares an increasing number of sequential bindings that
@@ -31,11 +31,10 @@ bindings.
 ### Requirement: Folding statement substitutions scales with statement count
 
 Combining a statement's substitution into the substitution accumulated for the
-preceding statements of the same block SHALL take time proportional to the
-bindings the two substitutions actually share, and SHALL NOT re-materialize the
-entire accumulated binding list on every statement. The combined substitution SHALL
-resolve every variable to the same type, in the same lookup priority, and with the
-same generalization result as before.
+preceding statements of the same block SHALL touch only the new statement's bindings
+and SHALL NOT re-materialize the entire accumulated binding list on every statement.
+The combined substitution SHALL resolve every variable to the same type, in the same
+lookup priority, and with the same generalization result as before.
 
 #### Scenario: A long block stays proportional
 - **WHEN** a block contains an increasing number of statements that each bind at least

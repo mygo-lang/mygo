@@ -49,6 +49,8 @@ func predeclareLookupEnv(env: Env, index: Map[String, Scheme]) -> Env
     Batch: Some(BatchBindings { Index: index, Entries: [], FreeVars: [], Local: false }),
     Parent: Some(Ref.new(env)),
     FreeVars: env.FreeVars,
+    Memo: {},
+    TypeMemo: {},
   }
 end
 
@@ -5912,7 +5914,7 @@ func inferBlock(
   if items.Len() == 0 then
     Ok(InferResult { Type: ast2.MonoType.TUnit, Predicates: [], Subst: emptySubst(), State: state })
   else
-    inferBlockItems(items, env, state, ast2.MonoType.TUnit, emptySubst(), [])
+    inferBlockItems(items, env, state, ast2.MonoType.TUnit, substAccumulatorEmpty(), [])
   end
 end
 
@@ -5928,7 +5930,7 @@ func inferTypedBlock(
     env,
     state,
     ast2.MonoType.TUnit,
-    emptySubst(),
+    substAccumulatorEmpty(),
     [],
     []
   )
@@ -5939,11 +5941,12 @@ func inferTypedBlockItems(
   env: Env,
   state: InferState,
   lastType: ast2.MonoType,
-  subst: Subst,
+  acc: substAccumulator,
   predicates: Slice[Predicate],
   out: Slice[ast2.Stmt]
 ) -> Result[(InferResult, Slice[ast2.Stmt]), ast2.Diagnostic]
   if items.Len() == 0 then
+    let subst = substAccumulatorToSubst(acc)
     switch applyTypedStmtsSubst(subst, out)
       case None => Err(inferenceDiagnostic("malformed block: missing typed statement"))
       case Some(typedItems) then
@@ -5966,12 +5969,14 @@ func inferTypedBlockItems(
         switch step
           case Err(msg) => Err(msg)
           case Ok(v) then
+            let nextAcc = substAccumulatorAdd(acc, v.Result.Subst)
+            let combined = substAccumulatorToSubst(nextAcc)
             inferTypedBlockItems(
               common2.SliceDrop(items, 1),
-              substitutedReturnEnv(v.Env, composeSubst(v.Result.Subst, subst)),
+              substitutedReturnEnv(v.Env, combined),
               v.Result.State,
               v.Result.Type,
-              composeSubst(v.Result.Subst, subst),
+              nextAcc,
               appendPredicates(predicates, v.Result.Predicates),
               out.Append(v.Stmt)
             )
@@ -5987,10 +5992,11 @@ func inferBlockItems(
   env: Env,
   state: InferState,
   lastType: ast2.MonoType,
-  subst: Subst,
+  acc: substAccumulator,
   predicates: Slice[Predicate]
 ) -> Result[InferResult, ast2.Diagnostic]
   if items.Len() == 0 then
+    let subst = substAccumulatorToSubst(acc)
     Ok(InferResult {
       Type: applySubst(subst, lastType),
       Predicates: predicates,
@@ -6010,7 +6016,7 @@ func inferBlockItems(
               v.Env,
               v.Result.State,
               v.Result.Type,
-              composeSubst(v.Result.Subst, subst),
+              substAccumulatorAdd(acc, v.Result.Subst),
               appendPredicates(predicates, v.Result.Predicates)
             )
           end

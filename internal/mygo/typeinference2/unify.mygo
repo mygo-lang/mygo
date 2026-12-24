@@ -743,6 +743,62 @@ func composeSubst(newer: Subst, older: Subst) -> Subst
   end
 end
 
+func substAccumulatorEmpty() -> substAccumulator
+  substAccumulator { Entries: [], Index: {}, MaxID: 0 }
+end
+
+# Add every binding of newer to the owned accumulator in the exact lookup
+# order substGet would inspect, appending its entries after the accumulated
+# ones and keeping the first occurrence of each identifier. This produces the
+# same flattened layer as composeSubst over the whole statement list while
+# touching only the new statement's bindings.
+func substAccumulatorAdd(acc: substAccumulator, newer: Subst) -> substAccumulator
+  substAccumulatorAddEntries(acc, substEntriesInLookupOrder(newer, []), 0)
+end
+
+func substAccumulatorAddEntries(
+  acc: substAccumulator,
+  entries: Slice[SubstEntry],
+  position: Int
+) -> substAccumulator
+  if position >= entries.Len() then
+    acc
+  else
+    switch entries.Get(position)
+      case Some(entry) then
+        switch acc.Index.Get(entry.ID)
+          case None => acc.Index.Set(entry.ID, entry.Type)
+          case Some(_) => ()
+        end
+        substAccumulatorAddEntries(
+          substAccumulator {
+            Entries: acc.Entries.Append(entry),
+            Index: acc.Index,
+            MaxID: maxSubstIDPair(acc.MaxID, entry.ID),
+          },
+          entries,
+          position + 1
+        )
+      end
+      case None => acc
+    end
+  end
+end
+
+func substAccumulatorToSubst(acc: substAccumulator) -> Subst
+  if acc.Entries.Len() == 0 then
+    emptySubst()
+  else
+    Subst {
+      Entries: acc.Entries,
+      Index: Some(acc.Index),
+      Fallbacks: [],
+      IndexFirst: true,
+      MaxID: acc.MaxID,
+    }
+  end
+end
+
 # Return bindings in exactly the order substGet would inspect them.  A
 # reconstructed Subst uses substFromEntries, whose index keeps the first
 # occurrence of each ID, preserving shadowing and compose precedence.

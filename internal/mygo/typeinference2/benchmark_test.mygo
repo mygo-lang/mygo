@@ -49,6 +49,16 @@ func benchBindingSource(bindings: Int) -> String
   strings.Join(parts.Append("  " + last + "\nend\n"), "")
 end
 
+func benchSubstFoldSource(statements: Int) -> String
+  var parts: Slice[String] = ["package bench\n\nfunc fold() -> Int\n"]
+  var index = 1
+  while index <= statements
+    parts = parts.Append("  let v" + index.ToString() + " = Some(" + index.ToString() + ")\n")
+    index = index + 1
+  end
+  strings.Join(parts.Append("  0\nend\n"), "")
+end
+
 func benchGoImportSource() -> String
   "package bench\n\nimport p \"go:example.com/benchpkg\"\n\nfunc use() -> Int\n  0\nend\n"
 end
@@ -180,6 +190,16 @@ func benchInferBindings(b: Ref[testing.B], bindings: Int, cold: Bool) -> ()
   )
 end
 
+func benchInferSubstFold(b: Ref[testing.B], statements: Int, cold: Bool) -> ()
+  benchInferPackage(
+    b,
+    [benchPackageSource(b, "substfold.mygo", benchSubstFoldSource(statements))],
+    [] as Slice[GoPackageEntry],
+    [] as Slice[MyGoPackageInfo],
+    cold
+  )
+end
+
 func benchInferGoImports(b: Ref[testing.B], funcs: Int, cold: Bool) -> ()
   benchInferPackage(
     b,
@@ -271,6 +291,30 @@ end
 
 func BenchmarkInferBindings8000Warm(b: Ref[testing.B]) -> ()
   benchInferBindings(b, 8000, false)
+end
+
+func BenchmarkInferSubstFold500Cold(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 500, true)
+end
+
+func BenchmarkInferSubstFold500Warm(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 500, false)
+end
+
+func BenchmarkInferSubstFold2000Cold(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 2000, true)
+end
+
+func BenchmarkInferSubstFold2000Warm(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 2000, false)
+end
+
+func BenchmarkInferSubstFold8000Cold(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 8000, true)
+end
+
+func BenchmarkInferSubstFold8000Warm(b: Ref[testing.B]) -> ()
+  benchInferSubstFold(b, 8000, false)
 end
 
 func BenchmarkInferGoImports200Cold(b: Ref[testing.B]) -> ()

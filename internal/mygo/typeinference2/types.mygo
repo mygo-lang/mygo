@@ -48,6 +48,14 @@ struct Env
   # Generalization runs after every local binding, so recomputing this by
   # walking the whole scope chain makes long functions quadratic.
   FreeVars: Slice[Int]
+  # Memo caches value-level resolutions of the ancestor chain (this layer's
+  # Parent and below) so repeated lookups of a base-scope name stay O(1).
+  # Prepends within one local batch share the same Parent and therefore the
+  # same memo; sealing starts a fresh memo for the new layer.
+  Memo: Map[String, Option[Scheme]]
+  # TypeMemo is the equivalent cache for the type-level self-referential
+  # lookup performed by envSelfTypedScheme.
+  TypeMemo: Map[String, Option[Scheme]]
 end
 
 # A batch layer's bindings: Index gives O(1) name lookup while Entries keeps
@@ -66,7 +74,7 @@ end
 
 impl Env
   func New() -> Env
-    Env { Entry: None, Batch: None, Parent: None, FreeVars: [] }
+    Env { Entry: None, Batch: None, Parent: None, FreeVars: [], Memo: {}, TypeMemo: {} }
   end
 
   # Put creates a child scope containing `name`. The parent remains intact,
@@ -83,6 +91,8 @@ impl Env
             Batch: Some(makeLocalBatch(batch.Entries.Prepend(entry), nextFreeVars)),
             Parent: env.Parent,
             FreeVars: nextFreeVars,
+            Memo: env.Memo,
+            TypeMemo: env.TypeMemo,
           }
         else
           Env {
@@ -90,6 +100,8 @@ impl Env
             Batch: Some(makeLocalBatch([entry], entryFree)),
             Parent: Some(Ref.new(env)),
             FreeVars: nextFreeVars,
+            Memo: {},
+            TypeMemo: {},
           }
         end
       end
@@ -99,6 +111,8 @@ impl Env
           Batch: Some(makeLocalBatch([entry], entryFree)),
           Parent: Some(Ref.new(env)),
           FreeVars: nextFreeVars,
+          Memo: {},
+          TypeMemo: {},
         }
       end
     end
@@ -125,20 +139,10 @@ impl Env
         end
         switch found
           case Some(scheme) => Some(scheme)
-          case None then
-            switch env.Parent
-              case Some(parent) => parent.value().Get(name)
-              case None => None
-            end
-          end
+          case None => lookupEnvParentMemo(env, name)
         end
       end
-      case None then
-        switch env.Parent
-          case Some(parent) => parent.value().Get(name)
-          case None => None
-        end
-      end
+      case None => lookupEnvParentMemo(env, name)
     end
   end
 
@@ -147,6 +151,24 @@ impl Env
   # entry order only once, at package completion.
   func ToSlice(env: Env) -> Slice[EnvEntry]
     envEntryChunks(env, []).Flatten()
+  end
+end
+
+# lookupEnvParentMemo resolves a name through this layer's Parent chain once
+# and caches the result on the layer's memo. A layer's Parent chain never
+# changes, and every local-batch prepend shares the same Parent, so cached
+# entries stay valid across siblings and prepend extensions of one batch.
+func lookupEnvParentMemo(env: Env, name: String) -> Option[Scheme]
+  switch env.Memo.Get(name)
+    case Some(cached) => cached
+    case None then
+      let result = switch env.Parent
+        case Some(parent) => parent.value().Get(name)
+        case None => None
+      end
+      env.Memo.Set(name, result)
+      result
+    end
   end
 end
 
@@ -207,6 +229,16 @@ struct Subst
   IndexFirst: Bool
   # MaxID is the maximum binding key in this layer and all fallback layers.
   # Keeping it cached makes fresh-variable collision checks constant time.
+  MaxID: Int
+end
+
+# substAccumulator owns the substitution accumulated while folding a block's
+# statement substitutions. Block inference starts from emptySubst and extends
+# the accumulator once per statement, so the accumulated entries can be kept
+# in one owned flat layer instead of re-flattening the whole list each step.
+struct substAccumulator
+  Entries: Slice[SubstEntry]
+  Index: Map[Int, ast2.MonoType]
   MaxID: Int
 end
 
@@ -2575,6 +2607,8 @@ func envWithBatch(env: Env, batch: BatchBindings) -> Env
     Batch: Some(batch),
     Parent: Some(Ref.new(env)),
     FreeVars: unionInts(env.FreeVars, batch.FreeVars),
+    Memo: {},
+    TypeMemo: {},
   }
 end
 
