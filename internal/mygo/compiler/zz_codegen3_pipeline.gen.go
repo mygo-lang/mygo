@@ -113,7 +113,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_pipeline.mygo:354:1*/func bootstrapCodegen3ImportPositions(source typeinference2.PkgDeclSource, index int, out []ast2.SourcePos) []ast2.SourcePos {
 	return __mygo_mt_compiler_bootstrapCodegen3ImportPositions(source, index, out, 0)
  /*line zz_codegen3_pipeline.gen.go:115:1*/}
- /*line codegen3_pipeline.mygo:383:1*/func bootstrapCodegen3Generate(name string, importPath string, sources []typeinference2.PkgDeclSource, raw []typeinference2.PkgDeclSource, external []typeinference2.PkgDeclSource, imports []typeinference2.MyGoPackageInfo, canonical []string, goCallbackFields map[string]int, typed bool, level int) Result[map[string]string, string] {
+ /*line codegen3_pipeline.mygo:383:1*/func bootstrapCodegen3Generate(name string, importPath string, sources []typeinference2.PkgDeclSource, raw []typeinference2.PkgDeclSource, external []typeinference2.PkgDeclSource, imports []typeinference2.MyGoPackageInfo, canonical []string, goCallbackFields map[string]int, goCallbackParams map[string]int, typed bool, level int) Result[map[string]string, string] {
 	prepareStarted := bootstrapTimingStart()
 	var __mygo_expr_0 []ir3.PackageSource
 	if typed {
@@ -126,103 +126,118 @@ import . "github.com/mygo-lang/mygo/prelude"
 	interfaces := ir3.PackageInterfacesOf(interfaceSources)
 	instances := ir3.PackageInstancesOf(interfaceSources)
 	requirements := ir3.PackageFunctionRequirementsOf(interfaceSources)
- /*line codegen3_pipeline.mygo:409:3*/	bootstrapCodegen3Profile("prepare", importPath, prepareStarted)
+ /*line codegen3_pipeline.mygo:410:3*/	bootstrapCodegen3Profile("prepare", importPath, prepareStarted)
  /*line codegen3_pipeline.mygo:383:1*/	lowerStarted := bootstrapTimingStart()
- /*line codegen3_pipeline.mygo:411:3*/	__mygo_expr_1 := ir3.BuildPackageWithInterfacesAndRequirements(name, importPath, units, interfaces, instances, requirements)
+ /*line codegen3_pipeline.mygo:412:3*/	__mygo_expr_1 := ir3.BuildPackageWithInterfacesAndRequirements(name, importPath, units, interfaces, instances, requirements)
 	var __mygo_expr_2 Result[map[string]string, string]
 	if __mygo_match___mygo_expr_6, ok := __mygo_expr_1.(Result__Err[ir3.Package, string]); ok {
 		__mygo_expr_2 = Err[map[string]string, string](__mygo_match___mygo_expr_6.F0)
  /*line zz_codegen3_pipeline.gen.go:135:1*/	} else {
- /*line codegen3_pipeline.mygo:411:3*/		if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Result__Ok[ir3.Package, string]); ok {
- /*line codegen3_pipeline.mygo:421:7*/			bootstrapCodegen3Profile("lower", importPath, lowerStarted)
- /*line codegen3_pipeline.mygo:421:7*/			abiPkg := ir3.Package{Name: __mygo_match___mygo_expr_3.F0.Name, ImportPath: __mygo_match___mygo_expr_3.F0.ImportPath, Decls: __mygo_match___mygo_expr_3.F0.Decls, Imports: __mygo_match___mygo_expr_3.F0.Imports, TypeShapes: __mygo_match___mygo_expr_3.F0.TypeShapes, EnumTags: bootstrapCodegen3EnumTags(__mygo_match___mygo_expr_3.F0.EnumTags, imports, external, 0), InterfaceTypes: __mygo_match___mygo_expr_3.F0.InterfaceTypes, CanonicalPackages: canonical, CompactEnums: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_match___mygo_expr_3.F0.CompactEnums, bootstrapCodegen3CompactImports(imports, canonical, 0, []string{}))}
+ /*line codegen3_pipeline.mygo:412:3*/		if __mygo_match___mygo_expr_3, ok := __mygo_expr_1.(Result__Ok[ir3.Package, string]); ok {
+ /*line codegen3_pipeline.mygo:422:7*/			bootstrapCodegen3Profile("lower", importPath, lowerStarted)
+ /*line codegen3_pipeline.mygo:422:7*/			abiPkg := ir3.Package{Name: __mygo_match___mygo_expr_3.F0.Name, ImportPath: __mygo_match___mygo_expr_3.F0.ImportPath, Decls: __mygo_match___mygo_expr_3.F0.Decls, Imports: __mygo_match___mygo_expr_3.F0.Imports, TypeShapes: __mygo_match___mygo_expr_3.F0.TypeShapes, EnumTags: bootstrapCodegen3EnumTags(__mygo_match___mygo_expr_3.F0.EnumTags, imports, external, 0), InterfaceTypes: __mygo_match___mygo_expr_3.F0.InterfaceTypes, CanonicalPackages: canonical, CompactEnums: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_match___mygo_expr_3.F0.CompactEnums, bootstrapCodegen3CompactImports(imports, canonical, 0, []string{}))}
 			linkStarted := bootstrapTimingStart()
 			linked := ir3.RewriteInstanceMethods(abiPkg, bootstrapCodegen3InstanceMethodTable(sources, external, imports))
- /*line codegen3_pipeline.mygo:440:7*/			bootstrapCodegen3Profile("link", importPath, linkStarted)
- /*line codegen3_pipeline.mygo:421:7*/			optimizeStarted := bootstrapTimingStart()
+ /*line codegen3_pipeline.mygo:441:7*/			bootstrapCodegen3Profile("link", importPath, linkStarted)
+ /*line codegen3_pipeline.mygo:422:7*/			optimizeStarted := bootstrapTimingStart()
 			optimized := optimizer3.Run(linked, level)
- /*line codegen3_pipeline.mygo:443:7*/			bootstrapCodegen3Profile("optimize", importPath, optimizeStarted)
- /*line codegen3_pipeline.mygo:444:7*/			bootstrapCodegen3DumpIR(optimized)
- /*line codegen3_pipeline.mygo:421:7*/			verifyStarted := bootstrapTimingStart()
+ /*line codegen3_pipeline.mygo:444:7*/			bootstrapCodegen3Profile("optimize", importPath, optimizeStarted)
+ /*line codegen3_pipeline.mygo:445:7*/			bootstrapCodegen3DumpIR(optimized)
+ /*line codegen3_pipeline.mygo:422:7*/			verifyStarted := bootstrapTimingStart()
 			verification := ir3.VerifyPackage(optimized)
- /*line codegen3_pipeline.mygo:447:7*/			bootstrapCodegen3Profile("verify", importPath, verifyStarted)
- /*line codegen3_pipeline.mygo:448:7*/			var __mygo_expr_4 Result[map[string]string, string]
+ /*line codegen3_pipeline.mygo:448:7*/			bootstrapCodegen3Profile("verify", importPath, verifyStarted)
+ /*line codegen3_pipeline.mygo:449:7*/			var __mygo_expr_4 Result[map[string]string, string]
 			if __mygo_match___mygo_expr_5, ok := verification.(Option__Some[string]); ok {
 				__mygo_expr_4 = Err[map[string]string, string]("codegen3 IR verification: " + __mygo_match___mygo_expr_5.F0)
 			} else {
 				if _, ok := verification.(Option__None[string]); ok {
- /*line codegen3_pipeline.mygo:451:11*/					emitStarted := bootstrapTimingStart()
-					generated := codegen3.GenerateFilesWithGoCallbackFields(optimized, goCallbackFields)
- /*line codegen3_pipeline.mygo:453:11*/					bootstrapCodegen3Profile("emit", importPath, emitStarted)
- /*line codegen3_pipeline.mygo:448:7*/					__mygo_expr_4 = generated
+ /*line codegen3_pipeline.mygo:452:11*/					emitStarted := bootstrapTimingStart()
+					generated := codegen3.GenerateFilesWithGoCallbacks(optimized, goCallbackFields, goCallbackParams)
+ /*line codegen3_pipeline.mygo:458:11*/					bootstrapCodegen3Profile("emit", importPath, emitStarted)
+ /*line codegen3_pipeline.mygo:449:7*/					__mygo_expr_4 = generated
 				} else {
  /*line zz_codegen3_pipeline.gen.go:159:1*/				}
 			}
- /*line codegen3_pipeline.mygo:411:3*/			__mygo_expr_2 = __mygo_expr_4
+ /*line codegen3_pipeline.mygo:412:3*/			__mygo_expr_2 = __mygo_expr_4
 		} else {
  /*line zz_codegen3_pipeline.gen.go:163:1*/		}
 	}
- /*line codegen3_pipeline.mygo:411:3*/	return __mygo_expr_2
+ /*line codegen3_pipeline.mygo:412:3*/	return __mygo_expr_2
  /*line zz_codegen3_pipeline.gen.go:166:1*/}
- /*line codegen3_pipeline.mygo:461:1*/func bootstrapCodegen3GoCallbackFields(packages []typeinference2.GoPackageEntry) map[string]int {
- /*line codegen3_pipeline.mygo:464:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, map[string]int(map[string]int{}), func(acc map[string]int, pkg typeinference2.GoPackageEntry) map[string]int {
- /*line codegen3_pipeline.mygo:467:7*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Types, acc, func(typeAcc map[string]int, typ typeinference2.GoTypeSignature) map[string]int {
- /*line codegen3_pipeline.mygo:470:11*/			return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(typ.Fields, typeAcc, func(fieldAcc map[string]int, field typeinference2.GoFieldSignature) map[string]int {
- /*line codegen3_pipeline.mygo:472:13*/				arity := typeinference2.GoCallbackErrorReturnArity(field.Type, pkg)
- /*line codegen3_pipeline.mygo:474:15*/				if arity == 0 {
- /*line codegen3_pipeline.mygo:475:17*/					return fieldAcc
- /*line codegen3_pipeline.mygo:474:15*/				} else {
+ /*line codegen3_pipeline.mygo:466:1*/func bootstrapCodegen3GoCallbackFields(packages []typeinference2.GoPackageEntry) map[string]int {
+ /*line codegen3_pipeline.mygo:469:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, map[string]int(map[string]int{}), func(acc map[string]int, pkg typeinference2.GoPackageEntry) map[string]int {
+ /*line codegen3_pipeline.mygo:472:7*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Types, acc, func(typeAcc map[string]int, typ typeinference2.GoTypeSignature) map[string]int {
+ /*line codegen3_pipeline.mygo:475:11*/			return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(typ.Fields, typeAcc, func(fieldAcc map[string]int, field typeinference2.GoFieldSignature) map[string]int {
+ /*line codegen3_pipeline.mygo:477:13*/				arity := typeinference2.GoCallbackErrorReturnArity(field.Type, pkg)
+ /*line codegen3_pipeline.mygo:479:15*/				if arity == 0 {
+ /*line codegen3_pipeline.mygo:480:17*/					return fieldAcc
+ /*line codegen3_pipeline.mygo:479:15*/				} else {
 					next := fieldAcc
- /*line codegen3_pipeline.mygo:478:17*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, pkg.Path+"::"+typ.TypeName+"::"+field.Name, arity)
- /*line codegen3_pipeline.mygo:482:17*/					return next
+ /*line codegen3_pipeline.mygo:483:17*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, pkg.Path+"::"+typ.TypeName+"::"+field.Name, arity)
+ /*line codegen3_pipeline.mygo:487:17*/					return next
  /*line zz_codegen3_pipeline.gen.go:178:1*/				}
 			})
 		})
 	})
 }
- /*line codegen3_pipeline.mygo:492:1*/func bootstrapCodegen3EnumTags(out map[string]ir3.EnumTagLayout, imports []typeinference2.MyGoPackageInfo, external []typeinference2.PkgDeclSource, index int) map[string]ir3.EnumTagLayout {
+ /*line codegen3_pipeline.mygo:502:1*/func bootstrapCodegen3GoCallbackParams(packages []typeinference2.GoPackageEntry) map[string]int {
+ /*line codegen3_pipeline.mygo:505:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(packages, map[string]int(map[string]int{}), func(acc map[string]int, pkg typeinference2.GoPackageEntry) map[string]int {
+ /*line codegen3_pipeline.mygo:507:5*/		withFuncs := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Funcs, acc, func(funcAcc map[string]int, fn typeinference2.GoFuncSignature) map[string]int {
+ /*line codegen3_pipeline.mygo:511:11*/			return addGoCallbackParams(funcAcc, "func::"+pkg.Path+"::"+fn.Name+"::", fn.Params, 0, pkg)
+ /*line zz_codegen3_pipeline.gen.go:187:1*/		})
+ /*line codegen3_pipeline.mygo:520:7*/		return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(pkg.Types, withFuncs, func(typeAcc map[string]int, typ typeinference2.GoTypeSignature) map[string]int {
+ /*line codegen3_pipeline.mygo:523:11*/			return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(typ.Methods, typeAcc, func(methodAcc map[string]int, method typeinference2.GoFuncSignature) map[string]int {
+ /*line codegen3_pipeline.mygo:529:15*/				return addGoCallbackParams(methodAcc, "method::"+pkg.Path+"::"+typ.TypeName+"::"+method.Name+"::", method.Params, 0, pkg)
+ /*line zz_codegen3_pipeline.gen.go:191:1*/			})
+		})
+	})
+}
+ /*line codegen3_pipeline.mygo:544:1*/func addGoCallbackParams(out map[string]int, prefix string, params []string, index int, pkg typeinference2.GoPackageEntry) map[string]int {
+	return __mygo_mt_compiler_addGoCallbackParams(out, prefix, params, index, pkg, 0)
+ /*line zz_codegen3_pipeline.gen.go:197:1*/}
+ /*line codegen3_pipeline.mygo:570:1*/func bootstrapCodegen3EnumTags(out map[string]ir3.EnumTagLayout, imports []typeinference2.MyGoPackageInfo, external []typeinference2.PkgDeclSource, index int) map[string]ir3.EnumTagLayout {
 	return __mygo_mt_compiler_bootstrapCodegen3EnumTags(out, imports, external, index, 0)
- /*line zz_codegen3_pipeline.gen.go:185:1*/}
- /*line codegen3_pipeline.mygo:515:1*/func bootstrapCodegen3EnumTagsFromSources(out map[string]ir3.EnumTagLayout, sources []typeinference2.PkgDeclSource, index int) map[string]ir3.EnumTagLayout {
+ /*line zz_codegen3_pipeline.gen.go:200:1*/}
+ /*line codegen3_pipeline.mygo:593:1*/func bootstrapCodegen3EnumTagsFromSources(out map[string]ir3.EnumTagLayout, sources []typeinference2.PkgDeclSource, index int) map[string]ir3.EnumTagLayout {
 	return __mygo_mt_compiler_bootstrapCodegen3EnumTagsFromSources(out, sources, index, 0)
- /*line zz_codegen3_pipeline.gen.go:188:1*/}
- /*line codegen3_pipeline.mygo:536:1*/func bootstrapCodegen3CompactImports(imports []typeinference2.MyGoPackageInfo, canonical []string, index int, out []string) []string {
+ /*line zz_codegen3_pipeline.gen.go:203:1*/}
+ /*line codegen3_pipeline.mygo:614:1*/func bootstrapCodegen3CompactImports(imports []typeinference2.MyGoPackageInfo, canonical []string, index int, out []string) []string {
 	return __mygo_mt_compiler_bootstrapCodegen3CompactImports(imports, canonical, index, out, 0)
- /*line zz_codegen3_pipeline.gen.go:191:1*/}
- /*line codegen3_pipeline.mygo:559:1*/func bootstrapCodegen3Profile(stage string, importPath string, started int64) {
- /*line codegen3_pipeline.mygo:560:3*/	if os.Getenv("MYGO_PROFILE_TIMING") == "1" {
+ /*line zz_codegen3_pipeline.gen.go:206:1*/}
+ /*line codegen3_pipeline.mygo:637:1*/func bootstrapCodegen3Profile(stage string, importPath string, started int64) {
+ /*line codegen3_pipeline.mygo:638:3*/	if os.Getenv("MYGO_PROFILE_TIMING") == "1" {
 		fmt.Fprintf(os.Stderr, "[ir3-phase] %s %s %d\n", importPath, stage, time.Now().UnixNano()-started)
 		return
 	} else {
- /*line codegen3_pipeline.mygo:563:5*/		return
- /*line zz_codegen3_pipeline.gen.go:198:1*/	}
+ /*line codegen3_pipeline.mygo:641:5*/		return
+ /*line zz_codegen3_pipeline.gen.go:213:1*/	}
 }
- /*line codegen3_pipeline.mygo:572:1*/func bootstrapCodegen3InstanceMethodTable(own []typeinference2.PkgDeclSource, external []typeinference2.PkgDeclSource, imports []typeinference2.MyGoPackageInfo) []ir3.InstanceMethod {
- /*line codegen3_pipeline.mygo:577:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(bootstrapCodegen3InstanceEntries(codegen2.BuildInstanceMethodTableAt(bootstrapCodegen3Decls(own, 0, []ast2.Decl{}), "", imports), "", 0, []ir3.InstanceMethod{}), bootstrapCodegen3ExternalInstanceEntries(external, 0, []ir3.InstanceMethod{})), bootstrapCodegen3ImportedInstanceEntries(imports, 0, []ir3.InstanceMethod{}))
- /*line zz_codegen3_pipeline.gen.go:202:1*/}
- /*line codegen3_pipeline.mygo:596:1*/func bootstrapCodegen3ExternalInstanceEntries(sources []typeinference2.PkgDeclSource, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
-	return __mygo_mt_compiler_bootstrapCodegen3ExternalInstanceEntries(sources, index, out, 0)
- /*line zz_codegen3_pipeline.gen.go:205:1*/}
- /*line codegen3_pipeline.mygo:630:1*/func bootstrapCodegen3DeclsForPath(sources []typeinference2.PkgDeclSource, path string, index int, out []ast2.Decl) []ast2.Decl {
-	return __mygo_mt_compiler_bootstrapCodegen3DeclsForPath(sources, path, index, out, 0)
- /*line zz_codegen3_pipeline.gen.go:208:1*/}
- /*line codegen3_pipeline.mygo:652:1*/func bootstrapCodegen3PathSeen(sources []typeinference2.PkgDeclSource, path string, index int, stop int) bool {
-	return __mygo_mt_compiler_bootstrapCodegen3PathSeen(sources, path, index, stop, 0)
- /*line zz_codegen3_pipeline.gen.go:211:1*/}
- /*line codegen3_pipeline.mygo:674:1*/func bootstrapCodegen3ImportedInstanceEntries(imports []typeinference2.MyGoPackageInfo, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
-	return __mygo_mt_compiler_bootstrapCodegen3ImportedInstanceEntries(imports, index, out, 0)
- /*line zz_codegen3_pipeline.gen.go:214:1*/}
- /*line codegen3_pipeline.mygo:704:1*/func bootstrapCodegen3Decls(sources []typeinference2.PkgDeclSource, index int, out []ast2.Decl) []ast2.Decl {
-	return __mygo_mt_compiler_bootstrapCodegen3Decls(sources, index, out, 0)
+ /*line codegen3_pipeline.mygo:650:1*/func bootstrapCodegen3InstanceMethodTable(own []typeinference2.PkgDeclSource, external []typeinference2.PkgDeclSource, imports []typeinference2.MyGoPackageInfo) []ir3.InstanceMethod {
+ /*line codegen3_pipeline.mygo:655:3*/	return MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(bootstrapCodegen3InstanceEntries(codegen2.BuildInstanceMethodTableAt(bootstrapCodegen3Decls(own, 0, []ast2.Decl{}), "", imports), "", 0, []ir3.InstanceMethod{}), bootstrapCodegen3ExternalInstanceEntries(external, 0, []ir3.InstanceMethod{})), bootstrapCodegen3ImportedInstanceEntries(imports, 0, []ir3.InstanceMethod{}))
  /*line zz_codegen3_pipeline.gen.go:217:1*/}
- /*line codegen3_pipeline.mygo:719:1*/func bootstrapCodegen3InstanceEntries(entries []codegen2.InstanceMethodEntry, origin string, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
-	return __mygo_mt_compiler_bootstrapCodegen3InstanceEntries(entries, origin, index, out, 0)
+ /*line codegen3_pipeline.mygo:674:1*/func bootstrapCodegen3ExternalInstanceEntries(sources []typeinference2.PkgDeclSource, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
+	return __mygo_mt_compiler_bootstrapCodegen3ExternalInstanceEntries(sources, index, out, 0)
  /*line zz_codegen3_pipeline.gen.go:220:1*/}
- /*line codegen3_pipeline.mygo:753:1*/func bootstrapCodegen3InstanceRequirements(requirements []codegen2.InstanceRequirement, index int, out []ir3.InstanceRequirement) []ir3.InstanceRequirement {
-	return __mygo_mt_compiler_bootstrapCodegen3InstanceRequirements(requirements, index, out, 0)
+ /*line codegen3_pipeline.mygo:708:1*/func bootstrapCodegen3DeclsForPath(sources []typeinference2.PkgDeclSource, path string, index int, out []ast2.Decl) []ast2.Decl {
+	return __mygo_mt_compiler_bootstrapCodegen3DeclsForPath(sources, path, index, out, 0)
  /*line zz_codegen3_pipeline.gen.go:223:1*/}
- /*line codegen3_pipeline.mygo:778:1*/func bootstrapCodegen3PackageName(inputs BootstrapInputs) string {
- /*line codegen3_pipeline.mygo:779:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(inputs.Inputs, 0)
+ /*line codegen3_pipeline.mygo:730:1*/func bootstrapCodegen3PathSeen(sources []typeinference2.PkgDeclSource, path string, index int, stop int) bool {
+	return __mygo_mt_compiler_bootstrapCodegen3PathSeen(sources, path, index, stop, 0)
+ /*line zz_codegen3_pipeline.gen.go:226:1*/}
+ /*line codegen3_pipeline.mygo:752:1*/func bootstrapCodegen3ImportedInstanceEntries(imports []typeinference2.MyGoPackageInfo, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
+	return __mygo_mt_compiler_bootstrapCodegen3ImportedInstanceEntries(imports, index, out, 0)
+ /*line zz_codegen3_pipeline.gen.go:229:1*/}
+ /*line codegen3_pipeline.mygo:782:1*/func bootstrapCodegen3Decls(sources []typeinference2.PkgDeclSource, index int, out []ast2.Decl) []ast2.Decl {
+	return __mygo_mt_compiler_bootstrapCodegen3Decls(sources, index, out, 0)
+ /*line zz_codegen3_pipeline.gen.go:232:1*/}
+ /*line codegen3_pipeline.mygo:797:1*/func bootstrapCodegen3InstanceEntries(entries []codegen2.InstanceMethodEntry, origin string, index int, out []ir3.InstanceMethod) []ir3.InstanceMethod {
+	return __mygo_mt_compiler_bootstrapCodegen3InstanceEntries(entries, origin, index, out, 0)
+ /*line zz_codegen3_pipeline.gen.go:235:1*/}
+ /*line codegen3_pipeline.mygo:831:1*/func bootstrapCodegen3InstanceRequirements(requirements []codegen2.InstanceRequirement, index int, out []ir3.InstanceRequirement) []ir3.InstanceRequirement {
+	return __mygo_mt_compiler_bootstrapCodegen3InstanceRequirements(requirements, index, out, 0)
+ /*line zz_codegen3_pipeline.gen.go:238:1*/}
+ /*line codegen3_pipeline.mygo:856:1*/func bootstrapCodegen3PackageName(inputs BootstrapInputs) string {
+ /*line codegen3_pipeline.mygo:857:3*/	__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(inputs.Inputs, 0)
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[codegen2.SourceFileInput]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0.File.PackageName
@@ -230,132 +245,132 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_0.(Option__None[codegen2.SourceFileInput]); ok {
 			__mygo_expr_1 = "main"
 		} else {
- /*line zz_codegen3_pipeline.gen.go:233:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:248:1*/		}
 	}
- /*line codegen3_pipeline.mygo:779:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:236:1*/}
- /*line codegen3_pipeline.mygo:787:1*/func bootstrapCodegen3SourceUnits(inputs BootstrapInputs, info typeinference2.PackageInfo) []typeinference2.PkgDeclSource {
- /*line codegen3_pipeline.mygo:791:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(info.TypedDeclSources) > 0 {
- /*line codegen3_pipeline.mygo:792:5*/		return info.TypedDeclSources
- /*line codegen3_pipeline.mygo:791:3*/	} else {
- /*line codegen3_pipeline.mygo:794:5*/		return inputs.Sources
- /*line zz_codegen3_pipeline.gen.go:242:1*/	}
+ /*line codegen3_pipeline.mygo:857:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:251:1*/}
+ /*line codegen3_pipeline.mygo:865:1*/func bootstrapCodegen3SourceUnits(inputs BootstrapInputs, info typeinference2.PackageInfo) []typeinference2.PkgDeclSource {
+ /*line codegen3_pipeline.mygo:869:3*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(info.TypedDeclSources) > 0 {
+ /*line codegen3_pipeline.mygo:870:5*/		return info.TypedDeclSources
+ /*line codegen3_pipeline.mygo:869:3*/	} else {
+ /*line codegen3_pipeline.mygo:872:5*/		return inputs.Sources
+ /*line zz_codegen3_pipeline.gen.go:257:1*/	}
 }
- /*line codegen3_pipeline.mygo:799:1*/func bootstrapCodegen3ImportPath(dir string) string {
- /*line codegen3_pipeline.mygo:800:3*/	return goImportPathForDir(dir)
- /*line zz_codegen3_pipeline.gen.go:246:1*/}
- /*line codegen3_pipeline.mygo:808:1*/func bootstrapCodegen3CanonicalPackages(state BootstrapState) []string {
- /*line codegen3_pipeline.mygo:809:3*/	return codegen3ManifestCanonicalPackages(state.ManifestPath)
- /*line zz_codegen3_pipeline.gen.go:249:1*/}
- /*line codegen3_pipeline.mygo:814:1*/func bootstrapCodegen3DumpIR(pkg ir3.Package) {
- /*line codegen3_pipeline.mygo:815:3*/	if path := os.Getenv("MYGO_IR3_DUMP"); path != "" {
+ /*line codegen3_pipeline.mygo:877:1*/func bootstrapCodegen3ImportPath(dir string) string {
+ /*line codegen3_pipeline.mygo:878:3*/	return goImportPathForDir(dir)
+ /*line zz_codegen3_pipeline.gen.go:261:1*/}
+ /*line codegen3_pipeline.mygo:886:1*/func bootstrapCodegen3CanonicalPackages(state BootstrapState) []string {
+ /*line codegen3_pipeline.mygo:887:3*/	return codegen3ManifestCanonicalPackages(state.ManifestPath)
+ /*line zz_codegen3_pipeline.gen.go:264:1*/}
+ /*line codegen3_pipeline.mygo:892:1*/func bootstrapCodegen3DumpIR(pkg ir3.Package) {
+ /*line codegen3_pipeline.mygo:893:3*/	if path := os.Getenv("MYGO_IR3_DUMP"); path != "" {
 		file, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 		if err == nil {
 			_, _ = file.WriteString(ir3.DumpPackage(pkg))
 			_ = file.Close()
- /*line zz_codegen3_pipeline.gen.go:256:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:271:1*/		}
 	}
 }
- /*line codegen3_pipeline.mygo:828:1*/func bootstrapCodegen3Files(dir string, inputs BootstrapInputs, info typeinference2.PackageInfo, state BootstrapState) Result[map[string]string, string] {
+ /*line codegen3_pipeline.mygo:906:1*/func bootstrapCodegen3Files(dir string, inputs BootstrapInputs, info typeinference2.PackageInfo, state BootstrapState) Result[map[string]string, string] {
 	name := bootstrapCodegen3PackageName(inputs)
 	importPath := bootstrapCodegen3ImportPath(dir)
- /*line codegen3_pipeline.mygo:836:3*/	__mygo_expr_0 := bootstrapCodegen3Generate(name, importPath, bootstrapCodegen3SourceUnits(inputs, info), inputs.Sources, info.ExternalTypedDeclSources, info.MyGoPackages, bootstrapCodegen3CanonicalPackages(state), bootstrapCodegen3GoCallbackFields(info.GoPackages), MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(info.TypedDeclSources) > 0, state.OptimizationLevel)
+ /*line codegen3_pipeline.mygo:914:3*/	__mygo_expr_0 := bootstrapCodegen3Generate(name, importPath, bootstrapCodegen3SourceUnits(inputs, info), inputs.Sources, info.ExternalTypedDeclSources, info.MyGoPackages, bootstrapCodegen3CanonicalPackages(state), bootstrapCodegen3GoCallbackFields(info.GoPackages), bootstrapCodegen3GoCallbackParams(info.GoPackages), MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(info.TypedDeclSources) > 0, state.OptimizationLevel)
 	var __mygo_expr_1 Result[map[string]string, string]
 	if __mygo_match___mygo_expr_8, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
 		__mygo_expr_1 = Err[map[string]string, string](__mygo_match___mygo_expr_8.F0)
- /*line zz_codegen3_pipeline.gen.go:266:1*/	} else {
- /*line codegen3_pipeline.mygo:836:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:850:7*/			__mygo_expr_3 := bootstrapCodegen3AppendDynamicAPI(__mygo_match___mygo_expr_2.F0, name, importPath, inputs.Inputs, info.MyGoPackages)
+ /*line zz_codegen3_pipeline.gen.go:281:1*/	} else {
+ /*line codegen3_pipeline.mygo:914:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+ /*line codegen3_pipeline.mygo:929:7*/			__mygo_expr_3 := bootstrapCodegen3AppendDynamicAPI(__mygo_match___mygo_expr_2.F0, name, importPath, inputs.Inputs, info.MyGoPackages)
 			var __mygo_expr_4 Result[map[string]string, string]
 			if __mygo_match___mygo_expr_7, ok := __mygo_expr_3.(Result__Err[map[string]string, string]); ok {
 				__mygo_expr_4 = Err[map[string]string, string](__mygo_match___mygo_expr_7.F0)
- /*line zz_codegen3_pipeline.gen.go:272:1*/			} else {
- /*line codegen3_pipeline.mygo:850:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:859:14*/					if os.Getenv("MYGO_PROFILE_TIMING") == "1" {
- /*line codegen3_pipeline.mygo:859:11*/						size := MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM4Fold(__mygo_match___mygo_expr_5.F0, 0, func(total int, source string) int {
- /*line codegen3_pipeline.mygo:862:55*/							return total + MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(source)
- /*line zz_codegen3_pipeline.gen.go:277:1*/						})
- /*line codegen3_pipeline.mygo:859:11*/						fmt.Fprintf(os.Stderr, "[ir3-size] %s %d\n", importPath, size)
+ /*line zz_codegen3_pipeline.gen.go:287:1*/			} else {
+ /*line codegen3_pipeline.mygo:929:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[map[string]string, string]); ok {
+ /*line codegen3_pipeline.mygo:938:14*/					if os.Getenv("MYGO_PROFILE_TIMING") == "1" {
+ /*line codegen3_pipeline.mygo:938:11*/						size := MygoIT11IEnumerableFN14MapIEnumerableGN1KN1VEGN3MapGN1KN1VEN1VEM4Fold(__mygo_match___mygo_expr_5.F0, 0, func(total int, source string) int {
+ /*line codegen3_pipeline.mygo:941:55*/							return total + MygoIT11IEnumerableFN17StringIEnumerableGN6StringN4RuneEM3Len(source)
+ /*line zz_codegen3_pipeline.gen.go:292:1*/						})
+ /*line codegen3_pipeline.mygo:938:11*/						fmt.Fprintf(os.Stderr, "[ir3-size] %s %d\n", importPath, size)
 					} else {
- /*line zz_codegen3_pipeline.gen.go:280:1*/					}
- /*line codegen3_pipeline.mygo:868:11*/					var __mygo_expr_6 Result[map[string]string, string]
- /*line codegen3_pipeline.mygo:868:14*/					if strings.HasSuffix(name, "_test") {
- /*line codegen3_pipeline.mygo:868:11*/						__mygo_expr_6 = Ok[map[string]string, string](bootstrapCodegen3TestNames(__mygo_match___mygo_expr_5.F0))
- /*line zz_codegen3_pipeline.gen.go:284:1*/					} else {
- /*line codegen3_pipeline.mygo:868:11*/						__mygo_expr_6 = Ok[map[string]string, string](__mygo_match___mygo_expr_5.F0)
- /*line zz_codegen3_pipeline.gen.go:286:1*/					}
- /*line codegen3_pipeline.mygo:850:7*/					__mygo_expr_4 = __mygo_expr_6
+ /*line zz_codegen3_pipeline.gen.go:295:1*/					}
+ /*line codegen3_pipeline.mygo:947:11*/					var __mygo_expr_6 Result[map[string]string, string]
+ /*line codegen3_pipeline.mygo:947:14*/					if strings.HasSuffix(name, "_test") {
+ /*line codegen3_pipeline.mygo:947:11*/						__mygo_expr_6 = Ok[map[string]string, string](bootstrapCodegen3TestNames(__mygo_match___mygo_expr_5.F0))
+ /*line zz_codegen3_pipeline.gen.go:299:1*/					} else {
+ /*line codegen3_pipeline.mygo:947:11*/						__mygo_expr_6 = Ok[map[string]string, string](__mygo_match___mygo_expr_5.F0)
+ /*line zz_codegen3_pipeline.gen.go:301:1*/					}
+ /*line codegen3_pipeline.mygo:929:7*/					__mygo_expr_4 = __mygo_expr_6
 				} else {
- /*line zz_codegen3_pipeline.gen.go:289:1*/				}
+ /*line zz_codegen3_pipeline.gen.go:304:1*/				}
 			}
- /*line codegen3_pipeline.mygo:836:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line codegen3_pipeline.mygo:914:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_codegen3_pipeline.gen.go:293:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:308:1*/		}
 	}
- /*line codegen3_pipeline.mygo:836:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:296:1*/}
- /*line codegen3_pipeline.mygo:879:1*/func bootstrapCodegen3AppendDynamicAPI(files map[string]string, packageName string, packageImportPath string, inputs []codegen2.SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[map[string]string, string] {
- /*line codegen3_pipeline.mygo:886:3*/	__mygo_expr_0 := ast2.RenderDiagnosticResult[string](codegen2.DynamicDispatchSourceDiagnostic(packageName, packageImportPath, inputs, dependencies))
+ /*line codegen3_pipeline.mygo:914:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:311:1*/}
+ /*line codegen3_pipeline.mygo:958:1*/func bootstrapCodegen3AppendDynamicAPI(files map[string]string, packageName string, packageImportPath string, inputs []codegen2.SourceFileInput, dependencies []typeinference2.MyGoPackageInfo) Result[map[string]string, string] {
+ /*line codegen3_pipeline.mygo:965:3*/	__mygo_expr_0 := ast2.RenderDiagnosticResult[string](codegen2.DynamicDispatchSourceDiagnostic(packageName, packageImportPath, inputs, dependencies))
 	var __mygo_expr_1 Result[map[string]string, string]
 	if __mygo_match___mygo_expr_4, ok := __mygo_expr_0.(Result__Err[string, string]); ok {
 		__mygo_expr_1 = Err[map[string]string, string](__mygo_match___mygo_expr_4.F0)
- /*line zz_codegen3_pipeline.gen.go:302:1*/	} else {
- /*line codegen3_pipeline.mygo:886:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, string]); ok {
- /*line codegen3_pipeline.mygo:896:7*/			var __mygo_expr_3 Result[map[string]string, string]
- /*line codegen3_pipeline.mygo:1373:3*/			if __mygo_match___mygo_expr_2.F0 == "" {
- /*line codegen3_pipeline.mygo:896:7*/				__mygo_expr_3 = Ok[map[string]string, string](files)
- /*line zz_codegen3_pipeline.gen.go:307:1*/			} else {
- /*line codegen3_pipeline.mygo:899:9*/				next := files
- /*line codegen3_pipeline.mygo:900:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, "zz_mygo_dynamic.gen.go", __mygo_match___mygo_expr_2.F0)
- /*line codegen3_pipeline.mygo:896:7*/				__mygo_expr_3 = Ok[map[string]string, string](next)
- /*line zz_codegen3_pipeline.gen.go:311:1*/			}
- /*line codegen3_pipeline.mygo:886:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line zz_codegen3_pipeline.gen.go:317:1*/	} else {
+ /*line codegen3_pipeline.mygo:965:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, string]); ok {
+ /*line codegen3_pipeline.mygo:975:7*/			var __mygo_expr_3 Result[map[string]string, string]
+ /*line codegen3_pipeline.mygo:1452:3*/			if __mygo_match___mygo_expr_2.F0 == "" {
+ /*line codegen3_pipeline.mygo:975:7*/				__mygo_expr_3 = Ok[map[string]string, string](files)
+ /*line zz_codegen3_pipeline.gen.go:322:1*/			} else {
+ /*line codegen3_pipeline.mygo:978:9*/				next := files
+ /*line codegen3_pipeline.mygo:979:9*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, "zz_mygo_dynamic.gen.go", __mygo_match___mygo_expr_2.F0)
+ /*line codegen3_pipeline.mygo:975:7*/				__mygo_expr_3 = Ok[map[string]string, string](next)
+ /*line zz_codegen3_pipeline.gen.go:326:1*/			}
+ /*line codegen3_pipeline.mygo:965:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_codegen3_pipeline.gen.go:314:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:329:1*/		}
 	}
- /*line codegen3_pipeline.mygo:886:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:317:1*/}
- /*line codegen3_pipeline.mygo:910:1*/func bootstrapCodegen3MetadataSource(dir string, inputs BootstrapInputs, info typeinference2.PackageInfo, generated map[string]string) Result[string, error] {
+ /*line codegen3_pipeline.mygo:965:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:332:1*/}
+ /*line codegen3_pipeline.mygo:989:1*/func bootstrapCodegen3MetadataSource(dir string, inputs BootstrapInputs, info typeinference2.PackageInfo, generated map[string]string) Result[string, error] {
 	typedSources := bootstrapTypedSourcesWithImports(inputs.Sources, bootstrapCodegen3SourceUnits(inputs, info))
- /*line codegen3_pipeline.mygo:920:3*/	return codegen2.PackageMetadataSource(bootstrapCodegen3PackageName(inputs), bootstrapCodegen3ImportPath(dir), generated, bootstrapCodegen3Decls(typedSources, 0, []ast2.Decl{}), info.MyGoPackages)
- /*line zz_codegen3_pipeline.gen.go:321:1*/}
- /*line codegen3_pipeline.mygo:931:1*/func bootstrapCodegen3TestNames(generated map[string]string) map[string]string {
+ /*line codegen3_pipeline.mygo:999:3*/	return codegen2.PackageMetadataSource(bootstrapCodegen3PackageName(inputs), bootstrapCodegen3ImportPath(dir), generated, bootstrapCodegen3Decls(typedSources, 0, []ast2.Decl{}), info.MyGoPackages)
+ /*line zz_codegen3_pipeline.gen.go:336:1*/}
+ /*line codegen3_pipeline.mygo:1010:1*/func bootstrapCodegen3TestNames(generated map[string]string) map[string]string {
 	names := func() []string {
- /*line codegen3_pipeline.mygo:932:15*/		names := make([]string, 0, len(generated))
+ /*line codegen3_pipeline.mygo:1011:15*/		names := make([]string, 0, len(generated))
 		for name := range generated {
 			names = append(names, name)
- /*line zz_codegen3_pipeline.gen.go:327:1*/		}
- /*line codegen3_pipeline.mygo:932:15*/		return names
- /*line zz_codegen3_pipeline.gen.go:329:1*/	}()
- /*line codegen3_pipeline.mygo:942:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(names, map[string]string(map[string]string{}), func(out map[string]string, name string) map[string]string {
- /*line codegen3_pipeline.mygo:944:5*/		var __mygo_expr_0 string
+ /*line zz_codegen3_pipeline.gen.go:342:1*/		}
+ /*line codegen3_pipeline.mygo:1011:15*/		return names
+ /*line zz_codegen3_pipeline.gen.go:344:1*/	}()
+ /*line codegen3_pipeline.mygo:1021:3*/	return MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(names, map[string]string(map[string]string{}), func(out map[string]string, name string) map[string]string {
+ /*line codegen3_pipeline.mygo:1023:5*/		var __mygo_expr_0 string
 		if strings.HasSuffix(name, ".gen_test.go") {
 			__mygo_expr_0 = name
 		} else {
 			__mygo_expr_0 = strings.TrimSuffix(name, ".gen.go") + ".gen_test.go"
- /*line zz_codegen3_pipeline.gen.go:336:1*/		}
- /*line codegen3_pipeline.mygo:944:5*/		renamed := __mygo_expr_0
- /*line codegen3_pipeline.mygo:952:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(out, renamed, MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(generated, name), ""))
- /*line codegen3_pipeline.mygo:953:7*/		return out
- /*line zz_codegen3_pipeline.gen.go:340:1*/	})
+ /*line zz_codegen3_pipeline.gen.go:351:1*/		}
+ /*line codegen3_pipeline.mygo:1023:5*/		renamed := __mygo_expr_0
+ /*line codegen3_pipeline.mygo:1031:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(out, renamed, MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(generated, name), ""))
+ /*line codegen3_pipeline.mygo:1032:7*/		return out
+ /*line zz_codegen3_pipeline.gen.go:355:1*/	})
 }
- /*line codegen3_pipeline.mygo:958:1*/func bootstrapCodegen3ModuleRoot(root string) string {
- /*line codegen3_pipeline.mygo:959:3*/	return codegen3ModuleRootFor(root)
- /*line zz_codegen3_pipeline.gen.go:344:1*/}
- /*line codegen3_pipeline.mygo:966:1*/func bootstrapCodegen3OutputDir(state BootstrapState, dir string) Result[string, error] {
+ /*line codegen3_pipeline.mygo:1037:1*/func bootstrapCodegen3ModuleRoot(root string) string {
+ /*line codegen3_pipeline.mygo:1038:3*/	return codegen3ModuleRootFor(root)
+ /*line zz_codegen3_pipeline.gen.go:359:1*/}
+ /*line codegen3_pipeline.mygo:1045:1*/func bootstrapCodegen3OutputDir(state BootstrapState, dir string) Result[string, error] {
 	located := bootstrapOutcome(func() ([]string, error) {
- /*line codegen3_pipeline.mygo:967:17*/		importPath, err := strictGoImportPathForDir(dir)
+ /*line codegen3_pipeline.mygo:1046:17*/		importPath, err := strictGoImportPathForDir(dir)
 		if err != nil {
 			return nil, err
- /*line zz_codegen3_pipeline.gen.go:350:1*/		}
- /*line codegen3_pipeline.mygo:967:17*/		return codegen3PackageOutputLocation(state.BuildRoot, state.ModuleRoot, dir, importPath)
- /*line zz_codegen3_pipeline.gen.go:352:1*/	}())
- /*line codegen3_pipeline.mygo:973:3*/	var __mygo_expr_0 Result[string, error]
+ /*line zz_codegen3_pipeline.gen.go:365:1*/		}
+ /*line codegen3_pipeline.mygo:1046:17*/		return codegen3PackageOutputLocation(state.BuildRoot, state.ModuleRoot, dir, importPath)
+ /*line zz_codegen3_pipeline.gen.go:367:1*/	}())
+ /*line codegen3_pipeline.mygo:1052:3*/	var __mygo_expr_0 Result[string, error]
 	if __mygo_match___mygo_expr_5, ok := located.(Result__Err[[]string, error]); ok {
 		__mygo_expr_0 = Err[string, error](__mygo_match___mygo_expr_5.F0)
- /*line zz_codegen3_pipeline.gen.go:356:1*/	} else {
- /*line codegen3_pipeline.mygo:973:3*/		if __mygo_match___mygo_expr_1, ok := located.(Result__Ok[[]string, error]); ok {
- /*line codegen3_pipeline.mygo:976:7*/			__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F0, 0)
+ /*line zz_codegen3_pipeline.gen.go:371:1*/	} else {
+ /*line codegen3_pipeline.mygo:1052:3*/		if __mygo_match___mygo_expr_1, ok := located.(Result__Ok[[]string, error]); ok {
+ /*line codegen3_pipeline.mygo:1055:7*/			__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_1.F0, 0)
 			var __mygo_expr_3 Result[string, error]
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Option__Some[string]); ok {
 				__mygo_expr_3 = Ok[string, error](__mygo_match___mygo_expr_4.F0)
@@ -363,30 +378,30 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_2.(Option__None[string]); ok {
 					__mygo_expr_3 = Err[string, error](bootstrapAsError(ast2.NewDiagnostic("codegen3", "output-path", "operation", "missing generated output directory")))
 				} else {
- /*line zz_codegen3_pipeline.gen.go:366:1*/				}
+ /*line zz_codegen3_pipeline.gen.go:381:1*/				}
 			}
- /*line codegen3_pipeline.mygo:973:3*/			__mygo_expr_0 = __mygo_expr_3
+ /*line codegen3_pipeline.mygo:1052:3*/			__mygo_expr_0 = __mygo_expr_3
 		} else {
- /*line zz_codegen3_pipeline.gen.go:370:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:385:1*/		}
 	}
- /*line codegen3_pipeline.mygo:973:3*/	return __mygo_expr_0
- /*line zz_codegen3_pipeline.gen.go:373:1*/}
- /*line codegen3_pipeline.mygo:984:1*/func bootstrapCodegen3ManifestDir(state BootstrapState, dir string, outputDir string) string {
- /*line codegen3_pipeline.mygo:985:3*/	return codegen3ManifestDirectory(state.ModuleRoot, dir, outputDir)
- /*line zz_codegen3_pipeline.gen.go:376:1*/}
- /*line codegen3_pipeline.mygo:993:1*/func bootstrapCodegen3IsExternal(state BootstrapState, dir string) bool {
- /*line codegen3_pipeline.mygo:994:3*/	return codegen3IsExternalPackage(state.ModuleRoot, dir)
- /*line zz_codegen3_pipeline.gen.go:379:1*/}
- /*line codegen3_pipeline.mygo:1001:1*/func bootstrapWriteCodegen3Output(dir string, generated map[string]string) Result[[]string, error] {
- /*line codegen3_pipeline.mygo:1005:3*/	var __mygo_expr_1 Result[struct{}, error]
+ /*line codegen3_pipeline.mygo:1052:3*/	return __mygo_expr_0
+ /*line zz_codegen3_pipeline.gen.go:388:1*/}
+ /*line codegen3_pipeline.mygo:1063:1*/func bootstrapCodegen3ManifestDir(state BootstrapState, dir string, outputDir string) string {
+ /*line codegen3_pipeline.mygo:1064:3*/	return codegen3ManifestDirectory(state.ModuleRoot, dir, outputDir)
+ /*line zz_codegen3_pipeline.gen.go:391:1*/}
+ /*line codegen3_pipeline.mygo:1072:1*/func bootstrapCodegen3IsExternal(state BootstrapState, dir string) bool {
+ /*line codegen3_pipeline.mygo:1073:3*/	return codegen3IsExternalPackage(state.ModuleRoot, dir)
+ /*line zz_codegen3_pipeline.gen.go:394:1*/}
+ /*line codegen3_pipeline.mygo:1080:1*/func bootstrapWriteCodegen3Output(dir string, generated map[string]string) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1084:3*/	var __mygo_expr_1 Result[struct{}, error]
 	__mygo_expr_0 := os.MkdirAll(dir, os.FileMode(0o755))
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[struct{}, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:387:1*/		}{})
+ /*line zz_codegen3_pipeline.gen.go:402:1*/		}{})
 	}
- /*line codegen3_pipeline.mygo:1005:3*/	__mygo_expr_2 := __mygo_expr_1
+ /*line codegen3_pipeline.mygo:1084:3*/	__mygo_expr_2 := __mygo_expr_1
 	var __mygo_expr_3 Result[[]string, error]
 	if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
 		__mygo_expr_3 = Err[[]string, error](bootstrapContext("write-output", dir, __mygo_match___mygo_expr_4.F0))
@@ -394,391 +409,391 @@ import . "github.com/mygo-lang/mygo/prelude"
 		if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
 			__mygo_expr_3 = bootstrapWriteGenerated(dir, generated)
 		} else {
- /*line zz_codegen3_pipeline.gen.go:397:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:412:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1005:3*/	return __mygo_expr_3
- /*line zz_codegen3_pipeline.gen.go:400:1*/}
- /*line codegen3_pipeline.mygo:1011:1*/func bootstrapCodegen3Error(message string) error {
- /*line codegen3_pipeline.mygo:1012:3*/	return bootstrapAsError(ast2.NewDiagnostic("codegen3", "generate", "source", message))
- /*line zz_codegen3_pipeline.gen.go:403:1*/}
- /*line codegen3_pipeline.mygo:1018:1*/func bootstrapFinishCodegen3Package(dir string, state BootstrapState, inputs BootstrapInputs, externalTest BootstrapInputs, info typeinference2.PackageInfo, packagesRef *[]typeinference2.GoPackageEntry, preludeWritten []string, dependencyFiles []string, totalStarted int64) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1084:3*/	return __mygo_expr_3
+ /*line zz_codegen3_pipeline.gen.go:415:1*/}
+ /*line codegen3_pipeline.mygo:1090:1*/func bootstrapCodegen3Error(message string) error {
+ /*line codegen3_pipeline.mygo:1091:3*/	return bootstrapAsError(ast2.NewDiagnostic("codegen3", "generate", "source", message))
+ /*line zz_codegen3_pipeline.gen.go:418:1*/}
+ /*line codegen3_pipeline.mygo:1097:1*/func bootstrapFinishCodegen3Package(dir string, state BootstrapState, inputs BootstrapInputs, externalTest BootstrapInputs, info typeinference2.PackageInfo, packagesRef *[]typeinference2.GoPackageEntry, preludeWritten []string, dependencyFiles []string, totalStarted int64) Result[[]string, error] {
 	infoWithPackages := typeinference2.PackageInfo{Env: info.Env, Fields: info.Fields, GoPackages: *packagesRef, MyGoPackages: info.MyGoPackages, Instances: info.Instances, Solver: info.Solver, TypedDecls: info.TypedDecls, ExternalTypedDecls: info.ExternalTypedDecls, TypedDeclSources: info.TypedDeclSources, ExternalTypedDeclSources: info.ExternalTypedDeclSources, ResolvedConstraintArgs: info.ResolvedConstraintArgs}
 	key := MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(state.PackageKeys, dir), "")
 	started := bootstrapTimingStart()
- /*line codegen3_pipeline.mygo:1044:3*/	__mygo_expr_0 := bootstrapCodegen3OutputDir(state, dir)
+ /*line codegen3_pipeline.mygo:1123:3*/	__mygo_expr_0 := bootstrapCodegen3OutputDir(state, dir)
 	var __mygo_expr_1 Result[[]string, error]
 	if __mygo_match___mygo_expr_22, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
- /*line codegen3_pipeline.mygo:1046:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1044:3*/		__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_22.F0)
- /*line zz_codegen3_pipeline.gen.go:413:1*/	} else {
- /*line codegen3_pipeline.mygo:1044:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1050:7*/			__mygo_expr_3 := bootstrapCodegen3Files(dir, inputs, infoWithPackages, state)
+ /*line codegen3_pipeline.mygo:1125:7*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1123:3*/		__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_22.F0)
+ /*line zz_codegen3_pipeline.gen.go:428:1*/	} else {
+ /*line codegen3_pipeline.mygo:1123:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1129:7*/			__mygo_expr_3 := bootstrapCodegen3Files(dir, inputs, infoWithPackages, state)
 			var __mygo_expr_4 Result[[]string, error]
 			if __mygo_match___mygo_expr_21, ok := __mygo_expr_3.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:1052:11*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1050:7*/				__mygo_expr_4 = Err[[]string, error](bootstrapContext("generate "+dir, __mygo_match___mygo_expr_2.F0, bootstrapCodegen3Error(__mygo_match___mygo_expr_21.F0)))
- /*line zz_codegen3_pipeline.gen.go:420:1*/			} else {
- /*line codegen3_pipeline.mygo:1050:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:1056:11*/					__mygo_expr_6 := bootstrapCodegen3MetadataSource(dir, inputs, infoWithPackages, __mygo_match___mygo_expr_5.F0)
+ /*line codegen3_pipeline.mygo:1131:11*/				MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1129:7*/				__mygo_expr_4 = Err[[]string, error](bootstrapContext("generate "+dir, __mygo_match___mygo_expr_2.F0, bootstrapCodegen3Error(__mygo_match___mygo_expr_21.F0)))
+ /*line zz_codegen3_pipeline.gen.go:435:1*/			} else {
+ /*line codegen3_pipeline.mygo:1129:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[map[string]string, string]); ok {
+ /*line codegen3_pipeline.mygo:1135:11*/					__mygo_expr_6 := bootstrapCodegen3MetadataSource(dir, inputs, infoWithPackages, __mygo_match___mygo_expr_5.F0)
 					var __mygo_expr_7 Result[[]string, error]
 					if __mygo_match___mygo_expr_20, ok := __mygo_expr_6.(Result__Err[string, error]); ok {
- /*line codegen3_pipeline.mygo:1063:15*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1056:11*/						__mygo_expr_7 = Err[[]string, error](__mygo_match___mygo_expr_20.F0)
- /*line zz_codegen3_pipeline.gen.go:427:1*/					} else {
- /*line codegen3_pipeline.mygo:1056:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1066:15*/							bootstrapRecordPackageMetadata(state, dir, bootstrapMetadataJSONFromSource(__mygo_match___mygo_expr_8.F0))
- /*line codegen3_pipeline.mygo:1066:15*/							generatedWithMetadata := __mygo_match___mygo_expr_5.F0
- /*line codegen3_pipeline.mygo:1072:15*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(generatedWithMetadata, "zz_mygo_metadata.gen.go", __mygo_match___mygo_expr_8.F0)
- /*line codegen3_pipeline.mygo:1073:15*/							bootstrapTimingLog(state, "codegen3", dir, started)
- /*line codegen3_pipeline.mygo:1074:15*/							__mygo_expr_9 := bootstrapWriteCodegen3Output(__mygo_match___mygo_expr_2.F0, generatedWithMetadata)
+ /*line codegen3_pipeline.mygo:1142:15*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1135:11*/						__mygo_expr_7 = Err[[]string, error](__mygo_match___mygo_expr_20.F0)
+ /*line zz_codegen3_pipeline.gen.go:442:1*/					} else {
+ /*line codegen3_pipeline.mygo:1135:11*/						if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1145:15*/							bootstrapRecordPackageMetadata(state, dir, bootstrapMetadataJSONFromSource(__mygo_match___mygo_expr_8.F0))
+ /*line codegen3_pipeline.mygo:1145:15*/							generatedWithMetadata := __mygo_match___mygo_expr_5.F0
+ /*line codegen3_pipeline.mygo:1151:15*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(generatedWithMetadata, "zz_mygo_metadata.gen.go", __mygo_match___mygo_expr_8.F0)
+ /*line codegen3_pipeline.mygo:1152:15*/							bootstrapTimingLog(state, "codegen3", dir, started)
+ /*line codegen3_pipeline.mygo:1153:15*/							__mygo_expr_9 := bootstrapWriteCodegen3Output(__mygo_match___mygo_expr_2.F0, generatedWithMetadata)
 							var __mygo_expr_10 Result[[]string, error]
 							if __mygo_match___mygo_expr_19, ok := __mygo_expr_9.(Result__Err[[]string, error]); ok {
- /*line codegen3_pipeline.mygo:1076:19*/								MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1074:15*/								__mygo_expr_10 = Err[[]string, error](bootstrapContext("write", dir, __mygo_match___mygo_expr_19.F0))
- /*line zz_codegen3_pipeline.gen.go:438:1*/							} else {
- /*line codegen3_pipeline.mygo:1074:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Ok[[]string, error]); ok {
- /*line codegen3_pipeline.mygo:1082:19*/									__mygo_expr_12 := bootstrapCleanupOutputs(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_11.F0)
+ /*line codegen3_pipeline.mygo:1155:19*/								MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1153:15*/								__mygo_expr_10 = Err[[]string, error](bootstrapContext("write", dir, __mygo_match___mygo_expr_19.F0))
+ /*line zz_codegen3_pipeline.gen.go:453:1*/							} else {
+ /*line codegen3_pipeline.mygo:1153:15*/								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Ok[[]string, error]); ok {
+ /*line codegen3_pipeline.mygo:1161:19*/									__mygo_expr_12 := bootstrapCleanupOutputs(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_11.F0)
 									var __mygo_expr_13 Result[[]string, error]
 									if __mygo_match___mygo_expr_18, ok := __mygo_expr_12.(Result__Err[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1084:23*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1082:19*/										__mygo_expr_13 = Err[[]string, error](bootstrapContext("cleanup "+dir, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_18.F0))
- /*line zz_codegen3_pipeline.gen.go:445:1*/									} else {
- /*line codegen3_pipeline.mygo:1082:19*/										if _, ok := __mygo_expr_12.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1088:23*/											__mygo_expr_14 := bootstrapFinishCodegen3ExternalTest(dir, state, externalTest, infoWithPackages, packagesRef, preludeWritten, dependencyFiles, __mygo_match___mygo_expr_11.F0, started, totalStarted)
+ /*line codegen3_pipeline.mygo:1163:23*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1161:19*/										__mygo_expr_13 = Err[[]string, error](bootstrapContext("cleanup "+dir, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_18.F0))
+ /*line zz_codegen3_pipeline.gen.go:460:1*/									} else {
+ /*line codegen3_pipeline.mygo:1161:19*/										if _, ok := __mygo_expr_12.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1167:23*/											__mygo_expr_14 := bootstrapFinishCodegen3ExternalTest(dir, state, externalTest, infoWithPackages, packagesRef, preludeWritten, dependencyFiles, __mygo_match___mygo_expr_11.F0, started, totalStarted)
 											var __mygo_expr_15 Result[[]string, error]
 											if __mygo_match___mygo_expr_17, ok := __mygo_expr_14.(Result__Err[[]string, error]); ok {
 												__mygo_expr_15 = Err[[]string, error](__mygo_match___mygo_expr_17.F0)
- /*line zz_codegen3_pipeline.gen.go:451:1*/											} else {
- /*line codegen3_pipeline.mygo:1088:23*/												if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Result__Ok[[]string, error]); ok {
+ /*line zz_codegen3_pipeline.gen.go:466:1*/											} else {
+ /*line codegen3_pipeline.mygo:1167:23*/												if __mygo_match___mygo_expr_16, ok := __mygo_expr_14.(Result__Ok[[]string, error]); ok {
 													__mygo_expr_15 = bootstrapPublishCodegen3Package(dir, state, key, __mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_16.F0, bootstrapCodegen3PackageInputs(inputs, externalTest))
 												} else {
- /*line zz_codegen3_pipeline.gen.go:455:1*/												}
+ /*line zz_codegen3_pipeline.gen.go:470:1*/												}
 											}
- /*line codegen3_pipeline.mygo:1082:19*/											__mygo_expr_13 = __mygo_expr_15
+ /*line codegen3_pipeline.mygo:1161:19*/											__mygo_expr_13 = __mygo_expr_15
 										} else {
- /*line zz_codegen3_pipeline.gen.go:459:1*/										}
+ /*line zz_codegen3_pipeline.gen.go:474:1*/										}
 									}
- /*line codegen3_pipeline.mygo:1074:15*/									__mygo_expr_10 = __mygo_expr_13
+ /*line codegen3_pipeline.mygo:1153:15*/									__mygo_expr_10 = __mygo_expr_13
 								} else {
- /*line zz_codegen3_pipeline.gen.go:463:1*/								}
+ /*line zz_codegen3_pipeline.gen.go:478:1*/								}
 							}
- /*line codegen3_pipeline.mygo:1056:11*/							__mygo_expr_7 = __mygo_expr_10
+ /*line codegen3_pipeline.mygo:1135:11*/							__mygo_expr_7 = __mygo_expr_10
 						} else {
- /*line zz_codegen3_pipeline.gen.go:467:1*/						}
+ /*line zz_codegen3_pipeline.gen.go:482:1*/						}
 					}
- /*line codegen3_pipeline.mygo:1050:7*/					__mygo_expr_4 = __mygo_expr_7
+ /*line codegen3_pipeline.mygo:1129:7*/					__mygo_expr_4 = __mygo_expr_7
 				} else {
- /*line zz_codegen3_pipeline.gen.go:471:1*/				}
+ /*line zz_codegen3_pipeline.gen.go:486:1*/				}
 			}
- /*line codegen3_pipeline.mygo:1044:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line codegen3_pipeline.mygo:1123:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_codegen3_pipeline.gen.go:475:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:490:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1044:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:478:1*/}
- /*line codegen3_pipeline.mygo:1124:1*/func bootstrapFinishCodegen3ExternalTest(dir string, state BootstrapState, externalTest BootstrapInputs, mainInfo typeinference2.PackageInfo, packagesRef *[]typeinference2.GoPackageEntry, preludeWritten []string, dependencyFiles []string, mainPaths []string, writeStarted int64, totalStarted int64) Result[[]string, error] {
- /*line codegen3_pipeline.mygo:1136:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(externalTest.Inputs) == 0 {
- /*line codegen3_pipeline.mygo:1137:5*/		return bootstrapRecordCompletePackage(dir, state, preludeWritten, dependencyFiles, mainPaths, writeStarted, totalStarted)
- /*line zz_codegen3_pipeline.gen.go:482:1*/	} else {
- /*line codegen3_pipeline.mygo:1147:5*/		__mygo_expr_0 := typeinference2.InferPackageWithExternalInfoDiagnostic(externalTest.Sources, mainInfo, *packagesRef, []typeinference2.MyGoPackageInfo{})
+ /*line codegen3_pipeline.mygo:1123:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:493:1*/}
+ /*line codegen3_pipeline.mygo:1203:1*/func bootstrapFinishCodegen3ExternalTest(dir string, state BootstrapState, externalTest BootstrapInputs, mainInfo typeinference2.PackageInfo, packagesRef *[]typeinference2.GoPackageEntry, preludeWritten []string, dependencyFiles []string, mainPaths []string, writeStarted int64, totalStarted int64) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1215:6*/	if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(externalTest.Inputs) == 0 {
+ /*line codegen3_pipeline.mygo:1216:5*/		return bootstrapRecordCompletePackage(dir, state, preludeWritten, dependencyFiles, mainPaths, writeStarted, totalStarted)
+ /*line zz_codegen3_pipeline.gen.go:497:1*/	} else {
+ /*line codegen3_pipeline.mygo:1226:5*/		__mygo_expr_0 := typeinference2.InferPackageWithExternalInfoDiagnostic(externalTest.Sources, mainInfo, *packagesRef, []typeinference2.MyGoPackageInfo{})
 		var __mygo_expr_1 Result[[]string, error]
 		if __mygo_match___mygo_expr_16, ok := __mygo_expr_0.(Result__Err[typeinference2.PackageInfo, ast2.Diagnostic]); ok {
- /*line codegen3_pipeline.mygo:1154:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1147:5*/			__mygo_expr_1 = bootstrapFilesFailure(__mygo_match___mygo_expr_16.F0, "infer external tests "+dir)
- /*line zz_codegen3_pipeline.gen.go:488:1*/		} else {
- /*line codegen3_pipeline.mygo:1147:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[typeinference2.PackageInfo, ast2.Diagnostic]); ok {
- /*line codegen3_pipeline.mygo:1163:9*/				dotImportPath := bootstrapCurrentPackageImport(filepath.Join(dir, "external_test.mygo"))
+ /*line codegen3_pipeline.mygo:1233:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1226:5*/			__mygo_expr_1 = bootstrapFilesFailure(__mygo_match___mygo_expr_16.F0, "infer external tests "+dir)
+ /*line zz_codegen3_pipeline.gen.go:503:1*/		} else {
+ /*line codegen3_pipeline.mygo:1226:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[typeinference2.PackageInfo, ast2.Diagnostic]); ok {
+ /*line codegen3_pipeline.mygo:1242:9*/				dotImportPath := bootstrapCurrentPackageImport(filepath.Join(dir, "external_test.mygo"))
 				var __mygo_expr_3 typeinference2.PackageInfo
- /*line codegen3_pipeline.mygo:1164:33*/				if dotImportPath == "" {
- /*line codegen3_pipeline.mygo:1163:9*/					__mygo_expr_3 = __mygo_match___mygo_expr_2.F0
- /*line zz_codegen3_pipeline.gen.go:494:1*/				} else {
- /*line codegen3_pipeline.mygo:1163:9*/					__mygo_expr_3 = bootstrapInfoWithDotImport(__mygo_match___mygo_expr_2.F0, dotImportPath)
- /*line zz_codegen3_pipeline.gen.go:496:1*/				}
- /*line codegen3_pipeline.mygo:1163:9*/				generationInfo := __mygo_expr_3
- /*line codegen3_pipeline.mygo:1169:9*/				__mygo_expr_4 := bootstrapCodegen3OutputDir(state, dir)
+ /*line codegen3_pipeline.mygo:1243:33*/				if dotImportPath == "" {
+ /*line codegen3_pipeline.mygo:1242:9*/					__mygo_expr_3 = __mygo_match___mygo_expr_2.F0
+ /*line zz_codegen3_pipeline.gen.go:509:1*/				} else {
+ /*line codegen3_pipeline.mygo:1242:9*/					__mygo_expr_3 = bootstrapInfoWithDotImport(__mygo_match___mygo_expr_2.F0, dotImportPath)
+ /*line zz_codegen3_pipeline.gen.go:511:1*/				}
+ /*line codegen3_pipeline.mygo:1242:9*/				generationInfo := __mygo_expr_3
+ /*line codegen3_pipeline.mygo:1248:9*/				__mygo_expr_4 := bootstrapCodegen3OutputDir(state, dir)
 				var __mygo_expr_5 Result[[]string, error]
 				if __mygo_match___mygo_expr_15, ok := __mygo_expr_4.(Result__Err[string, error]); ok {
- /*line codegen3_pipeline.mygo:1171:13*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1169:9*/					__mygo_expr_5 = Err[[]string, error](__mygo_match___mygo_expr_15.F0)
- /*line zz_codegen3_pipeline.gen.go:503:1*/				} else {
- /*line codegen3_pipeline.mygo:1169:9*/					if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1175:13*/						__mygo_expr_7 := bootstrapCodegen3Files(dir, externalTest, generationInfo, state)
+ /*line codegen3_pipeline.mygo:1250:13*/					MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1248:9*/					__mygo_expr_5 = Err[[]string, error](__mygo_match___mygo_expr_15.F0)
+ /*line zz_codegen3_pipeline.gen.go:518:1*/				} else {
+ /*line codegen3_pipeline.mygo:1248:9*/					if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1254:13*/						__mygo_expr_7 := bootstrapCodegen3Files(dir, externalTest, generationInfo, state)
 						var __mygo_expr_8 Result[[]string, error]
 						if __mygo_match___mygo_expr_14, ok := __mygo_expr_7.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:1177:17*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1175:13*/							__mygo_expr_8 = Err[[]string, error](bootstrapContext("generate external tests "+dir, __mygo_match___mygo_expr_6.F0, bootstrapCodegen3Error(__mygo_match___mygo_expr_14.F0)))
- /*line zz_codegen3_pipeline.gen.go:510:1*/						} else {
- /*line codegen3_pipeline.mygo:1175:13*/							if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[map[string]string, string]); ok {
- /*line codegen3_pipeline.mygo:1181:17*/								__mygo_expr_10 := bootstrapWriteCodegen3Output(__mygo_match___mygo_expr_6.F0, __mygo_match___mygo_expr_9.F0)
+ /*line codegen3_pipeline.mygo:1256:17*/							MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1254:13*/							__mygo_expr_8 = Err[[]string, error](bootstrapContext("generate external tests "+dir, __mygo_match___mygo_expr_6.F0, bootstrapCodegen3Error(__mygo_match___mygo_expr_14.F0)))
+ /*line zz_codegen3_pipeline.gen.go:525:1*/						} else {
+ /*line codegen3_pipeline.mygo:1254:13*/							if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[map[string]string, string]); ok {
+ /*line codegen3_pipeline.mygo:1260:17*/								__mygo_expr_10 := bootstrapWriteCodegen3Output(__mygo_match___mygo_expr_6.F0, __mygo_match___mygo_expr_9.F0)
 								var __mygo_expr_11 Result[[]string, error]
 								if __mygo_match___mygo_expr_13, ok := __mygo_expr_10.(Result__Err[[]string, error]); ok {
- /*line codegen3_pipeline.mygo:1183:21*/									MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
- /*line codegen3_pipeline.mygo:1181:17*/									__mygo_expr_11 = Err[[]string, error](bootstrapContext("write external tests", dir, __mygo_match___mygo_expr_13.F0))
- /*line zz_codegen3_pipeline.gen.go:517:1*/								} else {
- /*line codegen3_pipeline.mygo:1181:17*/									if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Ok[[]string, error]); ok {
+ /*line codegen3_pipeline.mygo:1262:21*/									MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM6Delete(state.Compiling, dir)
+ /*line codegen3_pipeline.mygo:1260:17*/									__mygo_expr_11 = Err[[]string, error](bootstrapContext("write external tests", dir, __mygo_match___mygo_expr_13.F0))
+ /*line zz_codegen3_pipeline.gen.go:532:1*/								} else {
+ /*line codegen3_pipeline.mygo:1260:17*/									if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(Result__Ok[[]string, error]); ok {
 										__mygo_expr_11 = bootstrapRecordCompletePackage(dir, state, preludeWritten, dependencyFiles, appendBootstrapStrings(mainPaths, __mygo_match___mygo_expr_12.F0), writeStarted, totalStarted)
 									} else {
- /*line zz_codegen3_pipeline.gen.go:521:1*/									}
+ /*line zz_codegen3_pipeline.gen.go:536:1*/									}
 								}
- /*line codegen3_pipeline.mygo:1175:13*/								__mygo_expr_8 = __mygo_expr_11
+ /*line codegen3_pipeline.mygo:1254:13*/								__mygo_expr_8 = __mygo_expr_11
 							} else {
- /*line zz_codegen3_pipeline.gen.go:525:1*/							}
+ /*line zz_codegen3_pipeline.gen.go:540:1*/							}
 						}
- /*line codegen3_pipeline.mygo:1169:9*/						__mygo_expr_5 = __mygo_expr_8
+ /*line codegen3_pipeline.mygo:1248:9*/						__mygo_expr_5 = __mygo_expr_8
 					} else {
- /*line zz_codegen3_pipeline.gen.go:529:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:544:1*/					}
 				}
- /*line codegen3_pipeline.mygo:1147:5*/				__mygo_expr_1 = __mygo_expr_5
+ /*line codegen3_pipeline.mygo:1226:5*/				__mygo_expr_1 = __mygo_expr_5
 			} else {
- /*line zz_codegen3_pipeline.gen.go:533:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:548:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1147:5*/		return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:536:1*/	}
+ /*line codegen3_pipeline.mygo:1226:5*/		return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:551:1*/	}
 }
- /*line codegen3_pipeline.mygo:1207:1*/func bootstrapExternalTestWithDotImport(inputs BootstrapInputs, importPath string) BootstrapInputs {
- /*line codegen3_pipeline.mygo:1211:3*/	return BootstrapInputs{Inputs: inputs.Inputs, Sources: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(inputs.Sources, func(source typeinference2.PkgDeclSource) typeinference2.PkgDeclSource {
- /*line codegen3_pipeline.mygo:1214:7*/		return typeinference2.PkgDeclSource{Path: source.Path, PackageImportPath: source.PackageImportPath, Decls: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.Decl{ast2.Decl__ImportDecl__Ctor(".", importPath)}, source.Decls), DeclPositions: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.SourcePos{ast2.SourcePos{SourceName: source.Path, Line: 1, Column: 1}}, source.DeclPositions)}
- /*line zz_codegen3_pipeline.gen.go:541:1*/	})}
+ /*line codegen3_pipeline.mygo:1286:1*/func bootstrapExternalTestWithDotImport(inputs BootstrapInputs, importPath string) BootstrapInputs {
+ /*line codegen3_pipeline.mygo:1290:3*/	return BootstrapInputs{Inputs: inputs.Inputs, Sources: MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(inputs.Sources, func(source typeinference2.PkgDeclSource) typeinference2.PkgDeclSource {
+ /*line codegen3_pipeline.mygo:1293:7*/		return typeinference2.PkgDeclSource{Path: source.Path, PackageImportPath: source.PackageImportPath, Decls: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.Decl{ast2.Decl__ImportDecl__Ctor(".", importPath)}, source.Decls), DeclPositions: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.SourcePos{ast2.SourcePos{SourceName: source.Path, Line: 1, Column: 1}}, source.DeclPositions)}
+ /*line zz_codegen3_pipeline.gen.go:556:1*/	})}
 }
- /*line codegen3_pipeline.mygo:1231:1*/func bootstrapInfoWithDotImport(info typeinference2.PackageInfo, importPath string) typeinference2.PackageInfo {
+ /*line codegen3_pipeline.mygo:1310:1*/func bootstrapInfoWithDotImport(info typeinference2.PackageInfo, importPath string) typeinference2.PackageInfo {
 	sources := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(info.TypedDeclSources, func(source typeinference2.PkgDeclSource) typeinference2.PkgDeclSource {
- /*line codegen3_pipeline.mygo:1236:5*/		return typeinference2.PkgDeclSource{Path: source.Path, PackageImportPath: source.PackageImportPath, Decls: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.Decl{ast2.Decl__ImportDecl__Ctor(".", importPath)}, source.Decls), DeclPositions: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.SourcePos{ast2.SourcePos{SourceName: source.Path, Line: 1, Column: 1}}, source.DeclPositions)}
- /*line zz_codegen3_pipeline.gen.go:546:1*/	})
- /*line codegen3_pipeline.mygo:1247:3*/	return typeinference2.PackageInfo{Env: info.Env, Fields: info.Fields, GoPackages: info.GoPackages, MyGoPackages: info.MyGoPackages, Instances: info.Instances, Solver: info.Solver, TypedDecls: info.TypedDecls, ExternalTypedDecls: info.ExternalTypedDecls, TypedDeclSources: sources, ExternalTypedDeclSources: info.ExternalTypedDeclSources, ResolvedConstraintArgs: info.ResolvedConstraintArgs}
- /*line zz_codegen3_pipeline.gen.go:548:1*/}
- /*line codegen3_pipeline.mygo:1264:1*/func bootstrapAssignPackageKey(dir string, state BootstrapState, inputs BootstrapInputs, externalTest BootstrapInputs) {
- /*line codegen3_pipeline.mygo:1270:6*/	if state.CacheEnabled {
- /*line codegen3_pipeline.mygo:1270:3*/		allInputs := bootstrapCodegen3PackageInputs(inputs, externalTest)
+ /*line codegen3_pipeline.mygo:1315:5*/		return typeinference2.PkgDeclSource{Path: source.Path, PackageImportPath: source.PackageImportPath, Decls: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.Decl{ast2.Decl__ImportDecl__Ctor(".", importPath)}, source.Decls), DeclPositions: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat([]ast2.SourcePos{ast2.SourcePos{SourceName: source.Path, Line: 1, Column: 1}}, source.DeclPositions)}
+ /*line zz_codegen3_pipeline.gen.go:561:1*/	})
+ /*line codegen3_pipeline.mygo:1326:3*/	return typeinference2.PackageInfo{Env: info.Env, Fields: info.Fields, GoPackages: info.GoPackages, MyGoPackages: info.MyGoPackages, Instances: info.Instances, Solver: info.Solver, TypedDecls: info.TypedDecls, ExternalTypedDecls: info.ExternalTypedDecls, TypedDeclSources: sources, ExternalTypedDeclSources: info.ExternalTypedDeclSources, ResolvedConstraintArgs: info.ResolvedConstraintArgs}
+ /*line zz_codegen3_pipeline.gen.go:563:1*/}
+ /*line codegen3_pipeline.mygo:1343:1*/func bootstrapAssignPackageKey(dir string, state BootstrapState, inputs BootstrapInputs, externalTest BootstrapInputs) {
+ /*line codegen3_pipeline.mygo:1349:6*/	if state.CacheEnabled {
+ /*line codegen3_pipeline.mygo:1349:3*/		allInputs := bootstrapCodegen3PackageInputs(inputs, externalTest)
 		key := codegen3PackageKey(dir, state.OptimizationLevel, state.NoPrelude, state.CompilerID, state.GoInputsDigest, bootstrapCacheDependencyKeys(dir, state, allInputs))
- /*line codegen3_pipeline.mygo:1280:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageKeys, dir, key)
- /*line codegen3_pipeline.mygo:1281:5*/		__mygo_expr_0 := codegen3SummaryDependencies(dir, state, allInputs)
+ /*line codegen3_pipeline.mygo:1359:5*/		MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageKeys, dir, key)
+ /*line codegen3_pipeline.mygo:1360:5*/		__mygo_expr_0 := codegen3SummaryDependencies(dir, state, allInputs)
 		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[[]codegen3SummaryDependency, error]); ok {
- /*line codegen3_pipeline.mygo:1283:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageInputKeys, dir, codegen3PackageInputKey(codegen3SourceFingerprint(dir, state), __mygo_match___mygo_expr_1.F0))
- /*line codegen3_pipeline.mygo:1281:5*/		} else {
+ /*line codegen3_pipeline.mygo:1362:9*/			MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageInputKeys, dir, codegen3PackageInputKey(codegen3SourceFingerprint(dir, state), __mygo_match___mygo_expr_1.F0))
+ /*line codegen3_pipeline.mygo:1360:5*/		} else {
 			if _, ok := __mygo_expr_0.(Result__Err[[]codegen3SummaryDependency, error]); ok {
 			} else {
- /*line zz_codegen3_pipeline.gen.go:560:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:575:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1292:5*/		return
- /*line codegen3_pipeline.mygo:1270:3*/	} else {
- /*line codegen3_pipeline.mygo:1294:5*/		return
- /*line zz_codegen3_pipeline.gen.go:565:1*/	}
+ /*line codegen3_pipeline.mygo:1371:5*/		return
+ /*line codegen3_pipeline.mygo:1349:3*/	} else {
+ /*line codegen3_pipeline.mygo:1373:5*/		return
+ /*line zz_codegen3_pipeline.gen.go:580:1*/	}
 }
- /*line codegen3_pipeline.mygo:1298:1*/func bootstrapCodegen3PackageInputs(inputs BootstrapInputs, externalTest BootstrapInputs) BootstrapInputs {
- /*line codegen3_pipeline.mygo:1302:3*/	return BootstrapInputs{Inputs: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(inputs.Inputs, externalTest.Inputs), Sources: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(inputs.Sources, externalTest.Sources)}
- /*line zz_codegen3_pipeline.gen.go:569:1*/}
- /*line codegen3_pipeline.mygo:1308:1*/func bootstrapCacheDependencyKeys(dir string, state BootstrapState, inputs BootstrapInputs) []string {
+ /*line codegen3_pipeline.mygo:1377:1*/func bootstrapCodegen3PackageInputs(inputs BootstrapInputs, externalTest BootstrapInputs) BootstrapInputs {
+ /*line codegen3_pipeline.mygo:1381:3*/	return BootstrapInputs{Inputs: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(inputs.Inputs, externalTest.Inputs), Sources: MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(inputs.Sources, externalTest.Sources)}
+ /*line zz_codegen3_pipeline.gen.go:584:1*/}
+ /*line codegen3_pipeline.mygo:1387:1*/func bootstrapCacheDependencyKeys(dir string, state BootstrapState, inputs BootstrapInputs) []string {
 	workspace := bootstrapWorkspaceRoot(dir)
 	direct := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(bootstrapImportsFromSources(inputs.Sources), []string{}, func(acc []string, imp BootstrapImport) []string {
- /*line codegen3_pipeline.mygo:1317:7*/		return bootstrapCacheImportKey(workspace, dir, imp.Path, state, acc)
- /*line zz_codegen3_pipeline.gen.go:574:1*/	})
- /*line codegen3_pipeline.mygo:1320:3*/	return bootstrapCachePreludeKey(workspace, dir, state, direct)
- /*line zz_codegen3_pipeline.gen.go:576:1*/}
- /*line codegen3_pipeline.mygo:1323:1*/func bootstrapCacheImportKey(workspace string, dir string, path string, state BootstrapState, acc []string) []string {
- /*line codegen3_pipeline.mygo:1330:3*/	__mygo_expr_0 := bootstrapResolveImport(workspace, dir, path)
+ /*line codegen3_pipeline.mygo:1396:7*/		return bootstrapCacheImportKey(workspace, dir, imp.Path, state, acc)
+ /*line zz_codegen3_pipeline.gen.go:589:1*/	})
+ /*line codegen3_pipeline.mygo:1399:3*/	return bootstrapCachePreludeKey(workspace, dir, state, direct)
+ /*line zz_codegen3_pipeline.gen.go:591:1*/}
+ /*line codegen3_pipeline.mygo:1402:1*/func bootstrapCacheImportKey(workspace string, dir string, path string, state BootstrapState, acc []string) []string {
+ /*line codegen3_pipeline.mygo:1409:3*/	__mygo_expr_0 := bootstrapResolveImport(workspace, dir, path)
 	var __mygo_expr_1 []string
 	if _, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
 		__mygo_expr_1 = acc
- /*line zz_codegen3_pipeline.gen.go:582:1*/	} else {
- /*line codegen3_pipeline.mygo:1330:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1333:7*/			var __mygo_expr_3 []string
- /*line codegen3_pipeline.mygo:1333:20*/			if __mygo_match___mygo_expr_2.F0 == dir {
- /*line codegen3_pipeline.mygo:1333:7*/				__mygo_expr_3 = acc
- /*line zz_codegen3_pipeline.gen.go:587:1*/			} else {
- /*line codegen3_pipeline.mygo:1333:7*/				__mygo_expr_3 = MygoIN5SliceM6Append(acc, path+"|"+bootstrapCacheKeyOf(__mygo_match___mygo_expr_2.F0, state))
- /*line zz_codegen3_pipeline.gen.go:589:1*/			}
- /*line codegen3_pipeline.mygo:1330:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line zz_codegen3_pipeline.gen.go:597:1*/	} else {
+ /*line codegen3_pipeline.mygo:1409:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1412:7*/			var __mygo_expr_3 []string
+ /*line codegen3_pipeline.mygo:1412:20*/			if __mygo_match___mygo_expr_2.F0 == dir {
+ /*line codegen3_pipeline.mygo:1412:7*/				__mygo_expr_3 = acc
+ /*line zz_codegen3_pipeline.gen.go:602:1*/			} else {
+ /*line codegen3_pipeline.mygo:1412:7*/				__mygo_expr_3 = MygoIN5SliceM6Append(acc, path+"|"+bootstrapCacheKeyOf(__mygo_match___mygo_expr_2.F0, state))
+ /*line zz_codegen3_pipeline.gen.go:604:1*/			}
+ /*line codegen3_pipeline.mygo:1409:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_codegen3_pipeline.gen.go:592:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:607:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1330:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:595:1*/}
- /*line codegen3_pipeline.mygo:1342:1*/func bootstrapCachePreludeKey(workspace string, dir string, state BootstrapState, acc []string) []string {
- /*line codegen3_pipeline.mygo:1348:3*/	if state.NoPrelude {
- /*line codegen3_pipeline.mygo:1349:5*/		return acc
- /*line codegen3_pipeline.mygo:1348:3*/	} else {
- /*line codegen3_pipeline.mygo:1351:5*/		return bootstrapCacheImportKey(workspace, dir, "github.com/mygo-lang/mygo/prelude", state, acc)
- /*line zz_codegen3_pipeline.gen.go:601:1*/	}
+ /*line codegen3_pipeline.mygo:1409:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:610:1*/}
+ /*line codegen3_pipeline.mygo:1421:1*/func bootstrapCachePreludeKey(workspace string, dir string, state BootstrapState, acc []string) []string {
+ /*line codegen3_pipeline.mygo:1427:3*/	if state.NoPrelude {
+ /*line codegen3_pipeline.mygo:1428:5*/		return acc
+ /*line codegen3_pipeline.mygo:1427:3*/	} else {
+ /*line codegen3_pipeline.mygo:1430:5*/		return bootstrapCacheImportKey(workspace, dir, "github.com/mygo-lang/mygo/prelude", state, acc)
+ /*line zz_codegen3_pipeline.gen.go:616:1*/	}
 }
- /*line codegen3_pipeline.mygo:1361:1*/func bootstrapCacheKeyOf(depDir string, state BootstrapState) string {
- /*line codegen3_pipeline.mygo:1362:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(state.PackageKeys, depDir), codegen3SourceDigest(depDir))
- /*line zz_codegen3_pipeline.gen.go:605:1*/}
- /*line codegen3_pipeline.mygo:1365:1*/func bootstrapFinishCodegen3CacheHit(dir string, state BootstrapState, entry string, preludeWritten []string, dependencyFiles []string, totalStarted int64) Result[[]string, error] {
- /*line codegen3_pipeline.mygo:1373:3*/	__mygo_expr_0 := bootstrapCodegen3OutputDir(state, dir)
+ /*line codegen3_pipeline.mygo:1440:1*/func bootstrapCacheKeyOf(depDir string, state BootstrapState) string {
+ /*line codegen3_pipeline.mygo:1441:3*/	return MygoIN6OptionM8UnwrapOr(MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(state.PackageKeys, depDir), codegen3SourceDigest(depDir))
+ /*line zz_codegen3_pipeline.gen.go:620:1*/}
+ /*line codegen3_pipeline.mygo:1444:1*/func bootstrapFinishCodegen3CacheHit(dir string, state BootstrapState, entry string, preludeWritten []string, dependencyFiles []string, totalStarted int64) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1452:3*/	__mygo_expr_0 := bootstrapCodegen3OutputDir(state, dir)
 	var __mygo_expr_1 Result[[]string, error]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
 		__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_3.F0)
- /*line zz_codegen3_pipeline.gen.go:611:1*/	} else {
- /*line codegen3_pipeline.mygo:1373:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line zz_codegen3_pipeline.gen.go:626:1*/	} else {
+ /*line codegen3_pipeline.mygo:1452:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
 			__mygo_expr_1 = bootstrapFinishCodegen3CacheHitAtOutput(dir, state, entry, preludeWritten, dependencyFiles, totalStarted, __mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_codegen3_pipeline.gen.go:615:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:630:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1373:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:618:1*/}
- /*line codegen3_pipeline.mygo:1391:1*/func bootstrapTryCodegen3EarlyHit(dir string, state BootstrapState, codegen bool) Option[Result[[]string, error]] {
- /*line codegen3_pipeline.mygo:1396:6*/	if !state.Codegen3 || !state.CacheEnabled {
- /*line codegen3_pipeline.mygo:1397:5*/		return None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:622:1*/	} else {
- /*line codegen3_pipeline.mygo:1396:3*/		fingerprint := codegen3SourceFingerprint(dir, state)
- /*line codegen3_pipeline.mygo:1400:5*/		__mygo_expr_0 := codegen3ReadPackageSummary(fingerprint)
+ /*line codegen3_pipeline.mygo:1452:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:633:1*/}
+ /*line codegen3_pipeline.mygo:1470:1*/func bootstrapTryCodegen3EarlyHit(dir string, state BootstrapState, codegen bool) Option[Result[[]string, error]] {
+ /*line codegen3_pipeline.mygo:1475:6*/	if !state.Codegen3 || !state.CacheEnabled {
+ /*line codegen3_pipeline.mygo:1476:5*/		return None[Result[[]string, error]]()
+ /*line zz_codegen3_pipeline.gen.go:637:1*/	} else {
+ /*line codegen3_pipeline.mygo:1475:3*/		fingerprint := codegen3SourceFingerprint(dir, state)
+ /*line codegen3_pipeline.mygo:1479:5*/		__mygo_expr_0 := codegen3ReadPackageSummary(fingerprint)
 		var __mygo_expr_1 Option[Result[[]string, error]]
 		if _, ok := __mygo_expr_0.(Option__None[codegen3PackageSummary]); ok {
 			__mygo_expr_1 = None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:628:1*/		} else {
- /*line codegen3_pipeline.mygo:1400:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[codegen3PackageSummary]); ok {
- /*line codegen3_pipeline.mygo:1403:9*/				var __mygo_expr_10 Option[Result[[]string, error]]
- /*line codegen3_pipeline.mygo:1403:13*/				if !codegen3ValidatePackageSummary(dir, state, __mygo_match___mygo_expr_2.F0, map[string]bool{}) {
- /*line codegen3_pipeline.mygo:1403:9*/					__mygo_expr_10 = None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:633:1*/				} else {
- /*line codegen3_pipeline.mygo:1406:11*/					entry := codegen3CacheLookup(__mygo_match___mygo_expr_2.F0.PackageKey)
- /*line codegen3_pipeline.mygo:1407:11*/					var __mygo_expr_9 Option[Result[[]string, error]]
- /*line codegen3_pipeline.mygo:1407:14*/					if entry == "" {
- /*line codegen3_pipeline.mygo:1407:11*/						__mygo_expr_9 = None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:638:1*/					} else {
- /*line codegen3_pipeline.mygo:1410:13*/						__mygo_expr_3 := codegen3MetadataInputs(state, entry, __mygo_match___mygo_expr_2.F0.PackagePath)
+ /*line zz_codegen3_pipeline.gen.go:643:1*/		} else {
+ /*line codegen3_pipeline.mygo:1479:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[codegen3PackageSummary]); ok {
+ /*line codegen3_pipeline.mygo:1482:9*/				var __mygo_expr_10 Option[Result[[]string, error]]
+ /*line codegen3_pipeline.mygo:1482:13*/				if !codegen3ValidatePackageSummary(dir, state, __mygo_match___mygo_expr_2.F0, map[string]bool{}) {
+ /*line codegen3_pipeline.mygo:1482:9*/					__mygo_expr_10 = None[Result[[]string, error]]()
+ /*line zz_codegen3_pipeline.gen.go:648:1*/				} else {
+ /*line codegen3_pipeline.mygo:1485:11*/					entry := codegen3CacheLookup(__mygo_match___mygo_expr_2.F0.PackageKey)
+ /*line codegen3_pipeline.mygo:1486:11*/					var __mygo_expr_9 Option[Result[[]string, error]]
+ /*line codegen3_pipeline.mygo:1486:14*/					if entry == "" {
+ /*line codegen3_pipeline.mygo:1486:11*/						__mygo_expr_9 = None[Result[[]string, error]]()
+ /*line zz_codegen3_pipeline.gen.go:653:1*/					} else {
+ /*line codegen3_pipeline.mygo:1489:13*/						__mygo_expr_3 := codegen3MetadataInputs(state, entry, __mygo_match___mygo_expr_2.F0.PackagePath)
 						var __mygo_expr_4 Option[Result[[]string, error]]
 						if _, ok := __mygo_expr_3.(Result__Err[BootstrapInputs, error]); ok {
 							__mygo_expr_4 = None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:643:1*/						} else {
- /*line codegen3_pipeline.mygo:1410:13*/							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[BootstrapInputs, error]); ok {
- /*line codegen3_pipeline.mygo:1413:17*/								__mygo_expr_6 := bootstrapHydrateCodegen3EarlyHitDependencies(dir, state, __mygo_match___mygo_expr_2.F0, 0)
+ /*line zz_codegen3_pipeline.gen.go:658:1*/						} else {
+ /*line codegen3_pipeline.mygo:1489:13*/							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[BootstrapInputs, error]); ok {
+ /*line codegen3_pipeline.mygo:1492:17*/								__mygo_expr_6 := bootstrapHydrateCodegen3EarlyHitDependencies(dir, state, __mygo_match___mygo_expr_2.F0, 0)
 								var __mygo_expr_7 Option[Result[[]string, error]]
 								if _, ok := __mygo_expr_6.(Result__Err[struct{}, error]); ok {
 									__mygo_expr_7 = None[Result[[]string, error]]()
- /*line zz_codegen3_pipeline.gen.go:649:1*/								} else {
- /*line codegen3_pipeline.mygo:1413:17*/									if _, ok := __mygo_expr_6.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1421:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.SourcesCache, dir, __mygo_match___mygo_expr_5.F0)
- /*line codegen3_pipeline.mygo:1422:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.TypedSourcesCache, dir, __mygo_match___mygo_expr_5.F0.Sources)
- /*line codegen3_pipeline.mygo:1423:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageKeys, dir, __mygo_match___mygo_expr_2.F0.PackageKey)
- /*line codegen3_pipeline.mygo:1424:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageInputKeys, dir, __mygo_match___mygo_expr_2.F0.InputKey)
- /*line codegen3_pipeline.mygo:1425:21*/										bootstrapRecordStage(state, "cache-early-hit")
- /*line codegen3_pipeline.mygo:1426:21*/										var __mygo_expr_8 Option[Result[[]string, error]]
+ /*line zz_codegen3_pipeline.gen.go:664:1*/								} else {
+ /*line codegen3_pipeline.mygo:1492:17*/									if _, ok := __mygo_expr_6.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1500:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.SourcesCache, dir, __mygo_match___mygo_expr_5.F0)
+ /*line codegen3_pipeline.mygo:1501:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.TypedSourcesCache, dir, __mygo_match___mygo_expr_5.F0.Sources)
+ /*line codegen3_pipeline.mygo:1502:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageKeys, dir, __mygo_match___mygo_expr_2.F0.PackageKey)
+ /*line codegen3_pipeline.mygo:1503:21*/										MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(state.PackageInputKeys, dir, __mygo_match___mygo_expr_2.F0.InputKey)
+ /*line codegen3_pipeline.mygo:1504:21*/										bootstrapRecordStage(state, "cache-early-hit")
+ /*line codegen3_pipeline.mygo:1505:21*/										var __mygo_expr_8 Option[Result[[]string, error]]
 										if codegen {
 											__mygo_expr_8 = Some[Result[[]string, error]](bootstrapFinishCodegen3CacheHit(dir, state, entry, []string{}, []string{}, bootstrapTimingStart()))
 										} else {
 											__mygo_expr_8 = Some[Result[[]string, error]](Ok[[]string, error]([]string{}))
- /*line zz_codegen3_pipeline.gen.go:661:1*/										}
- /*line codegen3_pipeline.mygo:1413:17*/										__mygo_expr_7 = __mygo_expr_8
+ /*line zz_codegen3_pipeline.gen.go:676:1*/										}
+ /*line codegen3_pipeline.mygo:1492:17*/										__mygo_expr_7 = __mygo_expr_8
 									} else {
- /*line zz_codegen3_pipeline.gen.go:664:1*/									}
+ /*line zz_codegen3_pipeline.gen.go:679:1*/									}
 								}
- /*line codegen3_pipeline.mygo:1410:13*/								__mygo_expr_4 = __mygo_expr_7
+ /*line codegen3_pipeline.mygo:1489:13*/								__mygo_expr_4 = __mygo_expr_7
 							} else {
- /*line zz_codegen3_pipeline.gen.go:668:1*/							}
+ /*line zz_codegen3_pipeline.gen.go:683:1*/							}
 						}
- /*line codegen3_pipeline.mygo:1407:11*/						__mygo_expr_9 = __mygo_expr_4
- /*line zz_codegen3_pipeline.gen.go:671:1*/					}
- /*line codegen3_pipeline.mygo:1403:9*/					__mygo_expr_10 = __mygo_expr_9
- /*line zz_codegen3_pipeline.gen.go:673:1*/				}
- /*line codegen3_pipeline.mygo:1400:5*/				__mygo_expr_1 = __mygo_expr_10
+ /*line codegen3_pipeline.mygo:1486:11*/						__mygo_expr_9 = __mygo_expr_4
+ /*line zz_codegen3_pipeline.gen.go:686:1*/					}
+ /*line codegen3_pipeline.mygo:1482:9*/					__mygo_expr_10 = __mygo_expr_9
+ /*line zz_codegen3_pipeline.gen.go:688:1*/				}
+ /*line codegen3_pipeline.mygo:1479:5*/				__mygo_expr_1 = __mygo_expr_10
 			} else {
- /*line zz_codegen3_pipeline.gen.go:676:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:691:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1400:5*/		return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:679:1*/	}
+ /*line codegen3_pipeline.mygo:1479:5*/		return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:694:1*/	}
 }
- /*line codegen3_pipeline.mygo:1452:1*/func bootstrapHydrateCodegen3EarlyHitDependencies(dir string, state BootstrapState, summary codegen3PackageSummary, index int) Result[struct{}, error] {
+ /*line codegen3_pipeline.mygo:1531:1*/func bootstrapHydrateCodegen3EarlyHitDependencies(dir string, state BootstrapState, summary codegen3PackageSummary, index int) Result[struct{}, error] {
 	return __mygo_mt_compiler_bootstrapHydrateCodegen3EarlyHitDependencies(dir, state, summary, index, 0)
- /*line zz_codegen3_pipeline.gen.go:683:1*/}
- /*line codegen3_pipeline.mygo:1478:1*/func bootstrapHydrateCodegen3EarlyHitDependency(dir string, state BootstrapState, dependency codegen3SummaryDependency) Result[struct {
+ /*line zz_codegen3_pipeline.gen.go:698:1*/}
+ /*line codegen3_pipeline.mygo:1557:1*/func bootstrapHydrateCodegen3EarlyHitDependency(dir string, state BootstrapState, dependency codegen3SummaryDependency) Result[struct {
 }, error] {
 	workspace := bootstrapWorkspaceRoot(dir)
- /*line codegen3_pipeline.mygo:1484:3*/	__mygo_expr_0 := bootstrapResolveImport(workspace, dir, dependency.Path)
+ /*line codegen3_pipeline.mygo:1563:3*/	__mygo_expr_0 := bootstrapResolveImport(workspace, dir, dependency.Path)
 	var __mygo_expr_1 Result[struct{}, error]
 	if __mygo_match___mygo_expr_12, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
 		__mygo_expr_1 = Err[struct{}, error](bootstrapContext("cache-dependency", dir, __mygo_match___mygo_expr_12.F0))
- /*line zz_codegen3_pipeline.gen.go:691:1*/	} else {
- /*line codegen3_pipeline.mygo:1484:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1487:7*/			__mygo_expr_3 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(state.Compiled, __mygo_match___mygo_expr_2.F0)
+ /*line zz_codegen3_pipeline.gen.go:706:1*/	} else {
+ /*line codegen3_pipeline.mygo:1563:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1566:7*/			__mygo_expr_3 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(state.Compiled, __mygo_match___mygo_expr_2.F0)
 			var __mygo_expr_4 Result[struct{}, error]
 			if _, ok := __mygo_expr_3.(Option__Some[[]string]); ok {
 				__mygo_expr_4 = Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:697:1*/				}{})
+ /*line zz_codegen3_pipeline.gen.go:712:1*/				}{})
 			} else {
- /*line codegen3_pipeline.mygo:1487:7*/				if _, ok := __mygo_expr_3.(Option__None[[]string]); ok {
- /*line codegen3_pipeline.mygo:1490:11*/					fingerprint := codegen3SourceFingerprint(__mygo_match___mygo_expr_2.F0, state)
- /*line codegen3_pipeline.mygo:1491:11*/					__mygo_expr_5 := codegen3ReadPackageSummary(fingerprint)
+ /*line codegen3_pipeline.mygo:1566:7*/				if _, ok := __mygo_expr_3.(Option__None[[]string]); ok {
+ /*line codegen3_pipeline.mygo:1569:11*/					fingerprint := codegen3SourceFingerprint(__mygo_match___mygo_expr_2.F0, state)
+ /*line codegen3_pipeline.mygo:1570:11*/					__mygo_expr_5 := codegen3ReadPackageSummary(fingerprint)
 					var __mygo_expr_6 Result[struct{}, error]
 					if _, ok := __mygo_expr_5.(Option__None[codegen3PackageSummary]); ok {
 						__mygo_expr_6 = Err[struct{}, error](bootstrapCodegen3Error("cache dependency summary is missing for " + dependency.Path))
- /*line zz_codegen3_pipeline.gen.go:705:1*/					} else {
- /*line codegen3_pipeline.mygo:1491:11*/						if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[codegen3PackageSummary]); ok {
- /*line codegen3_pipeline.mygo:1498:15*/							var __mygo_expr_11 Result[struct{}, error]
- /*line codegen3_pipeline.mygo:1498:18*/							if __mygo_match___mygo_expr_7.F0.InputKey != dependency.InputKey {
- /*line codegen3_pipeline.mygo:1498:15*/								__mygo_expr_11 = Err[struct{}, error](bootstrapCodegen3Error("cache dependency summary is stale for " + dependency.Path))
- /*line zz_codegen3_pipeline.gen.go:710:1*/							} else {
- /*line codegen3_pipeline.mygo:1503:17*/								__mygo_expr_8 := bootstrapHydrateCodegen3EarlyHitDependencies(__mygo_match___mygo_expr_2.F0, state, __mygo_match___mygo_expr_7.F0, 0)
+ /*line zz_codegen3_pipeline.gen.go:720:1*/					} else {
+ /*line codegen3_pipeline.mygo:1570:11*/						if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Option__Some[codegen3PackageSummary]); ok {
+ /*line codegen3_pipeline.mygo:1577:15*/							var __mygo_expr_11 Result[struct{}, error]
+ /*line codegen3_pipeline.mygo:1577:18*/							if __mygo_match___mygo_expr_7.F0.InputKey != dependency.InputKey {
+ /*line codegen3_pipeline.mygo:1577:15*/								__mygo_expr_11 = Err[struct{}, error](bootstrapCodegen3Error("cache dependency summary is stale for " + dependency.Path))
+ /*line zz_codegen3_pipeline.gen.go:725:1*/							} else {
+ /*line codegen3_pipeline.mygo:1582:17*/								__mygo_expr_8 := bootstrapHydrateCodegen3EarlyHitDependencies(__mygo_match___mygo_expr_2.F0, state, __mygo_match___mygo_expr_7.F0, 0)
 								var __mygo_expr_9 Result[struct{}, error]
 								if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[struct{}, error]); ok {
 									__mygo_expr_9 = Err[struct{}, error](__mygo_match___mygo_expr_10.F0)
- /*line zz_codegen3_pipeline.gen.go:715:1*/								} else {
- /*line codegen3_pipeline.mygo:1503:17*/									if _, ok := __mygo_expr_8.(Result__Ok[struct{}, error]); ok {
+ /*line zz_codegen3_pipeline.gen.go:730:1*/								} else {
+ /*line codegen3_pipeline.mygo:1582:17*/									if _, ok := __mygo_expr_8.(Result__Ok[struct{}, error]); ok {
 										__mygo_expr_9 = bootstrapEmitHydratedCodegen3Dependency(__mygo_match___mygo_expr_2.F0, state, __mygo_match___mygo_expr_7.F0, dependency)
 									} else {
- /*line zz_codegen3_pipeline.gen.go:719:1*/									}
+ /*line zz_codegen3_pipeline.gen.go:734:1*/									}
 								}
- /*line codegen3_pipeline.mygo:1498:15*/								__mygo_expr_11 = __mygo_expr_9
- /*line zz_codegen3_pipeline.gen.go:722:1*/							}
- /*line codegen3_pipeline.mygo:1491:11*/							__mygo_expr_6 = __mygo_expr_11
+ /*line codegen3_pipeline.mygo:1577:15*/								__mygo_expr_11 = __mygo_expr_9
+ /*line zz_codegen3_pipeline.gen.go:737:1*/							}
+ /*line codegen3_pipeline.mygo:1570:11*/							__mygo_expr_6 = __mygo_expr_11
 						} else {
- /*line zz_codegen3_pipeline.gen.go:725:1*/						}
+ /*line zz_codegen3_pipeline.gen.go:740:1*/						}
 					}
- /*line codegen3_pipeline.mygo:1487:7*/					__mygo_expr_4 = __mygo_expr_6
+ /*line codegen3_pipeline.mygo:1566:7*/					__mygo_expr_4 = __mygo_expr_6
 				} else {
- /*line zz_codegen3_pipeline.gen.go:729:1*/				}
+ /*line zz_codegen3_pipeline.gen.go:744:1*/				}
 			}
- /*line codegen3_pipeline.mygo:1484:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line codegen3_pipeline.mygo:1563:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_codegen3_pipeline.gen.go:733:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:748:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1484:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:736:1*/}
- /*line codegen3_pipeline.mygo:1526:1*/func bootstrapEmitHydratedCodegen3Dependency(depDir string, state BootstrapState, depSummary codegen3PackageSummary, dependency codegen3SummaryDependency) Result[struct {
+ /*line codegen3_pipeline.mygo:1563:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:751:1*/}
+ /*line codegen3_pipeline.mygo:1605:1*/func bootstrapEmitHydratedCodegen3Dependency(depDir string, state BootstrapState, depSummary codegen3PackageSummary, dependency codegen3SummaryDependency) Result[struct {
 }, error] {
 	depEntry := codegen3CacheLookup(depSummary.PackageKey)
- /*line codegen3_pipeline.mygo:1533:6*/	if depEntry == "" {
- /*line codegen3_pipeline.mygo:1534:5*/		return Err[struct{}, error](bootstrapCodegen3Error("cache dependency entry is missing for " + dependency.Path))
- /*line zz_codegen3_pipeline.gen.go:742:1*/	} else {
- /*line codegen3_pipeline.mygo:1538:5*/		__mygo_expr_0 := bootstrapFinishCodegen3CacheHit(depDir, state, depEntry, []string{}, []string{}, bootstrapTimingStart())
+ /*line codegen3_pipeline.mygo:1612:6*/	if depEntry == "" {
+ /*line codegen3_pipeline.mygo:1613:5*/		return Err[struct{}, error](bootstrapCodegen3Error("cache dependency entry is missing for " + dependency.Path))
+ /*line zz_codegen3_pipeline.gen.go:757:1*/	} else {
+ /*line codegen3_pipeline.mygo:1617:5*/		__mygo_expr_0 := bootstrapFinishCodegen3CacheHit(depDir, state, depEntry, []string{}, []string{}, bootstrapTimingStart())
 		var __mygo_expr_1 Result[struct{}, error]
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[[]string, error]); ok {
 			__mygo_expr_1 = Err[struct{}, error](__mygo_match___mygo_expr_2.F0)
 		} else {
 			if _, ok := __mygo_expr_0.(Result__Ok[[]string, error]); ok {
 				__mygo_expr_1 = Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:750:1*/				}{})
- /*line codegen3_pipeline.mygo:1538:5*/			} else {
- /*line zz_codegen3_pipeline.gen.go:752:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:765:1*/				}{})
+ /*line codegen3_pipeline.mygo:1617:5*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:767:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1538:5*/		return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:755:1*/	}
+ /*line codegen3_pipeline.mygo:1617:5*/		return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:770:1*/	}
 }
- /*line codegen3_pipeline.mygo:1552:1*/func bootstrapFinishCodegen3CacheHitAtOutput(dir string, state BootstrapState, entry string, preludeWritten []string, dependencyFiles []string, totalStarted int64, outputDir string) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1631:1*/func bootstrapFinishCodegen3CacheHitAtOutput(dir string, state BootstrapState, entry string, preludeWritten []string, dependencyFiles []string, totalStarted int64, outputDir string) Result[[]string, error] {
 	started := bootstrapTimingStart()
- /*line codegen3_pipeline.mygo:1562:3*/	bootstrapRecordPackageMetadata(state, dir, bootstrapCacheEntryMetadataJSON(entry))
- /*line codegen3_pipeline.mygo:1552:1*/	files := codegen3CacheEntryFiles(entry)
+ /*line codegen3_pipeline.mygo:1641:3*/	bootstrapRecordPackageMetadata(state, dir, bootstrapCacheEntryMetadataJSON(entry))
+ /*line codegen3_pipeline.mygo:1631:1*/	files := codegen3CacheEntryFiles(entry)
 	var __mygo_expr_0 Result[struct{}, error]
 	if bootstrapCodegen3IsExternal(state, dir) {
 		__mygo_expr_0 = codegen3CacheEmit(entry, outputDir)
 	} else {
 		__mygo_expr_0 = Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:766:1*/		}{})
+ /*line zz_codegen3_pipeline.gen.go:781:1*/		}{})
 	}
- /*line codegen3_pipeline.mygo:1552:1*/	staged := __mygo_expr_0
- /*line codegen3_pipeline.mygo:1569:3*/	var __mygo_expr_1 Result[[]string, error]
+ /*line codegen3_pipeline.mygo:1631:1*/	staged := __mygo_expr_0
+ /*line codegen3_pipeline.mygo:1648:3*/	var __mygo_expr_1 Result[[]string, error]
 	if __mygo_match___mygo_expr_8, ok := staged.(Result__Err[struct{}, error]); ok {
 		__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_8.F0)
- /*line zz_codegen3_pipeline.gen.go:772:1*/	} else {
- /*line codegen3_pipeline.mygo:1569:3*/		if _, ok := staged.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1572:7*/			manifestDir := bootstrapCodegen3ManifestDir(state, dir, outputDir)
- /*line codegen3_pipeline.mygo:1573:7*/			__mygo_expr_2 := codegen3ManifestAppend(state.ManifestPath, manifestDir, files)
+ /*line zz_codegen3_pipeline.gen.go:787:1*/	} else {
+ /*line codegen3_pipeline.mygo:1648:3*/		if _, ok := staged.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1651:7*/			manifestDir := bootstrapCodegen3ManifestDir(state, dir, outputDir)
+ /*line codegen3_pipeline.mygo:1652:7*/			__mygo_expr_2 := codegen3ManifestAppend(state.ManifestPath, manifestDir, files)
 			var __mygo_expr_3 Result[[]string, error]
 			if __mygo_match___mygo_expr_7, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
 				__mygo_expr_3 = Err[[]string, error](__mygo_match___mygo_expr_7.F0)
- /*line zz_codegen3_pipeline.gen.go:779:1*/			} else {
- /*line codegen3_pipeline.mygo:1573:7*/				if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1576:11*/					__mygo_expr_4 := bootstrapEmitCacheEntry(state, entry, dir)
+ /*line zz_codegen3_pipeline.gen.go:794:1*/			} else {
+ /*line codegen3_pipeline.mygo:1652:7*/				if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1655:11*/					__mygo_expr_4 := bootstrapEmitCacheEntry(state, entry, dir)
 					var __mygo_expr_5 Result[[]string, error]
 					if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[struct{}, error]); ok {
 						__mygo_expr_5 = Err[[]string, error](__mygo_match___mygo_expr_6.F0)
@@ -786,134 +801,185 @@ import . "github.com/mygo-lang/mygo/prelude"
 						if _, ok := __mygo_expr_4.(Result__Ok[struct{}, error]); ok {
 							__mygo_expr_5 = bootstrapRecordCompletePackage(dir, state, preludeWritten, dependencyFiles, files, started, totalStarted)
 						} else {
- /*line zz_codegen3_pipeline.gen.go:789:1*/						}
+ /*line zz_codegen3_pipeline.gen.go:804:1*/						}
 					}
- /*line codegen3_pipeline.mygo:1573:7*/					__mygo_expr_3 = __mygo_expr_5
+ /*line codegen3_pipeline.mygo:1652:7*/					__mygo_expr_3 = __mygo_expr_5
 				} else {
- /*line zz_codegen3_pipeline.gen.go:793:1*/				}
+ /*line zz_codegen3_pipeline.gen.go:808:1*/				}
 			}
- /*line codegen3_pipeline.mygo:1569:3*/			__mygo_expr_1 = __mygo_expr_3
+ /*line codegen3_pipeline.mygo:1648:3*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
- /*line zz_codegen3_pipeline.gen.go:797:1*/		}
+ /*line zz_codegen3_pipeline.gen.go:812:1*/		}
 	}
- /*line codegen3_pipeline.mygo:1569:3*/	return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:800:1*/}
- /*line codegen3_pipeline.mygo:1596:1*/func bootstrapPublishCodegen3Package(dir string, state BootstrapState, key string, outputDir string, files []string, inputs BootstrapInputs) Result[[]string, error] {
+ /*line codegen3_pipeline.mygo:1648:3*/	return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:815:1*/}
+ /*line codegen3_pipeline.mygo:1675:1*/func bootstrapPublishCodegen3Package(dir string, state BootstrapState, key string, outputDir string, files []string, inputs BootstrapInputs) Result[[]string, error] {
 	manifestDir := bootstrapCodegen3ManifestDir(state, dir, outputDir)
- /*line codegen3_pipeline.mygo:1605:6*/	if !state.CacheEnabled || key == "" {
- /*line codegen3_pipeline.mygo:1606:5*/		return MygoIN6ResultM3Map[struct{}, error](codegen3ManifestAppend(state.ManifestPath, manifestDir, files), func(ignored struct{}) []string {
- /*line codegen3_pipeline.mygo:1607:42*/			return files
- /*line zz_codegen3_pipeline.gen.go:806:1*/		})
+ /*line codegen3_pipeline.mygo:1684:6*/	if !state.CacheEnabled || key == "" {
+ /*line codegen3_pipeline.mygo:1685:5*/		return MygoIN6ResultM3Map[struct{}, error](codegen3ManifestAppend(state.ManifestPath, manifestDir, files), func(ignored struct{}) []string {
+ /*line codegen3_pipeline.mygo:1686:42*/			return files
+ /*line zz_codegen3_pipeline.gen.go:821:1*/		})
 	} else {
- /*line codegen3_pipeline.mygo:1610:5*/		__mygo_expr_0 := codegen3CacheStore(key, outputDir)
+ /*line codegen3_pipeline.mygo:1689:5*/		__mygo_expr_0 := codegen3CacheStore(key, outputDir)
 		var __mygo_expr_1 Result[[]string, error]
 		if __mygo_match___mygo_expr_13, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
 			__mygo_expr_1 = Err[[]string, error](__mygo_match___mygo_expr_13.F0)
- /*line zz_codegen3_pipeline.gen.go:812:1*/		} else {
- /*line codegen3_pipeline.mygo:1610:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line codegen3_pipeline.mygo:1613:9*/				entryFiles := codegen3CacheEntryFiles(__mygo_match___mygo_expr_2.F0)
- /*line codegen3_pipeline.mygo:1614:9*/				__mygo_expr_3 := codegen3ManifestAppend(state.ManifestPath, manifestDir, entryFiles)
+ /*line zz_codegen3_pipeline.gen.go:827:1*/		} else {
+ /*line codegen3_pipeline.mygo:1689:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_pipeline.mygo:1692:9*/				entryFiles := codegen3CacheEntryFiles(__mygo_match___mygo_expr_2.F0)
+ /*line codegen3_pipeline.mygo:1693:9*/				__mygo_expr_3 := codegen3ManifestAppend(state.ManifestPath, manifestDir, entryFiles)
 				var __mygo_expr_4 Result[[]string, error]
 				if __mygo_match___mygo_expr_12, ok := __mygo_expr_3.(Result__Err[struct{}, error]); ok {
 					__mygo_expr_4 = Err[[]string, error](__mygo_match___mygo_expr_12.F0)
- /*line zz_codegen3_pipeline.gen.go:819:1*/				} else {
- /*line codegen3_pipeline.mygo:1614:9*/					if _, ok := __mygo_expr_3.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1617:13*/						__mygo_expr_5 := bootstrapEmitCacheEntry(state, __mygo_match___mygo_expr_2.F0, dir)
+ /*line zz_codegen3_pipeline.gen.go:834:1*/				} else {
+ /*line codegen3_pipeline.mygo:1693:9*/					if _, ok := __mygo_expr_3.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1696:13*/						__mygo_expr_5 := bootstrapEmitCacheEntry(state, __mygo_match___mygo_expr_2.F0, dir)
 						var __mygo_expr_6 Result[[]string, error]
 						if __mygo_match___mygo_expr_11, ok := __mygo_expr_5.(Result__Err[struct{}, error]); ok {
 							__mygo_expr_6 = Err[[]string, error](__mygo_match___mygo_expr_11.F0)
- /*line zz_codegen3_pipeline.gen.go:825:1*/						} else {
- /*line codegen3_pipeline.mygo:1617:13*/							if _, ok := __mygo_expr_5.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1620:17*/								__mygo_expr_7 := codegen3PackageSummaryFor(dir, state, inputs, key)
+ /*line zz_codegen3_pipeline.gen.go:840:1*/						} else {
+ /*line codegen3_pipeline.mygo:1696:13*/							if _, ok := __mygo_expr_5.(Result__Ok[struct{}, error]); ok {
+ /*line codegen3_pipeline.mygo:1699:17*/								__mygo_expr_7 := codegen3PackageSummaryFor(dir, state, inputs, key)
 								var __mygo_expr_8 Result[[]string, error]
 								if __mygo_match___mygo_expr_10, ok := __mygo_expr_7.(Result__Err[codegen3PackageSummary, error]); ok {
 									__mygo_expr_8 = Err[[]string, error](__mygo_match___mygo_expr_10.F0)
- /*line zz_codegen3_pipeline.gen.go:831:1*/								} else {
- /*line codegen3_pipeline.mygo:1620:17*/									if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[codegen3PackageSummary, error]); ok {
+ /*line zz_codegen3_pipeline.gen.go:846:1*/								} else {
+ /*line codegen3_pipeline.mygo:1699:17*/									if __mygo_match___mygo_expr_9, ok := __mygo_expr_7.(Result__Ok[codegen3PackageSummary, error]); ok {
 										__mygo_expr_8 = MygoIN6ResultM3Map[struct{}, error](codegen3WritePackageSummary(__mygo_match___mygo_expr_9.F0), func(ignored_1 struct{}) []string {
- /*line codegen3_pipeline.mygo:1624:58*/											return files
- /*line zz_codegen3_pipeline.gen.go:835:1*/										})
- /*line codegen3_pipeline.mygo:1620:17*/									} else {
- /*line zz_codegen3_pipeline.gen.go:837:1*/									}
+ /*line codegen3_pipeline.mygo:1703:58*/											return files
+ /*line zz_codegen3_pipeline.gen.go:850:1*/										})
+ /*line codegen3_pipeline.mygo:1699:17*/									} else {
+ /*line zz_codegen3_pipeline.gen.go:852:1*/									}
 								}
- /*line codegen3_pipeline.mygo:1617:13*/								__mygo_expr_6 = __mygo_expr_8
+ /*line codegen3_pipeline.mygo:1696:13*/								__mygo_expr_6 = __mygo_expr_8
 							} else {
- /*line zz_codegen3_pipeline.gen.go:841:1*/							}
+ /*line zz_codegen3_pipeline.gen.go:856:1*/							}
 						}
- /*line codegen3_pipeline.mygo:1614:9*/						__mygo_expr_4 = __mygo_expr_6
+ /*line codegen3_pipeline.mygo:1693:9*/						__mygo_expr_4 = __mygo_expr_6
 					} else {
- /*line zz_codegen3_pipeline.gen.go:845:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:860:1*/					}
 				}
- /*line codegen3_pipeline.mygo:1610:5*/				__mygo_expr_1 = __mygo_expr_4
+ /*line codegen3_pipeline.mygo:1689:5*/				__mygo_expr_1 = __mygo_expr_4
 			} else {
- /*line zz_codegen3_pipeline.gen.go:849:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:864:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1610:5*/		return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:852:1*/	}
+ /*line codegen3_pipeline.mygo:1689:5*/		return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:867:1*/	}
 }
- /*line codegen3_pipeline.mygo:1636:1*/func bootstrapEmitCacheEntry(state BootstrapState, entry string, dir string) Result[struct {
+ /*line codegen3_pipeline.mygo:1715:1*/func bootstrapEmitCacheEntry(state BootstrapState, entry string, dir string) Result[struct {
 }, error] {
- /*line codegen3_pipeline.mygo:1637:6*/	if state.EmitRoot == "" {
- /*line codegen3_pipeline.mygo:1638:5*/		return Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:858:1*/		}{})
+ /*line codegen3_pipeline.mygo:1716:6*/	if state.EmitRoot == "" {
+ /*line codegen3_pipeline.mygo:1717:5*/		return Ok[struct{}, error](struct {
+ /*line zz_codegen3_pipeline.gen.go:873:1*/		}{})
 	} else {
- /*line codegen3_pipeline.mygo:1640:5*/		__mygo_expr_0 := bootstrapCodegen3EmitDir(state, dir)
+ /*line codegen3_pipeline.mygo:1719:5*/		__mygo_expr_0 := bootstrapCodegen3EmitDir(state, dir)
 		var __mygo_expr_1 Result[struct{}, error]
 		if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
 			__mygo_expr_1 = Err[struct{}, error](__mygo_match___mygo_expr_3.F0)
- /*line zz_codegen3_pipeline.gen.go:864:1*/		} else {
- /*line codegen3_pipeline.mygo:1640:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line zz_codegen3_pipeline.gen.go:879:1*/		} else {
+ /*line codegen3_pipeline.mygo:1719:5*/			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
 				__mygo_expr_1 = codegen3CacheEmit(entry, __mygo_match___mygo_expr_2.F0)
 			} else {
- /*line zz_codegen3_pipeline.gen.go:868:1*/			}
+ /*line zz_codegen3_pipeline.gen.go:883:1*/			}
 		}
- /*line codegen3_pipeline.mygo:1640:5*/		return __mygo_expr_1
- /*line zz_codegen3_pipeline.gen.go:871:1*/	}
+ /*line codegen3_pipeline.mygo:1719:5*/		return __mygo_expr_1
+ /*line zz_codegen3_pipeline.gen.go:886:1*/	}
 }
- /*line codegen3_pipeline.mygo:1647:1*/func bootstrapCodegen3EmitDir(state BootstrapState, dir string) Result[string, error] {
- /*line codegen3_pipeline.mygo:1648:3*/	return bootstrapOutcome(func() (string, error) {
+ /*line codegen3_pipeline.mygo:1726:1*/func bootstrapCodegen3EmitDir(state BootstrapState, dir string) Result[string, error] {
+ /*line codegen3_pipeline.mygo:1727:3*/	return bootstrapOutcome(func() (string, error) {
 		importPath, err := strictGoImportPathForDir(dir)
 		if err != nil {
 			return "", err
- /*line zz_codegen3_pipeline.gen.go:878:1*/		}
- /*line codegen3_pipeline.mygo:1648:3*/		return codegen3PackageOutputDir(state.EmitRoot, state.ModuleRoot, dir, importPath)
- /*line zz_codegen3_pipeline.gen.go:880:1*/	}())
+ /*line zz_codegen3_pipeline.gen.go:893:1*/		}
+ /*line codegen3_pipeline.mygo:1727:3*/		return codegen3PackageOutputDir(state.EmitRoot, state.ModuleRoot, dir, importPath)
+ /*line zz_codegen3_pipeline.gen.go:895:1*/	}())
+}
+func __mygo_mt_compiler_addGoCallbackParams(__mygo_mt_p0 map[string]int, __mygo_mt_p1 string, __mygo_mt_p2 []string, __mygo_mt_p3 int, __mygo_mt_p4 typeinference2.GoPackageEntry, __mygo_state int) map[string]int {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line codegen3_pipeline.mygo:551:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2) {
+ /*line codegen3_pipeline.mygo:552:5*/				return __mygo_mt_p0
+ /*line zz_codegen3_pipeline.gen.go:903:1*/			} else {
+ /*line codegen3_pipeline.mygo:554:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p3)
+				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line codegen3_pipeline.mygo:556:9*/					arity := typeinference2.GoCallbackErrorReturnArity(__mygo_match___mygo_expr_1.F0, __mygo_mt_p4)
+ /*line codegen3_pipeline.mygo:557:9*/					if arity == 0 {
+ /*line codegen3_pipeline.mygo:558:11*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2
+						__tail_3 := __mygo_mt_p3 + 1
+						__tail_4 := __mygo_mt_p4
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
+						__mygo_state = 0
+						continue
+ /*line codegen3_pipeline.mygo:557:9*/					} else {
+						next := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:561:11*/						MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(next, __mygo_mt_p1+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p3), arity)
+ /*line codegen3_pipeline.mygo:562:11*/						__tail_0 := next
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2
+						__tail_3 := __mygo_mt_p3 + 1
+						__tail_4 := __mygo_mt_p4
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
+						__mygo_state = 0
+						continue
+ /*line zz_codegen3_pipeline.gen.go:927:1*/					}
+ /*line codegen3_pipeline.mygo:554:5*/				} else {
+					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
+ /*line codegen3_pipeline.mygo:565:20*/						__tail_0 := __mygo_mt_p0
+						__tail_1 := __mygo_mt_p1
+						__tail_2 := __mygo_mt_p2
+						__tail_3 := __mygo_mt_p3 + 1
+						__tail_4 := __mygo_mt_p4
+						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
+						__mygo_state = 0
+						continue
+ /*line codegen3_pipeline.mygo:554:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_codegen3_pipeline.gen.go:940:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
 }
 func __mygo_mt_compiler_bootstrapCodegen3CompactImports(__mygo_mt_p0 []typeinference2.MyGoPackageInfo, __mygo_mt_p1 []string, __mygo_mt_p2 int, __mygo_mt_p3 []string, __mygo_state int) []string {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:542:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:543:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:888:1*/			} else {
- /*line codegen3_pipeline.mygo:545:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line codegen3_pipeline.mygo:620:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:621:5*/				return __mygo_mt_p3
+ /*line zz_codegen3_pipeline.gen.go:954:1*/			} else {
+ /*line codegen3_pipeline.mygo:623:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:547:9*/					var __mygo_expr_2 []string
- /*line codegen3_pipeline.mygo:547:26*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM8Contains(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Path, MygoIT2EqFN6StringGN6StringEM6Equals) {
- /*line codegen3_pipeline.mygo:547:9*/						__mygo_expr_2 = ir3.CompactEnumLayouts(__mygo_match___mygo_expr_1.F0.Path, __mygo_match___mygo_expr_1.F0.Decls)
+ /*line codegen3_pipeline.mygo:625:9*/					var __mygo_expr_2 []string
+ /*line codegen3_pipeline.mygo:625:26*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM8Contains(__mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Path, MygoIT2EqFN6StringGN6StringEM6Equals) {
+ /*line codegen3_pipeline.mygo:625:9*/						__mygo_expr_2 = ir3.CompactEnumLayouts(__mygo_match___mygo_expr_1.F0.Path, __mygo_match___mygo_expr_1.F0.Decls)
 					} else {
 						__mygo_expr_2 = []string{}
- /*line zz_codegen3_pipeline.gen.go:896:1*/					}
- /*line codegen3_pipeline.mygo:547:9*/					layouts := __mygo_expr_2
- /*line codegen3_pipeline.mygo:552:9*/					__tail_0 := __mygo_mt_p0
+ /*line zz_codegen3_pipeline.gen.go:962:1*/					}
+ /*line codegen3_pipeline.mygo:625:9*/					layouts := __mygo_expr_2
+ /*line codegen3_pipeline.mygo:630:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p3, layouts)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:545:5*/				} else {
+ /*line codegen3_pipeline.mygo:623:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:554:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:632:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:545:5*/					} else {
+ /*line codegen3_pipeline.mygo:623:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:916:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:982:1*/					}
 				}
 			}
 		default:
@@ -925,28 +991,28 @@ func __mygo_mt_compiler_bootstrapCodegen3Decls(__mygo_mt_p0 []typeinference2.Pkg
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:709:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:710:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:930:1*/			} else {
- /*line codegen3_pipeline.mygo:712:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line codegen3_pipeline.mygo:787:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:788:5*/				return __mygo_mt_p2
+ /*line zz_codegen3_pipeline.gen.go:996:1*/			} else {
+ /*line codegen3_pipeline.mygo:790:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:713:28*/					__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:791:28*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0.Decls)
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:712:5*/				} else {
+ /*line codegen3_pipeline.mygo:790:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:714:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:792:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:712:5*/					} else {
+ /*line codegen3_pipeline.mygo:790:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:949:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1015:1*/					}
 				}
 			}
 		default:
@@ -958,40 +1024,40 @@ func __mygo_mt_compiler_bootstrapCodegen3DeclsForPath(__mygo_mt_p0 []typeinferen
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:636:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:637:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:963:1*/			} else {
- /*line codegen3_pipeline.mygo:639:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line codegen3_pipeline.mygo:714:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:715:5*/				return __mygo_mt_p3
+ /*line zz_codegen3_pipeline.gen.go:1029:1*/			} else {
+ /*line codegen3_pipeline.mygo:717:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:336:5*/					if __mygo_match___mygo_expr_1.F0.PackageImportPath == __mygo_mt_p1 {
- /*line codegen3_pipeline.mygo:642:11*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:760:5*/					if __mygo_match___mygo_expr_1.F0.PackageImportPath == __mygo_mt_p1 {
+ /*line codegen3_pipeline.mygo:720:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p3, __mygo_match___mygo_expr_1.F0.Decls)
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:641:9*/					} else {
- /*line codegen3_pipeline.mygo:644:11*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:719:9*/					} else {
+ /*line codegen3_pipeline.mygo:722:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:982:1*/					}
- /*line codegen3_pipeline.mygo:639:5*/				} else {
+ /*line zz_codegen3_pipeline.gen.go:1048:1*/					}
+ /*line codegen3_pipeline.mygo:717:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:647:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:725:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:639:5*/					} else {
+ /*line codegen3_pipeline.mygo:717:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:994:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1060:1*/					}
 				}
 			}
 		default:
@@ -1003,32 +1069,32 @@ func __mygo_mt_compiler_bootstrapCodegen3EnumTags(__mygo_mt_p0 map[string]ir3.En
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:498:6*/			if __mygo_mt_p3 < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line codegen3_pipeline.mygo:499:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p3)
+ /*line codegen3_pipeline.mygo:576:6*/			if __mygo_mt_p3 < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line codegen3_pipeline.mygo:577:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p3)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:501:9*/					__tail_0 := ir3.ExtendEnumTagLayouts(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Path, __mygo_match___mygo_expr_1.F0.Decls)
+ /*line codegen3_pipeline.mygo:579:9*/					__tail_0 := ir3.ExtendEnumTagLayouts(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.Path, __mygo_match___mygo_expr_1.F0.Decls)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:499:5*/				} else {
+ /*line codegen3_pipeline.mygo:577:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:508:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:586:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2
 						__tail_3 := __mygo_mt_p3 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:499:5*/					} else {
+ /*line codegen3_pipeline.mygo:577:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1027:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1093:1*/					}
 				}
- /*line codegen3_pipeline.mygo:498:3*/			} else {
- /*line codegen3_pipeline.mygo:511:5*/				return bootstrapCodegen3EnumTagsFromSources(__mygo_mt_p0, __mygo_mt_p2, 0)
- /*line zz_codegen3_pipeline.gen.go:1031:1*/			}
+ /*line codegen3_pipeline.mygo:576:3*/			} else {
+ /*line codegen3_pipeline.mygo:589:5*/				return bootstrapCodegen3EnumTagsFromSources(__mygo_mt_p0, __mygo_mt_p2, 0)
+ /*line zz_codegen3_pipeline.gen.go:1097:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -1038,28 +1104,28 @@ func __mygo_mt_compiler_bootstrapCodegen3EnumTagsFromSources(__mygo_mt_p0 map[st
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:520:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line codegen3_pipeline.mygo:521:5*/				return __mygo_mt_p0
- /*line zz_codegen3_pipeline.gen.go:1043:1*/			} else {
- /*line codegen3_pipeline.mygo:523:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line codegen3_pipeline.mygo:598:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line codegen3_pipeline.mygo:599:5*/				return __mygo_mt_p0
+ /*line zz_codegen3_pipeline.gen.go:1109:1*/			} else {
+ /*line codegen3_pipeline.mygo:601:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:525:9*/					__tail_0 := ir3.ExtendEnumTagLayouts(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.PackageImportPath, __mygo_match___mygo_expr_1.F0.Decls)
+ /*line codegen3_pipeline.mygo:603:9*/					__tail_0 := ir3.ExtendEnumTagLayouts(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.PackageImportPath, __mygo_match___mygo_expr_1.F0.Decls)
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:523:5*/				} else {
+ /*line codegen3_pipeline.mygo:601:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:531:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:609:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:523:5*/					} else {
+ /*line codegen3_pipeline.mygo:601:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1062:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1128:1*/					}
 				}
 			}
 		default:
@@ -1071,37 +1137,37 @@ func __mygo_mt_compiler_bootstrapCodegen3ExternalInstanceEntries(__mygo_mt_p0 []
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:601:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:602:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1076:1*/			} else {
- /*line codegen3_pipeline.mygo:604:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line codegen3_pipeline.mygo:679:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:680:5*/				return __mygo_mt_p2
+ /*line zz_codegen3_pipeline.gen.go:1142:1*/			} else {
+ /*line codegen3_pipeline.mygo:682:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:606:12*/					if bootstrapCodegen3PathSeen(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.PackageImportPath, 0, __mygo_mt_p1) {
- /*line codegen3_pipeline.mygo:607:11*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:684:12*/					if bootstrapCodegen3PathSeen(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.PackageImportPath, 0, __mygo_mt_p1) {
+ /*line codegen3_pipeline.mygo:685:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1086:1*/					} else {
- /*line codegen3_pipeline.mygo:609:11*/						__tail_0 := __mygo_mt_p0
+ /*line zz_codegen3_pipeline.gen.go:1152:1*/					} else {
+ /*line codegen3_pipeline.mygo:687:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p2, bootstrapCodegen3InstanceEntries(codegen2.BuildInstanceMethodTableAt(bootstrapCodegen3DeclsForPath(__mygo_mt_p0, __mygo_match___mygo_expr_1.F0.PackageImportPath, 0, []ast2.Decl{}), __mygo_match___mygo_expr_1.F0.PackageImportPath, []typeinference2.MyGoPackageInfo{}), __mygo_match___mygo_expr_1.F0.PackageImportPath, 0, []ir3.InstanceMethod{}))
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1093:1*/					}
- /*line codegen3_pipeline.mygo:604:5*/				} else {
+ /*line zz_codegen3_pipeline.gen.go:1159:1*/					}
+ /*line codegen3_pipeline.mygo:682:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:625:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:703:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:604:5*/					} else {
+ /*line codegen3_pipeline.mygo:682:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1104:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1170:1*/					}
 				}
 			}
 		default:
@@ -1115,7 +1181,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportDecls(__mygo_mt_p0 []ast2.Decl, _
 		case 0:
  /*line codegen3_pipeline.mygo:311:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:312:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1118:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1184:1*/			} else {
  /*line codegen3_pipeline.mygo:314:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
  /*line codegen3_pipeline.mygo:316:12*/					if bootstrapCodegen3IsImport(__mygo_match___mygo_expr_1.F0) {
@@ -1132,7 +1198,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportDecls(__mygo_mt_p0 []ast2.Decl, _
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1135:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1201:1*/					}
  /*line codegen3_pipeline.mygo:314:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
  /*line codegen3_pipeline.mygo:322:20*/						__tail_0 := __mygo_mt_p0
@@ -1143,7 +1209,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportDecls(__mygo_mt_p0 []ast2.Decl, _
 						continue
  /*line codegen3_pipeline.mygo:314:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1146:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1212:1*/					}
 				}
 			}
 		default:
@@ -1157,7 +1223,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportInterfaceSources(__mygo_mt_p0 []t
 		case 0:
  /*line codegen3_pipeline.mygo:225:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:226:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1160:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1226:1*/			} else {
  /*line codegen3_pipeline.mygo:228:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
  /*line codegen3_pipeline.mygo:230:9*/					__tail_0 := __mygo_mt_p0
@@ -1176,7 +1242,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportInterfaceSources(__mygo_mt_p0 []t
 						continue
  /*line codegen3_pipeline.mygo:228:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1179:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1245:1*/					}
 				}
 			}
 		default:
@@ -1190,7 +1256,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositions(__mygo_mt_p0 typeinfere
 		case 0:
  /*line codegen3_pipeline.mygo:359:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0.Decls) {
  /*line codegen3_pipeline.mygo:360:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1193:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1259:1*/			} else {
  /*line codegen3_pipeline.mygo:362:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0.Decls, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.Decl]); ok {
  /*line codegen3_pipeline.mygo:364:12*/					if bootstrapCodegen3IsImport(__mygo_match___mygo_expr_1.F0) {
@@ -1207,7 +1273,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositions(__mygo_mt_p0 typeinfere
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1210:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1276:1*/					}
  /*line codegen3_pipeline.mygo:362:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.Decl]); ok {
  /*line codegen3_pipeline.mygo:378:20*/						__tail_0 := __mygo_mt_p0
@@ -1218,7 +1284,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositions(__mygo_mt_p0 typeinfere
 						continue
  /*line codegen3_pipeline.mygo:362:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1221:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1287:1*/					}
 				}
 			}
 		default:
@@ -1232,7 +1298,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositionsFor(__mygo_mt_p0 []typei
 		case 0:
  /*line codegen3_pipeline.mygo:333:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:334:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:1235:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1301:1*/			} else {
  /*line codegen3_pipeline.mygo:336:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:338:12*/					if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
@@ -1251,7 +1317,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositionsFor(__mygo_mt_p0 []typei
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1254:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1320:1*/					}
  /*line codegen3_pipeline.mygo:336:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:349:20*/						__tail_0 := __mygo_mt_p0
@@ -1263,7 +1329,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportPositionsFor(__mygo_mt_p0 []typei
 						continue
  /*line codegen3_pipeline.mygo:336:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1266:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1332:1*/					}
 				}
 			}
 		default:
@@ -1275,28 +1341,28 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportedInstanceEntries(__mygo_mt_p0 []
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:679:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:680:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1280:1*/			} else {
- /*line codegen3_pipeline.mygo:682:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line codegen3_pipeline.mygo:757:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:758:5*/				return __mygo_mt_p2
+ /*line zz_codegen3_pipeline.gen.go:1346:1*/			} else {
+ /*line codegen3_pipeline.mygo:760:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:684:9*/					__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:762:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(__mygo_mt_p2, bootstrapCodegen3InstanceEntries(codegen2.BuildInstanceMethodTableAt(__mygo_match___mygo_expr_1.F0.Decls, __mygo_match___mygo_expr_1.F0.Path, __mygo_mt_p0), __mygo_match___mygo_expr_1.F0.Path, 0, []ir3.InstanceMethod{}))
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:682:5*/				} else {
+ /*line codegen3_pipeline.mygo:760:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.MyGoPackageInfo]); ok {
- /*line codegen3_pipeline.mygo:699:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:777:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:682:5*/					} else {
+ /*line codegen3_pipeline.mygo:760:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1299:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1365:1*/					}
 				}
 			}
 		default:
@@ -1310,7 +1376,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportsFor(__mygo_mt_p0 []typeinference
 		case 0:
  /*line codegen3_pipeline.mygo:285:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:286:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:1313:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1379:1*/			} else {
  /*line codegen3_pipeline.mygo:288:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:290:12*/					if __mygo_match___mygo_expr_1.F0.Path == __mygo_mt_p1 {
@@ -1329,7 +1395,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportsFor(__mygo_mt_p0 []typeinference
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1332:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1398:1*/					}
  /*line codegen3_pipeline.mygo:288:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:301:20*/						__tail_0 := __mygo_mt_p0
@@ -1341,7 +1407,7 @@ func __mygo_mt_compiler_bootstrapCodegen3ImportsFor(__mygo_mt_p0 []typeinference
 						continue
  /*line codegen3_pipeline.mygo:288:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1344:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1410:1*/					}
 				}
 			}
 		default:
@@ -1353,30 +1419,30 @@ func __mygo_mt_compiler_bootstrapCodegen3InstanceEntries(__mygo_mt_p0 []codegen2
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:725:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:726:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:1358:1*/			} else {
- /*line codegen3_pipeline.mygo:728:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line codegen3_pipeline.mygo:803:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:804:5*/				return __mygo_mt_p3
+ /*line zz_codegen3_pipeline.gen.go:1424:1*/			} else {
+ /*line codegen3_pipeline.mygo:806:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[codegen2.InstanceMethodEntry]); ok {
- /*line codegen3_pipeline.mygo:730:9*/					__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:808:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2 + 1
 					__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, ir3.InstanceMethod{Receiver: __mygo_match___mygo_expr_1.F0.Receiver, ReceiverPath: __mygo_match___mygo_expr_1.F0.ReceiverPath, Method: __mygo_match___mygo_expr_1.F0.Method, Symbol: __mygo_match___mygo_expr_1.F0.Symbol, Static: __mygo_match___mygo_expr_1.F0.Static, TypeParams: __mygo_match___mygo_expr_1.F0.TypeParams, Requirements: bootstrapCodegen3InstanceRequirements(__mygo_match___mygo_expr_1.F0.Requirements, 0, []ir3.InstanceRequirement{}), Params: __mygo_match___mygo_expr_1.F0.Params, Ret: __mygo_match___mygo_expr_1.F0.Ret, Origin: __mygo_mt_p1})
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:728:5*/				} else {
+ /*line codegen3_pipeline.mygo:806:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[codegen2.InstanceMethodEntry]); ok {
- /*line codegen3_pipeline.mygo:748:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:826:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:728:5*/					} else {
+ /*line codegen3_pipeline.mygo:806:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1379:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1445:1*/					}
 				}
 			}
 		default:
@@ -1388,28 +1454,28 @@ func __mygo_mt_compiler_bootstrapCodegen3InstanceRequirements(__mygo_mt_p0 []cod
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:758:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:759:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1393:1*/			} else {
- /*line codegen3_pipeline.mygo:761:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line codegen3_pipeline.mygo:836:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:837:5*/				return __mygo_mt_p2
+ /*line zz_codegen3_pipeline.gen.go:1459:1*/			} else {
+ /*line codegen3_pipeline.mygo:839:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[codegen2.InstanceRequirement]); ok {
- /*line codegen3_pipeline.mygo:763:9*/					__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:841:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
 					__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, ir3.InstanceRequirement{Class: __mygo_match___mygo_expr_1.F0.Class, Method: __mygo_match___mygo_expr_1.F0.Method, Head: __mygo_match___mygo_expr_1.F0.Head})
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line codegen3_pipeline.mygo:761:5*/				} else {
+ /*line codegen3_pipeline.mygo:839:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[codegen2.InstanceRequirement]); ok {
- /*line codegen3_pipeline.mygo:773:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:851:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:761:5*/					} else {
+ /*line codegen3_pipeline.mygo:839:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1412:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1478:1*/					}
 				}
 			}
 		default:
@@ -1421,34 +1487,34 @@ func __mygo_mt_compiler_bootstrapCodegen3PathSeen(__mygo_mt_p0 []typeinference2.
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:658:6*/			if __mygo_mt_p2 >= __mygo_mt_p3 || __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line codegen3_pipeline.mygo:659:5*/				return false
- /*line zz_codegen3_pipeline.gen.go:1426:1*/			} else {
- /*line codegen3_pipeline.mygo:661:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line codegen3_pipeline.mygo:736:6*/			if __mygo_mt_p2 >= __mygo_mt_p3 || __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line codegen3_pipeline.mygo:737:5*/				return false
+ /*line zz_codegen3_pipeline.gen.go:1492:1*/			} else {
+ /*line codegen3_pipeline.mygo:739:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:663:12*/					if __mygo_match___mygo_expr_1.F0.PackageImportPath == __mygo_mt_p1 {
- /*line codegen3_pipeline.mygo:664:11*/						return true
- /*line codegen3_pipeline.mygo:663:9*/					} else {
- /*line codegen3_pipeline.mygo:666:11*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:741:12*/					if __mygo_match___mygo_expr_1.F0.PackageImportPath == __mygo_mt_p1 {
+ /*line codegen3_pipeline.mygo:742:11*/						return true
+ /*line codegen3_pipeline.mygo:741:9*/					} else {
+ /*line codegen3_pipeline.mygo:744:11*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line zz_codegen3_pipeline.gen.go:1439:1*/					}
- /*line codegen3_pipeline.mygo:661:5*/				} else {
+ /*line zz_codegen3_pipeline.gen.go:1505:1*/					}
+ /*line codegen3_pipeline.mygo:739:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[typeinference2.PkgDeclSource]); ok {
- /*line codegen3_pipeline.mygo:669:20*/						__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:747:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := __mygo_mt_p3
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line codegen3_pipeline.mygo:661:5*/					} else {
+ /*line codegen3_pipeline.mygo:739:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1451:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1517:1*/					}
 				}
 			}
 		default:
@@ -1462,7 +1528,7 @@ func __mygo_mt_compiler_bootstrapCodegen3PlainSources(__mygo_mt_p0 []typeinferen
 		case 0:
  /*line codegen3_pipeline.mygo:251:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:252:5*/				return __mygo_mt_p2
- /*line zz_codegen3_pipeline.gen.go:1465:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1531:1*/			} else {
  /*line codegen3_pipeline.mygo:254:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:256:9*/					__tail_0 := __mygo_mt_p0
@@ -1481,7 +1547,7 @@ func __mygo_mt_compiler_bootstrapCodegen3PlainSources(__mygo_mt_p0 []typeinferen
 						continue
  /*line codegen3_pipeline.mygo:254:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1484:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1550:1*/					}
 				}
 			}
 		default:
@@ -1495,7 +1561,7 @@ func __mygo_mt_compiler_bootstrapCodegen3Sources(__mygo_mt_p0 []typeinference2.P
 		case 0:
  /*line codegen3_pipeline.mygo:185:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line codegen3_pipeline.mygo:186:5*/				return __mygo_mt_p3
- /*line zz_codegen3_pipeline.gen.go:1498:1*/			} else {
+ /*line zz_codegen3_pipeline.gen.go:1564:1*/			} else {
  /*line codegen3_pipeline.mygo:188:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[typeinference2.PkgDeclSource]); ok {
  /*line codegen3_pipeline.mygo:190:9*/					__tail_0 := __mygo_mt_p0
@@ -1516,7 +1582,7 @@ func __mygo_mt_compiler_bootstrapCodegen3Sources(__mygo_mt_p0 []typeinference2.P
 						continue
  /*line codegen3_pipeline.mygo:188:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1519:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1585:1*/					}
 				}
 			}
 		default:
@@ -1528,40 +1594,40 @@ func __mygo_mt_compiler_bootstrapHydrateCodegen3EarlyHitDependencies(__mygo_mt_p
 	for {
 		switch __mygo_state {
 		case 0:
- /*line codegen3_pipeline.mygo:1458:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2.Dependencies) {
- /*line codegen3_pipeline.mygo:1459:5*/				return Ok[struct{}, error](struct {
- /*line zz_codegen3_pipeline.gen.go:1533:1*/				}{})
+ /*line codegen3_pipeline.mygo:1537:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2.Dependencies) {
+ /*line codegen3_pipeline.mygo:1538:5*/				return Ok[struct{}, error](struct {
+ /*line zz_codegen3_pipeline.gen.go:1599:1*/				}{})
 			} else {
- /*line codegen3_pipeline.mygo:1461:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2.Dependencies, __mygo_mt_p3)
+ /*line codegen3_pipeline.mygo:1540:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2.Dependencies, __mygo_mt_p3)
 				if _, ok := __mygo_expr_0.(Option__None[codegen3SummaryDependency]); ok {
- /*line codegen3_pipeline.mygo:1462:20*/					__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:1541:20*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1
 					__tail_2 := __mygo_mt_p2
 					__tail_3 := __mygo_mt_p3 + 1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 					__mygo_state = 0
 					continue
- /*line zz_codegen3_pipeline.gen.go:1544:1*/				} else {
- /*line codegen3_pipeline.mygo:1461:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[codegen3SummaryDependency]); ok {
- /*line codegen3_pipeline.mygo:1464:9*/						__mygo_expr_2 := bootstrapHydrateCodegen3EarlyHitDependency(__mygo_mt_p0, __mygo_mt_p1, __mygo_match___mygo_expr_1.F0)
+ /*line zz_codegen3_pipeline.gen.go:1610:1*/				} else {
+ /*line codegen3_pipeline.mygo:1540:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[codegen3SummaryDependency]); ok {
+ /*line codegen3_pipeline.mygo:1543:9*/						__mygo_expr_2 := bootstrapHydrateCodegen3EarlyHitDependency(__mygo_mt_p0, __mygo_mt_p1, __mygo_match___mygo_expr_1.F0)
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1465:28*/							return Err[struct{}, error](__mygo_match___mygo_expr_3.F0)
- /*line codegen3_pipeline.mygo:1464:9*/						} else {
+ /*line codegen3_pipeline.mygo:1544:28*/							return Err[struct{}, error](__mygo_match___mygo_expr_3.F0)
+ /*line codegen3_pipeline.mygo:1543:9*/						} else {
 							if _, ok := __mygo_expr_2.(Result__Ok[struct{}, error]); ok {
- /*line codegen3_pipeline.mygo:1466:25*/								__tail_0 := __mygo_mt_p0
+ /*line codegen3_pipeline.mygo:1545:25*/								__tail_0 := __mygo_mt_p0
 								__tail_1 := __mygo_mt_p1
 								__tail_2 := __mygo_mt_p2
 								__tail_3 := __mygo_mt_p3 + 1
 								__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 								__mygo_state = 0
 								continue
- /*line codegen3_pipeline.mygo:1464:9*/							} else {
+ /*line codegen3_pipeline.mygo:1543:9*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1560:1*/							}
+ /*line zz_codegen3_pipeline.gen.go:1626:1*/							}
 						}
- /*line codegen3_pipeline.mygo:1461:5*/					} else {
+ /*line codegen3_pipeline.mygo:1540:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_codegen3_pipeline.gen.go:1564:1*/					}
+ /*line zz_codegen3_pipeline.gen.go:1630:1*/					}
 				}
 			}
 		default:

@@ -26,6 +26,8 @@ var activeTypeShapes: Map[String, ir3.TypeShape] = {}
 
 var activeGoCallbackFields: Map[String, Int] = {}
 
+var activeGoCallbackParams: Map[String, Int] = {}
+
 var activeImportAliasPaths: Map[String, String] = {}
 
 var activeImportPathAliases: Map[String, String] = {}
@@ -61,14 +63,23 @@ func isCanonicalAlias(alias: String) -> Bool
 end
 
 func GenerateFiles(pkg: ir3.Package) -> Result[Map[String, String], String]
-  GenerateFilesWithGoCallbackFields(pkg, {})
+  GenerateFilesWithGoCallbacks(pkg, {}, {})
 end
 
 func GenerateFilesWithGoCallbackFields(
   pkg: ir3.Package,
   goCallbackFields: Map[String, Int]
 ) -> Result[Map[String, String], String]
+  GenerateFilesWithGoCallbacks(pkg, goCallbackFields, {})
+end
+
+func GenerateFilesWithGoCallbacks(
+  pkg: ir3.Package,
+  goCallbackFields: Map[String, Int],
+  goCallbackParams: Map[String, Int]
+) -> Result[Map[String, String], String]
   activeGoCallbackFields = goCallbackFields
+  activeGoCallbackParams = goCallbackParams
   refreshGenericReturnFunctions(pkg.Decls)
   let context = newPackageEmissionContext(pkg)
   generateFilesWithContext(context, 0, {})
@@ -76,6 +87,7 @@ end
 
 func GenerateFile(pkg: ir3.Package, path: String) -> Result[String, String]
   activeGoCallbackFields = {}
+  activeGoCallbackParams = {}
   refreshGenericReturnFunctions(pkg.Decls)
   generateFileWithContext(newPackageEmissionContext(pkg), path)
 end

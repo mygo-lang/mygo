@@ -42,7 +42,12 @@ func ffiResultApply(
                 switch goCallArgs(args, 0, [])
                   case Err(message) => Err(message)
                   case Ok(goArgs) then
-                    Ok(Some(ffiResultWrapped(goCallee, goArgs, payload, resultMono)))
+                    Ok(Some(ffiResultWrapped(
+                      goCallee,
+                      adaptForeignCallbackArguments(callee, args, goArgs),
+                      payload,
+                      resultMono
+                    )))
                   end
                 end
               end

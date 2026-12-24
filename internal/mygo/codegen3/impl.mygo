@@ -405,7 +405,7 @@ func applyExprOrDictionary(
   if kind == ir3.CallKind.Dictionary then
     Err(locatedDictionaryError(expr.Pos, dictionaryKeyText(callee)))
   else
-    applyExprGo(expr, callee, args)
+    applyExprGo(expr, callee, args, kind)
   end
 end
 

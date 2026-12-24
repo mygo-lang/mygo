@@ -276,6 +276,131 @@ func goCallbackFieldArity(owner: Option[ast2.MonoType], fieldName: String) -> In
   end
 end
 
+# A Go FFI call can pass a MyGO callback where the Go signature expects a
+# function returning `error` (arity 1) or `(struct{}, error)` (arity 2).  The
+# parameter index alone is not enough to distinguish those Go ABIs after
+# normalization to Result[(), Error], so the compiler supplies per-parameter
+# arities alongside the struct-field table.
+func adaptForeignCallbackArguments(
+  callee: ir3.Expr,
+  sourceArgs: Slice[ir3.Expr],
+  values: Slice[goast.Expr]
+) -> Slice[goast.Expr]
+  adaptForeignCallbackArgumentsAt(callee, sourceArgs, values, 0, [])
+end
+
+func adaptForeignCallbackArgumentsAt(
+  callee: ir3.Expr,
+  sourceArgs: Slice[ir3.Expr],
+  values: Slice[goast.Expr],
+  index: Int,
+  out: Slice[goast.Expr]
+) -> Slice[goast.Expr]
+  if index >= values.Len() then
+    out
+  else
+    switch values.Get(index)
+      case Some(value) then
+        let adapted = switch sourceArgs.Get(index)
+          case Some(source) => adaptForeignCallbackValue(callee, source, value, index)
+          case None => value
+        end
+        adaptForeignCallbackArgumentsAt(
+          callee,
+          sourceArgs,
+          values,
+          index + 1,
+          out.Append(adapted)
+        )
+      end
+      case None => adaptForeignCallbackArgumentsAt(callee, sourceArgs, values, index + 1, out)
+    end
+  end
+end
+
+func adaptForeignCallbackValue(
+  callee: ir3.Expr,
+  source: ir3.Expr,
+  value: goast.Expr,
+  index: Int
+) -> goast.Expr
+  let arity = goCallbackParamArity(callee, index)
+  if arity == 0 then
+    value
+  elsif isZeroIRExpr(source) then
+    goast.Ident("nil")
+  elsif isNativeGoCallbackIR(source) then
+    value
+  else
+    switch callbackAdapterExpression(source.Type, arity)
+      case Some((_, adapter)) => goast.Call(goast.MustExpr(adapter), [value])
+      case None => value
+    end
+  end
+end
+
+func goCallbackParamArity(callee: ir3.Expr, index: Int) -> Int
+  switch typeApplyBase(callee).Kind
+    case FieldNamedExpr(receiver, member) then
+      let recv = receiver.value()
+      switch recv.Kind
+        case VarExpr(alias) then
+          switch activeImportAliasPaths.Get(alias)
+            case Some(path) then
+              activeGoCallbackParams.Get(
+                "func::" + path + "::" + member + "::" + index.ToString()
+              ).UnwrapOr(0)
+            end
+            case None => goMethodCallbackParamArity(recv, member, index)
+          end
+        end
+        case _ => goMethodCallbackParamArity(recv, member, index)
+      end
+    end
+    case _ => 0
+  end
+end
+
+func goMethodCallbackParamArity(
+  receiver: ir3.Expr,
+  method: String,
+  index: Int
+) -> Int
+  switch goCallbackReceiverIdentity(receiver.Type)
+    case Some(pair) then
+      let (path, member) = pair
+      activeGoCallbackParams.Get(
+        "method::" + path + "::" + member + "::" + method + "::" + index.ToString()
+      ).UnwrapOr(0)
+    end
+    case None => 0
+  end
+end
+
+func goCallbackReceiverIdentity(typ: Option[ast2.MonoType]) -> Option[(String, String)]
+  switch typ
+    case Some(mono) => goCallbackReceiverIdentityMono(mono)
+    case None => None
+  end
+end
+
+func goCallbackReceiverIdentityMono(mono: ast2.MonoType) -> Option[(String, String)]
+  switch mono
+    case TApp(ctor, args) then
+      switch ctor.value()
+        case TCon("Ref") then
+          switch args.Get(0)
+            case Some(inner) => goCallbackReceiverIdentityMono(inner)
+            case None => None
+          end
+        end
+        case _ => goCallbackOwnerIdentity(mono)
+      end
+    end
+    case _ => goCallbackOwnerIdentity(mono)
+  end
+end
+
 func goCallbackOwnerIdentity(typ: ast2.MonoType) -> Option[(String, String)]
   switch typ
     case TQualifiedName(path, inner) then

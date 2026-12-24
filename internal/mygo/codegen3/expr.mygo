@@ -363,7 +363,8 @@ end
 func applyExprGo(
   expr: ir3.Expr,
   callee: ir3.Expr,
-  args: Slice[ir3.Expr]
+  args: Slice[ir3.Expr],
+  kind: ir3.CallKind
 ) -> Result[goast.Expr, String]
   switch optionRefApply(expr, callee, args)
     case Ok(wrapped) then
@@ -374,7 +375,15 @@ func applyExprGo(
             case Ok(goCallee) then
               switch goGenericBoundaryArgs(args, callee.Type, 0, [])
                 case Ok(goArgs) then
-                  let call = goast.Call(genericReturnCallee(expr, callee, goCallee), goArgs)
+                  let callArgs = if kind == ir3.CallKind.Foreign then
+                    adaptForeignCallbackArguments(callee, args, goArgs)
+                  else
+                    goArgs
+                  end
+                  let call = goast.Call(
+                    genericReturnCallee(expr, callee, goCallee),
+                    callArgs
+                  )
                   goGenericBoundaryResult(call, expr.Type, callee.Type)
                 end
                 case Err(message) => Err(message)

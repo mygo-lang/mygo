@@ -26,9 +26,26 @@ type Hooks struct {
 	OnNative func(string) error
 }
 
+type SendFunc = func(string) error
+type SendNamedFunc func(string) error
+type SendPairFunc func(string) (struct{}, error)
+
+var registeredSend SendFunc
+var registeredNamed SendNamedFunc
+var registeredPair SendPairFunc
+
 func DefaultCallback() func(string) error {
 	return func(string) error { return nil }
 }
+
+func Register(send SendFunc) { registeredSend = send }
+func Registered() SendFunc { return registeredSend }
+func RegisterNamed(send SendNamedFunc) { registeredNamed = send }
+func RegisteredNamed() SendNamedFunc { return registeredNamed }
+func RegisterPair(send SendPairFunc) { registeredPair = send }
+func RegisteredPair() SendPairFunc { return registeredPair }
+func RegisterResult(send SendFunc) error { registeredSend = send; return nil }
+func (h Hooks) RegisterMethod(send SendFunc) { registeredSend = send }
 `)
 	writeDependencyTestFile(t, dir, "sample.mygo", `package sample
 
@@ -85,6 +102,34 @@ func MakeHooks(good: Bool) -> hooks.Hooks
   end
 end
 
+func RegisterHooks(good: Bool) -> ()
+  if good then
+    hooks.Register(hookOK)
+    hooks.RegisterNamed(hookOK)
+    hooks.RegisterPair(hookOK)
+  else
+    hooks.Register(hookErr)
+    hooks.RegisterNamed(hookErr)
+    hooks.RegisterPair(hookErr)
+  end
+end
+
+func RegisterClosure(fail: Bool) -> ()
+  if fail then
+    hooks.Register(func(value: String) -> Result[(), Error]
+      errors.New("closure failed")
+    end)
+  else
+    hooks.Register(func(value: String) -> Result[(), Error]
+      Ok(())
+    end)
+  end
+end
+
+func RegisterNativeHooks() -> ()
+  hooks.Register(hooks.DefaultCallback())
+end
+
 func FastMode() -> modes.Mode
   modes.Mode.Fast
 end
@@ -95,6 +140,8 @@ import (
 	"net/http"
 	"testing"
 	"time"
+
+	hooks "example.com/bootstrap-test/hooks"
 )
 
 func TestGeneratedGoFFIReceiverAndCallbacks(t *testing.T) {
@@ -110,11 +157,11 @@ func TestGeneratedGoFFIReceiverAndCallbacks(t *testing.T) {
 	if err := bad.CheckRedirect(&http.Request{}, nil); err == nil || err.Error() != "redirect blocked" {
 		t.Fatalf("error callback = %v, want redirect blocked", err)
 	}
-	hooks := MakeHooks(true)
-	if hooks.OnError("x") != nil || hooks.OnNative("x") != nil {
+	hooksValue := MakeHooks(true)
+	if hooksValue.OnError("x") != nil || hooksValue.OnNative("x") != nil {
 		t.Fatal("success hooks failed")
 	}
-	if pair, err := hooks.OnPair("x"); pair != struct{}{} || err != nil {
+	if pair, err := hooksValue.OnPair("x"); pair != struct{}{} || err != nil {
 		t.Fatalf("struct-and-error hook = %#v, %v", pair, err)
 	}
 	badHooks := MakeHooks(false)
@@ -123,6 +170,49 @@ func TestGeneratedGoFFIReceiverAndCallbacks(t *testing.T) {
 	}
 	if _, err := badHooks.OnPair("x"); err == nil || err.Error() != "hook failed" {
 		t.Fatalf("struct-and-error hook failure = %v", err)
+	}
+
+	RegisterHooks(true)
+	if cb := hooks.Registered(); cb == nil || cb("x") != nil {
+		t.Fatal("function argument success callback failed")
+	}
+	if cb := hooks.RegisteredNamed(); cb == nil || cb("x") != nil {
+		t.Fatal("named function argument success callback failed")
+	}
+	if cb := hooks.RegisteredPair(); cb == nil {
+		t.Fatal("pair function argument callback was not registered")
+	} else if pair, err := cb("x"); pair != struct{}{} || err != nil {
+		t.Fatalf("function argument pair success callback = %#v, %v", pair, err)
+	}
+	RegisterHooks(false)
+	if cb := hooks.Registered(); cb == nil {
+		t.Fatal("function argument failure callback was not registered")
+	} else if err := cb("x"); err == nil || err.Error() != "hook failed" {
+		t.Fatalf("function argument failure callback = %v, want hook failed", err)
+	}
+	if cb := hooks.RegisteredNamed(); cb == nil {
+		t.Fatal("named function argument failure callback was not registered")
+	} else if err := cb("x"); err == nil || err.Error() != "hook failed" {
+		t.Fatalf("named function argument failure callback = %v, want hook failed", err)
+	}
+	if cb := hooks.RegisteredPair(); cb == nil {
+		t.Fatal("pair function argument failure callback was not registered")
+	} else if _, err := cb("x"); err == nil || err.Error() != "hook failed" {
+		t.Fatalf("function argument pair failure callback = %v, want hook failed", err)
+	}
+	RegisterClosure(true)
+	if cb := hooks.Registered(); cb == nil {
+		t.Fatal("closure callback was not registered")
+	} else if err := cb("x"); err == nil || err.Error() != "closure failed" {
+		t.Fatalf("closure callback = %v, want closure failed", err)
+	}
+	RegisterClosure(false)
+	if cb := hooks.Registered(); cb == nil || cb("x") != nil {
+		t.Fatal("closure success callback failed")
+	}
+	RegisterNativeHooks()
+	if cb := hooks.Registered(); cb == nil || cb("x") != nil {
+		t.Fatal("native callback passthrough failed")
 	}
 	_ = FastMode()
 }
@@ -168,6 +258,10 @@ func assertFFIReceiverOutput(t *testing.T, source string, backend string) {
 		"modes.Mode__Fast",
 		"func(__mygo_callback func(string) Result[struct{}, error]) func(string) error",
 		"func(__mygo_callback func(string) Result[struct{}, error]) func(string) (struct{}, error)",
+		"hooks.Register(func(__mygo_callback",
+		"hooks.RegisterNamed(func(__mygo_callback",
+		"hooks.RegisterPair(func(__mygo_callback",
+		"hooks.Register(hooks.DefaultCallback())",
 	} {
 		if !strings.Contains(source, want) {
 			t.Fatalf("%s generated Go missing %q:\n%s", backend, want, source)
@@ -207,4 +301,97 @@ func TestGoFFIReceiverImplAndCallbackFieldsBothBackends(t *testing.T) {
 		t.Fatal("codegen3 emitted no sample generated Go")
 	}
 	assertFFIReceiverOutput(t, codegen3Source, "codegen3")
+}
+
+// codegen2 adapts callback arguments in ordinary Go FFI calls, while the
+// Result-returning FFI boundary currently only reaches codegen3 with callback
+// adaptation. Keep this codegen3-only check focused on that boundary.
+func TestCodegen3AdaptsGoCallbackArgumentsInFFIResultCalls(t *testing.T) {
+	dir := t.TempDir()
+	writeGoFFIReceiverFixture(t, dir)
+	writeDependencyTestFile(t, dir, "sample.mygo", `package sample
+
+import hooks "go:example.com/bootstrap-test/hooks"
+import errors "go:errors"
+
+func resultHookOK(value: String) -> Result[(), Error]
+  Ok(())
+end
+
+func resultHookErr(value: String) -> Result[(), Error]
+  errors.New("result hook failed")
+end
+
+func methodHookErr(value: String) -> Result[(), Error]
+  errors.New("method hook failed")
+end
+
+func RegisterResultHooks(good: Bool) -> Bool
+  if good then
+    switch hooks.RegisterResult(resultHookOK)
+      case Ok(_) => true
+      case Err(_) => false
+    end
+  else
+    switch hooks.RegisterResult(resultHookErr)
+      case Ok(_) => true
+      case Err(_) => false
+    end
+  end
+end
+
+func RegisterMethodHook() -> ()
+  let h = hooks.Hooks { OnError: methodHookErr, OnPair: methodHookErr, OnNative: methodHookErr }
+  h.RegisterMethod(methodHookErr)
+end
+`)
+	writeDependencyTestFile(t, dir, "sample_test.go", `package sample
+
+import (
+	"testing"
+
+	hooks "example.com/bootstrap-test/hooks"
+)
+
+func TestFFIResultCallbacks(t *testing.T) {
+	if !RegisterResultHooks(true) {
+		t.Fatal("FFI Result function argument success call failed")
+	}
+	if cb := hooks.Registered(); cb == nil || cb("x") != nil {
+		t.Fatal("FFI Result function argument success callback failed")
+	}
+	if !RegisterResultHooks(false) {
+		t.Fatal("FFI Result function argument error call failed")
+	}
+	if cb := hooks.Registered(); cb == nil || cb("x") == nil {
+		t.Fatal("FFI Result function argument error callback failed")
+	}
+	RegisterMethodHook()
+	if cb := hooks.Registered(); cb == nil {
+		t.Fatal("FFI method callback argument was not registered")
+	} else if err := cb("x"); err == nil || err.Error() != "method hook failed" {
+		t.Fatalf("FFI method callback argument = %v, want method hook failed", err)
+	}
+}
+`)
+	t.Setenv("MYGO_CACHE", t.TempDir())
+	emit := t.TempDir()
+	buildErr := BuildCodegen3(
+		dir,
+		PipelineOptions{Codegen3: true, EmitDir: emit},
+		true,
+		[]string{"./..."},
+	)
+	source := readEmittedFile(t, emit, "zz_sample.gen.go")
+	if buildErr != nil {
+		t.Fatalf("codegen3 build/test error = %v\n%s", buildErr, source)
+	}
+	for _, want := range []string{
+		"hooks.RegisterResult(func(__mygo_callback",
+		"h.RegisterMethod(func(__mygo_callback",
+	} {
+		if !strings.Contains(source, want) {
+			t.Fatalf("codegen3 FFI Result callback argument adapter missing %q:\n%s", want, source)
+		}
+	}
 }

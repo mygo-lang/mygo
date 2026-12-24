@@ -389,6 +389,7 @@ func bootstrapCodegen3Generate(
   imports: Slice[typeinference2.MyGoPackageInfo],
   canonical: Slice[String],
   goCallbackFields: Map[String, Int],
+  goCallbackParams: Map[String, Int],
   typed: Bool,
   level: Int
 ) -> Result[Map[String, String], String]
@@ -449,7 +450,11 @@ func bootstrapCodegen3Generate(
         case Some(message) => Err("codegen3 IR verification: " + message)
         case None then
           let emitStarted = bootstrapTimingStart()
-          let generated = codegen3.GenerateFilesWithGoCallbackFields(optimized, goCallbackFields)
+          let generated = codegen3.GenerateFilesWithGoCallbacks(
+            optimized,
+            goCallbackFields,
+            goCallbackParams
+          )
           bootstrapCodegen3Profile("emit", importPath, emitStarted)
           generated
         end
@@ -487,6 +492,79 @@ func bootstrapCodegen3GoCallbackFields(
       )
     end
   )
+end
+
+# Go FFI call arguments need the same error-return arity that struct fields
+# already carry: a Go callback parameter may return `error` or
+# `(struct{}, error)`, and both normalize to Result[(), Error] in MyGO.  Keys
+# identify package functions and methods plus the parameter position so
+# codegen3 can wrap only the arguments that need a Go ABI adapter.
+func bootstrapCodegen3GoCallbackParams(
+  packages: Slice[typeinference2.GoPackageEntry]
+) -> Map[String, Int]
+  packages.Fold(
+    {} as Map[String, Int],
+    func(acc: Map[String, Int], pkg: typeinference2.GoPackageEntry) -> Map[String, Int]
+      let withFuncs = pkg.Funcs.Fold(
+        acc,
+        func(funcAcc: Map[String, Int], fn: typeinference2.GoFuncSignature) -> Map[String, Int]
+          addGoCallbackParams(
+            funcAcc,
+            "func::" + pkg.Path + "::" + fn.Name + "::",
+            fn.Params,
+            0,
+            pkg
+          )
+        end
+      )
+      pkg.Types.Fold(
+        withFuncs,
+        func(typeAcc: Map[String, Int], typ: typeinference2.GoTypeSignature) -> Map[String, Int]
+          typ.Methods.Fold(
+            typeAcc,
+            func(
+              methodAcc: Map[String, Int],
+              method: typeinference2.GoFuncSignature
+            ) -> Map[String, Int]
+              addGoCallbackParams(
+                methodAcc,
+                "method::" + pkg.Path + "::" + typ.TypeName + "::" + method.Name + "::",
+                method.Params,
+                0,
+                pkg
+              )
+            end
+          )
+        end
+      )
+    end
+  )
+end
+
+func addGoCallbackParams(
+  out: Map[String, Int],
+  prefix: String,
+  params: Slice[String],
+  index: Int,
+  pkg: typeinference2.GoPackageEntry
+) -> Map[String, Int]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) then
+        let arity = typeinference2.GoCallbackErrorReturnArity(param, pkg)
+        if arity == 0 then
+          addGoCallbackParams(out, prefix, params, index + 1, pkg)
+        else
+          var next = out
+          next.Set(prefix + index.ToString(), arity)
+          addGoCallbackParams(next, prefix, params, index + 1, pkg)
+        end
+      end
+      case None => addGoCallbackParams(out, prefix, params, index + 1, pkg)
+    end
+  end
 end
 
 func bootstrapCodegen3EnumTags(
@@ -842,6 +920,7 @@ func bootstrapCodegen3Files(
     info.MyGoPackages,
     bootstrapCodegen3CanonicalPackages(state),
     bootstrapCodegen3GoCallbackFields(info.GoPackages),
+    bootstrapCodegen3GoCallbackParams(info.GoPackages),
     info.TypedDeclSources.Len() > 0,
     state.OptimizationLevel
   )

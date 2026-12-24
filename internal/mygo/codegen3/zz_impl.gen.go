@@ -284,7 +284,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line impl.mygo:405:6*/	if kind == ir3.CallKind__Dictionary__Ctor() {
  /*line impl.mygo:406:5*/		return Err[goast.Expr, string](locatedDictionaryError(expr.Pos, dictionaryKeyText(callee)))
  /*line impl.mygo:405:3*/	} else {
- /*line impl.mygo:408:5*/		return applyExprGo(expr, callee, args)
+ /*line impl.mygo:408:5*/		return applyExprGo(expr, callee, args, kind)
  /*line zz_impl.gen.go:288:1*/	}
 }
  /*line impl.mygo:412:1*/func locatedDictionaryError(pos ast2.SourcePos, key string) string {
