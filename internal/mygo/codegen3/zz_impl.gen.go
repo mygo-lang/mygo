@@ -411,7 +411,7 @@ func __mygo_mt_codegen3_dynamicAdaptersForMethods(__mygo_mt_p0 ir3.ImplData, __m
  /*line impl.mygo:155:15*/									stem := implSymbol(__mygo_mt_p0)
 									adapterName := codegen2.DynamicAdapterSymbol(stem, __mygo_mt_p1, __mygo_match___mygo_expr_1.F0.Name)
  /*line impl.mygo:157:28*/									var __mygo_expr_5 Result[goast.Decl, error]
-									__mygo_expr_6, __mygo_expr_4 := goast.DynamicAdapterDecl(adapterName, __mygo_match___mygo_expr_1.F0.TypeParams, goParamNames(__mygo_match___mygo_expr_1.F0.Params, 0, []string{}), paramTypes(__mygo_match___mygo_expr_1.F0.Params, 0, []string{}), __mygo_match___mygo_expr_3.F0, ir3.GoTypeString(__mygo_mt_p2, []string{}), codegen2.ImplMethodSymbol(stem, __mygo_match___mygo_expr_1.F0.Name), __mygo_match___mygo_expr_1.F0.TypeParams, goReturnTypes(__mygo_match___mygo_expr_1.F0.Results, 0, []string{}))
+									__mygo_expr_6, __mygo_expr_4 := goast.DynamicAdapterDecl(adapterName, __mygo_match___mygo_expr_1.F0.TypeParams, goParamNames(__mygo_match___mygo_expr_1.F0.Params, 0, []string{}), paramTypesWith(__mygo_match___mygo_expr_1.F0.Params, __mygo_match___mygo_expr_1.F0.TypeParams, 0, []string{}), __mygo_match___mygo_expr_3.F0, ir3.GoTypeString(__mygo_mt_p2, __mygo_match___mygo_expr_1.F0.TypeParams), codegen2.ImplMethodSymbol(stem, __mygo_match___mygo_expr_1.F0.Name), __mygo_match___mygo_expr_1.F0.TypeParams, goReturnTypesWith(__mygo_match___mygo_expr_1.F0.Results, __mygo_match___mygo_expr_1.F0.TypeParams, 0, []string{}))
 									if __mygo_expr_4 != nil {
 										__mygo_expr_5 = Err[goast.Decl, error](__mygo_expr_4)
 									} else {

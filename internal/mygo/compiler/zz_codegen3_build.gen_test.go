@@ -530,7 +530,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line zz_codegen3_build.gen_test.go:530:1*/	} else {
  /*line codegen3_build_test.mygo:303:3*/		if __mygo_match___mygo_expr_5, ok := __mygo_expr_4.(Result__Ok[string, error]); ok {
 			want := filepath.Join(output, "internal", "pkg")
- /*line codegen3_build_test.mygo:737:3*/			if __mygo_match___mygo_expr_5.F0 != want {
+ /*line codegen3_build_test.mygo:782:3*/			if __mygo_match___mygo_expr_5.F0 != want {
  /*line codegen3_build_test.mygo:307:28*/				t.Fatalf("module package output = %q, want %q", __mygo_match___mygo_expr_5.F0, want)
  /*line codegen3_build_test.mygo:303:3*/			} else {
  /*line zz_codegen3_build.gen_test.go:536:1*/			}
@@ -635,7 +635,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_build_test.mygo:364:26*/				t.Fatal(__mygo_match___mygo_expr_30.F0)
  /*line zz_codegen3_build.gen_test.go:636:1*/			} else {
  /*line codegen3_build_test.mygo:363:7*/				if __mygo_match___mygo_expr_29, ok := __mygo_expr_28.(Result__Ok[string, error]); ok {
- /*line codegen3_build_test.mygo:845:3*/					if __mygo_match___mygo_expr_27.F0 == __mygo_match___mygo_expr_29.F0 {
+ /*line codegen3_build_test.mygo:890:3*/					if __mygo_match___mygo_expr_27.F0 == __mygo_match___mygo_expr_29.F0 {
  /*line codegen3_build_test.mygo:367:13*/						t.Fatalf("distinct module paths collided at %q", __mygo_match___mygo_expr_27.F0)
  /*line codegen3_build_test.mygo:363:7*/					} else {
  /*line zz_codegen3_build.gen_test.go:641:1*/					}
@@ -961,266 +961,286 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_build_test.mygo:729:3*/	assertNoGeneratedSources(t, dir)
 	return
  /*line zz_codegen3_build.gen_test.go:963:1*/}
- /*line codegen3_build_test.mygo:732:1*/func TestSyncBootstrapWithOptionsSelectsCodegen3(t *testing.T) {
+ /*line codegen3_build_test.mygo:732:1*/func TestCodegen3ImportedEnumConstructorsInClosures(t *testing.T) {
 	dir := t.TempDir()
  /*line codegen3_build_test.mygo:734:3*/	t.Setenv("MYGO_CACHE", t.TempDir())
- /*line codegen3_build_test.mygo:735:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/codegen3-sync\n\ngo 1.24\n")
- /*line codegen3_build_test.mygo:736:3*/	writeFixture(t, dir, "main.mygo", "package main\n\nfunc main() -> ()\n  ()\nend\n")
- /*line codegen3_build_test.mygo:737:3*/	__mygo_expr_0 := codegen3NewBuildRoot()
+ /*line codegen3_build_test.mygo:735:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/enum-closure\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:736:3*/	writeFixture(t, dir, "dep/dep.mygo", "package dep\n\nenum E\n  Value(Int)\n  Empty\nend\n")
+ /*line codegen3_build_test.mygo:737:3*/	writeFixture(t, dir, "app/app.mygo", "package app\n\nimport dep \"example.invalid/enum-closure/dep\"\n\nfunc Direct(value: Int) -> dep.E\n  dep.E.Value(value)\nend\n\nfunc Closure() -> func(Int) -> dep.E\n  func(value: Int) -> dep.E\n    dep.E.Value(value)\n  end\nend\n\nfunc Empty() -> func() -> dep.E\n  func() -> dep.E\n    dep.E.Empty\n  end\nend\n")
+ /*line codegen3_build_test.mygo:757:3*/	writeFixture(t, dir, "app/app_test.go", "package app\nimport \"testing\"\nfunc TestConstructors(t *testing.T) {\n  if Direct(3).Value.F0 != 3 || Closure()(4).Value.F0 != 4 { t.Fatal(\"non-generic constructor\") }\n  if Empty()().Tag != 2 { t.Fatal(\"nullary constructor\") }\n}\n")
+ /*line codegen3_build_test.mygo:764:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each([]int{0, 1, 2}, func(level int) {
+ /*line codegen3_build_test.mygo:765:5*/		__mygo_expr_0 := buildCodegen3(dir, PipelineOptions{Codegen3: true, OptimizationLevel: level, IR3Dump: "", EmitDir: "", NoPrelude: true}, true, []string{"./app"})
+		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[struct{}, error]); ok {
+ /*line codegen3_build_test.mygo:771:24*/			t.Fatalf("imported enum constructors at O%d: %v", level, __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:765:5*/		} else {
+			if _, ok := __mygo_expr_0.(Result__Ok[struct{}, error]); ok {
+			} else {
+ /*line zz_codegen3_build.gen_test.go:978:1*/			}
+		}
+ /*line codegen3_build_test.mygo:765:5*/		return
+ /*line zz_codegen3_build.gen_test.go:981:1*/	})
+ /*line codegen3_build_test.mygo:764:3*/	return
+ /*line zz_codegen3_build.gen_test.go:983:1*/}
+ /*line codegen3_build_test.mygo:777:1*/func TestSyncBootstrapWithOptionsSelectsCodegen3(t *testing.T) {
+	dir := t.TempDir()
+ /*line codegen3_build_test.mygo:779:3*/	t.Setenv("MYGO_CACHE", t.TempDir())
+ /*line codegen3_build_test.mygo:780:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/codegen3-sync\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:781:3*/	writeFixture(t, dir, "main.mygo", "package main\n\nfunc main() -> ()\n  ()\nend\n")
+ /*line codegen3_build_test.mygo:782:3*/	__mygo_expr_0 := codegen3NewBuildRoot()
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
- /*line codegen3_build_test.mygo:738:22*/		t.Fatalf("build root: %v", __mygo_match___mygo_expr_5.F0)
- /*line zz_codegen3_build.gen_test.go:972:1*/	} else {
- /*line codegen3_build_test.mygo:737:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_build_test.mygo:783:22*/		t.Fatalf("build root: %v", __mygo_match___mygo_expr_5.F0)
+ /*line zz_codegen3_build.gen_test.go:992:1*/	} else {
+ /*line codegen3_build_test.mygo:782:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
 			manifest := filepath.Join(__mygo_match___mygo_expr_1.F0, "manifest.jsonl")
- /*line codegen3_build_test.mygo:741:7*/			__mygo_expr_2 := syncBootstrapMyGO3NoPrelude(dir, 0, __mygo_match___mygo_expr_1.F0, manifest, "")
+ /*line codegen3_build_test.mygo:786:7*/			__mygo_expr_2 := syncBootstrapMyGO3NoPrelude(dir, 0, __mygo_match___mygo_expr_1.F0, manifest, "")
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[[]string, error]); ok {
- /*line codegen3_build_test.mygo:742:26*/				t.Fatalf("codegen3 sync: %v", __mygo_match___mygo_expr_4.F0)
- /*line zz_codegen3_build.gen_test.go:978:1*/			} else {
- /*line codegen3_build_test.mygo:741:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[[]string, error]); ok {
- /*line codegen3_build_test.mygo:744:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
- /*line codegen3_build_test.mygo:745:13*/						t.Fatal("codegen3 sync produced no files")
- /*line codegen3_build_test.mygo:744:11*/					} else {
- /*line zz_codegen3_build.gen_test.go:983:1*/					}
- /*line codegen3_build_test.mygo:747:11*/					MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_3.F0, func(path string) {
- /*line codegen3_build_test.mygo:748:13*/						if !strings.Contains(path, codegen3CacheRootPath()) {
- /*line codegen3_build_test.mygo:749:15*/							t.Fatalf("codegen3 wrote %q outside the cache root %s", path, codegen3CacheRootPath())
+ /*line codegen3_build_test.mygo:787:26*/				t.Fatalf("codegen3 sync: %v", __mygo_match___mygo_expr_4.F0)
+ /*line zz_codegen3_build.gen_test.go:998:1*/			} else {
+ /*line codegen3_build_test.mygo:786:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[[]string, error]); ok {
+ /*line codegen3_build_test.mygo:789:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) == 0 {
+ /*line codegen3_build_test.mygo:790:13*/						t.Fatal("codegen3 sync produced no files")
+ /*line codegen3_build_test.mygo:789:11*/					} else {
+ /*line zz_codegen3_build.gen_test.go:1003:1*/					}
+ /*line codegen3_build_test.mygo:792:11*/					MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(__mygo_match___mygo_expr_3.F0, func(path string) {
+ /*line codegen3_build_test.mygo:793:13*/						if !strings.Contains(path, codegen3CacheRootPath()) {
+ /*line codegen3_build_test.mygo:794:15*/							t.Fatalf("codegen3 wrote %q outside the cache root %s", path, codegen3CacheRootPath())
 							return
- /*line codegen3_build_test.mygo:748:13*/						} else {
+ /*line codegen3_build_test.mygo:793:13*/						} else {
 							return
- /*line zz_codegen3_build.gen_test.go:990:1*/						}
+ /*line zz_codegen3_build.gen_test.go:1010:1*/						}
 					})
- /*line codegen3_build_test.mygo:741:7*/				} else {
- /*line zz_codegen3_build.gen_test.go:993:1*/				}
+ /*line codegen3_build_test.mygo:786:7*/				} else {
+ /*line zz_codegen3_build.gen_test.go:1013:1*/				}
 			}
- /*line codegen3_build_test.mygo:754:15*/			os.RemoveAll(__mygo_match___mygo_expr_1.F0)
- /*line codegen3_build_test.mygo:737:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:997:1*/		}
-	}
- /*line codegen3_build_test.mygo:757:3*/	if codegen3FileExists(filepath.Join(dir, "build")) {
- /*line codegen3_build_test.mygo:758:5*/		t.Fatal("codegen3 created a project-local build directory")
- /*line codegen3_build_test.mygo:757:3*/	} else {
- /*line zz_codegen3_build.gen_test.go:1002:1*/	}
- /*line codegen3_build_test.mygo:760:3*/	if codegen3CachedFile(t, "zz_main.gen.go") == "" {
- /*line codegen3_build_test.mygo:761:5*/		t.Fatal("expected zz_main.gen.go in the codegen3 cache")
- /*line codegen3_build_test.mygo:760:3*/	} else {
- /*line zz_codegen3_build.gen_test.go:1006:1*/	}
- /*line codegen3_build_test.mygo:763:3*/	__mygo_expr_6 := syncBootstrapMyGONoPrelude(dir)
-	if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Result__Err[[]string, error]); ok {
- /*line codegen3_build_test.mygo:764:22*/		t.Fatalf("codegen2 sync: %v", __mygo_match___mygo_expr_7.F0)
- /*line codegen3_build_test.mygo:763:3*/	} else {
-		if _, ok := __mygo_expr_6.(Result__Ok[[]string, error]); ok {
-			if !codegen3FileExists(filepath.Join(dir, "zz_main.gen.go")) {
- /*line codegen3_build_test.mygo:767:9*/				t.Fatal("default backend did not write beside the source")
- /*line codegen3_build_test.mygo:763:3*/			} else {
- /*line zz_codegen3_build.gen_test.go:1015:1*/			}
- /*line codegen3_build_test.mygo:763:3*/		} else {
+ /*line codegen3_build_test.mygo:799:15*/			os.RemoveAll(__mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:782:3*/		} else {
  /*line zz_codegen3_build.gen_test.go:1017:1*/		}
 	}
- /*line codegen3_build_test.mygo:763:3*/	return
- /*line zz_codegen3_build.gen_test.go:1020:1*/}
- /*line codegen3_build_test.mygo:773:1*/func TestCodegen3RemainsOptInAndRollsBackToLegacyABI(t *testing.T) {
+ /*line codegen3_build_test.mygo:802:3*/	if codegen3FileExists(filepath.Join(dir, "build")) {
+ /*line codegen3_build_test.mygo:803:5*/		t.Fatal("codegen3 created a project-local build directory")
+ /*line codegen3_build_test.mygo:802:3*/	} else {
+ /*line zz_codegen3_build.gen_test.go:1022:1*/	}
+ /*line codegen3_build_test.mygo:805:3*/	if codegen3CachedFile(t, "zz_main.gen.go") == "" {
+ /*line codegen3_build_test.mygo:806:5*/		t.Fatal("expected zz_main.gen.go in the codegen3 cache")
+ /*line codegen3_build_test.mygo:805:3*/	} else {
+ /*line zz_codegen3_build.gen_test.go:1026:1*/	}
+ /*line codegen3_build_test.mygo:808:3*/	__mygo_expr_6 := syncBootstrapMyGONoPrelude(dir)
+	if __mygo_match___mygo_expr_7, ok := __mygo_expr_6.(Result__Err[[]string, error]); ok {
+ /*line codegen3_build_test.mygo:809:22*/		t.Fatalf("codegen2 sync: %v", __mygo_match___mygo_expr_7.F0)
+ /*line codegen3_build_test.mygo:808:3*/	} else {
+		if _, ok := __mygo_expr_6.(Result__Ok[[]string, error]); ok {
+			if !codegen3FileExists(filepath.Join(dir, "zz_main.gen.go")) {
+ /*line codegen3_build_test.mygo:812:9*/				t.Fatal("default backend did not write beside the source")
+ /*line codegen3_build_test.mygo:808:3*/			} else {
+ /*line zz_codegen3_build.gen_test.go:1035:1*/			}
+ /*line codegen3_build_test.mygo:808:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1037:1*/		}
+	}
+ /*line codegen3_build_test.mygo:808:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1040:1*/}
+ /*line codegen3_build_test.mygo:818:1*/func TestCodegen3RemainsOptInAndRollsBackToLegacyABI(t *testing.T) {
 	dir := t.TempDir()
 	cache := t.TempDir()
- /*line codegen3_build_test.mygo:776:3*/	t.Setenv("MYGO_CACHE", cache)
- /*line codegen3_build_test.mygo:777:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/codegen3-rollback\n\ngo 1.24\n")
- /*line codegen3_build_test.mygo:778:3*/	writeFixture(t, dir, "main.mygo", "package main\nenum Color\n  Red\n  Blue\nend\nfunc main() -> ()\n  let _ = Color.Red\n  ()\nend\n")
- /*line codegen3_build_test.mygo:773:1*/	gocache := t.TempDir()
+ /*line codegen3_build_test.mygo:821:3*/	t.Setenv("MYGO_CACHE", cache)
+ /*line codegen3_build_test.mygo:822:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/codegen3-rollback\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:823:3*/	writeFixture(t, dir, "main.mygo", "package main\nenum Color\n  Red\n  Blue\nend\nfunc main() -> ()\n  let _ = Color.Red\n  ()\nend\n")
+ /*line codegen3_build_test.mygo:818:1*/	gocache := t.TempDir()
 	defaultBinary := filepath.Join(dir, "default-app")
- /*line codegen3_build_test.mygo:795:3*/	__mygo_expr_0 := syncBootstrapMyGONoPrelude(dir)
+ /*line codegen3_build_test.mygo:840:3*/	__mygo_expr_0 := syncBootstrapMyGONoPrelude(dir)
 	if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[[]string, error]); ok {
- /*line codegen3_build_test.mygo:796:22*/		t.Fatalf("default codegen2 sync: %v", __mygo_match___mygo_expr_1.F0)
- /*line codegen3_build_test.mygo:795:3*/	} else {
+ /*line codegen3_build_test.mygo:841:22*/		t.Fatalf("default codegen2 sync: %v", __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:840:3*/	} else {
 		if _, ok := __mygo_expr_0.(Result__Ok[[]string, error]); ok {
 		} else {
- /*line zz_codegen3_build.gen_test.go:1035:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1055:1*/		}
 	}
- /*line codegen3_build_test.mygo:773:1*/	generatedPath := filepath.Join(dir, "zz_main.gen.go")
- /*line codegen3_build_test.mygo:800:3*/	var __mygo_expr_3 Result[[]byte, error]
+ /*line codegen3_build_test.mygo:818:1*/	generatedPath := filepath.Join(dir, "zz_main.gen.go")
+ /*line codegen3_build_test.mygo:845:3*/	var __mygo_expr_3 Result[[]byte, error]
 	__mygo_expr_4, __mygo_expr_2 := os.ReadFile(generatedPath)
 	if __mygo_expr_2 != nil {
 		__mygo_expr_3 = Err[[]byte, error](__mygo_expr_2)
 	} else {
 		__mygo_expr_3 = Ok[[]byte, error](__mygo_expr_4)
- /*line zz_codegen3_build.gen_test.go:1044:1*/	}
- /*line codegen3_build_test.mygo:800:3*/	__mygo_expr_5 := __mygo_expr_3
+ /*line zz_codegen3_build.gen_test.go:1064:1*/	}
+ /*line codegen3_build_test.mygo:845:3*/	__mygo_expr_5 := __mygo_expr_3
 	if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Err[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:801:22*/		t.Fatal(__mygo_match___mygo_expr_7.F0)
- /*line zz_codegen3_build.gen_test.go:1048:1*/	} else {
- /*line codegen3_build_test.mygo:800:3*/		if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Ok[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:803:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_6.F0), "type Color interface") {
- /*line codegen3_build_test.mygo:804:9*/				t.Fatal("default backend did not emit the legacy interface ABI")
- /*line codegen3_build_test.mygo:800:3*/			} else {
- /*line zz_codegen3_build.gen_test.go:1053:1*/			}
- /*line codegen3_build_test.mygo:800:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:1055:1*/		}
+ /*line codegen3_build_test.mygo:846:22*/		t.Fatal(__mygo_match___mygo_expr_7.F0)
+ /*line zz_codegen3_build.gen_test.go:1068:1*/	} else {
+ /*line codegen3_build_test.mygo:845:3*/		if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Ok[[]byte, error]); ok {
+ /*line codegen3_build_test.mygo:848:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_6.F0), "type Color interface") {
+ /*line codegen3_build_test.mygo:849:9*/				t.Fatal("default backend did not emit the legacy interface ABI")
+ /*line codegen3_build_test.mygo:845:3*/			} else {
+ /*line zz_codegen3_build.gen_test.go:1073:1*/			}
+ /*line codegen3_build_test.mygo:845:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1075:1*/		}
 	}
- /*line codegen3_build_test.mygo:808:3*/	runCodegen3FixtureGoBuild(t, dir, gocache, defaultBinary)
- /*line codegen3_build_test.mygo:809:3*/	var __mygo_expr_9 Result[struct{}, error]
+ /*line codegen3_build_test.mygo:853:3*/	runCodegen3FixtureGoBuild(t, dir, gocache, defaultBinary)
+ /*line codegen3_build_test.mygo:854:3*/	var __mygo_expr_9 Result[struct{}, error]
 	__mygo_expr_8 := os.Remove(generatedPath)
 	if __mygo_expr_8 != nil {
 		__mygo_expr_9 = Err[struct{}, error](__mygo_expr_8)
 	} else {
 		__mygo_expr_9 = Ok[struct{}, error](struct {
- /*line zz_codegen3_build.gen_test.go:1064:1*/		}{})
+ /*line zz_codegen3_build.gen_test.go:1084:1*/		}{})
 	}
- /*line codegen3_build_test.mygo:809:3*/	__mygo_expr_10 := __mygo_expr_9
+ /*line codegen3_build_test.mygo:854:3*/	__mygo_expr_10 := __mygo_expr_9
 	if __mygo_match___mygo_expr_11, ok := __mygo_expr_10.(Result__Err[struct{}, error]); ok {
- /*line codegen3_build_test.mygo:810:22*/		t.Fatal(__mygo_match___mygo_expr_11.F0)
- /*line codegen3_build_test.mygo:809:3*/	} else {
- /*line zz_codegen3_build.gen_test.go:1070:1*/	}
- /*line codegen3_build_test.mygo:773:1*/	codegen3Binary := filepath.Join(dir, "codegen3-app")
- /*line codegen3_build_test.mygo:814:3*/	__mygo_expr_12 := buildCodegen3(dir, PipelineOptions{Codegen3: true, OptimizationLevel: 2, IR3Dump: "", EmitDir: "", NoPrelude: true}, false, []string{"-buildvcs=false", "-o", codegen3Binary})
+ /*line codegen3_build_test.mygo:855:22*/		t.Fatal(__mygo_match___mygo_expr_11.F0)
+ /*line codegen3_build_test.mygo:854:3*/	} else {
+ /*line zz_codegen3_build.gen_test.go:1090:1*/	}
+ /*line codegen3_build_test.mygo:818:1*/	codegen3Binary := filepath.Join(dir, "codegen3-app")
+ /*line codegen3_build_test.mygo:859:3*/	__mygo_expr_12 := buildCodegen3(dir, PipelineOptions{Codegen3: true, OptimizationLevel: 2, IR3Dump: "", EmitDir: "", NoPrelude: true}, false, []string{"-buildvcs=false", "-o", codegen3Binary})
 	if __mygo_match___mygo_expr_13, ok := __mygo_expr_12.(Result__Err[struct{}, error]); ok {
- /*line codegen3_build_test.mygo:826:22*/		t.Fatalf("explicit codegen3 build: %v", __mygo_match___mygo_expr_13.F0)
- /*line codegen3_build_test.mygo:814:3*/	} else {
+ /*line codegen3_build_test.mygo:871:22*/		t.Fatalf("explicit codegen3 build: %v", __mygo_match___mygo_expr_13.F0)
+ /*line codegen3_build_test.mygo:859:3*/	} else {
 		if _, ok := __mygo_expr_12.(Result__Ok[struct{}, error]); ok {
 		} else {
- /*line zz_codegen3_build.gen_test.go:1078:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1098:1*/		}
 	}
- /*line codegen3_build_test.mygo:829:3*/	if codegen3FileExists(generatedPath) {
- /*line codegen3_build_test.mygo:830:5*/		t.Fatal("explicit codegen3 build wrote generated Go into the source tree")
- /*line codegen3_build_test.mygo:829:3*/	} else {
- /*line zz_codegen3_build.gen_test.go:1083:1*/	}
- /*line codegen3_build_test.mygo:832:3*/	var __mygo_expr_15 Result[[]byte, error]
+ /*line codegen3_build_test.mygo:874:3*/	if codegen3FileExists(generatedPath) {
+ /*line codegen3_build_test.mygo:875:5*/		t.Fatal("explicit codegen3 build wrote generated Go into the source tree")
+ /*line codegen3_build_test.mygo:874:3*/	} else {
+ /*line zz_codegen3_build.gen_test.go:1103:1*/	}
+ /*line codegen3_build_test.mygo:877:3*/	var __mygo_expr_15 Result[[]byte, error]
 	__mygo_expr_16, __mygo_expr_14 := os.ReadFile(codegen3CachedFile(t, "zz_main.gen.go"))
 	if __mygo_expr_14 != nil {
 		__mygo_expr_15 = Err[[]byte, error](__mygo_expr_14)
 	} else {
 		__mygo_expr_15 = Ok[[]byte, error](__mygo_expr_16)
- /*line zz_codegen3_build.gen_test.go:1090:1*/	}
- /*line codegen3_build_test.mygo:832:3*/	__mygo_expr_17 := __mygo_expr_15
+ /*line zz_codegen3_build.gen_test.go:1110:1*/	}
+ /*line codegen3_build_test.mygo:877:3*/	__mygo_expr_17 := __mygo_expr_15
 	if __mygo_match___mygo_expr_19, ok := __mygo_expr_17.(Result__Err[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:833:22*/		t.Fatal(__mygo_match___mygo_expr_19.F0)
- /*line zz_codegen3_build.gen_test.go:1094:1*/	} else {
- /*line codegen3_build_test.mygo:832:3*/		if __mygo_match___mygo_expr_18, ok := __mygo_expr_17.(Result__Ok[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:835:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_18.F0), "type Color struct") || strings.Contains(string(__mygo_match___mygo_expr_18.F0), "type Color interface") {
- /*line codegen3_build_test.mygo:837:9*/				t.Fatal("codegen3 cache did not use the canonical ABI")
- /*line codegen3_build_test.mygo:832:3*/			} else {
- /*line zz_codegen3_build.gen_test.go:1099:1*/			}
- /*line codegen3_build_test.mygo:832:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:1101:1*/		}
+ /*line codegen3_build_test.mygo:878:22*/		t.Fatal(__mygo_match___mygo_expr_19.F0)
+ /*line zz_codegen3_build.gen_test.go:1114:1*/	} else {
+ /*line codegen3_build_test.mygo:877:3*/		if __mygo_match___mygo_expr_18, ok := __mygo_expr_17.(Result__Ok[[]byte, error]); ok {
+ /*line codegen3_build_test.mygo:880:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_18.F0), "type Color struct") || strings.Contains(string(__mygo_match___mygo_expr_18.F0), "type Color interface") {
+ /*line codegen3_build_test.mygo:882:9*/				t.Fatal("codegen3 cache did not use the canonical ABI")
+ /*line codegen3_build_test.mygo:877:3*/			} else {
+ /*line zz_codegen3_build.gen_test.go:1119:1*/			}
+ /*line codegen3_build_test.mygo:877:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1121:1*/		}
 	}
- /*line codegen3_build_test.mygo:841:3*/	__mygo_expr_20 := syncBootstrapMyGONoPrelude(dir)
+ /*line codegen3_build_test.mygo:886:3*/	__mygo_expr_20 := syncBootstrapMyGONoPrelude(dir)
 	if __mygo_match___mygo_expr_21, ok := __mygo_expr_20.(Result__Err[[]string, error]); ok {
- /*line codegen3_build_test.mygo:842:22*/		t.Fatalf("rollback codegen2 sync: %v", __mygo_match___mygo_expr_21.F0)
- /*line codegen3_build_test.mygo:841:3*/	} else {
+ /*line codegen3_build_test.mygo:887:22*/		t.Fatalf("rollback codegen2 sync: %v", __mygo_match___mygo_expr_21.F0)
+ /*line codegen3_build_test.mygo:886:3*/	} else {
 		if _, ok := __mygo_expr_20.(Result__Ok[[]string, error]); ok {
 		} else {
- /*line zz_codegen3_build.gen_test.go:1109:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1129:1*/		}
 	}
- /*line codegen3_build_test.mygo:845:3*/	var __mygo_expr_23 Result[[]byte, error]
+ /*line codegen3_build_test.mygo:890:3*/	var __mygo_expr_23 Result[[]byte, error]
 	__mygo_expr_24, __mygo_expr_22 := os.ReadFile(generatedPath)
 	if __mygo_expr_22 != nil {
 		__mygo_expr_23 = Err[[]byte, error](__mygo_expr_22)
 	} else {
 		__mygo_expr_23 = Ok[[]byte, error](__mygo_expr_24)
- /*line zz_codegen3_build.gen_test.go:1117:1*/	}
- /*line codegen3_build_test.mygo:845:3*/	__mygo_expr_25 := __mygo_expr_23
+ /*line zz_codegen3_build.gen_test.go:1137:1*/	}
+ /*line codegen3_build_test.mygo:890:3*/	__mygo_expr_25 := __mygo_expr_23
 	if __mygo_match___mygo_expr_27, ok := __mygo_expr_25.(Result__Err[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:846:22*/		t.Fatal(__mygo_match___mygo_expr_27.F0)
- /*line zz_codegen3_build.gen_test.go:1121:1*/	} else {
- /*line codegen3_build_test.mygo:845:3*/		if __mygo_match___mygo_expr_26, ok := __mygo_expr_25.(Result__Ok[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:848:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_26.F0), "type Color interface") {
- /*line codegen3_build_test.mygo:849:9*/				t.Fatal("rollback did not restore the legacy interface ABI")
- /*line codegen3_build_test.mygo:845:3*/			} else {
- /*line zz_codegen3_build.gen_test.go:1126:1*/			}
- /*line codegen3_build_test.mygo:845:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:1128:1*/		}
+ /*line codegen3_build_test.mygo:891:22*/		t.Fatal(__mygo_match___mygo_expr_27.F0)
+ /*line zz_codegen3_build.gen_test.go:1141:1*/	} else {
+ /*line codegen3_build_test.mygo:890:3*/		if __mygo_match___mygo_expr_26, ok := __mygo_expr_25.(Result__Ok[[]byte, error]); ok {
+ /*line codegen3_build_test.mygo:893:11*/			if !strings.Contains(string(__mygo_match___mygo_expr_26.F0), "type Color interface") {
+ /*line codegen3_build_test.mygo:894:9*/				t.Fatal("rollback did not restore the legacy interface ABI")
+ /*line codegen3_build_test.mygo:890:3*/			} else {
+ /*line zz_codegen3_build.gen_test.go:1146:1*/			}
+ /*line codegen3_build_test.mygo:890:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1148:1*/		}
 	}
- /*line codegen3_build_test.mygo:853:3*/	runCodegen3FixtureGoBuild(t, dir, gocache, filepath.Join(dir, "rollback-app"))
+ /*line codegen3_build_test.mygo:898:3*/	runCodegen3FixtureGoBuild(t, dir, gocache, filepath.Join(dir, "rollback-app"))
 	return
- /*line zz_codegen3_build.gen_test.go:1132:1*/}
- /*line codegen3_build_test.mygo:856:1*/func runCodegen3FixtureGoBuild(t *testing.T, dir string, gocache string, output string) {
- /*line codegen3_build_test.mygo:862:3*/	t.Helper()
- /*line codegen3_build_test.mygo:856:1*/	command := exec.Command("go", "build", "-buildvcs=false", "-o", output, ".")
+ /*line zz_codegen3_build.gen_test.go:1152:1*/}
+ /*line codegen3_build_test.mygo:901:1*/func runCodegen3FixtureGoBuild(t *testing.T, dir string, gocache string, output string) {
+ /*line codegen3_build_test.mygo:907:3*/	t.Helper()
+ /*line codegen3_build_test.mygo:901:1*/	command := exec.Command("go", "build", "-buildvcs=false", "-o", output, ".")
 	command.Dir = dir
 	command.Env = MygoIT9ISequenceFN14SliceISequenceGN1TEGN5SliceGN1TEN1TEM6Concat(os.Environ(), []string{"GOCACHE=" + gocache})
- /*line codegen3_build_test.mygo:866:3*/	var __mygo_expr_1 Result[[]byte, error]
+ /*line codegen3_build_test.mygo:911:3*/	var __mygo_expr_1 Result[[]byte, error]
 	__mygo_expr_2, __mygo_expr_0 := command.CombinedOutput()
 	if __mygo_expr_0 != nil {
 		__mygo_expr_1 = Err[[]byte, error](__mygo_expr_0)
 	} else {
 		__mygo_expr_1 = Ok[[]byte, error](__mygo_expr_2)
- /*line zz_codegen3_build.gen_test.go:1144:1*/	}
- /*line codegen3_build_test.mygo:866:3*/	__mygo_expr_3 := __mygo_expr_1
+ /*line zz_codegen3_build.gen_test.go:1164:1*/	}
+ /*line codegen3_build_test.mygo:911:3*/	__mygo_expr_3 := __mygo_expr_1
 	if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Result__Err[[]byte, error]); ok {
- /*line codegen3_build_test.mygo:867:22*/		t.Fatalf("fixture go build failed: %v", __mygo_match___mygo_expr_4.F0)
- /*line codegen3_build_test.mygo:866:3*/	} else {
+ /*line codegen3_build_test.mygo:912:22*/		t.Fatalf("fixture go build failed: %v", __mygo_match___mygo_expr_4.F0)
+ /*line codegen3_build_test.mygo:911:3*/	} else {
 		if _, ok := __mygo_expr_3.(Result__Ok[[]byte, error]); ok {
 			if !codegen3FileExists(output) {
- /*line codegen3_build_test.mygo:870:9*/				t.Fatal("fixture go build produced no binary")
- /*line codegen3_build_test.mygo:866:3*/			} else {
- /*line zz_codegen3_build.gen_test.go:1153:1*/			}
- /*line codegen3_build_test.mygo:866:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:1155:1*/		}
+ /*line codegen3_build_test.mygo:915:9*/				t.Fatal("fixture go build produced no binary")
+ /*line codegen3_build_test.mygo:911:3*/			} else {
+ /*line zz_codegen3_build.gen_test.go:1173:1*/			}
+ /*line codegen3_build_test.mygo:911:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1175:1*/		}
 	}
- /*line codegen3_build_test.mygo:866:3*/	return
- /*line zz_codegen3_build.gen_test.go:1158:1*/}
- /*line codegen3_build_test.mygo:876:1*/func TestCodegen3PackagePatternsSkipsFlagsAndValues(t *testing.T) {
+ /*line codegen3_build_test.mygo:911:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1178:1*/}
+ /*line codegen3_build_test.mygo:921:1*/func TestCodegen3PackagePatternsSkipsFlagsAndValues(t *testing.T) {
 	cases := []codegen3PatternCase{codegen3PatternCase{Name: "output and package", Args: []string{"-o", "out", "./cmd/mygo"}, Want: []string{"./cmd/mygo"}}, codegen3PatternCase{Name: "equals form", Args: []string{"-o=out", "./a"}, Want: []string{"./a"}}, codegen3PatternCase{Name: "several packages", Args: []string{"-tags", "x", "./a", "./b"}, Want: []string{"./a", "./b"}}, codegen3PatternCase{Name: "flags only", Args: []string{"-v"}, Want: []string{}}}
- /*line codegen3_build_test.mygo:894:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(cases, func(item codegen3PatternCase) {
- /*line codegen3_build_test.mygo:894:14*/		got := codegen3PackagePatterns(item.Args)
- /*line codegen3_build_test.mygo:896:5*/		if strings.Join(got, ",") != strings.Join(item.Want, ",") {
- /*line codegen3_build_test.mygo:897:7*/			t.Fatalf("%s: patterns = %v, want %v", item.Name, got, item.Want)
+ /*line codegen3_build_test.mygo:939:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each(cases, func(item codegen3PatternCase) {
+ /*line codegen3_build_test.mygo:939:14*/		got := codegen3PackagePatterns(item.Args)
+ /*line codegen3_build_test.mygo:941:5*/		if strings.Join(got, ",") != strings.Join(item.Want, ",") {
+ /*line codegen3_build_test.mygo:942:7*/			t.Fatalf("%s: patterns = %v, want %v", item.Name, got, item.Want)
 			return
- /*line codegen3_build_test.mygo:896:5*/		} else {
+ /*line codegen3_build_test.mygo:941:5*/		} else {
 			return
- /*line zz_codegen3_build.gen_test.go:1168:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1188:1*/		}
 	})
- /*line codegen3_build_test.mygo:894:3*/	return
- /*line zz_codegen3_build.gen_test.go:1171:1*/}
- /*line codegen3_build_test.mygo:902:1*/func TestCodegen3TargetDirsFollowsGoImports(t *testing.T) {
+ /*line codegen3_build_test.mygo:939:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1191:1*/}
+ /*line codegen3_build_test.mygo:947:1*/func TestCodegen3TargetDirsFollowsGoImports(t *testing.T) {
 	dir := t.TempDir()
- /*line codegen3_build_test.mygo:904:3*/	writeFixture(t, dir, "go.mod", "module example.com/scoped\n\ngo 1.24\n")
- /*line codegen3_build_test.mygo:905:3*/	writeFixture(t, dir, "main/main.go", "package main\n\nimport _ \"example.com/scoped/dep\"\n\nfunc main() {}\n")
- /*line codegen3_build_test.mygo:911:3*/	writeFixture(t, dir, "dep/dep.go", "package dep\n")
- /*line codegen3_build_test.mygo:912:3*/	writeFixture(t, dir, "dep/dep.mygo", "package dep\n")
- /*line codegen3_build_test.mygo:913:3*/	writeFixture(t, dir, "unused/unused.go", "package unused\n")
- /*line codegen3_build_test.mygo:914:3*/	writeFixture(t, dir, "unused/unused.mygo", "package unused\n")
- /*line codegen3_build_test.mygo:902:1*/	scratch := t.TempDir()
- /*line codegen3_build_test.mygo:916:3*/	__mygo_expr_0 := codegen3TestTemporaryModFile(dir, scratch)
+ /*line codegen3_build_test.mygo:949:3*/	writeFixture(t, dir, "go.mod", "module example.com/scoped\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:950:3*/	writeFixture(t, dir, "main/main.go", "package main\n\nimport _ \"example.com/scoped/dep\"\n\nfunc main() {}\n")
+ /*line codegen3_build_test.mygo:956:3*/	writeFixture(t, dir, "dep/dep.go", "package dep\n")
+ /*line codegen3_build_test.mygo:957:3*/	writeFixture(t, dir, "dep/dep.mygo", "package dep\n")
+ /*line codegen3_build_test.mygo:958:3*/	writeFixture(t, dir, "unused/unused.go", "package unused\n")
+ /*line codegen3_build_test.mygo:959:3*/	writeFixture(t, dir, "unused/unused.mygo", "package unused\n")
+ /*line codegen3_build_test.mygo:947:1*/	scratch := t.TempDir()
+ /*line codegen3_build_test.mygo:961:3*/	__mygo_expr_0 := codegen3TestTemporaryModFile(dir, scratch)
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[string, error]); ok {
- /*line codegen3_build_test.mygo:917:22*/		t.Fatalf("create test modfile: %v", __mygo_match___mygo_expr_5.F0)
- /*line zz_codegen3_build.gen_test.go:1184:1*/	} else {
- /*line codegen3_build_test.mygo:916:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
- /*line codegen3_build_test.mygo:919:7*/			__mygo_expr_2 := codegen3TargetDirs(dir, false, []string{"-o", "out", "./main"}, "", scratch, __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:962:22*/		t.Fatalf("create test modfile: %v", __mygo_match___mygo_expr_5.F0)
+ /*line zz_codegen3_build.gen_test.go:1204:1*/	} else {
+ /*line codegen3_build_test.mygo:961:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[string, error]); ok {
+ /*line codegen3_build_test.mygo:964:7*/			__mygo_expr_2 := codegen3TargetDirs(dir, false, []string{"-o", "out", "./main"}, "", scratch, __mygo_match___mygo_expr_1.F0)
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[[]string, error]); ok {
- /*line codegen3_build_test.mygo:920:26*/				t.Fatalf("codegen3TargetDirs: %v", __mygo_match___mygo_expr_4.F0)
- /*line zz_codegen3_build.gen_test.go:1189:1*/			} else {
- /*line codegen3_build_test.mygo:919:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[[]string, error]); ok {
- /*line codegen3_build_test.mygo:922:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) != 1 || filepath.Base(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, 0), "")) != "dep" {
- /*line codegen3_build_test.mygo:923:13*/						t.Fatalf("scoped dirs = %v, want only the imported dep package", __mygo_match___mygo_expr_3.F0)
- /*line codegen3_build_test.mygo:919:7*/					} else {
- /*line zz_codegen3_build.gen_test.go:1194:1*/					}
- /*line codegen3_build_test.mygo:919:7*/				} else {
- /*line zz_codegen3_build.gen_test.go:1196:1*/				}
+ /*line codegen3_build_test.mygo:965:26*/				t.Fatalf("codegen3TargetDirs: %v", __mygo_match___mygo_expr_4.F0)
+ /*line zz_codegen3_build.gen_test.go:1209:1*/			} else {
+ /*line codegen3_build_test.mygo:964:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[[]string, error]); ok {
+ /*line codegen3_build_test.mygo:967:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_3.F0) != 1 || filepath.Base(MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_match___mygo_expr_3.F0, 0), "")) != "dep" {
+ /*line codegen3_build_test.mygo:968:13*/						t.Fatalf("scoped dirs = %v, want only the imported dep package", __mygo_match___mygo_expr_3.F0)
+ /*line codegen3_build_test.mygo:964:7*/					} else {
+ /*line zz_codegen3_build.gen_test.go:1214:1*/					}
+ /*line codegen3_build_test.mygo:964:7*/				} else {
+ /*line zz_codegen3_build.gen_test.go:1216:1*/				}
 			}
- /*line codegen3_build_test.mygo:916:3*/		} else {
- /*line zz_codegen3_build.gen_test.go:1199:1*/		}
+ /*line codegen3_build_test.mygo:961:3*/		} else {
+ /*line zz_codegen3_build.gen_test.go:1219:1*/		}
 	}
- /*line codegen3_build_test.mygo:916:3*/	return
- /*line zz_codegen3_build.gen_test.go:1202:1*/}
- /*line codegen3_build_test.mygo:931:1*/func TestCodegen3TestCommandRunsExternalTestPackage(t *testing.T) {
+ /*line codegen3_build_test.mygo:961:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1222:1*/}
+ /*line codegen3_build_test.mygo:976:1*/func TestCodegen3TestCommandRunsExternalTestPackage(t *testing.T) {
 	dir := t.TempDir()
- /*line codegen3_build_test.mygo:933:3*/	t.Setenv("MYGO_CACHE", t.TempDir())
- /*line codegen3_build_test.mygo:934:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/exttest\n\ngo 1.24\n")
- /*line codegen3_build_test.mygo:935:3*/	writeFixture(t, dir, "lib.mygo", "package lib\n\nfunc Double(n: Int) -> Int\n  n * 2\nend\n")
- /*line codegen3_build_test.mygo:936:3*/	writeFixture(t, dir, "lib_test.mygo", "package lib_test\n\nimport testing \"go:testing\"\n\nfunc TestDouble(t: Ref[testing.T]) -> ()\n  if Double(2) != 4 then\n    t.Fatal(\"bad double\")\n  end\nend\n")
- /*line codegen3_build_test.mygo:942:3*/	__mygo_expr_0 := buildCodegen3(dir, PipelineOptions{Codegen3: true, OptimizationLevel: 2, IR3Dump: "", EmitDir: "", NoPrelude: true}, true, []string{})
+ /*line codegen3_build_test.mygo:978:3*/	t.Setenv("MYGO_CACHE", t.TempDir())
+ /*line codegen3_build_test.mygo:979:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/exttest\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:980:3*/	writeFixture(t, dir, "lib.mygo", "package lib\n\nfunc Double(n: Int) -> Int\n  n * 2\nend\n")
+ /*line codegen3_build_test.mygo:981:3*/	writeFixture(t, dir, "lib_test.mygo", "package lib_test\n\nimport testing \"go:testing\"\n\nfunc TestDouble(t: Ref[testing.T]) -> ()\n  if Double(2) != 4 then\n    t.Fatal(\"bad double\")\n  end\nend\n")
+ /*line codegen3_build_test.mygo:987:3*/	__mygo_expr_0 := buildCodegen3(dir, PipelineOptions{Codegen3: true, OptimizationLevel: 2, IR3Dump: "", EmitDir: "", NoPrelude: true}, true, []string{})
 	if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[struct{}, error]); ok {
- /*line codegen3_build_test.mygo:954:22*/		t.Fatalf("external test package: %v", __mygo_match___mygo_expr_1.F0)
- /*line codegen3_build_test.mygo:942:3*/	} else {
+ /*line codegen3_build_test.mygo:999:22*/		t.Fatalf("external test package: %v", __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:987:3*/	} else {
 		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, error]); ok {
 		} else {
- /*line zz_codegen3_build.gen_test.go:1215:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1235:1*/		}
 	}
- /*line codegen3_build_test.mygo:957:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each([]string{"zz_lib.gen_test.go", "lib.gen_test.go"}, func(name string) {
- /*line codegen3_build_test.mygo:958:5*/		if codegen3FileExists(filepath.Join(dir, name)) {
- /*line codegen3_build_test.mygo:959:7*/			t.Fatalf("generated test wrapper %s was written beside the source", name)
+ /*line codegen3_build_test.mygo:1002:3*/	MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Each([]string{"zz_lib.gen_test.go", "lib.gen_test.go"}, func(name string) {
+ /*line codegen3_build_test.mygo:1003:5*/		if codegen3FileExists(filepath.Join(dir, name)) {
+ /*line codegen3_build_test.mygo:1004:7*/			t.Fatalf("generated test wrapper %s was written beside the source", name)
 			return
- /*line codegen3_build_test.mygo:958:5*/		} else {
+ /*line codegen3_build_test.mygo:1003:5*/		} else {
 			return
- /*line zz_codegen3_build.gen_test.go:1223:1*/		}
+ /*line zz_codegen3_build.gen_test.go:1243:1*/		}
 	})
- /*line codegen3_build_test.mygo:957:3*/	return
- /*line zz_codegen3_build.gen_test.go:1226:1*/}
+ /*line codegen3_build_test.mygo:1002:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1246:1*/}

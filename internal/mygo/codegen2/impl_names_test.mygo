@@ -78,6 +78,7 @@ func TestBuildInstanceMethodTableNormalizesAnonymousImplFromImportedInterface(t:
     Alias: "contracts",
     Path: "example.com/contracts",
     Decls: [ast2.Decl.InterfaceDecl("Backend", ["A"], [])],
+    PretypedEnv: None,
     DynamicMetadataJSON: "",
     EnumIndex: None,
     ValueIndex: None,

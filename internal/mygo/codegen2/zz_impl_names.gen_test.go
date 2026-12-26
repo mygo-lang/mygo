@@ -52,7 +52,7 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line impl_names_test.mygo:74:1*/func TestBuildInstanceMethodTableNormalizesAnonymousImplFromImportedInterface(t *testing.T) {
  /*line impl_names_test.mygo:75:3*/	t.Helper()
  /*line impl_names_test.mygo:74:1*/	var decls []ast2.Decl = []ast2.Decl{implNamesDispatchImpl()}
-	packages := []typeinference2.MyGoPackageInfo{typeinference2.MyGoPackageInfo{Alias: "contracts", Path: "example.com/contracts", Decls: []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Backend", []string{"A"}, []ast2.FuncSig{})}, DynamicMetadataJSON: "", EnumIndex: None[map[string]typeinference2.EnumDeclIndexEntry](), ValueIndex: None[map[string]typeinference2.PackageValueIndexEntry]()}}
- /*line impl_names_test.mygo:85:3*/	assertDispatchSendEntry(t, BuildInstanceMethodTableAt(decls, "example.com/backends", packages))
+	packages := []typeinference2.MyGoPackageInfo{typeinference2.MyGoPackageInfo{Alias: "contracts", Path: "example.com/contracts", Decls: []ast2.Decl{ast2.Decl__InterfaceDecl__Ctor("Backend", []string{"A"}, []ast2.FuncSig{})}, PretypedEnv: None[[]typeinference2.EnvEntry](), DynamicMetadataJSON: "", EnumIndex: None[map[string]typeinference2.EnumDeclIndexEntry](), ValueIndex: None[map[string]typeinference2.PackageValueIndexEntry]()}}
+ /*line impl_names_test.mygo:86:3*/	assertDispatchSendEntry(t, BuildInstanceMethodTableAt(decls, "example.com/backends", packages))
 	return
  /*line zz_impl_names.gen_test.go:58:1*/}

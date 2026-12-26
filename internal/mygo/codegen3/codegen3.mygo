@@ -24,6 +24,8 @@ var activeEnumTagLayouts: Map[String, ir3.EnumTagLayout] = {}
 
 var activeTypeShapes: Map[String, ir3.TypeShape] = {}
 
+var activeFileImports: Slice[ir3.ImportSpec] = []
+
 var activeGoCallbackFields: Map[String, Int] = {}
 
 var activeGoCallbackParams: Map[String, Int] = {}
@@ -155,6 +157,7 @@ func generateFileWithContext(
 end
 
 func setActiveFileImports(context: PackageEmissionContext, path: String) -> ()
+  activeFileImports = context.ImportsFor(path)
   activeImportAliasPaths = {}
   activeImportPathAliases = {}
   fillActiveImportMaps(context.ImportsFor(path), 0, true)

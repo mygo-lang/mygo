@@ -36,210 +36,243 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line codegen3_test.mygo:92:1*/func cg3Import(alias string, path string, file string) ir3.ImportSpec {
  /*line codegen3_test.mygo:93:3*/	return ir3.ImportSpec{Alias: alias, Path: path, File: file}
  /*line zz_codegen3.gen_test.go:38:1*/}
- /*line codegen3_test.mygo:100:1*/func cg3Source(t *testing.T, files map[string]string, name string) string {
- /*line codegen3_test.mygo:101:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(files, name)
+ /*line codegen3_test.mygo:100:1*/func TestCodegen3ImportedEnumSourceSpellingRequiresMatchingVariant(t *testing.T) {
+	activeFileImports = []ir3.ImportSpec{cg3Import("dep", "example.invalid/dep", "sample.mygo")}
+	variants := map[string]int(map[string]int{})
+ /*line codegen3_test.mygo:103:3*/	MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(variants, "Value", 1)
+ /*line codegen3_test.mygo:100:1*/	layouts := map[string]ir3.EnumTagLayout(map[string]ir3.EnumTagLayout{})
+ /*line codegen3_test.mygo:105:3*/	MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Set(layouts, ir3.EnumTagLayoutKey("example.invalid/dep", "E"), ir3.EnumTagLayout{FieldName: "Tag", TagType: "uint8", VariantIDs: variants})
+ /*line codegen3_test.mygo:100:1*/	activeEnumTagLayouts = layouts
+	plain := Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("dep.E"))
+	generic := Some[ast2.MonoType](ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("dep.E")}[0], []ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")}))
+ /*line codegen3_test.mygo:113:3*/	if !qualifiedEnumMatches(plain, "dep", "E", "Value") || !qualifiedEnumMatches(generic, "dep", "E", "Value") {
+ /*line codegen3_test.mygo:115:5*/		t.Fatal("source-spelled imported enum constructor was not recognized")
+ /*line codegen3_test.mygo:113:3*/	} else {
+ /*line zz_codegen3.gen_test.go:51:1*/	}
+ /*line codegen3_test.mygo:117:3*/	if qualifiedEnumMatches(plain, "dep", "E", "Other") || qualifiedEnumMatches(plain, "other", "E", "Value") || qualifiedEnumMatches(plain, "dep", "Struct", "Value") {
+ /*line codegen3_test.mygo:120:5*/		t.Fatal("unrelated selector was treated as an enum constructor")
+ /*line codegen3_test.mygo:117:3*/	} else {
+ /*line zz_codegen3.gen_test.go:55:1*/	}
+ /*line codegen3_test.mygo:100:1*/	packageValue := cg3Expr(ir3.ExprKind__VarExpr__Ctor("dep"))
+	enumValue := cg3Expr(ir3.ExprKind__FieldNamedExpr__Ctor(&packageValue, "E"))
+	constructor := cg3Expr(ir3.ExprKind__FieldNamedExpr__Ctor(&enumValue, "Value"))
+	activeCanonicalAliases = MygoIN3SetM3New[string]()
+ /*line codegen3_test.mygo:126:3*/	if MygoIN6OptionM8UnwrapOr(qualifiedVariant(constructor, generic), "") != "dep.E__Value__Ctor" {
+ /*line codegen3_test.mygo:127:5*/		t.Fatal("legacy imported constructor was not selected")
+ /*line codegen3_test.mygo:126:3*/	} else {
+ /*line zz_codegen3.gen_test.go:63:1*/	}
+ /*line codegen3_test.mygo:100:1*/	activeCanonicalAliases = MygoIN3SetM3Add(MygoIN3SetM3New[string](), "dep")
+ /*line codegen3_test.mygo:130:3*/	if MygoIN6OptionM8UnwrapOr(qualifiedVariant(constructor, generic), "") != "dep.E__Value" {
+ /*line codegen3_test.mygo:131:5*/		t.Fatal("canonical imported constructor was not selected")
+		return
+ /*line codegen3_test.mygo:130:3*/	} else {
+		return
+ /*line zz_codegen3.gen_test.go:70:1*/	}
+}
+ /*line codegen3_test.mygo:135:1*/func cg3Source(t *testing.T, files map[string]string, name string) string {
+ /*line codegen3_test.mygo:136:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(files, name)
 	var __mygo_expr_1 string
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
 		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line codegen3_test.mygo:104:7*/			Panic("missing generated file " + name)
- /*line codegen3_test.mygo:101:3*/			__mygo_expr_1 = ""
+ /*line codegen3_test.mygo:139:7*/			Panic("missing generated file " + name)
+ /*line codegen3_test.mygo:136:3*/			__mygo_expr_1 = ""
 		} else {
- /*line zz_codegen3.gen_test.go:49:1*/		}
+ /*line zz_codegen3.gen_test.go:82:1*/		}
 	}
- /*line codegen3_test.mygo:101:3*/	return __mygo_expr_1
- /*line zz_codegen3.gen_test.go:52:1*/}
- /*line codegen3_test.mygo:110:1*/func TestCodegen3FunctionAndPrimitive(t *testing.T) {
- /*line codegen3_test.mygo:111:3*/	t.Helper()
- /*line codegen3_test.mygo:110:1*/	body := cg3Expr(ir3.ExprKind__PrimExpr__Ctor("+", []ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("x")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}, ir3.Effect__Pure__Ctor()))
+ /*line codegen3_test.mygo:136:3*/	return __mygo_expr_1
+ /*line zz_codegen3.gen_test.go:85:1*/}
+ /*line codegen3_test.mygo:145:1*/func TestCodegen3FunctionAndPrimitive(t *testing.T) {
+ /*line codegen3_test.mygo:146:3*/	t.Helper()
+ /*line codegen3_test.mygo:145:1*/	body := cg3Expr(ir3.ExprKind__PrimExpr__Ctor("+", []ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("x")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}, ir3.Effect__Pure__Ctor()))
 	decl := cg3Function("add", []ir3.Param{cg3Param("x", "Int")}, []ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")}, body, "sample.mygo")
- /*line codegen3_test.mygo:124:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+ /*line codegen3_test.mygo:159:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
- /*line codegen3_test.mygo:127:7*/		if !strings.Contains(source, "func add(x int) int") {
- /*line codegen3_test.mygo:128:9*/			t.Fatal("generated source lacks the function signature:\n" + source)
- /*line codegen3_test.mygo:127:7*/		} else {
- /*line zz_codegen3.gen_test.go:63:1*/		}
- /*line codegen3_test.mygo:124:3*/		if !strings.Contains(source, "return x + 1") {
- /*line codegen3_test.mygo:131:9*/			t.Fatal("generated source lacks the primitive return:\n" + source)
- /*line codegen3_test.mygo:124:3*/		} else {
- /*line zz_codegen3.gen_test.go:67:1*/		}
+ /*line codegen3_test.mygo:162:7*/		if !strings.Contains(source, "func add(x int) int") {
+ /*line codegen3_test.mygo:163:9*/			t.Fatal("generated source lacks the function signature:\n" + source)
+ /*line codegen3_test.mygo:162:7*/		} else {
+ /*line zz_codegen3.gen_test.go:96:1*/		}
+ /*line codegen3_test.mygo:159:3*/		if !strings.Contains(source, "return x + 1") {
+ /*line codegen3_test.mygo:166:9*/			t.Fatal("generated source lacks the primitive return:\n" + source)
+ /*line codegen3_test.mygo:159:3*/		} else {
+ /*line zz_codegen3.gen_test.go:100:1*/		}
 	} else {
- /*line codegen3_test.mygo:124:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:134:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:124:3*/		} else {
- /*line zz_codegen3.gen_test.go:72:1*/		}
+ /*line codegen3_test.mygo:159:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:169:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:159:3*/		} else {
+ /*line zz_codegen3.gen_test.go:105:1*/		}
 	}
- /*line codegen3_test.mygo:124:3*/	return
- /*line zz_codegen3.gen_test.go:75:1*/}
- /*line codegen3_test.mygo:138:1*/func TestCodegen3BooleanLiteralPattern(t *testing.T) {
+ /*line codegen3_test.mygo:159:3*/	return
+ /*line zz_codegen3.gen_test.go:108:1*/}
+ /*line codegen3_test.mygo:173:1*/func TestCodegen3BooleanLiteralPattern(t *testing.T) {
 	source := "package sample\n\nfunc pick(flag: Bool) -> Int\n  switch flag\n    case true then 1 end\n    case false then 0 end\n  end\nend\n"
- /*line codegen3_test.mygo:148:3*/	__mygo_expr_0 := parser2.ParseFileAt("bool-pattern.mygo", source)
+ /*line codegen3_test.mygo:183:3*/	__mygo_expr_0 := parser2.ParseFileAt("bool-pattern.mygo", source)
 	if __mygo_match___mygo_expr_5, ok := __mygo_expr_0.(Result__Err[ast2.File, string]); ok {
- /*line codegen3_test.mygo:149:26*/		t.Fatal(__mygo_match___mygo_expr_5.F0)
- /*line zz_codegen3.gen_test.go:81:1*/	} else {
- /*line codegen3_test.mygo:148:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
- /*line codegen3_test.mygo:151:7*/			__mygo_expr_2 := GenerateFiles(ir3.LowerFile(__mygo_match___mygo_expr_1.F0, "example.com/sample"))
+ /*line codegen3_test.mygo:184:26*/		t.Fatal(__mygo_match___mygo_expr_5.F0)
+ /*line zz_codegen3.gen_test.go:114:1*/	} else {
+ /*line codegen3_test.mygo:183:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[ast2.File, string]); ok {
+ /*line codegen3_test.mygo:186:7*/			__mygo_expr_2 := GenerateFiles(ir3.LowerFile(__mygo_match___mygo_expr_1.F0, "example.com/sample"))
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:152:30*/				t.Fatal(__mygo_match___mygo_expr_4.F0)
- /*line zz_codegen3.gen_test.go:86:1*/			} else {
- /*line codegen3_test.mygo:151:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:187:30*/				t.Fatal(__mygo_match___mygo_expr_4.F0)
+ /*line zz_codegen3.gen_test.go:119:1*/			} else {
+ /*line codegen3_test.mygo:186:7*/				if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Ok[map[string]string, string]); ok {
 					code := MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM4Fold(MygoIN3MapM6Values(__mygo_match___mygo_expr_3.F0), "", func(acc string, item string) string {
- /*line codegen3_test.mygo:155:13*/						return acc + item
- /*line zz_codegen3.gen_test.go:90:1*/					})
- /*line codegen3_test.mygo:151:7*/					if !strings.Contains(code, "case true") || !strings.Contains(code, "case false") {
- /*line codegen3_test.mygo:158:13*/						t.Fatalf("boolean literal patterns must emit boolean switch tags:\n%s", code)
- /*line codegen3_test.mygo:151:7*/					} else {
- /*line zz_codegen3.gen_test.go:94:1*/					}
- /*line codegen3_test.mygo:151:7*/				} else {
- /*line zz_codegen3.gen_test.go:96:1*/				}
+ /*line codegen3_test.mygo:190:13*/						return acc + item
+ /*line zz_codegen3.gen_test.go:123:1*/					})
+ /*line codegen3_test.mygo:186:7*/					if !strings.Contains(code, "case true") || !strings.Contains(code, "case false") {
+ /*line codegen3_test.mygo:193:13*/						t.Fatalf("boolean literal patterns must emit boolean switch tags:\n%s", code)
+ /*line codegen3_test.mygo:186:7*/					} else {
+ /*line zz_codegen3.gen_test.go:127:1*/					}
+ /*line codegen3_test.mygo:186:7*/				} else {
+ /*line zz_codegen3.gen_test.go:129:1*/				}
 			}
- /*line codegen3_test.mygo:148:3*/		} else {
- /*line zz_codegen3.gen_test.go:99:1*/		}
+ /*line codegen3_test.mygo:183:3*/		} else {
+ /*line zz_codegen3.gen_test.go:132:1*/		}
 	}
- /*line codegen3_test.mygo:148:3*/	return
- /*line zz_codegen3.gen_test.go:102:1*/}
- /*line codegen3_test.mygo:166:1*/func TestCodegen3PerFileEmission(t *testing.T) {
- /*line codegen3_test.mygo:167:3*/	t.Helper()
- /*line codegen3_test.mygo:166:1*/	first := cg3Function("first", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), "a.mygo")
+ /*line codegen3_test.mygo:183:3*/	return
+ /*line zz_codegen3.gen_test.go:135:1*/}
+ /*line codegen3_test.mygo:201:1*/func TestCodegen3PerFileEmission(t *testing.T) {
+ /*line codegen3_test.mygo:202:3*/	t.Helper()
+ /*line codegen3_test.mygo:201:1*/	first := cg3Function("first", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), "a.mygo")
 	second := cg3Function("second", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), "b.mygo")
- /*line codegen3_test.mygo:182:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{first, second}))
+ /*line codegen3_test.mygo:217:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{first, second}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
- /*line codegen3_test.mygo:184:11*/		if !strings.Contains(cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_a.gen.go"), "func first") {
- /*line codegen3_test.mygo:185:9*/			t.Fatal("first source file lacks its declaration")
- /*line codegen3_test.mygo:184:7*/		} else {
- /*line zz_codegen3.gen_test.go:112:1*/		}
- /*line codegen3_test.mygo:187:11*/		if !strings.Contains(cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_b.gen.go"), "func second") {
- /*line codegen3_test.mygo:188:9*/			t.Fatal("second source file lacks its declaration")
- /*line codegen3_test.mygo:182:3*/		} else {
- /*line zz_codegen3.gen_test.go:116:1*/		}
+ /*line codegen3_test.mygo:219:11*/		if !strings.Contains(cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_a.gen.go"), "func first") {
+ /*line codegen3_test.mygo:220:9*/			t.Fatal("first source file lacks its declaration")
+ /*line codegen3_test.mygo:219:7*/		} else {
+ /*line zz_codegen3.gen_test.go:145:1*/		}
+ /*line codegen3_test.mygo:222:11*/		if !strings.Contains(cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_b.gen.go"), "func second") {
+ /*line codegen3_test.mygo:223:9*/			t.Fatal("second source file lacks its declaration")
+ /*line codegen3_test.mygo:217:3*/		} else {
+ /*line zz_codegen3.gen_test.go:149:1*/		}
 	} else {
- /*line codegen3_test.mygo:182:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:191:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:182:3*/		} else {
- /*line zz_codegen3.gen_test.go:121:1*/		}
+ /*line codegen3_test.mygo:217:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:226:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:217:3*/		} else {
+ /*line zz_codegen3.gen_test.go:154:1*/		}
 	}
- /*line codegen3_test.mygo:182:3*/	return
- /*line zz_codegen3.gen_test.go:124:1*/}
- /*line codegen3_test.mygo:195:1*/func TestCodegen3Statements(t *testing.T) {
- /*line codegen3_test.mygo:196:3*/	t.Helper()
- /*line codegen3_test.mygo:195:1*/	binding := cg3Expr(ir3.ExprKind__LetExpr__Ctor("y", &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__SeqExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__AssignExpr__Ctor("y", &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("2"))}[0]))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__IfExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__PrimExpr__Ctor(">", []ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("y")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("0"))}, ir3.Effect__Pure__Ctor()))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("0"))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0]))}[0]))}[0]))
+ /*line codegen3_test.mygo:217:3*/	return
+ /*line zz_codegen3.gen_test.go:157:1*/}
+ /*line codegen3_test.mygo:230:1*/func TestCodegen3Statements(t *testing.T) {
+ /*line codegen3_test.mygo:231:3*/	t.Helper()
+ /*line codegen3_test.mygo:230:1*/	binding := cg3Expr(ir3.ExprKind__LetExpr__Ctor("y", &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__SeqExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__AssignExpr__Ctor("y", &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("2"))}[0]))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__IfExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__PrimExpr__Ctor(">", []ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("y")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("0"))}, ir3.Effect__Pure__Ctor()))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("0"))}[0], &[]ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("1"))}[0]))}[0]))}[0]))
 	decl := cg3Function("run", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, binding, "sample.mygo")
- /*line codegen3_test.mygo:214:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+ /*line codegen3_test.mygo:249:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
- /*line codegen3_test.mygo:217:7*/		if !strings.Contains(source, "y := 1") {
- /*line codegen3_test.mygo:218:9*/			t.Fatal("generated source lacks the let binding:\n" + source)
- /*line codegen3_test.mygo:217:7*/		} else {
- /*line zz_codegen3.gen_test.go:135:1*/		}
- /*line codegen3_test.mygo:220:7*/		if !strings.Contains(source, "y = 2") {
- /*line codegen3_test.mygo:221:9*/			t.Fatal("generated source lacks the assignment:\n" + source)
- /*line codegen3_test.mygo:220:7*/		} else {
- /*line zz_codegen3.gen_test.go:139:1*/		}
- /*line codegen3_test.mygo:214:3*/		if !strings.Contains(source, "if y > 0") {
- /*line codegen3_test.mygo:224:9*/			t.Fatal("generated source lacks the conditional:\n" + source)
- /*line codegen3_test.mygo:214:3*/		} else {
- /*line zz_codegen3.gen_test.go:143:1*/		}
+ /*line codegen3_test.mygo:252:7*/		if !strings.Contains(source, "y := 1") {
+ /*line codegen3_test.mygo:253:9*/			t.Fatal("generated source lacks the let binding:\n" + source)
+ /*line codegen3_test.mygo:252:7*/		} else {
+ /*line zz_codegen3.gen_test.go:168:1*/		}
+ /*line codegen3_test.mygo:255:7*/		if !strings.Contains(source, "y = 2") {
+ /*line codegen3_test.mygo:256:9*/			t.Fatal("generated source lacks the assignment:\n" + source)
+ /*line codegen3_test.mygo:255:7*/		} else {
+ /*line zz_codegen3.gen_test.go:172:1*/		}
+ /*line codegen3_test.mygo:249:3*/		if !strings.Contains(source, "if y > 0") {
+ /*line codegen3_test.mygo:259:9*/			t.Fatal("generated source lacks the conditional:\n" + source)
+ /*line codegen3_test.mygo:249:3*/		} else {
+ /*line zz_codegen3.gen_test.go:176:1*/		}
 	} else {
- /*line codegen3_test.mygo:214:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:227:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:214:3*/		} else {
- /*line zz_codegen3.gen_test.go:148:1*/		}
+ /*line codegen3_test.mygo:249:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:262:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:249:3*/		} else {
+ /*line zz_codegen3.gen_test.go:181:1*/		}
 	}
- /*line codegen3_test.mygo:214:3*/	return
- /*line zz_codegen3.gen_test.go:151:1*/}
- /*line codegen3_test.mygo:231:1*/func TestCodegen3DiscardedUnitCallIsStatement(t *testing.T) {
- /*line codegen3_test.mygo:232:3*/	t.Helper()
- /*line codegen3_test.mygo:231:1*/	callee := cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor("consume"), ast2.MonoType__TFunc__Ctor([]ast2.MonoType{}, &[]ast2.MonoType{ast2.MonoType__TUnit__Ctor()}[0]))
+ /*line codegen3_test.mygo:249:3*/	return
+ /*line zz_codegen3.gen_test.go:184:1*/}
+ /*line codegen3_test.mygo:266:1*/func TestCodegen3DiscardedUnitCallIsStatement(t *testing.T) {
+ /*line codegen3_test.mygo:267:3*/	t.Helper()
+ /*line codegen3_test.mygo:266:1*/	callee := cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor("consume"), ast2.MonoType__TFunc__Ctor([]ast2.MonoType{}, &[]ast2.MonoType{ast2.MonoType__TUnit__Ctor()}[0]))
 	call := cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&callee, []ir3.Expr{}, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), ast2.MonoType__TUnit__Ctor())
 	body := cg3TypedExpr(ir3.ExprKind__LetExpr__Ctor("_", &call, &[]ir3.Expr{cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor())}[0]), ast2.MonoType__TUnit__Ctor())
 	decl := cg3Function("run", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, body, "sample.mygo")
- /*line codegen3_test.mygo:256:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+ /*line codegen3_test.mygo:291:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
- /*line codegen3_test.mygo:259:7*/		if strings.Contains(source, "_ = consume()") {
- /*line codegen3_test.mygo:260:9*/			t.Fatal("discarded Unit call was assigned to blank identifier:\n" + source)
- /*line codegen3_test.mygo:259:7*/		} else {
- /*line zz_codegen3.gen_test.go:164:1*/		}
- /*line codegen3_test.mygo:256:3*/		if !strings.Contains(source, "consume()") {
- /*line codegen3_test.mygo:263:9*/			t.Fatal("discarded Unit call was not emitted as a statement:\n" + source)
- /*line codegen3_test.mygo:256:3*/		} else {
- /*line zz_codegen3.gen_test.go:168:1*/		}
+ /*line codegen3_test.mygo:294:7*/		if strings.Contains(source, "_ = consume()") {
+ /*line codegen3_test.mygo:295:9*/			t.Fatal("discarded Unit call was assigned to blank identifier:\n" + source)
+ /*line codegen3_test.mygo:294:7*/		} else {
+ /*line zz_codegen3.gen_test.go:197:1*/		}
+ /*line codegen3_test.mygo:291:3*/		if !strings.Contains(source, "consume()") {
+ /*line codegen3_test.mygo:298:9*/			t.Fatal("discarded Unit call was not emitted as a statement:\n" + source)
+ /*line codegen3_test.mygo:291:3*/		} else {
+ /*line zz_codegen3.gen_test.go:201:1*/		}
 	} else {
- /*line codegen3_test.mygo:256:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:266:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:256:3*/		} else {
- /*line zz_codegen3.gen_test.go:173:1*/		}
+ /*line codegen3_test.mygo:291:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:301:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:291:3*/		} else {
+ /*line zz_codegen3.gen_test.go:206:1*/		}
 	}
- /*line codegen3_test.mygo:256:3*/	return
- /*line zz_codegen3.gen_test.go:176:1*/}
- /*line codegen3_test.mygo:270:1*/func TestCodegen3ValueDeclaration(t *testing.T) {
- /*line codegen3_test.mygo:271:3*/	t.Helper()
- /*line codegen3_test.mygo:270:1*/	decl := ir3.Decl{Name: "answer", Exported: true, Kind: ir3.DeclKind__ValueDecl__Ctor(Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("Int")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("42"))), Path: "sample.mygo", Pos: cg3Pos()}
- /*line codegen3_test.mygo:282:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+ /*line codegen3_test.mygo:291:3*/	return
+ /*line zz_codegen3.gen_test.go:209:1*/}
+ /*line codegen3_test.mygo:305:1*/func TestCodegen3ValueDeclaration(t *testing.T) {
+ /*line codegen3_test.mygo:306:3*/	t.Helper()
+ /*line codegen3_test.mygo:305:1*/	decl := ir3.Decl{Name: "answer", Exported: true, Kind: ir3.DeclKind__ValueDecl__Ctor(Some[ast2.MonoType](ast2.MonoType__TCon__Ctor("Int")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("42"))), Path: "sample.mygo", Pos: cg3Pos()}
+ /*line codegen3_test.mygo:317:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
 		if !strings.Contains(source, "var answer int = 42") {
- /*line codegen3_test.mygo:286:9*/			t.Fatal("generated source lacks the package value:\n" + source)
- /*line codegen3_test.mygo:282:3*/		} else {
- /*line zz_codegen3.gen_test.go:186:1*/		}
+ /*line codegen3_test.mygo:321:9*/			t.Fatal("generated source lacks the package value:\n" + source)
+ /*line codegen3_test.mygo:317:3*/		} else {
+ /*line zz_codegen3.gen_test.go:219:1*/		}
 	} else {
- /*line codegen3_test.mygo:282:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:289:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:282:3*/		} else {
- /*line zz_codegen3.gen_test.go:191:1*/		}
+ /*line codegen3_test.mygo:317:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:324:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:317:3*/		} else {
+ /*line zz_codegen3.gen_test.go:224:1*/		}
 	}
- /*line codegen3_test.mygo:282:3*/	return
- /*line zz_codegen3.gen_test.go:194:1*/}
- /*line codegen3_test.mygo:293:1*/func TestCodegen3ExactImportsAndLineDirectives(t *testing.T) {
- /*line codegen3_test.mygo:294:3*/	t.Helper()
- /*line codegen3_test.mygo:293:1*/	callee := cg3Expr(ir3.ExprKind__FieldNamedExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("strings"))}[0], "TrimSuffix"))
+ /*line codegen3_test.mygo:317:3*/	return
+ /*line zz_codegen3.gen_test.go:227:1*/}
+ /*line codegen3_test.mygo:328:1*/func TestCodegen3ExactImportsAndLineDirectives(t *testing.T) {
+ /*line codegen3_test.mygo:329:3*/	t.Helper()
+ /*line codegen3_test.mygo:328:1*/	callee := cg3Expr(ir3.ExprKind__FieldNamedExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("strings"))}[0], "TrimSuffix"))
 	body := cg3Expr(ir3.ExprKind__ApplyExpr__Ctor(&callee, []ir3.Expr{cg3Expr(ir3.ExprKind__ConstExpr__Ctor("\"a.mygo\"")), cg3Expr(ir3.ExprKind__ConstExpr__Ctor("\".mygo\""))}, ir3.CallKind__Method__Ctor(), false, ir3.Effect__Foreign__Ctor()))
 	decl := cg3Function("trimName", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TCon__Ctor("String")}, body, "sample.mygo")
 	imports := []ir3.ImportSpec{cg3Import("strings", "go:strings", "sample.mygo"), cg3Import("fmt", "go:fmt", "sample.mygo")}
 	pkg := ir3.Package{Name: "sample", ImportPath: "example.com/sample", Decls: []ir3.Decl{decl}, Imports: imports, TypeShapes: map[string]ir3.TypeShape{}, EnumTags: map[string]ir3.EnumTagLayout{}, InterfaceTypes: []string{}, CanonicalPackages: []string{}, CompactEnums: []string{}}
- /*line codegen3_test.mygo:328:3*/	__mygo_expr_0 := GenerateFiles(pkg)
+ /*line codegen3_test.mygo:363:3*/	__mygo_expr_0 := GenerateFiles(pkg)
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		source := cg3Source(t, __mygo_match___mygo_expr_2.F0, "zz_sample.gen.go")
- /*line codegen3_test.mygo:331:7*/		if !strings.Contains(source, "\"strings\"") {
- /*line codegen3_test.mygo:332:9*/			t.Fatal("generated source lacks the referenced import:\n" + source)
- /*line codegen3_test.mygo:331:7*/		} else {
- /*line zz_codegen3.gen_test.go:208:1*/		}
- /*line codegen3_test.mygo:334:7*/		if strings.Contains(source, "\"fmt\"") {
- /*line codegen3_test.mygo:335:9*/			t.Fatal("generated source kept an unused import:\n" + source)
- /*line codegen3_test.mygo:334:7*/		} else {
- /*line zz_codegen3.gen_test.go:212:1*/		}
- /*line codegen3_test.mygo:328:3*/		if !strings.Contains(source, "/*line sample.mygo:1:1*/") {
- /*line codegen3_test.mygo:338:9*/			t.Fatal("generated source lacks the source line directive:\n" + source)
- /*line codegen3_test.mygo:328:3*/		} else {
- /*line zz_codegen3.gen_test.go:216:1*/		}
+ /*line codegen3_test.mygo:366:7*/		if !strings.Contains(source, "\"strings\"") {
+ /*line codegen3_test.mygo:367:9*/			t.Fatal("generated source lacks the referenced import:\n" + source)
+ /*line codegen3_test.mygo:366:7*/		} else {
+ /*line zz_codegen3.gen_test.go:241:1*/		}
+ /*line codegen3_test.mygo:369:7*/		if strings.Contains(source, "\"fmt\"") {
+ /*line codegen3_test.mygo:370:9*/			t.Fatal("generated source kept an unused import:\n" + source)
+ /*line codegen3_test.mygo:369:7*/		} else {
+ /*line zz_codegen3.gen_test.go:245:1*/		}
+ /*line codegen3_test.mygo:363:3*/		if !strings.Contains(source, "/*line sample.mygo:1:1*/") {
+ /*line codegen3_test.mygo:373:9*/			t.Fatal("generated source lacks the source line directive:\n" + source)
+ /*line codegen3_test.mygo:363:3*/		} else {
+ /*line zz_codegen3.gen_test.go:249:1*/		}
 	} else {
- /*line codegen3_test.mygo:328:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:341:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:328:3*/		} else {
- /*line zz_codegen3.gen_test.go:221:1*/		}
+ /*line codegen3_test.mygo:363:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:376:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:363:3*/		} else {
+ /*line zz_codegen3.gen_test.go:254:1*/		}
 	}
- /*line codegen3_test.mygo:328:3*/	return
- /*line zz_codegen3.gen_test.go:224:1*/}
- /*line codegen3_test.mygo:345:1*/func cg3IntExpr(kind ir3.ExprKind) ir3.Expr {
- /*line codegen3_test.mygo:346:3*/	return cg3TypedExpr(kind, ast2.MonoType__TCon__Ctor("Int"))
- /*line zz_codegen3.gen_test.go:227:1*/}
- /*line codegen3_test.mygo:349:1*/func cg3UnitExpr(kind ir3.ExprKind) ir3.Expr {
- /*line codegen3_test.mygo:350:3*/	return cg3TypedExpr(kind, ast2.MonoType__TUnit__Ctor())
- /*line zz_codegen3.gen_test.go:230:1*/}
- /*line codegen3_test.mygo:353:1*/func cg3TypeDecl(name string, repr ir3.Repr) ir3.Decl {
- /*line codegen3_test.mygo:354:3*/	return ir3.Decl{Name: name, Exported: true, Kind: ir3.DeclKind__TypeDecl__Ctor([]string{}, Some[ir3.Repr](repr)), Path: "sample.mygo", Pos: cg3Pos()}
- /*line zz_codegen3.gen_test.go:233:1*/}
- /*line codegen3_test.mygo:363:1*/func TestCodegen3EmitsNoMetadataArtifact(t *testing.T) {
- /*line codegen3_test.mygo:364:3*/	t.Helper()
- /*line codegen3_test.mygo:363:1*/	decl := cg3Function("noop", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), "sample.mygo")
- /*line codegen3_test.mygo:372:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
+ /*line codegen3_test.mygo:363:3*/	return
+ /*line zz_codegen3.gen_test.go:257:1*/}
+ /*line codegen3_test.mygo:380:1*/func cg3IntExpr(kind ir3.ExprKind) ir3.Expr {
+ /*line codegen3_test.mygo:381:3*/	return cg3TypedExpr(kind, ast2.MonoType__TCon__Ctor("Int"))
+ /*line zz_codegen3.gen_test.go:260:1*/}
+ /*line codegen3_test.mygo:384:1*/func cg3UnitExpr(kind ir3.ExprKind) ir3.Expr {
+ /*line codegen3_test.mygo:385:3*/	return cg3TypedExpr(kind, ast2.MonoType__TUnit__Ctor())
+ /*line zz_codegen3.gen_test.go:263:1*/}
+ /*line codegen3_test.mygo:388:1*/func cg3TypeDecl(name string, repr ir3.Repr) ir3.Decl {
+ /*line codegen3_test.mygo:389:3*/	return ir3.Decl{Name: name, Exported: true, Kind: ir3.DeclKind__TypeDecl__Ctor([]string{}, Some[ir3.Repr](repr)), Path: "sample.mygo", Pos: cg3Pos()}
+ /*line zz_codegen3.gen_test.go:266:1*/}
+ /*line codegen3_test.mygo:398:1*/func TestCodegen3EmitsNoMetadataArtifact(t *testing.T) {
+ /*line codegen3_test.mygo:399:3*/	t.Helper()
+ /*line codegen3_test.mygo:398:1*/	decl := cg3Function("noop", []ir3.Param{}, []ast2.MonoType{ast2.MonoType__TUnit__Ctor()}, cg3TypedExpr(ir3.ExprKind__ConstExpr__Ctor("()"), ast2.MonoType__TUnit__Ctor()), "sample.mygo")
+ /*line codegen3_test.mygo:407:3*/	__mygo_expr_0 := GenerateFiles(cg3Package([]ir3.Decl{decl}))
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
 		names := MygoIN3MapM7ToPairs(__mygo_match___mygo_expr_2.F0)
 		index := 0
- /*line codegen3_test.mygo:376:13*/		for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(names) {
- /*line codegen3_test.mygo:377:9*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(names, index)
+ /*line codegen3_test.mygo:411:13*/		for index < MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(names) {
+ /*line codegen3_test.mygo:412:9*/			__mygo_expr_3 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(names, index)
 			if __mygo_match___mygo_expr_4, ok := __mygo_expr_3.(Option__Some[struct {
 				F0 string
 				F1 string
@@ -247,66 +280,66 @@ import . "github.com/mygo-lang/mygo/prelude"
 				var __mygo_expr_5 struct {
 					F0 string
 					F1 string
- /*line zz_codegen3.gen_test.go:250:1*/				}
- /*line codegen3_test.mygo:377:9*/				__mygo_expr_5 = __mygo_match___mygo_expr_4.F0
+ /*line zz_codegen3.gen_test.go:283:1*/				}
+ /*line codegen3_test.mygo:412:9*/				__mygo_expr_5 = __mygo_match___mygo_expr_4.F0
 				var name string
 				name = __mygo_expr_5.F0
- /*line codegen3_test.mygo:380:13*/				if strings.Contains(name, "metadata") {
- /*line codegen3_test.mygo:381:15*/					t.Fatal("codegen3 emitted a metadata artifact: " + name)
- /*line codegen3_test.mygo:380:13*/				} else {
- /*line zz_codegen3.gen_test.go:257:1*/				}
- /*line codegen3_test.mygo:377:9*/				if !strings.HasSuffix(name, ".gen.go") {
- /*line codegen3_test.mygo:384:15*/					t.Fatal("codegen3 emitted an unexpected artifact: " + name)
- /*line codegen3_test.mygo:377:9*/				} else {
- /*line zz_codegen3.gen_test.go:261:1*/				}
- /*line codegen3_test.mygo:377:9*/			} else {
+ /*line codegen3_test.mygo:415:13*/				if strings.Contains(name, "metadata") {
+ /*line codegen3_test.mygo:416:15*/					t.Fatal("codegen3 emitted a metadata artifact: " + name)
+ /*line codegen3_test.mygo:415:13*/				} else {
+ /*line zz_codegen3.gen_test.go:290:1*/				}
+ /*line codegen3_test.mygo:412:9*/				if !strings.HasSuffix(name, ".gen.go") {
+ /*line codegen3_test.mygo:419:15*/					t.Fatal("codegen3 emitted an unexpected artifact: " + name)
+ /*line codegen3_test.mygo:412:9*/				} else {
+ /*line zz_codegen3.gen_test.go:294:1*/				}
+ /*line codegen3_test.mygo:412:9*/			} else {
 				if _, ok := __mygo_expr_3.(Option__None[struct {
 					F0 string
 					F1 string
 				}]); ok {
 				} else {
- /*line zz_codegen3.gen_test.go:268:1*/				}
+ /*line zz_codegen3.gen_test.go:301:1*/				}
 			}
- /*line codegen3_test.mygo:372:3*/			index = index + 1
- /*line zz_codegen3.gen_test.go:271:1*/		}
+ /*line codegen3_test.mygo:407:3*/			index = index + 1
+ /*line zz_codegen3.gen_test.go:304:1*/		}
 	} else {
- /*line codegen3_test.mygo:372:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
- /*line codegen3_test.mygo:392:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
- /*line codegen3_test.mygo:372:3*/		} else {
- /*line zz_codegen3.gen_test.go:276:1*/		}
+ /*line codegen3_test.mygo:407:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_test.mygo:427:26*/			t.Fatal("GenerateFiles() failed: " + __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_test.mygo:407:3*/		} else {
+ /*line zz_codegen3.gen_test.go:309:1*/		}
 	}
- /*line codegen3_test.mygo:372:3*/	return
- /*line zz_codegen3.gen_test.go:279:1*/}
- /*line codegen3_test.mygo:396:1*/func resultHelperSource() string {
- /*line codegen3_test.mygo:397:3*/	return "\ntype goClient struct{}\n" + "func (goClient) Read() (int, error) { return 1, nil }\n" + "func (goClient) Close() error { return nil }\n" + "type Result[A any, E any] struct { value A; err E; ok bool }\n" + "func Ok[A any, E any](v A) Result[A, E] { return Result[A, E]{value: v, ok: true} }\n" + "func Err[A any, E any](e E) Result[A, E] { return Result[A, E]{err: e} }\n"
- /*line zz_codegen3.gen_test.go:282:1*/}
- /*line codegen3_test.mygo:405:1*/func cg3ShowDictParam(name string) ir3.Param {
- /*line codegen3_test.mygo:406:3*/	return ir3.Param{Name: name, Type: ast2.MonoType__TFunc__Ctor([]ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")}, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("String")}[0]), Repr: None[ir3.Repr]()}
- /*line zz_codegen3.gen_test.go:285:1*/}
- /*line codegen3_test.mygo:416:1*/func cg3ForeignCall(method string, resultType ast2.MonoType) ir3.Expr {
- /*line codegen3_test.mygo:417:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3TypedExpr(ir3.ExprKind__FieldNamedExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("c"))}[0], method), ast2.MonoType__TCon__Ctor("goClient"))}[0], []ir3.Expr{}, ir3.CallKind__Foreign__Ctor(), false, ir3.Effect__Foreign__Ctor()), resultType)
- /*line zz_codegen3.gen_test.go:288:1*/}
- /*line codegen3_test.mygo:432:1*/func cg3TailStep(target string, argument ir3.Expr) ir3.Expr {
- /*line codegen3_test.mygo:433:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor(target), ast2.MonoType__TCon__Ctor("Bool"))}[0], []ir3.Expr{argument}, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), ast2.MonoType__TCon__Ctor("Bool"))
- /*line zz_codegen3.gen_test.go:291:1*/}
- /*line codegen3_test.mygo:445:1*/func cg3MinusOne(name string) ir3.Expr {
- /*line codegen3_test.mygo:446:3*/	return cg3IntExpr(ir3.ExprKind__PrimExpr__Ctor("-", []ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor(name)), cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("1"))}, ir3.Effect__Pure__Ctor()))
- /*line zz_codegen3.gen_test.go:294:1*/}
- /*line codegen3_test.mygo:453:1*/func cg3IsZero(name string) ir3.Expr {
- /*line codegen3_test.mygo:454:3*/	return cg3TypedExpr(ir3.ExprKind__PrimExpr__Ctor("==", []ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor(name)), cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("0"))}, ir3.Effect__Pure__Ctor()), ast2.MonoType__TCon__Ctor("Bool"))
- /*line zz_codegen3.gen_test.go:297:1*/}
- /*line codegen3_test.mygo:464:1*/func cg3PrivateFunction(name string, params []ir3.Param, results []ast2.MonoType, body ir3.Expr, path string) ir3.Decl {
- /*line codegen3_test.mygo:471:3*/	return ir3.Decl{Name: name, Exported: false, Kind: ir3.DeclKind__FunctionDecl__Ctor([]string{}, params, results, body), Path: path, Pos: cg3Pos()}
- /*line zz_codegen3.gen_test.go:300:1*/}
- /*line codegen3_test.mygo:480:1*/func cg3OptionInt() ast2.MonoType {
- /*line codegen3_test.mygo:481:22*/	return ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Option")}[0], []ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")})
- /*line zz_codegen3.gen_test.go:303:1*/}
- /*line codegen3_test.mygo:484:1*/func cg3Constructor(name string, args []ir3.Expr, typ ast2.MonoType) ir3.Expr {
- /*line codegen3_test.mygo:485:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor(name))}[0], args, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), typ)
- /*line zz_codegen3.gen_test.go:306:1*/}
- /*line codegen3_test.mygo:497:1*/func cg3OptionCase(tag string, binding string, body ir3.Expr) ir3.SwitchCase {
- /*line codegen3_test.mygo:498:3*/	return ir3.SwitchCase{Tag: tag, Bindings: []string{binding}, Guard: None[*ir3.Expr](), Body: &body, Pos: cg3Pos()}
- /*line zz_codegen3.gen_test.go:309:1*/}
- /*line codegen3_test.mygo:507:1*/func cg3DictParam(name string) ir3.Param {
- /*line codegen3_test.mygo:508:3*/	return ir3.Param{Name: name, Type: ast2.MonoType__TFunc__Ctor([]ast2.MonoType{ast2.MonoType__TCon__Ctor("Int"), ast2.MonoType__TCon__Ctor("Int")}, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Bool")}[0]), Repr: None[ir3.Repr]()}
+ /*line codegen3_test.mygo:407:3*/	return
  /*line zz_codegen3.gen_test.go:312:1*/}
+ /*line codegen3_test.mygo:431:1*/func resultHelperSource() string {
+ /*line codegen3_test.mygo:432:3*/	return "\ntype goClient struct{}\n" + "func (goClient) Read() (int, error) { return 1, nil }\n" + "func (goClient) Close() error { return nil }\n" + "type Result[A any, E any] struct { value A; err E; ok bool }\n" + "func Ok[A any, E any](v A) Result[A, E] { return Result[A, E]{value: v, ok: true} }\n" + "func Err[A any, E any](e E) Result[A, E] { return Result[A, E]{err: e} }\n"
+ /*line zz_codegen3.gen_test.go:315:1*/}
+ /*line codegen3_test.mygo:440:1*/func cg3ShowDictParam(name string) ir3.Param {
+ /*line codegen3_test.mygo:441:3*/	return ir3.Param{Name: name, Type: ast2.MonoType__TFunc__Ctor([]ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")}, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("String")}[0]), Repr: None[ir3.Repr]()}
+ /*line zz_codegen3.gen_test.go:318:1*/}
+ /*line codegen3_test.mygo:451:1*/func cg3ForeignCall(method string, resultType ast2.MonoType) ir3.Expr {
+ /*line codegen3_test.mygo:452:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3TypedExpr(ir3.ExprKind__FieldNamedExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor("c"))}[0], method), ast2.MonoType__TCon__Ctor("goClient"))}[0], []ir3.Expr{}, ir3.CallKind__Foreign__Ctor(), false, ir3.Effect__Foreign__Ctor()), resultType)
+ /*line zz_codegen3.gen_test.go:321:1*/}
+ /*line codegen3_test.mygo:467:1*/func cg3TailStep(target string, argument ir3.Expr) ir3.Expr {
+ /*line codegen3_test.mygo:468:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3TypedExpr(ir3.ExprKind__VarExpr__Ctor(target), ast2.MonoType__TCon__Ctor("Bool"))}[0], []ir3.Expr{argument}, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), ast2.MonoType__TCon__Ctor("Bool"))
+ /*line zz_codegen3.gen_test.go:324:1*/}
+ /*line codegen3_test.mygo:480:1*/func cg3MinusOne(name string) ir3.Expr {
+ /*line codegen3_test.mygo:481:3*/	return cg3IntExpr(ir3.ExprKind__PrimExpr__Ctor("-", []ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor(name)), cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("1"))}, ir3.Effect__Pure__Ctor()))
+ /*line zz_codegen3.gen_test.go:327:1*/}
+ /*line codegen3_test.mygo:488:1*/func cg3IsZero(name string) ir3.Expr {
+ /*line codegen3_test.mygo:489:3*/	return cg3TypedExpr(ir3.ExprKind__PrimExpr__Ctor("==", []ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor(name)), cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("0"))}, ir3.Effect__Pure__Ctor()), ast2.MonoType__TCon__Ctor("Bool"))
+ /*line zz_codegen3.gen_test.go:330:1*/}
+ /*line codegen3_test.mygo:499:1*/func cg3PrivateFunction(name string, params []ir3.Param, results []ast2.MonoType, body ir3.Expr, path string) ir3.Decl {
+ /*line codegen3_test.mygo:506:3*/	return ir3.Decl{Name: name, Exported: false, Kind: ir3.DeclKind__FunctionDecl__Ctor([]string{}, params, results, body), Path: path, Pos: cg3Pos()}
+ /*line zz_codegen3.gen_test.go:333:1*/}
+ /*line codegen3_test.mygo:515:1*/func cg3OptionInt() ast2.MonoType {
+ /*line codegen3_test.mygo:516:22*/	return ast2.MonoType__TApp__Ctor(&[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Option")}[0], []ast2.MonoType{ast2.MonoType__TCon__Ctor("Int")})
+ /*line zz_codegen3.gen_test.go:336:1*/}
+ /*line codegen3_test.mygo:519:1*/func cg3Constructor(name string, args []ir3.Expr, typ ast2.MonoType) ir3.Expr {
+ /*line codegen3_test.mygo:520:3*/	return cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3Expr(ir3.ExprKind__VarExpr__Ctor(name))}[0], args, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), typ)
+ /*line zz_codegen3.gen_test.go:339:1*/}
+ /*line codegen3_test.mygo:532:1*/func cg3OptionCase(tag string, binding string, body ir3.Expr) ir3.SwitchCase {
+ /*line codegen3_test.mygo:533:3*/	return ir3.SwitchCase{Tag: tag, Bindings: []string{binding}, Guard: None[*ir3.Expr](), Body: &body, Pos: cg3Pos()}
+ /*line zz_codegen3.gen_test.go:342:1*/}
+ /*line codegen3_test.mygo:542:1*/func cg3DictParam(name string) ir3.Param {
+ /*line codegen3_test.mygo:543:3*/	return ir3.Param{Name: name, Type: ast2.MonoType__TFunc__Ctor([]ast2.MonoType{ast2.MonoType__TCon__Ctor("Int"), ast2.MonoType__TCon__Ctor("Int")}, &[]ast2.MonoType{ast2.MonoType__TCon__Ctor("Bool")}[0]), Repr: None[ir3.Repr]()}
+ /*line zz_codegen3.gen_test.go:345:1*/}

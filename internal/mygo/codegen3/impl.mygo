@@ -158,12 +158,12 @@ func dynamicAdaptersForMethods(
                 adapterName,
                 method.TypeParams,
                 goParamNames(method.Params, 0, []),
-                paramTypes(method.Params, 0, []),
+                paramTypesWith(method.Params, method.TypeParams, 0, []),
                 hiddenIndex,
-                ir3.GoTypeString(dynamicTarget, []),
+                ir3.GoTypeString(dynamicTarget, method.TypeParams),
                 codegen2.ImplMethodSymbol(stem, method.Name),
                 method.TypeParams,
-                goReturnTypes(method.Results, 0, [])
+                goReturnTypesWith(method.Results, method.TypeParams, 0, [])
               )
               switch result
                 case Err(err) => Err("dynamic adapter " + method.Name + ": " + err.Error())

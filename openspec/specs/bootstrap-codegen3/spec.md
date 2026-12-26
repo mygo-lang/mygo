@@ -106,9 +106,9 @@ Each generated Go file SHALL import exactly the packages it references. It SHALL
 - **WHEN** a generated declaration calls a prelude-provided helper
 - **THEN** the generated file imports the prelude package
 
-### Requirement: No metadata artifact is emitted
+### Requirement: Importer metadata is verified and safely staged
 
-codegen3 SHALL NOT write a package metadata file or other generated artifact beside MyGO sources in the source tree. Compiler metadata retained in the build output or cache entry for a compiled package SHALL remain available to packages that import it in the same build and to verified warm cache hits, and SHALL include the declarations, impl methods, and dynamic implementation evidence importers need. Dependency information SHALL come from the package compiled in the same build or its verified cache entry, and SHALL NOT be obtained by probing for a metadata file beside the dependency sources.
+codegen3 SHALL NOT write a package metadata file or other generated artifact beside MyGO sources in the source tree. It SHALL derive importer-facing metadata from the compiled package and MAY retain it alongside generated output under the active contained build or cache root. Compiler metadata retained in the build output or cache entry for a compiled package SHALL remain available to packages that import it in the same build and to verified warm cache hits, and SHALL include the declarations, impl methods, and dynamic implementation evidence importers need. The compiler SHALL use cached dependency information for inference only after verifying its compatibility, integrity, completeness, source and dependency inputs. Signature-only metadata SHALL NOT be treated as a complete typed dependency. If cached information cannot be trusted or does not cover the requested inputs, the compiler SHALL use the correct current source-based compilation path. Reuse MUST preserve cross-package declarations, inherent methods, instances, dynamic dispatch and diagnostics, and MUST NOT override editor overlays.
 
 #### Scenario: No metadata file is produced
 - **WHEN** a package is compiled by codegen3
@@ -125,6 +125,26 @@ codegen3 SHALL NOT write a package metadata file or other generated artifact bes
 #### Scenario: Verified cache hit keeps dependency evidence
 - **WHEN** a warm codegen3 build reuses a verified dependency cache entry while an importer is inferred
 - **THEN** the importer sees the same exported declarations, impl methods, and dynamic boxing metadata as in a cold build
+
+#### Scenario: Verified metadata supplies a dependency
+- **WHEN** a dependency's generated output and importer metadata are compatible, complete and verified for the current inputs
+- **THEN** an importer can obtain equivalent declarations and dynamic-dispatch information from that metadata
+
+#### Scenario: Invalid metadata falls back to sources
+- **WHEN** metadata is missing, corrupt, incompatible or stale
+- **THEN** the compiler uses current source-derived declarations and does not consume the untrusted metadata
+
+#### Scenario: Signature-only metadata cannot seed inference
+- **WHEN** cached metadata contains exported signatures but lacks complete typed method or instance information for a dependency needed by inference
+- **THEN** the compiler uses current source-derived declarations and does not infer placeholder function bodies or binding values
+
+#### Scenario: Cached dependency retains diagnostic locations
+- **WHEN** an importer uses a verified typed dependency from a different checkout of the same source
+- **THEN** diagnostics retain the source paths, lines and columns appropriate to that checkout
+
+#### Scenario: Metadata remains contained
+- **WHEN** codegen3 emits or stages metadata
+- **THEN** it remains under the active build or cache output root and does not create generated files in the source checkout
 
 ### Requirement: FFI and dynamic dispatch remain functional
 

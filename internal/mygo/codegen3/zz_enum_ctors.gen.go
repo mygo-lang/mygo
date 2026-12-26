@@ -113,7 +113,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 			var __mygo_expr_13 Option[string]
 			if __mygo_match___mygo_expr_14, ok := __mygo_expr_12.(Option__Some[string]); ok {
  /*line enum_ctors.mygo:322:15*/				var __mygo_expr_15 Option[string]
- /*line enum_ctors.mygo:406:3*/				if __mygo_match___mygo_expr_14.F0 == __mygo_match___mygo_expr_11.F0 {
+ /*line enum_ctors.mygo:398:3*/				if __mygo_match___mygo_expr_14.F0 == __mygo_match___mygo_expr_11.F0 {
  /*line enum_ctors.mygo:322:15*/					__mygo_expr_15 = Some[string](__mygo_match___mygo_expr_11.F0 + "__" + __mygo_match___mygo_expr_2.F1)
 				} else {
 					__mygo_expr_15 = None[string]()
@@ -128,26 +128,26 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line enum_ctors.mygo:318:7*/			__mygo_expr_4 = __mygo_expr_13
  /*line zz_enum_ctors.gen.go:129:1*/		} else {
  /*line enum_ctors.mygo:318:7*/			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ir3.ExprKind__FieldNamedExpr); ok {
- /*line enum_ctors.mygo:338:11*/				var __mygo_expr_10 Option[string]
- /*line enum_ctors.mygo:338:14*/				if importedEnumOwned(qualifiedVariantAlias(__mygo_match___mygo_expr_5.F0), __mygo_match___mygo_expr_5.F1) && qualifiedEnumMatches(typ, __mygo_match___mygo_expr_5.F1) {
- /*line enum_ctors.mygo:340:13*/					__mygo_expr_6 := (*__mygo_match___mygo_expr_5.F0).Kind
-					var __mygo_expr_7 Option[string]
-					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(ir3.ExprKind__VarExpr); ok {
+ /*line enum_ctors.mygo:338:11*/				__mygo_expr_6 := (*__mygo_match___mygo_expr_5.F0).Kind
+				var __mygo_expr_7 Option[string]
+				if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(ir3.ExprKind__VarExpr); ok {
+ /*line enum_ctors.mygo:340:15*/					var __mygo_expr_10 Option[string]
+ /*line enum_ctors.mygo:340:18*/					if importedEnumOwned(__mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_5.F1) && qualifiedEnumMatches(typ, __mygo_match___mygo_expr_8.F0, __mygo_match___mygo_expr_5.F1, __mygo_match___mygo_expr_2.F1) {
  /*line enum_ctors.mygo:342:17*/						var __mygo_expr_9 Option[string]
  /*line enum_ctors.mygo:342:20*/						if isCanonicalAlias(__mygo_match___mygo_expr_8.F0) {
  /*line enum_ctors.mygo:342:17*/							__mygo_expr_9 = Some[string](__mygo_match___mygo_expr_8.F0 + "." + __mygo_match___mygo_expr_5.F1 + "__" + __mygo_match___mygo_expr_2.F1)
  /*line zz_enum_ctors.gen.go:139:1*/						} else {
  /*line enum_ctors.mygo:342:17*/							__mygo_expr_9 = Some[string](__mygo_match___mygo_expr_8.F0 + "." + __mygo_match___mygo_expr_5.F1 + "__" + __mygo_match___mygo_expr_2.F1 + "__Ctor")
  /*line zz_enum_ctors.gen.go:141:1*/						}
- /*line enum_ctors.mygo:340:13*/						__mygo_expr_7 = __mygo_expr_9
+ /*line enum_ctors.mygo:340:15*/						__mygo_expr_10 = __mygo_expr_9
 					} else {
-						__mygo_expr_7 = None[string]()
+						__mygo_expr_10 = None[string]()
  /*line zz_enum_ctors.gen.go:145:1*/					}
- /*line enum_ctors.mygo:338:11*/					__mygo_expr_10 = __mygo_expr_7
+ /*line enum_ctors.mygo:338:11*/					__mygo_expr_7 = __mygo_expr_10
 				} else {
-					__mygo_expr_10 = None[string]()
+					__mygo_expr_7 = None[string]()
  /*line zz_enum_ctors.gen.go:149:1*/				}
- /*line enum_ctors.mygo:318:7*/				__mygo_expr_4 = __mygo_expr_10
+ /*line enum_ctors.mygo:318:7*/				__mygo_expr_4 = __mygo_expr_7
 			} else {
 				__mygo_expr_4 = None[string]()
  /*line zz_enum_ctors.gen.go:153:1*/			}
@@ -158,249 +158,321 @@ import . "github.com/mygo-lang/mygo/prelude"
  /*line zz_enum_ctors.gen.go:158:1*/	}
  /*line enum_ctors.mygo:316:3*/	return __mygo_expr_1
  /*line zz_enum_ctors.gen.go:160:1*/}
- /*line enum_ctors.mygo:361:1*/func qualifiedVariantAlias(enumBase *ir3.Expr) string {
- /*line enum_ctors.mygo:362:3*/	__mygo_expr_0 := (*enumBase).Kind
-	var __mygo_expr_1 string
-	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
-		__mygo_expr_1 = __mygo_match___mygo_expr_2.F0
-	} else {
-		__mygo_expr_1 = ""
- /*line zz_enum_ctors.gen.go:168:1*/	}
- /*line enum_ctors.mygo:362:3*/	return __mygo_expr_1
- /*line zz_enum_ctors.gen.go:170:1*/}
- /*line enum_ctors.mygo:368:1*/func importedEnumOwned(alias string, enumName string) bool {
- /*line enum_ctors.mygo:369:6*/	if alias == "" {
- /*line enum_ctors.mygo:370:5*/		return false
- /*line zz_enum_ctors.gen.go:174:1*/	} else {
- /*line enum_ctors.mygo:372:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(activeImportAliasPaths, alias)
+ /*line enum_ctors.mygo:361:1*/func importedEnumOwned(alias string, enumName string) bool {
+ /*line enum_ctors.mygo:362:6*/	if alias == "" {
+ /*line enum_ctors.mygo:363:5*/		return false
+ /*line zz_enum_ctors.gen.go:164:1*/	} else {
+ /*line enum_ctors.mygo:365:5*/		__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(activeImportAliasPaths, alias)
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line enum_ctors.mygo:374:9*/			var __mygo_expr_3 bool
- /*line enum_ctors.mygo:374:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "go:") {
- /*line enum_ctors.mygo:374:9*/				__mygo_expr_3 = false
- /*line zz_enum_ctors.gen.go:181:1*/			} else {
- /*line enum_ctors.mygo:374:9*/				__mygo_expr_3 = MygoIN3MapM11ContainsKey(activeEnumTagLayouts, ir3.EnumTagLayoutKey(__mygo_match___mygo_expr_2.F0, enumName))
- /*line zz_enum_ctors.gen.go:183:1*/			}
- /*line enum_ctors.mygo:372:5*/			__mygo_expr_1 = __mygo_expr_3
+ /*line enum_ctors.mygo:367:9*/			var __mygo_expr_3 bool
+ /*line enum_ctors.mygo:367:12*/			if strings.HasPrefix(__mygo_match___mygo_expr_2.F0, "go:") {
+ /*line enum_ctors.mygo:367:9*/				__mygo_expr_3 = false
+ /*line zz_enum_ctors.gen.go:171:1*/			} else {
+ /*line enum_ctors.mygo:367:9*/				__mygo_expr_3 = MygoIN3MapM11ContainsKey(activeEnumTagLayouts, ir3.EnumTagLayoutKey(__mygo_match___mygo_expr_2.F0, enumName))
+ /*line zz_enum_ctors.gen.go:173:1*/			}
+ /*line enum_ctors.mygo:365:5*/			__mygo_expr_1 = __mygo_expr_3
 		} else {
 			if _, ok := __mygo_expr_0.(Option__None[string]); ok {
-				__mygo_expr_1 = false
+				__mygo_expr_1 = importedEnumOwnedInFileImports(alias, enumName, 0)
 			} else {
- /*line zz_enum_ctors.gen.go:189:1*/			}
+ /*line zz_enum_ctors.gen.go:179:1*/			}
 		}
- /*line enum_ctors.mygo:372:5*/		return __mygo_expr_1
- /*line zz_enum_ctors.gen.go:192:1*/	}
+ /*line enum_ctors.mygo:365:5*/		return __mygo_expr_1
+ /*line zz_enum_ctors.gen.go:182:1*/	}
 }
- /*line enum_ctors.mygo:387:1*/func qualifiedEnumMatches(typ Option[ast2.MonoType], enumName string) bool {
- /*line enum_ctors.mygo:388:3*/	var __mygo_expr_0 bool
-	if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
-		if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TQualifiedName); ok {
- /*line enum_ctors.mygo:390:7*/			__mygo_expr_3 := *__mygo_match___mygo_expr_2.F1
-			var __mygo_expr_4 bool
-			if __mygo_match___mygo_expr_9, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
-				__mygo_expr_4 = __mygo_match___mygo_expr_9.F0 == enumName
- /*line zz_enum_ctors.gen.go:202:1*/			} else {
- /*line enum_ctors.mygo:390:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:393:11*/					__mygo_expr_6 := *__mygo_match___mygo_expr_5.F0
-					var __mygo_expr_7 bool
-					if __mygo_match___mygo_expr_8, ok := __mygo_expr_6.(ast2.MonoType__TCon); ok {
-						__mygo_expr_7 = __mygo_match___mygo_expr_8.F0 == enumName
+ /*line enum_ctors.mygo:378:1*/func importedEnumOwnedInFileImports(alias string, enumName string, index int) bool {
+	return __mygo_mt_codegen3_importedEnumOwnedInFileImports(alias, enumName, index, 0)
+ /*line zz_enum_ctors.gen.go:186:1*/}
+ /*line enum_ctors.mygo:397:1*/func qualifiedEnumMatches(typ Option[ast2.MonoType], alias string, enumName string, variant string) bool {
+ /*line enum_ctors.mygo:398:3*/	var __mygo_expr_0 bool
+	if __mygo_match___mygo_expr_8, ok := typ.(Option__Some[ast2.MonoType]); ok {
+		if __mygo_match___mygo_expr_9, ok := __mygo_match___mygo_expr_8.F0.(ast2.MonoType__TQualifiedName); ok {
+ /*line enum_ctors.mygo:400:7*/			__mygo_expr_10 := *__mygo_match___mygo_expr_9.F1
+			var __mygo_expr_11 bool
+			if __mygo_match___mygo_expr_16, ok := __mygo_expr_10.(ast2.MonoType__TCon); ok {
+				__mygo_expr_11 = __mygo_match___mygo_expr_16.F0 == enumName
+ /*line zz_enum_ctors.gen.go:195:1*/			} else {
+ /*line enum_ctors.mygo:400:7*/				if __mygo_match___mygo_expr_12, ok := __mygo_expr_10.(ast2.MonoType__TApp); ok {
+ /*line enum_ctors.mygo:403:11*/					__mygo_expr_13 := *__mygo_match___mygo_expr_12.F0
+					var __mygo_expr_14 bool
+					if __mygo_match___mygo_expr_15, ok := __mygo_expr_13.(ast2.MonoType__TCon); ok {
+						__mygo_expr_14 = __mygo_match___mygo_expr_15.F0 == enumName
 					} else {
-						__mygo_expr_7 = false
- /*line zz_enum_ctors.gen.go:210:1*/					}
- /*line enum_ctors.mygo:390:7*/					__mygo_expr_4 = __mygo_expr_7
+						__mygo_expr_14 = false
+ /*line zz_enum_ctors.gen.go:203:1*/					}
+ /*line enum_ctors.mygo:400:7*/					__mygo_expr_11 = __mygo_expr_14
 				} else {
-					__mygo_expr_4 = false
- /*line zz_enum_ctors.gen.go:214:1*/				}
+					__mygo_expr_11 = false
+ /*line zz_enum_ctors.gen.go:207:1*/				}
 			}
- /*line enum_ctors.mygo:388:3*/			__mygo_expr_0 = __mygo_expr_4
+ /*line enum_ctors.mygo:398:3*/			__mygo_expr_0 = __mygo_expr_11
+ /*line zz_enum_ctors.gen.go:210:1*/		} else {
+ /*line enum_ctors.mygo:398:3*/			if __mygo_match___mygo_expr_6, ok := typ.(Option__Some[ast2.MonoType]); ok {
+				if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_6.F0.(ast2.MonoType__TCon); ok {
+					__mygo_expr_0 = __mygo_match___mygo_expr_7.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+ /*line zz_enum_ctors.gen.go:214:1*/				} else {
+ /*line enum_ctors.mygo:398:3*/					if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+						if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
+ /*line enum_ctors.mygo:413:7*/							__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+							var __mygo_expr_4 bool
+							if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
+								__mygo_expr_4 = __mygo_match___mygo_expr_5.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+							} else {
+								__mygo_expr_4 = false
+ /*line zz_enum_ctors.gen.go:223:1*/							}
+ /*line enum_ctors.mygo:398:3*/							__mygo_expr_0 = __mygo_expr_4
+						} else {
+							__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:227:1*/						}
+ /*line enum_ctors.mygo:398:3*/					} else {
+						__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:230:1*/					}
+				}
+			} else {
+ /*line enum_ctors.mygo:398:3*/				if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
+ /*line enum_ctors.mygo:413:7*/						__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+						var __mygo_expr_4 bool
+						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
+							__mygo_expr_4 = __mygo_match___mygo_expr_5.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+						} else {
+							__mygo_expr_4 = false
+ /*line zz_enum_ctors.gen.go:241:1*/						}
+ /*line enum_ctors.mygo:398:3*/						__mygo_expr_0 = __mygo_expr_4
+					} else {
+						__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:245:1*/					}
+ /*line enum_ctors.mygo:398:3*/				} else {
+					__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:248:1*/				}
+			}
+		}
+	} else {
+ /*line enum_ctors.mygo:398:3*/		if __mygo_match___mygo_expr_6, ok := typ.(Option__Some[ast2.MonoType]); ok {
+			if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_6.F0.(ast2.MonoType__TCon); ok {
+				__mygo_expr_0 = __mygo_match___mygo_expr_7.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+ /*line zz_enum_ctors.gen.go:255:1*/			} else {
+ /*line enum_ctors.mygo:398:3*/				if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+					if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
+ /*line enum_ctors.mygo:413:7*/						__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+						var __mygo_expr_4 bool
+						if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
+							__mygo_expr_4 = __mygo_match___mygo_expr_5.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+						} else {
+							__mygo_expr_4 = false
+ /*line zz_enum_ctors.gen.go:264:1*/						}
+ /*line enum_ctors.mygo:398:3*/						__mygo_expr_0 = __mygo_expr_4
+					} else {
+						__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:268:1*/					}
+ /*line enum_ctors.mygo:398:3*/				} else {
+					__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:271:1*/				}
+			}
 		} else {
-			__mygo_expr_0 = false
- /*line zz_enum_ctors.gen.go:219:1*/		}
- /*line enum_ctors.mygo:388:3*/	} else {
-		__mygo_expr_0 = false
- /*line zz_enum_ctors.gen.go:222:1*/	}
- /*line enum_ctors.mygo:388:3*/	return __mygo_expr_0
- /*line zz_enum_ctors.gen.go:224:1*/}
- /*line enum_ctors.mygo:405:1*/func enumRootName(typ Option[ast2.MonoType]) Option[string] {
- /*line enum_ctors.mygo:406:3*/	var __mygo_expr_0 Option[string]
+ /*line enum_ctors.mygo:398:3*/			if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+				if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
+ /*line enum_ctors.mygo:413:7*/					__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+					var __mygo_expr_4 bool
+					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
+						__mygo_expr_4 = __mygo_match___mygo_expr_5.F0 == alias+"."+enumName && importedEnumHasVariant(alias, enumName, variant, 0)
+					} else {
+						__mygo_expr_4 = false
+ /*line zz_enum_ctors.gen.go:282:1*/					}
+ /*line enum_ctors.mygo:398:3*/					__mygo_expr_0 = __mygo_expr_4
+				} else {
+					__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:286:1*/				}
+ /*line enum_ctors.mygo:398:3*/			} else {
+				__mygo_expr_0 = false
+ /*line zz_enum_ctors.gen.go:289:1*/			}
+		}
+	}
+ /*line enum_ctors.mygo:398:3*/	return __mygo_expr_0
+ /*line zz_enum_ctors.gen.go:293:1*/}
+ /*line enum_ctors.mygo:425:1*/func importedEnumHasVariant(alias string, enumName string, variant string, index int) bool {
+	return __mygo_mt_codegen3_importedEnumHasVariant(alias, enumName, variant, index, 0)
+ /*line zz_enum_ctors.gen.go:296:1*/}
+ /*line enum_ctors.mygo:445:1*/func enumRootName(typ Option[ast2.MonoType]) Option[string] {
+ /*line enum_ctors.mygo:446:3*/	var __mygo_expr_0 Option[string]
 	if __mygo_match___mygo_expr_6, ok := typ.(Option__Some[ast2.MonoType]); ok {
 		if __mygo_match___mygo_expr_7, ok := __mygo_match___mygo_expr_6.F0.(ast2.MonoType__TCon); ok {
 			__mygo_expr_0 = Some[string](__mygo_match___mygo_expr_7.F0)
- /*line zz_enum_ctors.gen.go:230:1*/		} else {
- /*line enum_ctors.mygo:406:3*/			if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line zz_enum_ctors.gen.go:302:1*/		} else {
+ /*line enum_ctors.mygo:446:3*/			if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 				if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:409:7*/					__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+ /*line enum_ctors.mygo:449:7*/					__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
 					var __mygo_expr_4 Option[string]
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
 						__mygo_expr_4 = Some[string](__mygo_match___mygo_expr_5.F0)
 					} else {
 						__mygo_expr_4 = None[string]()
- /*line zz_enum_ctors.gen.go:239:1*/					}
- /*line enum_ctors.mygo:406:3*/					__mygo_expr_0 = __mygo_expr_4
+ /*line zz_enum_ctors.gen.go:311:1*/					}
+ /*line enum_ctors.mygo:446:3*/					__mygo_expr_0 = __mygo_expr_4
 				} else {
 					__mygo_expr_0 = None[string]()
- /*line zz_enum_ctors.gen.go:243:1*/				}
- /*line enum_ctors.mygo:406:3*/			} else {
+ /*line zz_enum_ctors.gen.go:315:1*/				}
+ /*line enum_ctors.mygo:446:3*/			} else {
 				__mygo_expr_0 = None[string]()
- /*line zz_enum_ctors.gen.go:246:1*/			}
+ /*line zz_enum_ctors.gen.go:318:1*/			}
 		}
 	} else {
- /*line enum_ctors.mygo:406:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line enum_ctors.mygo:446:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 			if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:409:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
+ /*line enum_ctors.mygo:449:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F0
 				var __mygo_expr_4 Option[string]
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TCon); ok {
 					__mygo_expr_4 = Some[string](__mygo_match___mygo_expr_5.F0)
 				} else {
 					__mygo_expr_4 = None[string]()
- /*line zz_enum_ctors.gen.go:257:1*/				}
- /*line enum_ctors.mygo:406:3*/				__mygo_expr_0 = __mygo_expr_4
+ /*line zz_enum_ctors.gen.go:329:1*/				}
+ /*line enum_ctors.mygo:446:3*/				__mygo_expr_0 = __mygo_expr_4
 			} else {
 				__mygo_expr_0 = None[string]()
- /*line zz_enum_ctors.gen.go:261:1*/			}
- /*line enum_ctors.mygo:406:3*/		} else {
+ /*line zz_enum_ctors.gen.go:333:1*/			}
+ /*line enum_ctors.mygo:446:3*/		} else {
 			__mygo_expr_0 = None[string]()
- /*line zz_enum_ctors.gen.go:264:1*/		}
+ /*line zz_enum_ctors.gen.go:336:1*/		}
 	}
- /*line enum_ctors.mygo:406:3*/	return __mygo_expr_0
- /*line zz_enum_ctors.gen.go:267:1*/}
- /*line enum_ctors.mygo:418:1*/func enumTypeArgsText(typ Option[ast2.MonoType]) string {
- /*line enum_ctors.mygo:419:3*/	var __mygo_expr_0 string
+ /*line enum_ctors.mygo:446:3*/	return __mygo_expr_0
+ /*line zz_enum_ctors.gen.go:339:1*/}
+ /*line enum_ctors.mygo:458:1*/func enumTypeArgsText(typ Option[ast2.MonoType]) string {
+ /*line enum_ctors.mygo:459:3*/	var __mygo_expr_0 string
 	if __mygo_match___mygo_expr_7, ok := typ.(Option__Some[ast2.MonoType]); ok {
 		if __mygo_match___mygo_expr_8, ok := __mygo_match___mygo_expr_7.F0.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:421:7*/			var __mygo_expr_9 string
- /*line enum_ctors.mygo:421:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F1) == 0 {
- /*line enum_ctors.mygo:421:7*/				__mygo_expr_9 = ""
- /*line zz_enum_ctors.gen.go:275:1*/			} else {
- /*line enum_ctors.mygo:421:7*/				__mygo_expr_9 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_8.F1, 0, "") + "]"
- /*line zz_enum_ctors.gen.go:277:1*/			}
- /*line enum_ctors.mygo:419:3*/			__mygo_expr_0 = __mygo_expr_9
- /*line zz_enum_ctors.gen.go:279:1*/		} else {
- /*line enum_ctors.mygo:419:3*/			if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line enum_ctors.mygo:461:7*/			var __mygo_expr_9 string
+ /*line enum_ctors.mygo:461:10*/			if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_8.F1) == 0 {
+ /*line enum_ctors.mygo:461:7*/				__mygo_expr_9 = ""
+ /*line zz_enum_ctors.gen.go:347:1*/			} else {
+ /*line enum_ctors.mygo:461:7*/				__mygo_expr_9 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_8.F1, 0, "") + "]"
+ /*line zz_enum_ctors.gen.go:349:1*/			}
+ /*line enum_ctors.mygo:459:3*/			__mygo_expr_0 = __mygo_expr_9
+ /*line zz_enum_ctors.gen.go:351:1*/		} else {
+ /*line enum_ctors.mygo:459:3*/			if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 				if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TQualifiedName); ok {
- /*line enum_ctors.mygo:428:7*/					__mygo_expr_3 := *__mygo_match___mygo_expr_2.F1
+ /*line enum_ctors.mygo:468:7*/					__mygo_expr_3 := *__mygo_match___mygo_expr_2.F1
 					var __mygo_expr_4 string
 					if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:430:11*/						var __mygo_expr_6 string
- /*line enum_ctors.mygo:430:14*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F1) == 0 {
- /*line enum_ctors.mygo:430:11*/							__mygo_expr_6 = ""
- /*line zz_enum_ctors.gen.go:288:1*/						} else {
- /*line enum_ctors.mygo:430:11*/							__mygo_expr_6 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_5.F1, 0, "") + "]"
- /*line zz_enum_ctors.gen.go:290:1*/						}
- /*line enum_ctors.mygo:428:7*/						__mygo_expr_4 = __mygo_expr_6
+ /*line enum_ctors.mygo:470:11*/						var __mygo_expr_6 string
+ /*line enum_ctors.mygo:470:14*/						if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F1) == 0 {
+ /*line enum_ctors.mygo:470:11*/							__mygo_expr_6 = ""
+ /*line zz_enum_ctors.gen.go:360:1*/						} else {
+ /*line enum_ctors.mygo:470:11*/							__mygo_expr_6 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_5.F1, 0, "") + "]"
+ /*line zz_enum_ctors.gen.go:362:1*/						}
+ /*line enum_ctors.mygo:468:7*/						__mygo_expr_4 = __mygo_expr_6
 					} else {
 						__mygo_expr_4 = ""
- /*line zz_enum_ctors.gen.go:294:1*/					}
- /*line enum_ctors.mygo:419:3*/					__mygo_expr_0 = __mygo_expr_4
+ /*line zz_enum_ctors.gen.go:366:1*/					}
+ /*line enum_ctors.mygo:459:3*/					__mygo_expr_0 = __mygo_expr_4
 				} else {
 					__mygo_expr_0 = ""
- /*line zz_enum_ctors.gen.go:298:1*/				}
- /*line enum_ctors.mygo:419:3*/			} else {
+ /*line zz_enum_ctors.gen.go:370:1*/				}
+ /*line enum_ctors.mygo:459:3*/			} else {
 				__mygo_expr_0 = ""
- /*line zz_enum_ctors.gen.go:301:1*/			}
+ /*line zz_enum_ctors.gen.go:373:1*/			}
 		}
 	} else {
- /*line enum_ctors.mygo:419:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
+ /*line enum_ctors.mygo:459:3*/		if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 			if __mygo_match___mygo_expr_2, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TQualifiedName); ok {
- /*line enum_ctors.mygo:428:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F1
+ /*line enum_ctors.mygo:468:7*/				__mygo_expr_3 := *__mygo_match___mygo_expr_2.F1
 				var __mygo_expr_4 string
 				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ast2.MonoType__TApp); ok {
- /*line enum_ctors.mygo:430:11*/					var __mygo_expr_6 string
- /*line enum_ctors.mygo:430:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F1) == 0 {
- /*line enum_ctors.mygo:430:11*/						__mygo_expr_6 = ""
- /*line zz_enum_ctors.gen.go:312:1*/					} else {
- /*line enum_ctors.mygo:430:11*/						__mygo_expr_6 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_5.F1, 0, "") + "]"
- /*line zz_enum_ctors.gen.go:314:1*/					}
- /*line enum_ctors.mygo:428:7*/					__mygo_expr_4 = __mygo_expr_6
+ /*line enum_ctors.mygo:470:11*/					var __mygo_expr_6 string
+ /*line enum_ctors.mygo:470:14*/					if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_match___mygo_expr_5.F1) == 0 {
+ /*line enum_ctors.mygo:470:11*/						__mygo_expr_6 = ""
+ /*line zz_enum_ctors.gen.go:384:1*/					} else {
+ /*line enum_ctors.mygo:470:11*/						__mygo_expr_6 = "[" + goAppliedArgsText(__mygo_match___mygo_expr_5.F1, 0, "") + "]"
+ /*line zz_enum_ctors.gen.go:386:1*/					}
+ /*line enum_ctors.mygo:468:7*/					__mygo_expr_4 = __mygo_expr_6
 				} else {
 					__mygo_expr_4 = ""
- /*line zz_enum_ctors.gen.go:318:1*/				}
- /*line enum_ctors.mygo:419:3*/				__mygo_expr_0 = __mygo_expr_4
+ /*line zz_enum_ctors.gen.go:390:1*/				}
+ /*line enum_ctors.mygo:459:3*/				__mygo_expr_0 = __mygo_expr_4
 			} else {
 				__mygo_expr_0 = ""
- /*line zz_enum_ctors.gen.go:322:1*/			}
- /*line enum_ctors.mygo:419:3*/		} else {
+ /*line zz_enum_ctors.gen.go:394:1*/			}
+ /*line enum_ctors.mygo:459:3*/		} else {
 			__mygo_expr_0 = ""
- /*line zz_enum_ctors.gen.go:325:1*/		}
+ /*line zz_enum_ctors.gen.go:397:1*/		}
 	}
- /*line enum_ctors.mygo:419:3*/	return __mygo_expr_0
- /*line zz_enum_ctors.gen.go:328:1*/}
- /*line enum_ctors.mygo:443:1*/func goAppliedArgsText(args []ast2.MonoType, index int, out string) string {
+ /*line enum_ctors.mygo:459:3*/	return __mygo_expr_0
+ /*line zz_enum_ctors.gen.go:400:1*/}
+ /*line enum_ctors.mygo:483:1*/func goAppliedArgsText(args []ast2.MonoType, index int, out string) string {
 	return __mygo_mt_codegen3_goAppliedArgsText(args, index, out, 0)
- /*line zz_enum_ctors.gen.go:331:1*/}
- /*line enum_ctors.mygo:464:1*/func enumCtorApply(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr) Result[Option[goast.Expr], string] {
- /*line enum_ctors.mygo:469:3*/	__mygo_expr_0 := qualifiedVariant(callee, expr.Type)
+ /*line zz_enum_ctors.gen.go:403:1*/}
+ /*line enum_ctors.mygo:504:1*/func enumCtorApply(expr ir3.Expr, callee ir3.Expr, args []ir3.Expr) Result[Option[goast.Expr], string] {
+ /*line enum_ctors.mygo:509:3*/	__mygo_expr_0 := qualifiedVariant(callee, expr.Type)
 	var __mygo_expr_1 Result[Option[goast.Expr], string]
 	if _, ok := __mygo_expr_0.(Option__None[string]); ok {
 		__mygo_expr_1 = Ok[Option[goast.Expr], string](None[goast.Expr]())
- /*line zz_enum_ctors.gen.go:337:1*/	} else {
- /*line enum_ctors.mygo:469:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line enum_ctors.mygo:472:7*/			__mygo_expr_3 := goCallArgs(args, 0, []goast.Expr{})
+ /*line zz_enum_ctors.gen.go:409:1*/	} else {
+ /*line enum_ctors.mygo:509:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line enum_ctors.mygo:512:7*/			__mygo_expr_3 := goCallArgs(args, 0, []goast.Expr{})
 			var __mygo_expr_4 Result[Option[goast.Expr], string]
 			if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Err[[]goast.Expr, string]); ok {
 				__mygo_expr_4 = Err[Option[goast.Expr], string](__mygo_match___mygo_expr_6.F0)
- /*line zz_enum_ctors.gen.go:343:1*/			} else {
- /*line enum_ctors.mygo:472:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]goast.Expr, string]); ok {
+ /*line zz_enum_ctors.gen.go:415:1*/			} else {
+ /*line enum_ctors.mygo:512:7*/				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Ok[[]goast.Expr, string]); ok {
 					__mygo_expr_4 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.Call(goast.MustExpr(__mygo_match___mygo_expr_2.F0+enumTypeArgsText(expr.Type)), __mygo_match___mygo_expr_5.F0)))
 				} else {
- /*line zz_enum_ctors.gen.go:347:1*/				}
+ /*line zz_enum_ctors.gen.go:419:1*/				}
 			}
- /*line enum_ctors.mygo:469:3*/			__mygo_expr_1 = __mygo_expr_4
+ /*line enum_ctors.mygo:509:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
- /*line zz_enum_ctors.gen.go:351:1*/		}
+ /*line zz_enum_ctors.gen.go:423:1*/		}
 	}
- /*line enum_ctors.mygo:469:3*/	return __mygo_expr_1
- /*line zz_enum_ctors.gen.go:354:1*/}
- /*line enum_ctors.mygo:485:1*/func enumCtorValue(expr ir3.Expr, receiver ir3.Expr, variant string) Result[Option[goast.Expr], string] {
- /*line enum_ctors.mygo:490:3*/	__mygo_expr_0 := receiver.Kind
+ /*line enum_ctors.mygo:509:3*/	return __mygo_expr_1
+ /*line zz_enum_ctors.gen.go:426:1*/}
+ /*line enum_ctors.mygo:525:1*/func enumCtorValue(expr ir3.Expr, receiver ir3.Expr, variant string) Result[Option[goast.Expr], string] {
+ /*line enum_ctors.mygo:530:3*/	__mygo_expr_0 := receiver.Kind
 	var __mygo_expr_1 Result[Option[goast.Expr], string]
 	if __mygo_match___mygo_expr_8, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
- /*line enum_ctors.mygo:492:7*/		__mygo_expr_9 := enumRootName(expr.Type)
+ /*line enum_ctors.mygo:532:7*/		__mygo_expr_9 := enumRootName(expr.Type)
 		var __mygo_expr_10 Result[Option[goast.Expr], string]
 		if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Option__Some[string]); ok {
- /*line enum_ctors.mygo:494:11*/			var __mygo_expr_12 Result[Option[goast.Expr], string]
- /*line zz_enum_ctors.gen.go:363:1*/			if __mygo_match___mygo_expr_11.F0 == __mygo_match___mygo_expr_8.F0 {
- /*line enum_ctors.mygo:494:11*/				__mygo_expr_12 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(enumCtorName(__mygo_match___mygo_expr_8.F0, variant) + enumTypeArgsText(expr.Type) + "()")))
+ /*line enum_ctors.mygo:534:11*/			var __mygo_expr_12 Result[Option[goast.Expr], string]
+ /*line zz_enum_ctors.gen.go:435:1*/			if __mygo_match___mygo_expr_11.F0 == __mygo_match___mygo_expr_8.F0 {
+ /*line enum_ctors.mygo:534:11*/				__mygo_expr_12 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(enumCtorName(__mygo_match___mygo_expr_8.F0, variant) + enumTypeArgsText(expr.Type) + "()")))
 			} else {
 				__mygo_expr_12 = Ok[Option[goast.Expr], string](None[goast.Expr]())
- /*line zz_enum_ctors.gen.go:367:1*/			}
- /*line enum_ctors.mygo:492:7*/			__mygo_expr_10 = __mygo_expr_12
+ /*line zz_enum_ctors.gen.go:439:1*/			}
+ /*line enum_ctors.mygo:532:7*/			__mygo_expr_10 = __mygo_expr_12
 		} else {
 			if _, ok := __mygo_expr_9.(Option__None[string]); ok {
 				__mygo_expr_10 = Ok[Option[goast.Expr], string](None[goast.Expr]())
 			} else {
- /*line zz_enum_ctors.gen.go:373:1*/			}
+ /*line zz_enum_ctors.gen.go:445:1*/			}
 		}
- /*line enum_ctors.mygo:490:3*/		__mygo_expr_1 = __mygo_expr_10
- /*line zz_enum_ctors.gen.go:376:1*/	} else {
- /*line enum_ctors.mygo:490:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__FieldNamedExpr); ok {
- /*line enum_ctors.mygo:505:7*/			var __mygo_expr_7 Result[Option[goast.Expr], string]
- /*line enum_ctors.mygo:505:10*/			if importedEnumOwned(qualifiedVariantAlias(__mygo_match___mygo_expr_2.F0), __mygo_match___mygo_expr_2.F1) && qualifiedEnumMatches(expr.Type, __mygo_match___mygo_expr_2.F1) {
- /*line enum_ctors.mygo:507:9*/				__mygo_expr_3 := (*__mygo_match___mygo_expr_2.F0).Kind
-				var __mygo_expr_4 Result[Option[goast.Expr], string]
-				if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ir3.ExprKind__VarExpr); ok {
- /*line enum_ctors.mygo:509:13*/					var __mygo_expr_6 Result[Option[goast.Expr], string]
- /*line enum_ctors.mygo:509:16*/					if isCanonicalAlias(__mygo_match___mygo_expr_5.F0) {
- /*line enum_ctors.mygo:509:13*/						__mygo_expr_6 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(__mygo_match___mygo_expr_5.F0 + "." + __mygo_match___mygo_expr_2.F1 + "__" + variant + "()")))
- /*line zz_enum_ctors.gen.go:386:1*/					} else {
- /*line enum_ctors.mygo:509:13*/						__mygo_expr_6 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(__mygo_match___mygo_expr_5.F0 + "." + __mygo_match___mygo_expr_2.F1 + "__" + variant + "__Ctor()")))
- /*line zz_enum_ctors.gen.go:388:1*/					}
- /*line enum_ctors.mygo:507:9*/					__mygo_expr_4 = __mygo_expr_6
+ /*line enum_ctors.mygo:530:3*/		__mygo_expr_1 = __mygo_expr_10
+ /*line zz_enum_ctors.gen.go:448:1*/	} else {
+ /*line enum_ctors.mygo:530:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__FieldNamedExpr); ok {
+ /*line enum_ctors.mygo:545:7*/			__mygo_expr_3 := (*__mygo_match___mygo_expr_2.F0).Kind
+			var __mygo_expr_4 Result[Option[goast.Expr], string]
+			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(ir3.ExprKind__VarExpr); ok {
+ /*line enum_ctors.mygo:547:11*/				var __mygo_expr_7 Result[Option[goast.Expr], string]
+ /*line enum_ctors.mygo:547:14*/				if importedEnumOwned(__mygo_match___mygo_expr_5.F0, __mygo_match___mygo_expr_2.F1) && qualifiedEnumMatches(expr.Type, __mygo_match___mygo_expr_5.F0, __mygo_match___mygo_expr_2.F1, variant) {
+ /*line enum_ctors.mygo:549:13*/					var __mygo_expr_6 Result[Option[goast.Expr], string]
+ /*line enum_ctors.mygo:549:16*/					if isCanonicalAlias(__mygo_match___mygo_expr_5.F0) {
+ /*line enum_ctors.mygo:549:13*/						__mygo_expr_6 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(__mygo_match___mygo_expr_5.F0 + "." + __mygo_match___mygo_expr_2.F1 + "__" + variant + enumTypeArgsText(expr.Type) + "()")))
+ /*line zz_enum_ctors.gen.go:458:1*/					} else {
+ /*line enum_ctors.mygo:549:13*/						__mygo_expr_6 = Ok[Option[goast.Expr], string](Some[goast.Expr](goast.MustExpr(__mygo_match___mygo_expr_5.F0 + "." + __mygo_match___mygo_expr_2.F1 + "__" + variant + "__Ctor" + enumTypeArgsText(expr.Type) + "()")))
+ /*line zz_enum_ctors.gen.go:460:1*/					}
+ /*line enum_ctors.mygo:547:11*/					__mygo_expr_7 = __mygo_expr_6
 				} else {
-					__mygo_expr_4 = Ok[Option[goast.Expr], string](None[goast.Expr]())
- /*line zz_enum_ctors.gen.go:392:1*/				}
- /*line enum_ctors.mygo:505:7*/				__mygo_expr_7 = __mygo_expr_4
+					__mygo_expr_7 = Ok[Option[goast.Expr], string](None[goast.Expr]())
+ /*line zz_enum_ctors.gen.go:464:1*/				}
+ /*line enum_ctors.mygo:545:7*/				__mygo_expr_4 = __mygo_expr_7
 			} else {
-				__mygo_expr_7 = Ok[Option[goast.Expr], string](None[goast.Expr]())
- /*line zz_enum_ctors.gen.go:396:1*/			}
- /*line enum_ctors.mygo:490:3*/			__mygo_expr_1 = __mygo_expr_7
+				__mygo_expr_4 = Ok[Option[goast.Expr], string](None[goast.Expr]())
+ /*line zz_enum_ctors.gen.go:468:1*/			}
+ /*line enum_ctors.mygo:530:3*/			__mygo_expr_1 = __mygo_expr_4
 		} else {
 			__mygo_expr_1 = Ok[Option[goast.Expr], string](None[goast.Expr]())
- /*line zz_enum_ctors.gen.go:400:1*/		}
+ /*line zz_enum_ctors.gen.go:472:1*/		}
 	}
- /*line enum_ctors.mygo:490:3*/	return __mygo_expr_1
- /*line zz_enum_ctors.gen.go:403:1*/}
+ /*line enum_ctors.mygo:530:3*/	return __mygo_expr_1
+ /*line zz_enum_ctors.gen.go:475:1*/}
 func __mygo_mt_codegen3_enumCtorArgs(__mygo_mt_p0 ir3.ShapeVariant, __mygo_mt_p1 []string, __mygo_mt_p2 string, __mygo_mt_p3 bool, __mygo_mt_p4 int, __mygo_mt_p5 string, __mygo_state int) string {
 	for {
 		switch __mygo_state {
@@ -421,7 +493,7 @@ func __mygo_mt_codegen3_enumCtorArgs(__mygo_mt_p0 ir3.ShapeVariant, __mygo_mt_p1
 						__mygo_expr_1 = value
 					} else {
 						__mygo_expr_1 = __mygo_mt_p5 + ", " + value
- /*line zz_enum_ctors.gen.go:424:1*/					}
+ /*line zz_enum_ctors.gen.go:496:1*/					}
  /*line enum_ctors.mygo:295:9*/					__tail_5 := __mygo_expr_1
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4, __mygo_mt_p5 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4, __tail_5
 					__mygo_state = 0
@@ -439,7 +511,7 @@ func __mygo_mt_codegen3_enumCtorArgs(__mygo_mt_p0 ir3.ShapeVariant, __mygo_mt_p1
 						continue
  /*line enum_ctors.mygo:290:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_enum_ctors.gen.go:442:1*/					}
+ /*line zz_enum_ctors.gen.go:514:1*/					}
 				}
 			}
 		default:
@@ -453,7 +525,7 @@ func __mygo_mt_codegen3_enumCtorDeclsAt(__mygo_mt_p0 string, __mygo_mt_p1 []stri
 		case 0:
  /*line enum_ctors.mygo:37:6*/			if __mygo_mt_p6 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p2) {
  /*line enum_ctors.mygo:38:5*/				return __mygo_mt_p7
- /*line zz_enum_ctors.gen.go:456:1*/			} else {
+ /*line zz_enum_ctors.gen.go:528:1*/			} else {
  /*line enum_ctors.mygo:40:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p2, __mygo_mt_p6)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.ShapeVariant]); ok {
  /*line enum_ctors.mygo:42:9*/					__tail_0 := __mygo_mt_p0
@@ -482,7 +554,7 @@ func __mygo_mt_codegen3_enumCtorDeclsAt(__mygo_mt_p0 string, __mygo_mt_p1 []stri
 						continue
  /*line enum_ctors.mygo:40:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_enum_ctors.gen.go:485:1*/					}
+ /*line zz_enum_ctors.gen.go:557:1*/					}
 				}
 			}
 		default:
@@ -503,7 +575,7 @@ func __mygo_mt_codegen3_enumCtorParamNames(__mygo_mt_p0 ir3.ShapeVariant, __mygo
 				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 				__mygo_state = 0
 				continue
- /*line zz_enum_ctors.gen.go:506:1*/			}
+ /*line zz_enum_ctors.gen.go:578:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}
@@ -515,7 +587,7 @@ func __mygo_mt_codegen3_enumCtorParamTypes(__mygo_mt_p0 ir3.ShapeVariant, __mygo
 		case 0:
  /*line enum_ctors.mygo:207:6*/			if __mygo_mt_p4 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0.Fields) {
  /*line enum_ctors.mygo:208:5*/				return __mygo_mt_p5
- /*line zz_enum_ctors.gen.go:518:1*/			} else {
+ /*line zz_enum_ctors.gen.go:590:1*/			} else {
  /*line enum_ctors.mygo:210:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0.Fields, __mygo_mt_p4)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
  /*line enum_ctors.mygo:212:9*/					__tail_0 := __mygo_mt_p0
@@ -540,7 +612,7 @@ func __mygo_mt_codegen3_enumCtorParamTypes(__mygo_mt_p0 ir3.ShapeVariant, __mygo
 						continue
  /*line enum_ctors.mygo:210:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_enum_ctors.gen.go:543:1*/					}
+ /*line zz_enum_ctors.gen.go:615:1*/					}
 				}
 			}
 		default:
@@ -552,34 +624,108 @@ func __mygo_mt_codegen3_goAppliedArgsText(__mygo_mt_p0 []ast2.MonoType, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line enum_ctors.mygo:444:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line enum_ctors.mygo:445:5*/				return __mygo_mt_p2
- /*line zz_enum_ctors.gen.go:557:1*/			} else {
- /*line enum_ctors.mygo:447:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
+ /*line enum_ctors.mygo:484:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line enum_ctors.mygo:485:5*/				return __mygo_mt_p2
+ /*line zz_enum_ctors.gen.go:629:1*/			} else {
+ /*line enum_ctors.mygo:487:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ast2.MonoType]); ok {
- /*line enum_ctors.mygo:449:9*/					__tail_0 := __mygo_mt_p0
+ /*line enum_ctors.mygo:489:9*/					__tail_0 := __mygo_mt_p0
 					__tail_1 := __mygo_mt_p1 + 1
- /*line enum_ctors.mygo:452:11*/					var __mygo_expr_2 string
- /*line enum_ctors.mygo:452:14*/					if __mygo_mt_p1 == 0 {
- /*line enum_ctors.mygo:452:11*/						__mygo_expr_2 = ir3.GoTypeString(__mygo_match___mygo_expr_1.F0, []string{})
- /*line zz_enum_ctors.gen.go:565:1*/					} else {
- /*line enum_ctors.mygo:452:11*/						__mygo_expr_2 = __mygo_mt_p2 + ", " + ir3.GoTypeString(__mygo_match___mygo_expr_1.F0, []string{})
- /*line zz_enum_ctors.gen.go:567:1*/					}
- /*line enum_ctors.mygo:449:9*/					__tail_2 := __mygo_expr_2
+ /*line enum_ctors.mygo:492:11*/					var __mygo_expr_2 string
+ /*line enum_ctors.mygo:492:14*/					if __mygo_mt_p1 == 0 {
+ /*line enum_ctors.mygo:492:11*/						__mygo_expr_2 = ir3.GoTypeString(__mygo_match___mygo_expr_1.F0, []string{})
+ /*line zz_enum_ctors.gen.go:637:1*/					} else {
+ /*line enum_ctors.mygo:492:11*/						__mygo_expr_2 = __mygo_mt_p2 + ", " + ir3.GoTypeString(__mygo_match___mygo_expr_1.F0, []string{})
+ /*line zz_enum_ctors.gen.go:639:1*/					}
+ /*line enum_ctors.mygo:489:9*/					__tail_2 := __mygo_expr_2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
 					continue
- /*line enum_ctors.mygo:447:5*/				} else {
+ /*line enum_ctors.mygo:487:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ast2.MonoType]); ok {
- /*line enum_ctors.mygo:459:20*/						__tail_0 := __mygo_mt_p0
+ /*line enum_ctors.mygo:499:20*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1 + 1
 						__tail_2 := __mygo_mt_p2
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 						__mygo_state = 0
 						continue
- /*line enum_ctors.mygo:447:5*/					} else {
+ /*line enum_ctors.mygo:487:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_enum_ctors.gen.go:582:1*/					}
+ /*line zz_enum_ctors.gen.go:654:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_importedEnumHasVariant(__mygo_mt_p0 string, __mygo_mt_p1 string, __mygo_mt_p2 string, __mygo_mt_p3 int, __mygo_state int) bool {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line enum_ctors.mygo:426:6*/			if __mygo_mt_p3 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(activeFileImports) {
+ /*line enum_ctors.mygo:427:5*/				return false
+ /*line zz_enum_ctors.gen.go:668:1*/			} else {
+ /*line enum_ctors.mygo:429:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(activeFileImports, __mygo_mt_p3)
+				if _, ok := __mygo_expr_0.(Option__None[ir3.ImportSpec]); ok {
+ /*line enum_ctors.mygo:430:20*/					return false
+ /*line zz_enum_ctors.gen.go:672:1*/				} else {
+ /*line enum_ctors.mygo:429:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.ImportSpec]); ok {
+ /*line enum_ctors.mygo:432:13*/						if !isGoImport(__mygo_match___mygo_expr_1.F0.Path) && effectiveImportAlias(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p0 {
+ /*line enum_ctors.mygo:433:11*/							__mygo_expr_2 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(activeEnumTagLayouts, ir3.EnumTagLayoutKey(__mygo_match___mygo_expr_1.F0.Path, __mygo_mt_p1))
+							if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ir3.EnumTagLayout]); ok {
+ /*line enum_ctors.mygo:434:34*/								return MygoIN6OptionM6IsSome[int](MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(__mygo_match___mygo_expr_3.F0.VariantIDs, __mygo_mt_p2))
+ /*line enum_ctors.mygo:433:11*/							} else {
+								if _, ok := __mygo_expr_2.(Option__None[ir3.EnumTagLayout]); ok {
+ /*line enum_ctors.mygo:435:26*/									return false
+ /*line enum_ctors.mygo:433:11*/								} else {
+									panic("non-exhaustive switch")
+ /*line zz_enum_ctors.gen.go:683:1*/								}
+							}
+ /*line enum_ctors.mygo:432:9*/						} else {
+ /*line enum_ctors.mygo:438:11*/							__tail_0 := __mygo_mt_p0
+							__tail_1 := __mygo_mt_p1
+							__tail_2 := __mygo_mt_p2
+							__tail_3 := __mygo_mt_p3 + 1
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
+							__mygo_state = 0
+							continue
+ /*line zz_enum_ctors.gen.go:693:1*/						}
+ /*line enum_ctors.mygo:429:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_enum_ctors.gen.go:696:1*/					}
+				}
+			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_importedEnumOwnedInFileImports(__mygo_mt_p0 string, __mygo_mt_p1 string, __mygo_mt_p2 int, __mygo_state int) bool {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line enum_ctors.mygo:379:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(activeFileImports) {
+ /*line enum_ctors.mygo:380:5*/				return false
+ /*line zz_enum_ctors.gen.go:710:1*/			} else {
+ /*line enum_ctors.mygo:382:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(activeFileImports, __mygo_mt_p2)
+				if _, ok := __mygo_expr_0.(Option__None[ir3.ImportSpec]); ok {
+ /*line enum_ctors.mygo:383:20*/					return false
+ /*line zz_enum_ctors.gen.go:714:1*/				} else {
+ /*line enum_ctors.mygo:382:5*/					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.ImportSpec]); ok {
+ /*line enum_ctors.mygo:385:13*/						if !isGoImport(__mygo_match___mygo_expr_1.F0.Path) && effectiveImportAlias(__mygo_match___mygo_expr_1.F0) == __mygo_mt_p0 {
+ /*line enum_ctors.mygo:386:11*/							return MygoIN3MapM11ContainsKey(activeEnumTagLayouts, ir3.EnumTagLayoutKey(__mygo_match___mygo_expr_1.F0.Path, __mygo_mt_p1))
+ /*line enum_ctors.mygo:385:9*/						} else {
+ /*line enum_ctors.mygo:388:11*/							__tail_0 := __mygo_mt_p0
+							__tail_1 := __mygo_mt_p1
+							__tail_2 := __mygo_mt_p2 + 1
+							__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+							__mygo_state = 0
+							continue
+ /*line zz_enum_ctors.gen.go:725:1*/						}
+ /*line enum_ctors.mygo:382:5*/					} else {
+						panic("non-exhaustive switch")
+ /*line zz_enum_ctors.gen.go:728:1*/					}
 				}
 			}
 		default:
@@ -593,7 +739,7 @@ func __mygo_mt_codegen3_joinNames(__mygo_mt_p0 []string, __mygo_mt_p1 int, __myg
 		case 0:
  /*line enum_ctors.mygo:171:6*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
  /*line enum_ctors.mygo:172:5*/				return __mygo_mt_p2
- /*line zz_enum_ctors.gen.go:596:1*/			} else {
+ /*line zz_enum_ctors.gen.go:742:1*/			} else {
  /*line enum_ctors.mygo:174:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
  /*line enum_ctors.mygo:176:9*/					__tail_0 := __mygo_mt_p0
@@ -601,9 +747,9 @@ func __mygo_mt_codegen3_joinNames(__mygo_mt_p0 []string, __mygo_mt_p1 int, __myg
  /*line enum_ctors.mygo:179:11*/					var __mygo_expr_2 string
  /*line enum_ctors.mygo:179:14*/					if __mygo_mt_p1 == 0 {
  /*line enum_ctors.mygo:179:11*/						__mygo_expr_2 = __mygo_match___mygo_expr_1.F0
- /*line zz_enum_ctors.gen.go:604:1*/					} else {
+ /*line zz_enum_ctors.gen.go:750:1*/					} else {
  /*line enum_ctors.mygo:179:11*/						__mygo_expr_2 = __mygo_mt_p2 + ", " + __mygo_match___mygo_expr_1.F0
- /*line zz_enum_ctors.gen.go:606:1*/					}
+ /*line zz_enum_ctors.gen.go:752:1*/					}
  /*line enum_ctors.mygo:176:9*/					__tail_2 := __mygo_expr_2
 					__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
 					__mygo_state = 0
@@ -618,7 +764,7 @@ func __mygo_mt_codegen3_joinNames(__mygo_mt_p0 []string, __mygo_mt_p1 int, __myg
 						continue
  /*line enum_ctors.mygo:174:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_enum_ctors.gen.go:621:1*/					}
+ /*line zz_enum_ctors.gen.go:767:1*/					}
 				}
 			}
 		default:

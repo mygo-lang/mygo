@@ -198,6 +198,17 @@ func paramTypes(params: Slice[ir3.Param], index: Int, out: Slice[String]) -> Sli
   end
 end
 
+func paramTypesWith(params: Slice[ir3.Param], typeParams: Slice[String], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= params.Len() then
+    out
+  else
+    switch params.Get(index)
+      case Some(param) => paramTypesWith(params, typeParams, index + 1, out.Append(ir3.GoTypeString(param.Type, typeParams)))
+      case None => paramTypesWith(params, typeParams, index + 1, out)
+    end
+  end
+end
+
 func goReturnTypes(results: Slice[ast2.MonoType], index: Int, out: Slice[String]) -> Slice[String]
   if index >= results.Len() then
     out
@@ -211,6 +222,23 @@ func goReturnTypes(results: Slice[ast2.MonoType], index: Int, out: Slice[String]
         end
       end
       case None => goReturnTypes(results, index + 1, out)
+    end
+  end
+end
+
+func goReturnTypesWith(results: Slice[ast2.MonoType], typeParams: Slice[String], index: Int, out: Slice[String]) -> Slice[String]
+  if index >= results.Len() then
+    out
+  else
+    switch results.Get(index)
+      case Some(result) then
+        if isUnitMono(result) then
+          goReturnTypesWith(results, typeParams, index + 1, out)
+        else
+          goReturnTypesWith(results, typeParams, index + 1, out.Append(ir3.GoTypeString(result, typeParams)))
+        end
+      end
+      case None => goReturnTypesWith(results, typeParams, index + 1, out)
     end
   end
 end
