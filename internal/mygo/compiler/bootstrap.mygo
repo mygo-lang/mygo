@@ -903,9 +903,8 @@ func bootstrapRecordCompletePackage(
   totalStarted: Int64
 ) -> Result[Slice[String], Error]
   bootstrapTimingLog(state, "write", dir, writeStarted)
-  let allFiles = appendBootstrapStrings(
-    preludeWritten,
-    appendBootstrapStrings(dependencyFiles, paths)
+  let allFiles = bootstrapMergeWrittenPaths(
+    bootstrapMergeWrittenPaths(preludeWritten, dependencyFiles), paths
   )
   state.Compiled.Set(dir, allFiles)
   state.Compiling.Delete(dir)
@@ -921,10 +920,14 @@ end
 # loop later reuses its completed entry.  Keep each written path once while
 # preserving the existing order.
 func bootstrapMergeWrittenPaths(written: Slice[String], files: Slice[String]) -> Slice[String]
+  let seen = written.Fold(Set.New[String](), func(paths: Set[String], path: String) -> Set[String]
+    paths.Add(path)
+  end)
   files.Fold(written, func(acc: Slice[String], path: String) -> Slice[String]
-    if acc.Contains(path) then
+    if seen.Contains(path) then
       acc
     else
+      let _ = seen.Add(path)
       acc.Append(path)
     end
   end)
@@ -1029,23 +1032,12 @@ func bootstrapWalkImports(
                 end
                 switch loaded
                   case Err(err) => Err(bootstrapImportContext(imp, bootstrapAsError(err), false))
-                  case Ok(loadedInputs) then
-                    let transitive = if cached.IsSome() && state.GenerateImportFiles then
-                      bootstrapWalkImports(workspaceRoot, dependencyDir, bootstrapImportsFromSources(loadedInputs.Sources), 0, state, [])
-                    else Ok([] as Slice[String]) end
-                    switch transitive
-                      case Err(err) => Err(bootstrapImportContext(imp, err, false))
-                      case Ok(transitiveFiles) then
-                        bootstrapWalkImports(
-                          workspaceRoot,
-                          fromDir,
-                          imports,
-                          index + 1,
-                          state,
-                          appendBootstrapStrings(written, appendBootstrapStrings(files, transitiveFiles))
-                        )
-                      end
-                    end
+                  case Ok(_) then
+                    # Compiled holds the complete output closure, including on cache hits.
+                    bootstrapWalkImports(
+                      workspaceRoot, fromDir, imports, index + 1, state,
+                      bootstrapMergeWrittenPaths(written, files)
+                    )
                   end
                 end
               end

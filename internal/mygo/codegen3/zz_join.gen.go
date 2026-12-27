@@ -20,7 +20,7 @@ import . "github.com/mygo-lang/mygo/prelude"
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[[]goast.Stmt, string]); ok {
  /*line join.mygo:29:7*/		var __mygo_expr_4 Result[[]goast.Stmt, string]
  /*line join.mygo:29:10*/		if presence.HasSelfTail {
- /*line join.mygo:29:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.InfiniteFor(__mygo_match___mygo_expr_3.F0)})
+ /*line join.mygo:29:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string](goast.AppendStmts(tailParameterSlots(params, 0, []goast.Stmt{}), []goast.Stmt{goast.InfiniteFor(__mygo_match___mygo_expr_3.F0)}))
  /*line zz_join.gen.go:24:1*/		} else {
  /*line join.mygo:29:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string](__mygo_match___mygo_expr_3.F0)
  /*line zz_join.gen.go:26:1*/		}

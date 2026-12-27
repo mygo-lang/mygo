@@ -46,108 +46,121 @@ import . "github.com/mygo-lang/mygo/prelude"
 	var __mygo_expr_1 Result[[]goast.Stmt, string]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(ir3.ExprKind__ApplyExpr); ok {
  /*line join_control.mygo:54:7*/		selfTail := __mygo_match___mygo_expr_3.F3 && isSelfCallee(*__mygo_match___mygo_expr_3.F0, ctx.SelfName)
- /*line join_control.mygo:55:7*/		var __mygo_expr_9 Result[[]goast.Stmt, string]
+ /*line join_control.mygo:55:7*/		var __mygo_expr_13 Result[[]goast.Stmt, string]
  /*line join_control.mygo:55:10*/		if selfTail {
- /*line join_control.mygo:55:7*/			__mygo_expr_9 = selfTailStmtsWithTemps(__mygo_match___mygo_expr_3.F1, ctx.ParamNames, 0, []string{}, []goast.Stmt{})
- /*line zz_join_control.gen.go:52:1*/		} else {
- /*line join_control.mygo:58:9*/			var __mygo_expr_8 Result[[]goast.Stmt, string]
- /*line join_control.mygo:58:12*/			if inTail {
- /*line join_control.mygo:58:9*/				__mygo_expr_8 = valueReturnStmt(expr)
- /*line zz_join_control.gen.go:56:1*/			} else {
- /*line join_control.mygo:61:11*/				__mygo_expr_4 := goExpr(expr)
-				var __mygo_expr_5 Result[[]goast.Stmt, string]
-				if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Ok[goast.Expr, string]); ok {
-					__mygo_expr_5 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.ExpressionStmt(__mygo_match___mygo_expr_7.F0)})
- /*line zz_join_control.gen.go:61:1*/				} else {
- /*line join_control.mygo:61:11*/					if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[goast.Expr, string]); ok {
-						__mygo_expr_5 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_6.F0)
+ /*line join_control.mygo:57:9*/			__mygo_expr_4 := selfTailStmtsWithTemps(__mygo_match___mygo_expr_3.F1, ctx.ParamNames, 0, []string{}, []goast.Stmt{})
+			var __mygo_expr_5 Result[[]goast.Stmt, string]
+			if __mygo_match___mygo_expr_7, ok := __mygo_expr_4.(Result__Ok[[]goast.Stmt, string]); ok {
+				__mygo_expr_5 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.ScopedBlock(__mygo_match___mygo_expr_7.F0)})
+ /*line zz_join_control.gen.go:55:1*/			} else {
+ /*line join_control.mygo:57:9*/				if __mygo_match___mygo_expr_6, ok := __mygo_expr_4.(Result__Err[[]goast.Stmt, string]); ok {
+					__mygo_expr_5 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_6.F0)
+				} else {
+ /*line zz_join_control.gen.go:59:1*/				}
+			}
+ /*line join_control.mygo:55:7*/			__mygo_expr_13 = __mygo_expr_5
+ /*line zz_join_control.gen.go:62:1*/		} else {
+ /*line join_control.mygo:62:9*/			var __mygo_expr_12 Result[[]goast.Stmt, string]
+ /*line join_control.mygo:62:12*/			if inTail {
+ /*line join_control.mygo:62:9*/				__mygo_expr_12 = valueReturnStmt(expr)
+ /*line zz_join_control.gen.go:66:1*/			} else {
+ /*line join_control.mygo:65:11*/				__mygo_expr_8 := goExpr(expr)
+				var __mygo_expr_9 Result[[]goast.Stmt, string]
+				if __mygo_match___mygo_expr_11, ok := __mygo_expr_8.(Result__Ok[goast.Expr, string]); ok {
+					__mygo_expr_9 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.ExpressionStmt(__mygo_match___mygo_expr_11.F0)})
+ /*line zz_join_control.gen.go:71:1*/				} else {
+ /*line join_control.mygo:65:11*/					if __mygo_match___mygo_expr_10, ok := __mygo_expr_8.(Result__Err[goast.Expr, string]); ok {
+						__mygo_expr_9 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_10.F0)
 					} else {
- /*line zz_join_control.gen.go:65:1*/					}
+ /*line zz_join_control.gen.go:75:1*/					}
 				}
- /*line join_control.mygo:58:9*/				__mygo_expr_8 = __mygo_expr_5
- /*line zz_join_control.gen.go:68:1*/			}
- /*line join_control.mygo:55:7*/			__mygo_expr_9 = __mygo_expr_8
- /*line zz_join_control.gen.go:70:1*/		}
- /*line join_control.mygo:52:3*/		__mygo_expr_1 = __mygo_expr_9
+ /*line join_control.mygo:62:9*/				__mygo_expr_12 = __mygo_expr_9
+ /*line zz_join_control.gen.go:78:1*/			}
+ /*line join_control.mygo:55:7*/			__mygo_expr_13 = __mygo_expr_12
+ /*line zz_join_control.gen.go:80:1*/		}
+ /*line join_control.mygo:52:3*/		__mygo_expr_1 = __mygo_expr_13
 	} else {
- /*line join_control.mygo:69:7*/		var __mygo_expr_2 Result[[]goast.Stmt, string]
+ /*line join_control.mygo:73:7*/		var __mygo_expr_2 Result[[]goast.Stmt, string]
 		if inTail {
 			__mygo_expr_2 = valueReturnStmt(expr)
 		} else {
 			__mygo_expr_2 = Err[[]goast.Stmt, string]("expected an application")
- /*line zz_join_control.gen.go:78:1*/		}
+ /*line zz_join_control.gen.go:88:1*/		}
  /*line join_control.mygo:52:3*/		__mygo_expr_1 = __mygo_expr_2
- /*line zz_join_control.gen.go:80:1*/	}
+ /*line zz_join_control.gen.go:90:1*/	}
  /*line join_control.mygo:52:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:82:1*/}
- /*line join_control.mygo:78:1*/func isSelfCallee(callee ir3.Expr, selfName string) bool {
- /*line join_control.mygo:79:6*/	if selfName == "" {
- /*line join_control.mygo:80:5*/		return false
- /*line zz_join_control.gen.go:86:1*/	} else {
- /*line join_control.mygo:82:5*/		__mygo_expr_0 := callee.Kind
+ /*line zz_join_control.gen.go:92:1*/}
+ /*line join_control.mygo:82:1*/func isSelfCallee(callee ir3.Expr, selfName string) bool {
+ /*line join_control.mygo:83:6*/	if selfName == "" {
+ /*line join_control.mygo:84:5*/		return false
+ /*line zz_join_control.gen.go:96:1*/	} else {
+ /*line join_control.mygo:86:5*/		__mygo_expr_0 := callee.Kind
 		var __mygo_expr_1 bool
 		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
 			__mygo_expr_1 = __mygo_match___mygo_expr_2.F0 == selfName
 		} else {
 			__mygo_expr_1 = false
- /*line zz_join_control.gen.go:93:1*/		}
- /*line join_control.mygo:82:5*/		return __mygo_expr_1
- /*line zz_join_control.gen.go:95:1*/	}
+ /*line zz_join_control.gen.go:103:1*/		}
+ /*line join_control.mygo:86:5*/		return __mygo_expr_1
+ /*line zz_join_control.gen.go:105:1*/	}
 }
- /*line join_control.mygo:89:1*/func selfTailStmtsWithTemps(args []ir3.Expr, params []string, index int, temps []string, out []goast.Stmt) Result[[]goast.Stmt, string] {
+ /*line join_control.mygo:93:1*/func selfTailStmtsWithTemps(args []ir3.Expr, params []string, index int, temps []string, out []goast.Stmt) Result[[]goast.Stmt, string] {
 	return __mygo_mt_codegen3_selfTailStmtsWithTemps(args, params, index, temps, out, 0)
- /*line zz_join_control.gen.go:99:1*/}
- /*line join_control.mygo:124:1*/func selfTailAssignments(params []string, temps []string, index int, out []goast.Stmt) Result[[]goast.Stmt, string] {
+ /*line zz_join_control.gen.go:109:1*/}
+ /*line join_control.mygo:130:1*/func tailParameterSlots(params []string, index int, out []goast.Stmt) []goast.Stmt {
+	return __mygo_mt_codegen3_tailParameterSlots(params, index, out, 0)
+ /*line zz_join_control.gen.go:112:1*/}
+ /*line join_control.mygo:141:1*/func selfTailAssignments(params []string, temps []string, index int, out []goast.Stmt) Result[[]goast.Stmt, string] {
 	return __mygo_mt_codegen3_selfTailAssignments(params, temps, index, out, 0)
- /*line zz_join_control.gen.go:102:1*/}
- /*line join_control.mygo:160:1*/func valueReturnStmt(expr ir3.Expr) Result[[]goast.Stmt, string] {
- /*line join_control.mygo:161:3*/	__mygo_expr_0 := goExpr(expr)
+ /*line zz_join_control.gen.go:115:1*/}
+ /*line join_control.mygo:177:1*/func valueReturnStmt(expr ir3.Expr) Result[[]goast.Stmt, string] {
+ /*line join_control.mygo:178:3*/	__mygo_expr_0 := goExpr(expr)
 	var __mygo_expr_1 Result[[]goast.Stmt, string]
 	if __mygo_match___mygo_expr_3, ok := __mygo_expr_0.(Result__Ok[goast.Expr, string]); ok {
- /*line join_control.mygo:163:7*/		var __mygo_expr_4 Result[[]goast.Stmt, string]
- /*line join_control.mygo:163:10*/		if isUnitTypeOption(expr.Type) {
- /*line join_control.mygo:163:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string](unitTailStmts(expr, __mygo_match___mygo_expr_3.F0))
- /*line zz_join_control.gen.go:110:1*/		} else {
- /*line join_control.mygo:163:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.Return([]goast.Expr{__mygo_match___mygo_expr_3.F0})})
- /*line zz_join_control.gen.go:112:1*/		}
- /*line join_control.mygo:161:3*/		__mygo_expr_1 = __mygo_expr_4
- /*line zz_join_control.gen.go:114:1*/	} else {
- /*line join_control.mygo:161:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[goast.Expr, string]); ok {
+ /*line join_control.mygo:180:7*/		var __mygo_expr_4 Result[[]goast.Stmt, string]
+ /*line join_control.mygo:180:10*/		if isUnitTypeOption(expr.Type) {
+ /*line join_control.mygo:180:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string](unitTailStmts(expr, __mygo_match___mygo_expr_3.F0))
+ /*line zz_join_control.gen.go:123:1*/		} else {
+ /*line join_control.mygo:180:7*/			__mygo_expr_4 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.Return([]goast.Expr{__mygo_match___mygo_expr_3.F0})})
+ /*line zz_join_control.gen.go:125:1*/		}
+ /*line join_control.mygo:178:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line zz_join_control.gen.go:127:1*/	} else {
+ /*line join_control.mygo:178:3*/		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[goast.Expr, string]); ok {
 			__mygo_expr_1 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_2.F0)
 		} else {
- /*line zz_join_control.gen.go:118:1*/		}
+ /*line zz_join_control.gen.go:131:1*/		}
 	}
- /*line join_control.mygo:161:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:121:1*/}
- /*line join_control.mygo:175:1*/func unitTailStmts(expr ir3.Expr, value goast.Expr) []goast.Stmt {
- /*line join_control.mygo:176:3*/	__mygo_expr_0 := expr.Kind
+ /*line join_control.mygo:178:3*/	return __mygo_expr_1
+ /*line zz_join_control.gen.go:134:1*/}
+ /*line join_control.mygo:192:1*/func unitTailStmts(expr ir3.Expr, value goast.Expr) []goast.Stmt {
+ /*line join_control.mygo:193:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 []goast.Stmt
 	if _, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
 		__mygo_expr_1 = []goast.Stmt{goast.Return([]goast.Expr{})}
 	} else {
 		__mygo_expr_1 = []goast.Stmt{goast.ExpressionStmt(value), goast.Return([]goast.Expr{})}
- /*line zz_join_control.gen.go:129:1*/	}
- /*line join_control.mygo:176:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:131:1*/}
- /*line join_control.mygo:182:1*/func isUnitTypeOption(typ Option[ast2.MonoType]) bool {
- /*line join_control.mygo:183:3*/	var __mygo_expr_0 bool
+ /*line zz_join_control.gen.go:142:1*/	}
+ /*line join_control.mygo:193:3*/	return __mygo_expr_1
+ /*line zz_join_control.gen.go:144:1*/}
+ /*line join_control.mygo:199:1*/func isUnitTypeOption(typ Option[ast2.MonoType]) bool {
+ /*line join_control.mygo:200:3*/	var __mygo_expr_0 bool
 	if __mygo_match___mygo_expr_1, ok := typ.(Option__Some[ast2.MonoType]); ok {
 		if _, ok := __mygo_match___mygo_expr_1.F0.(ast2.MonoType__TUnit); ok {
 			__mygo_expr_0 = true
 		} else {
 			__mygo_expr_0 = false
- /*line zz_join_control.gen.go:139:1*/		}
- /*line join_control.mygo:183:3*/	} else {
+ /*line zz_join_control.gen.go:152:1*/		}
+ /*line join_control.mygo:200:3*/	} else {
 		__mygo_expr_0 = false
- /*line zz_join_control.gen.go:142:1*/	}
- /*line join_control.mygo:183:3*/	return __mygo_expr_0
- /*line zz_join_control.gen.go:144:1*/}
- /*line join_control.mygo:189:1*/func allHoisted(bindings []ir3.Param, ctx JoinCtx, index int) bool {
- /*line zz_join_control.gen.go:146:1*/	for {
- /*line join_control.mygo:190:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(bindings) {
- /*line join_control.mygo:191:5*/			return true
- /*line zz_join_control.gen.go:149:1*/		} else {
- /*line join_control.mygo:193:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(bindings, index)
+ /*line zz_join_control.gen.go:155:1*/	}
+ /*line join_control.mygo:200:3*/	return __mygo_expr_0
+ /*line zz_join_control.gen.go:157:1*/}
+ /*line join_control.mygo:206:1*/func allHoisted(bindings []ir3.Param, ctx JoinCtx, index int) bool {
+ /*line zz_join_control.gen.go:159:1*/	for {
+ /*line join_control.mygo:207:6*/		if index >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(bindings) {
+ /*line join_control.mygo:208:5*/			return true
+ /*line zz_join_control.gen.go:162:1*/		} else {
+ /*line join_control.mygo:210:5*/			__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(bindings, index)
 			var __mygo_expr_1 bool
 			if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[ir3.Param]); ok {
 				__mygo_expr_1 = isHoisted(ctx, __mygo_match___mygo_expr_2.F0.Name) && allHoisted(bindings, ctx, index+1)
@@ -155,151 +168,151 @@ import . "github.com/mygo-lang/mygo/prelude"
 				if _, ok := __mygo_expr_0.(Option__None[ir3.Param]); ok {
 					__mygo_expr_1 = allHoisted(bindings, ctx, index+1)
 				} else {
- /*line zz_join_control.gen.go:158:1*/				}
+ /*line zz_join_control.gen.go:171:1*/				}
 			}
- /*line join_control.mygo:193:5*/			return __mygo_expr_1
- /*line zz_join_control.gen.go:161:1*/		}
+ /*line join_control.mygo:210:5*/			return __mygo_expr_1
+ /*line zz_join_control.gen.go:174:1*/		}
 	}
 }
- /*line join_control.mygo:200:1*/func joinLabelUsed(ctx JoinCtx, label string) bool {
- /*line join_control.mygo:201:3*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(ctx.UsedSet, label, MygoIT2EqFN6StringGN6StringEM6Equals)
- /*line zz_join_control.gen.go:166:1*/}
- /*line join_control.mygo:204:1*/func isHoisted(ctx JoinCtx, name string) bool {
- /*line join_control.mygo:205:3*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(ctx.HoistedSet, name, MygoIT2EqFN6StringGN6StringEM6Equals)
- /*line zz_join_control.gen.go:169:1*/}
- /*line join_control.mygo:208:1*/func jumpStmts(label string, args []ir3.Expr, ctx JoinCtx) Result[[]goast.Stmt, string] {
- /*line join_control.mygo:213:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(ctx.Targets, label)
+ /*line join_control.mygo:217:1*/func joinLabelUsed(ctx JoinCtx, label string) bool {
+ /*line join_control.mygo:218:3*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(ctx.UsedSet, label, MygoIT2EqFN6StringGN6StringEM6Equals)
+ /*line zz_join_control.gen.go:179:1*/}
+ /*line join_control.mygo:221:1*/func isHoisted(ctx JoinCtx, name string) bool {
+ /*line join_control.mygo:222:3*/	return MygoIT11IEnumerableFN14SetIEnumerableGN1AEGN3SetGN1AEN1AEM8Contains(ctx.HoistedSet, name, MygoIT2EqFN6StringGN6StringEM6Equals)
+ /*line zz_join_control.gen.go:182:1*/}
+ /*line join_control.mygo:225:1*/func jumpStmts(label string, args []ir3.Expr, ctx JoinCtx) Result[[]goast.Stmt, string] {
+ /*line join_control.mygo:230:3*/	__mygo_expr_0 := MygoIT11IAssignableFN3MapGN1KN1VEGN3MapGN1KN1VEN1KN1VEM3Get(ctx.Targets, label)
 	var __mygo_expr_1 Result[[]goast.Stmt, string]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Option__Some[[]ir3.Param]); ok {
- /*line join_control.mygo:215:7*/		__mygo_expr_3 := jumpAssignments(__mygo_match___mygo_expr_2.F0, args, 0, []goast.Stmt{})
+ /*line join_control.mygo:232:7*/		__mygo_expr_3 := jumpAssignments(__mygo_match___mygo_expr_2.F0, args, 0, []goast.Stmt{})
 		var __mygo_expr_4 Result[[]goast.Stmt, string]
 		if __mygo_match___mygo_expr_6, ok := __mygo_expr_3.(Result__Ok[[]goast.Stmt, string]); ok {
 			__mygo_expr_4 = Ok[[]goast.Stmt, string](goast.AppendStmts(__mygo_match___mygo_expr_6.F0, []goast.Stmt{goast.Goto(localGoName(label))}))
- /*line zz_join_control.gen.go:178:1*/		} else {
- /*line join_control.mygo:215:7*/			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[[]goast.Stmt, string]); ok {
+ /*line zz_join_control.gen.go:191:1*/		} else {
+ /*line join_control.mygo:232:7*/			if __mygo_match___mygo_expr_5, ok := __mygo_expr_3.(Result__Err[[]goast.Stmt, string]); ok {
 				__mygo_expr_4 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_5.F0)
 			} else {
- /*line zz_join_control.gen.go:182:1*/			}
+ /*line zz_join_control.gen.go:195:1*/			}
 		}
- /*line join_control.mygo:213:3*/		__mygo_expr_1 = __mygo_expr_4
+ /*line join_control.mygo:230:3*/		__mygo_expr_1 = __mygo_expr_4
 	} else {
 		if _, ok := __mygo_expr_0.(Option__None[[]ir3.Param]); ok {
 			__mygo_expr_1 = Err[[]goast.Stmt, string]("codegen3 jump targets an unknown block: " + label)
 		} else {
- /*line zz_join_control.gen.go:189:1*/		}
+ /*line zz_join_control.gen.go:202:1*/		}
 	}
- /*line join_control.mygo:213:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:192:1*/}
- /*line join_control.mygo:227:1*/func returnStmts(expr ir3.Expr) Result[[]goast.Stmt, string] {
- /*line join_control.mygo:228:3*/	__mygo_expr_0 := expr.Kind
+ /*line join_control.mygo:230:3*/	return __mygo_expr_1
+ /*line zz_join_control.gen.go:205:1*/}
+ /*line join_control.mygo:244:1*/func returnStmts(expr ir3.Expr) Result[[]goast.Stmt, string] {
+ /*line join_control.mygo:245:3*/	__mygo_expr_0 := expr.Kind
 	var __mygo_expr_1 Result[[]goast.Stmt, string]
 	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.ExprKind__ReturnExpr); ok {
- /*line join_control.mygo:230:7*/		var __mygo_expr_3 Result[[]goast.Stmt, string]
+ /*line join_control.mygo:247:7*/		var __mygo_expr_3 Result[[]goast.Stmt, string]
 		if __mygo_match___mygo_expr_4, ok := __mygo_match___mygo_expr_2.F0.(Option__Some[*ir3.Expr]); ok {
- /*line join_control.mygo:232:11*/			__mygo_expr_5 := goExpr(*__mygo_match___mygo_expr_4.F0)
+ /*line join_control.mygo:249:11*/			__mygo_expr_5 := goExpr(*__mygo_match___mygo_expr_4.F0)
 			var __mygo_expr_6 Result[[]goast.Stmt, string]
 			if __mygo_match___mygo_expr_8, ok := __mygo_expr_5.(Result__Ok[goast.Expr, string]); ok {
 				__mygo_expr_6 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.Return([]goast.Expr{__mygo_match___mygo_expr_8.F0})})
- /*line zz_join_control.gen.go:203:1*/			} else {
- /*line join_control.mygo:232:11*/				if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
+ /*line zz_join_control.gen.go:216:1*/			} else {
+ /*line join_control.mygo:249:11*/				if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
 					__mygo_expr_6 = Err[[]goast.Stmt, string](__mygo_match___mygo_expr_7.F0)
 				} else {
- /*line zz_join_control.gen.go:207:1*/				}
+ /*line zz_join_control.gen.go:220:1*/				}
 			}
- /*line join_control.mygo:230:7*/			__mygo_expr_3 = __mygo_expr_6
- /*line zz_join_control.gen.go:210:1*/		} else {
- /*line join_control.mygo:230:7*/			if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[*ir3.Expr]); ok {
+ /*line join_control.mygo:247:7*/			__mygo_expr_3 = __mygo_expr_6
+ /*line zz_join_control.gen.go:223:1*/		} else {
+ /*line join_control.mygo:247:7*/			if _, ok := __mygo_match___mygo_expr_2.F0.(Option__None[*ir3.Expr]); ok {
 				__mygo_expr_3 = Ok[[]goast.Stmt, string]([]goast.Stmt{goast.Return([]goast.Expr{})})
 			} else {
- /*line zz_join_control.gen.go:214:1*/			}
+ /*line zz_join_control.gen.go:227:1*/			}
 		}
- /*line join_control.mygo:228:3*/		__mygo_expr_1 = __mygo_expr_3
+ /*line join_control.mygo:245:3*/		__mygo_expr_1 = __mygo_expr_3
 	} else {
 		__mygo_expr_1 = Err[[]goast.Stmt, string]("codegen3 expected a return expression")
- /*line zz_join_control.gen.go:219:1*/	}
- /*line join_control.mygo:228:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:221:1*/}
- /*line join_control.mygo:244:1*/func jumpAssignments(params []ir3.Param, args []ir3.Expr, index int, out []goast.Stmt) Result[[]goast.Stmt, string] {
+ /*line zz_join_control.gen.go:232:1*/	}
+ /*line join_control.mygo:245:3*/	return __mygo_expr_1
+ /*line zz_join_control.gen.go:234:1*/}
+ /*line join_control.mygo:261:1*/func jumpAssignments(params []ir3.Param, args []ir3.Expr, index int, out []goast.Stmt) Result[[]goast.Stmt, string] {
 	return __mygo_mt_codegen3_jumpAssignments(params, args, index, out, 0)
- /*line zz_join_control.gen.go:224:1*/}
- /*line join_control.mygo:297:1*/func unitJumpStmts(out []goast.Stmt, arg ir3.Expr, value goast.Expr) []goast.Stmt {
- /*line join_control.mygo:298:3*/	__mygo_expr_0 := arg.Kind
+ /*line zz_join_control.gen.go:237:1*/}
+ /*line join_control.mygo:314:1*/func unitJumpStmts(out []goast.Stmt, arg ir3.Expr, value goast.Expr) []goast.Stmt {
+ /*line join_control.mygo:315:3*/	__mygo_expr_0 := arg.Kind
 	var __mygo_expr_1 []goast.Stmt
 	if _, ok := __mygo_expr_0.(ir3.ExprKind__VarExpr); ok {
 		__mygo_expr_1 = out
 	} else {
 		__mygo_expr_1 = MygoIN5SliceM6Append(out, goast.ExpressionStmt(value))
- /*line zz_join_control.gen.go:232:1*/	}
- /*line join_control.mygo:298:3*/	return __mygo_expr_1
- /*line zz_join_control.gen.go:234:1*/}
+ /*line zz_join_control.gen.go:245:1*/	}
+ /*line join_control.mygo:315:3*/	return __mygo_expr_1
+ /*line zz_join_control.gen.go:247:1*/}
 func __mygo_mt_codegen3_jumpAssignments(__mygo_mt_p0 []ir3.Param, __mygo_mt_p1 []ir3.Expr, __mygo_mt_p2 int, __mygo_mt_p3 []goast.Stmt, __mygo_state int) Result[[]goast.Stmt, string] {
 	for {
 		switch __mygo_state {
 		case 0:
- /*line join_control.mygo:250:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line join_control.mygo:251:5*/				if __mygo_mt_p2 == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line join_control.mygo:252:7*/					return Ok[[]goast.Stmt, string](__mygo_mt_p3)
- /*line join_control.mygo:251:5*/				} else {
- /*line join_control.mygo:254:7*/					return Err[[]goast.Stmt, string]("codegen3 jump has more arguments than the target block parameters")
- /*line zz_join_control.gen.go:244:1*/				}
+ /*line join_control.mygo:267:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line join_control.mygo:268:5*/				if __mygo_mt_p2 == MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line join_control.mygo:269:7*/					return Ok[[]goast.Stmt, string](__mygo_mt_p3)
+ /*line join_control.mygo:268:5*/				} else {
+ /*line join_control.mygo:271:7*/					return Err[[]goast.Stmt, string]("codegen3 jump has more arguments than the target block parameters")
+ /*line zz_join_control.gen.go:257:1*/				}
 			} else {
- /*line join_control.mygo:257:8*/				if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line join_control.mygo:258:7*/					return Err[[]goast.Stmt, string]("codegen3 jump has fewer arguments than the target block parameters")
- /*line zz_join_control.gen.go:248:1*/				} else {
- /*line join_control.mygo:260:7*/					__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line join_control.mygo:274:8*/				if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line join_control.mygo:275:7*/					return Err[[]goast.Stmt, string]("codegen3 jump has fewer arguments than the target block parameters")
+ /*line zz_join_control.gen.go:261:1*/				} else {
+ /*line join_control.mygo:277:7*/					__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 					if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Param]); ok {
- /*line join_control.mygo:262:11*/						__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+ /*line join_control.mygo:279:11*/						__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
 						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[ir3.Expr]); ok {
- /*line join_control.mygo:264:15*/							__mygo_expr_4 := __mygo_match___mygo_expr_3.F0.Kind
+ /*line join_control.mygo:281:15*/							__mygo_expr_4 := __mygo_match___mygo_expr_3.F0.Kind
 							if _, ok := __mygo_expr_4.(ir3.ExprKind__ReturnExpr); ok {
- /*line join_control.mygo:266:19*/								__mygo_expr_9 := returnStmts(__mygo_match___mygo_expr_3.F0)
+ /*line join_control.mygo:283:19*/								__mygo_expr_9 := returnStmts(__mygo_match___mygo_expr_3.F0)
 								if __mygo_match___mygo_expr_11, ok := __mygo_expr_9.(Result__Ok[[]goast.Stmt, string]); ok {
- /*line join_control.mygo:267:39*/									return Ok[[]goast.Stmt, string](goast.AppendStmts(__mygo_mt_p3, __mygo_match___mygo_expr_11.F0))
- /*line zz_join_control.gen.go:258:1*/								} else {
- /*line join_control.mygo:266:19*/									if __mygo_match___mygo_expr_10, ok := __mygo_expr_9.(Result__Err[[]goast.Stmt, string]); ok {
- /*line join_control.mygo:268:42*/										return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_10.F0)
- /*line join_control.mygo:266:19*/									} else {
+ /*line join_control.mygo:284:39*/									return Ok[[]goast.Stmt, string](goast.AppendStmts(__mygo_mt_p3, __mygo_match___mygo_expr_11.F0))
+ /*line zz_join_control.gen.go:271:1*/								} else {
+ /*line join_control.mygo:283:19*/									if __mygo_match___mygo_expr_10, ok := __mygo_expr_9.(Result__Err[[]goast.Stmt, string]); ok {
+ /*line join_control.mygo:285:42*/										return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_10.F0)
+ /*line join_control.mygo:283:19*/									} else {
 										panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:263:1*/									}
+ /*line zz_join_control.gen.go:276:1*/									}
 								}
 							} else {
- /*line join_control.mygo:272:19*/								__mygo_expr_5 := goExpr(__mygo_match___mygo_expr_3.F0)
+ /*line join_control.mygo:289:19*/								__mygo_expr_5 := goExpr(__mygo_match___mygo_expr_3.F0)
 								if __mygo_match___mygo_expr_7, ok := __mygo_expr_5.(Result__Ok[goast.Expr, string]); ok {
- /*line join_control.mygo:276:23*/									var __mygo_expr_8 []goast.Stmt
- /*line join_control.mygo:276:37*/									if isUnitMono(__mygo_match___mygo_expr_1.F0.Type) {
- /*line join_control.mygo:276:23*/										__mygo_expr_8 = unitJumpStmts(__mygo_mt_p3, __mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_7.F0)
- /*line zz_join_control.gen.go:271:1*/									} else {
- /*line join_control.mygo:276:23*/										__mygo_expr_8 = MygoIN5SliceM6Append(__mygo_mt_p3, goast.Assign([]goast.Expr{goast.Ident(localGoName(__mygo_match___mygo_expr_1.F0.Name))}, "=", []goast.Expr{__mygo_match___mygo_expr_7.F0}))
- /*line zz_join_control.gen.go:273:1*/									}
- /*line join_control.mygo:276:23*/									next := __mygo_expr_8
- /*line join_control.mygo:281:23*/									__tail_0 := __mygo_mt_p0
+ /*line join_control.mygo:293:23*/									var __mygo_expr_8 []goast.Stmt
+ /*line join_control.mygo:293:37*/									if isUnitMono(__mygo_match___mygo_expr_1.F0.Type) {
+ /*line join_control.mygo:293:23*/										__mygo_expr_8 = unitJumpStmts(__mygo_mt_p3, __mygo_match___mygo_expr_3.F0, __mygo_match___mygo_expr_7.F0)
+ /*line zz_join_control.gen.go:284:1*/									} else {
+ /*line join_control.mygo:293:23*/										__mygo_expr_8 = MygoIN5SliceM6Append(__mygo_mt_p3, goast.Assign([]goast.Expr{goast.Ident(localGoName(__mygo_match___mygo_expr_1.F0.Name))}, "=", []goast.Expr{__mygo_match___mygo_expr_7.F0}))
+ /*line zz_join_control.gen.go:286:1*/									}
+ /*line join_control.mygo:293:23*/									next := __mygo_expr_8
+ /*line join_control.mygo:298:23*/									__tail_0 := __mygo_mt_p0
 									__tail_1 := __mygo_mt_p1
 									__tail_2 := __mygo_mt_p2 + 1
 									__tail_3 := next
 									__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 									__mygo_state = 0
 									continue
- /*line zz_join_control.gen.go:282:1*/								} else {
- /*line join_control.mygo:272:19*/									if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
- /*line join_control.mygo:283:42*/										return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_6.F0)
- /*line join_control.mygo:272:19*/									} else {
+ /*line zz_join_control.gen.go:295:1*/								} else {
+ /*line join_control.mygo:289:19*/									if __mygo_match___mygo_expr_6, ok := __mygo_expr_5.(Result__Err[goast.Expr, string]); ok {
+ /*line join_control.mygo:300:42*/										return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_6.F0)
+ /*line join_control.mygo:289:19*/									} else {
 										panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:287:1*/									}
+ /*line zz_join_control.gen.go:300:1*/									}
 								}
 							}
- /*line join_control.mygo:262:11*/						} else {
+ /*line join_control.mygo:279:11*/						} else {
 							if _, ok := __mygo_expr_2.(Option__None[ir3.Expr]); ok {
- /*line join_control.mygo:288:26*/								return Err[[]goast.Stmt, string]("codegen3 jump argument is missing")
- /*line join_control.mygo:262:11*/							} else {
+ /*line join_control.mygo:305:26*/								return Err[[]goast.Stmt, string]("codegen3 jump argument is missing")
+ /*line join_control.mygo:279:11*/							} else {
 								panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:295:1*/							}
+ /*line zz_join_control.gen.go:308:1*/							}
 						}
- /*line join_control.mygo:260:7*/					} else {
+ /*line join_control.mygo:277:7*/					} else {
 						if _, ok := __mygo_expr_0.(Option__None[ir3.Param]); ok {
- /*line join_control.mygo:291:22*/							return Err[[]goast.Stmt, string]("codegen3 jump target parameter is missing")
- /*line join_control.mygo:260:7*/						} else {
+ /*line join_control.mygo:308:22*/							return Err[[]goast.Stmt, string]("codegen3 jump target parameter is missing")
+ /*line join_control.mygo:277:7*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:302:1*/						}
+ /*line zz_join_control.gen.go:315:1*/						}
 					}
 				}
 			}
@@ -312,33 +325,33 @@ func __mygo_mt_codegen3_selfTailAssignments(__mygo_mt_p0 []string, __mygo_mt_p1 
 	for {
 		switch __mygo_state {
 		case 0:
- /*line join_control.mygo:130:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line join_control.mygo:131:5*/				return Ok[[]goast.Stmt, string](MygoIN5SliceM6Append(__mygo_mt_p3, goast.Continue()))
- /*line zz_join_control.gen.go:317:1*/			} else {
- /*line join_control.mygo:133:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
-				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[string]); ok {
- /*line join_control.mygo:135:9*/					__mygo_expr_2 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
-					if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Option__Some[string]); ok {
- /*line join_control.mygo:137:13*/						__tail_0 := __mygo_mt_p0
+ /*line join_control.mygo:147:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line join_control.mygo:148:5*/				return Ok[[]goast.Stmt, string](MygoIN5SliceM6Append(__mygo_mt_p3, goast.Continue()))
+ /*line zz_join_control.gen.go:330:1*/			} else {
+ /*line join_control.mygo:150:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+				if _, ok := __mygo_expr_0.(Option__Some[string]); ok {
+ /*line join_control.mygo:152:9*/					__mygo_expr_1 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p1, __mygo_mt_p2)
+					if __mygo_match___mygo_expr_2, ok := __mygo_expr_1.(Option__Some[string]); ok {
+ /*line join_control.mygo:154:13*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
-						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, goast.Assign([]goast.Expr{goast.Ident(localGoName(__mygo_match___mygo_expr_1.F0))}, "=", []goast.Expr{goast.Ident(localGoName(__mygo_match___mygo_expr_3.F0))}))
+						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, goast.Assign([]goast.Expr{goast.Unary("*", goast.Ident("__mygo_tail_slot_"+MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2)))}, "=", []goast.Expr{goast.Ident(localGoName(__mygo_match___mygo_expr_2.F0))}))
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3 = __tail_0, __tail_1, __tail_2, __tail_3
 						__mygo_state = 0
 						continue
- /*line join_control.mygo:135:9*/					} else {
-						if _, ok := __mygo_expr_2.(Option__None[string]); ok {
- /*line join_control.mygo:148:24*/							return Err[[]goast.Stmt, string]("codegen3 self tail call is missing a temporary")
- /*line join_control.mygo:135:9*/						} else {
+ /*line join_control.mygo:152:9*/					} else {
+						if _, ok := __mygo_expr_1.(Option__None[string]); ok {
+ /*line join_control.mygo:165:24*/							return Err[[]goast.Stmt, string]("codegen3 self tail call is missing a temporary")
+ /*line join_control.mygo:152:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:334:1*/						}
+ /*line zz_join_control.gen.go:347:1*/						}
 					}
- /*line join_control.mygo:133:5*/				} else {
+ /*line join_control.mygo:150:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[string]); ok {
- /*line join_control.mygo:151:20*/						return Err[[]goast.Stmt, string]("codegen3 self tail call parameter is missing")
- /*line join_control.mygo:133:5*/					} else {
+ /*line join_control.mygo:168:20*/						return Err[[]goast.Stmt, string]("codegen3 self tail call parameter is missing")
+ /*line join_control.mygo:150:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:341:1*/					}
+ /*line zz_join_control.gen.go:354:1*/					}
 				}
 			}
 		default:
@@ -350,19 +363,19 @@ func __mygo_mt_codegen3_selfTailStmtsWithTemps(__mygo_mt_p0 []ir3.Expr, __mygo_m
 	for {
 		switch __mygo_state {
 		case 0:
- /*line join_control.mygo:96:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
- /*line join_control.mygo:97:5*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) != MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
- /*line join_control.mygo:98:7*/					return Err[[]goast.Stmt, string]("codegen3 self tail call argument count mismatch")
- /*line join_control.mygo:97:5*/				} else {
- /*line join_control.mygo:100:7*/					return selfTailAssignments(__mygo_mt_p1, __mygo_mt_p3, 0, __mygo_mt_p4)
- /*line zz_join_control.gen.go:358:1*/				}
+ /*line join_control.mygo:100:6*/			if __mygo_mt_p2 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line join_control.mygo:101:5*/				if MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) != MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p1) {
+ /*line join_control.mygo:102:7*/					return Err[[]goast.Stmt, string]("codegen3 self tail call argument count mismatch")
+ /*line join_control.mygo:101:5*/				} else {
+ /*line join_control.mygo:104:7*/					return selfTailAssignments(__mygo_mt_p1, __mygo_mt_p3, 0, __mygo_mt_p4)
+ /*line zz_join_control.gen.go:371:1*/				}
 			} else {
- /*line join_control.mygo:103:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
+ /*line join_control.mygo:107:5*/				__mygo_expr_0 := MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p2)
 				if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Option__Some[ir3.Expr]); ok {
- /*line join_control.mygo:105:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
+ /*line join_control.mygo:109:9*/					__mygo_expr_2 := goExpr(__mygo_match___mygo_expr_1.F0)
 					if __mygo_match___mygo_expr_4, ok := __mygo_expr_2.(Result__Ok[goast.Expr, string]); ok {
- /*line join_control.mygo:107:13*/						temp := "__mygo_tail_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2)
- /*line join_control.mygo:108:13*/						__tail_0 := __mygo_mt_p0
+ /*line join_control.mygo:111:13*/						temp := "__mygo_tail_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p2)
+ /*line join_control.mygo:112:13*/						__tail_0 := __mygo_mt_p0
 						__tail_1 := __mygo_mt_p1
 						__tail_2 := __mygo_mt_p2 + 1
 						__tail_3 := MygoIN5SliceM6Append(__mygo_mt_p3, temp)
@@ -370,21 +383,43 @@ func __mygo_mt_codegen3_selfTailStmtsWithTemps(__mygo_mt_p0 []ir3.Expr, __mygo_m
 						__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2, __mygo_mt_p3, __mygo_mt_p4 = __tail_0, __tail_1, __tail_2, __tail_3, __tail_4
 						__mygo_state = 0
 						continue
- /*line zz_join_control.gen.go:373:1*/					} else {
- /*line join_control.mygo:105:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
- /*line join_control.mygo:116:32*/							return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_3.F0)
- /*line join_control.mygo:105:9*/						} else {
+ /*line zz_join_control.gen.go:386:1*/					} else {
+ /*line join_control.mygo:109:9*/						if __mygo_match___mygo_expr_3, ok := __mygo_expr_2.(Result__Err[goast.Expr, string]); ok {
+ /*line join_control.mygo:120:32*/							return Err[[]goast.Stmt, string](__mygo_match___mygo_expr_3.F0)
+ /*line join_control.mygo:109:9*/						} else {
 							panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:378:1*/						}
+ /*line zz_join_control.gen.go:391:1*/						}
 					}
- /*line join_control.mygo:103:5*/				} else {
+ /*line join_control.mygo:107:5*/				} else {
 					if _, ok := __mygo_expr_0.(Option__None[ir3.Expr]); ok {
- /*line join_control.mygo:119:20*/						return Err[[]goast.Stmt, string]("codegen3 self tail call argument is missing")
- /*line join_control.mygo:103:5*/					} else {
+ /*line join_control.mygo:123:20*/						return Err[[]goast.Stmt, string]("codegen3 self tail call argument is missing")
+ /*line join_control.mygo:107:5*/					} else {
 						panic("non-exhaustive switch")
- /*line zz_join_control.gen.go:385:1*/					}
+ /*line zz_join_control.gen.go:398:1*/					}
 				}
 			}
+		default:
+			panic("mygo: invalid mutual-tailcall state")
+		}
+	}
+}
+func __mygo_mt_codegen3_tailParameterSlots(__mygo_mt_p0 []string, __mygo_mt_p1 int, __mygo_mt_p2 []goast.Stmt, __mygo_state int) []goast.Stmt {
+	for {
+		switch __mygo_state {
+		case 0:
+ /*line join_control.mygo:131:3*/			if __mygo_mt_p1 >= MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Len(__mygo_mt_p0) {
+ /*line join_control.mygo:132:5*/				return __mygo_mt_p2
+ /*line join_control.mygo:131:3*/			} else {
+				name := MygoIN6OptionM8UnwrapOr(MygoIT10IIndexableFN14SliceIndexableGN1TEGN5SliceGN1TEN3IntN1TEM3Get(__mygo_mt_p0, __mygo_mt_p1), "")
+				slot := "__mygo_tail_slot_" + MygoIT8ToStringFN3IntGN3IntEM8ToString(__mygo_mt_p1)
+				address := goast.Unary("&", goast.Ident(localGoName(name)))
+ /*line join_control.mygo:137:5*/				__tail_0 := __mygo_mt_p0
+				__tail_1 := __mygo_mt_p1 + 1
+				__tail_2 := MygoIN5SliceM6Append(__mygo_mt_p2, goast.LocalFromParts(slot, "", address))
+				__mygo_mt_p0, __mygo_mt_p1, __mygo_mt_p2 = __tail_0, __tail_1, __tail_2
+				__mygo_state = 0
+				continue
+ /*line zz_join_control.gen.go:422:1*/			}
 		default:
 			panic("mygo: invalid mutual-tailcall state")
 		}

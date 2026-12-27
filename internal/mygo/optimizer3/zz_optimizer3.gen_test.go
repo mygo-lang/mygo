@@ -756,3 +756,51 @@ import . "github.com/mygo-lang/mygo/prelude"
 		return
  /*line zz_optimizer3.gen_test.go:757:1*/	}
 }
+ /*line optimizer3_test.mygo:1453:1*/func optResultJoin(call ir3.Expr) ir3.Expr {
+	jump := optExpr(ir3.ExprKind__JumpExpr__Ctor("done", []ir3.Expr{call}))
+	result := optExpr(ir3.ExprKind__VarExpr__Ctor("result"))
+	block := optExpr(ir3.ExprKind__BlockExpr__Ctor("done", []ir3.Param{optIntParam("result")}, &result))
+ /*line optimizer3_test.mygo:1457:3*/	return optExpr(ir3.ExprKind__SeqExpr__Ctor(&jump, &block))
+ /*line zz_optimizer3.gen_test.go:764:1*/}
+ /*line optimizer3_test.mygo:1460:1*/func TestTailcall3ResultJoin(t *testing.T) {
+	join := optResultJoin(optTailCall("run", optExpr(ir3.ExprKind__ConstExpr__Ctor("1"))))
+	returned := optExpr(ir3.ExprKind__ReturnExpr__Ctor(Some[*ir3.Expr](&join)))
+	result := ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(returned)))
+ /*line optimizer3_test.mygo:1464:3*/	if !strings.Contains(result, "apply direct tail") {
+ /*line optimizer3_test.mygo:1465:5*/		t.Fatal(result)
+ /*line optimizer3_test.mygo:1464:3*/	} else {
+ /*line zz_optimizer3.gen_test.go:772:1*/	}
+ /*line optimizer3_test.mygo:1460:1*/	nested := optExpr(ir3.ExprKind__FunctionExpr__Ctor([]ir3.Param{}, &join))
+ /*line optimizer3_test.mygo:1468:3*/	if strings.Contains(ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(nested))), "apply direct tail") {
+ /*line optimizer3_test.mygo:1469:5*/		t.Fatal("crossed closure boundary")
+		return
+ /*line optimizer3_test.mygo:1468:3*/	} else {
+		return
+ /*line zz_optimizer3.gen_test.go:779:1*/	}
+}
+ /*line optimizer3_test.mygo:1473:1*/func TestTailcall3MutualResultJoin(t *testing.T) {
+	pkg := optMutualPackage()
+ /*line optimizer3_test.mygo:1475:3*/	pkg.Decls = MygoIT11IEnumerableFN16SliceIEnumerableGN1TEGN5SliceGN1TEN1TEM3Map(pkg.Decls, func(decl ir3.Decl) ir3.Decl {
+ /*line optimizer3_test.mygo:1476:5*/		__mygo_expr_0 := decl.Kind
+		var __mygo_expr_1 ir3.Decl
+		if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(ir3.DeclKind__FunctionDecl); ok {
+			__mygo_expr_1 = ir3.Decl{Name: decl.Name, Exported: decl.Exported, Path: decl.Path, Pos: decl.Pos, Kind: ir3.DeclKind__FunctionDecl__Ctor(__mygo_match___mygo_expr_2.F0, __mygo_match___mygo_expr_2.F1, __mygo_match___mygo_expr_2.F2, optResultJoin(__mygo_match___mygo_expr_2.F3))}
+		} else {
+			__mygo_expr_1 = decl
+ /*line zz_optimizer3.gen_test.go:790:1*/		}
+ /*line optimizer3_test.mygo:1476:5*/		return __mygo_expr_1
+ /*line zz_optimizer3.gen_test.go:792:1*/	})
+ /*line optimizer3_test.mygo:1473:1*/	result := ir3.DumpPackage(Tailcall3(pkg))
+ /*line optimizer3_test.mygo:1487:3*/	if !strings.Contains(result, "__mygo_tail_scc_0") {
+ /*line optimizer3_test.mygo:1488:5*/		t.Fatal(result)
+ /*line optimizer3_test.mygo:1487:3*/	} else {
+ /*line zz_optimizer3.gen_test.go:797:1*/	}
+ /*line optimizer3_test.mygo:1473:1*/	ordinary := optResultJoin(optTailCall("other", optExpr(ir3.ExprKind__ConstExpr__Ctor("1"))))
+	text := ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(ordinary)))
+ /*line optimizer3_test.mygo:1492:3*/	if !strings.Contains(text, "jump done") {
+ /*line optimizer3_test.mygo:1493:5*/		t.Fatal(text)
+		return
+ /*line optimizer3_test.mygo:1492:3*/	} else {
+		return
+ /*line zz_optimizer3.gen_test.go:805:1*/	}
+}

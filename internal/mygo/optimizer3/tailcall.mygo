@@ -118,7 +118,7 @@ func markDecl(decl: ir3.Decl, names: Slice[String]) -> ir3.Decl
       ir3.Decl {
         Name: decl.Name,
         Exported: decl.Exported,
-        Kind: ir3.DeclKind.FunctionDecl(typeParams, params, results, markTail(body, names, true)),
+        Kind: ir3.DeclKind.FunctionDecl(typeParams, params, results, markTail(body, TailScope { Names: names, Self: decl.Name, Labels: [] }, true)),
         Path: decl.Path,
         Pos: decl.Pos,
       }
@@ -127,7 +127,7 @@ func markDecl(decl: ir3.Decl, names: Slice[String]) -> ir3.Decl
       ir3.Decl {
         Name: decl.Name,
         Exported: decl.Exported,
-        Kind: ir3.DeclKind.ValueDecl(annotation, markTail(body, names, false)),
+        Kind: ir3.DeclKind.ValueDecl(annotation, body),
         Path: decl.Path,
         Pos: decl.Pos,
       }
@@ -136,24 +136,52 @@ func markDecl(decl: ir3.Decl, names: Slice[String]) -> ir3.Decl
   end
 end
 
+struct TailScope
+  Names: Slice[String]
+  Self: String
+  Labels: Slice[String]
+end
+
+# A match returns its sole result parameter unchanged. Only the decision
+# chain before this block can transfer the function result to it.
+func resultScope(expr: ir3.Expr, scope: TailScope) -> TailScope
+  switch expr.Kind
+    case BlockExpr(label, params, body) then
+      switch body.value().Kind
+        case VarExpr(name) then
+          if params.Len() == 1 && params.Get(0).Map(func(p: ir3.Param) -> String p.Name end).UnwrapOr("") == name then
+            TailScope { Names: scope.Names, Self: scope.Self, Labels: scope.Labels.Append(label) }
+          else
+            scope
+          end
+        end
+        case _ => scope
+      end
+    end
+    case _ => scope
+  end
+end
+
 # markTail only rewrites positions that can return from the current function.
 # Values supplied to calls, conditions, guards, and loop bodies are not tail
 # positions, so their subtrees are left untouched.
-func markTail(expr: ir3.Expr, names: Slice[String], inTail: Bool) -> ir3.Expr
-  if !inTail then
+func markTail(expr: ir3.Expr, scope: TailScope, inTail: Bool) -> ir3.Expr
+  if !inTail && scope.Labels.Len() == 0 then
     expr
   else
     switch expr.Kind
       case ApplyExpr(callee, args, kind, _, effect) then
-        let direct = knownTailCall(kind, callee.value(), names)
+        let direct = inTail && knownTailCall(kind, callee.value(), scope.Names)
         withKind(expr, ir3.ExprKind.ApplyExpr(callee, args, kind, direct, effect))
       end
       case ReturnExpr(value) then
         switch value
           case Some(inner) then
-            let marked = markTail(inner.value(), names, true)
+            let marked = markTail(inner.value(), scope, true)
             switch marked.Kind
               case ApplyExpr(_, _, _, _, _) => marked
+              case SeqExpr(_, _) => marked
+              case LetExpr(_, _, _) => marked
               case _ =>
                 withKind(expr, ir3.ExprKind.ReturnExpr(Some(Ref.new(marked))))
             end
@@ -164,28 +192,39 @@ func markTail(expr: ir3.Expr, names: Slice[String], inTail: Bool) -> ir3.Expr
       case LetExpr(name, value, body) then
         withKind(
           expr,
-          ir3.ExprKind.LetExpr(name, value, Ref.new(markTail(body.value(), names, true)))
+          ir3.ExprKind.LetExpr(name, value, Ref.new(markTail(body.value(), scope, inTail)))
         )
       end
       case LetRecExpr(bindings, body) then
         withKind(
           expr,
-          ir3.ExprKind.LetRecExpr(bindings, Ref.new(markTail(body.value(), names, true)))
+          ir3.ExprKind.LetRecExpr(bindings, Ref.new(markTail(body.value(), scope, inTail)))
         )
       end
       case SeqExpr(first, second) then
-        withKind(
-          expr,
-          ir3.ExprKind.SeqExpr(first, Ref.new(markTail(second.value(), names, true)))
-        )
+        let next = if inTail then resultScope(second.value(), scope) else scope end
+        let chain = markTail(first.value(), next, false)
+        withKind(expr, ir3.ExprKind.SeqExpr(Ref.new(chain), Ref.new(markTail(second.value(), scope, inTail))))
+      end
+      case JumpExpr(label, args) then
+        if args.Len() == 1 && scope.Labels.Contains(label) then
+          let value = markTail(args.Get(0).UnwrapOr(expr), scope, true)
+          if collectTailTargets(value, 0, []).Contains(scope.Self) then
+            forwardTailResult(expr, label, value, scope.Self)
+          else
+            withKind(expr, ir3.ExprKind.JumpExpr(label, [value]))
+          end
+        else
+          expr
+        end
       end
       case IfExpr(condition, thenExpr, elseExpr) then
         withKind(
           expr,
           ir3.ExprKind.IfExpr(
             condition,
-            Ref.new(markTail(thenExpr.value(), names, true)),
-            Ref.new(markTail(elseExpr.value(), names, true))
+            Ref.new(markTail(thenExpr.value(), scope, inTail)),
+            Ref.new(markTail(elseExpr.value(), scope, inTail))
           )
         )
       end
@@ -193,7 +232,7 @@ func markTail(expr: ir3.Expr, names: Slice[String], inTail: Bool) -> ir3.Expr
       case BlockExpr(label, params, body) then
         withKind(
           expr,
-          ir3.ExprKind.BlockExpr(label, params, Ref.new(markTail(body.value(), names, true)))
+          ir3.ExprKind.BlockExpr(label, params, Ref.new(markTail(body.value(), scope, inTail)))
         )
       end
       case SwitchExpr(subject, cases, defaultCase) then
@@ -201,8 +240,8 @@ func markTail(expr: ir3.Expr, names: Slice[String], inTail: Bool) -> ir3.Expr
           expr,
           ir3.ExprKind.SwitchExpr(
             subject,
-            markCases(cases, names, 0, []),
-            markDefault(defaultCase, names)
+            markCases(cases, scope, inTail, 0, []),
+            markDefault(defaultCase, scope, inTail)
           )
         )
       end
@@ -212,13 +251,43 @@ func markTail(expr: ir3.Expr, names: Slice[String], inTail: Bool) -> ir3.Expr
           ir3.ExprKind.MultiLetExpr(
             bindings,
             producer,
-            Ref.new(markTail(body.value(), names, true))
+            Ref.new(markTail(body.value(), scope, inTail))
           )
         )
       end
       case MultiReturnExpr(_) => expr
       case _ => expr
     end
+  end
+end
+
+# A nested match used as a jump argument would otherwise run inside a Go
+# closure. Keep its decision chain in the enclosing function and forward
+# the normal result to the outer join.
+func forwardTailResult(jump: ir3.Expr, label: String, value: ir3.Expr, self: String) -> ir3.Expr
+  let fallback = withKind(jump, ir3.ExprKind.JumpExpr(label, [value]))
+  switch value.Kind
+    case ApplyExpr(callee, _, _, tail, _) then
+      if tail && calleeIsKnown(callee.value(), [self]) then value else fallback end
+    end
+    case SeqExpr(first, second) then
+      let rest = forwardTailResult(jump, label, second.value(), self)
+      withKind(value, ir3.ExprKind.SeqExpr(first, Ref.new(rest)))
+    end
+    case BlockExpr(name, params, body) then
+      let rest = forwardTailResult(jump, label, body.value(), self)
+      withKind(value, ir3.ExprKind.BlockExpr(name, params, Ref.new(rest)))
+    end
+    case LetExpr(name, init, body) then
+      let rest = forwardTailResult(jump, label, body.value(), self)
+      withKind(value, ir3.ExprKind.LetExpr(name, init, Ref.new(rest)))
+    end
+    case IfExpr(condition, yes, no) then
+      let left = forwardTailResult(jump, label, yes.value(), self)
+      let right = forwardTailResult(jump, label, no.value(), self)
+      withKind(value, ir3.ExprKind.IfExpr(condition, Ref.new(left), Ref.new(right)))
+    end
+    case _ => fallback
   end
 end
 
@@ -229,7 +298,8 @@ end
 
 func markCases(
   cases: Slice[ir3.SwitchCase],
-  names: Slice[String],
+  scope: TailScope,
+  inTail: Bool,
   index: Int,
   out: Slice[ir3.SwitchCase]
 ) -> Slice[ir3.SwitchCase]
@@ -238,24 +308,25 @@ func markCases(
   else
     switch cases.Get(index)
       case Some(current) =>
-        markCases(cases, names, index + 1, out.Append(ir3.SwitchCase {
+        markCases(cases, scope, inTail, index + 1, out.Append(ir3.SwitchCase {
           Tag: current.Tag,
           Bindings: current.Bindings,
           Guard: current.Guard,
-          Body: Ref.new(markTail(current.Body.value(), names, true)),
+          Body: Ref.new(markTail(current.Body.value(), scope, inTail)),
           Pos: current.Pos,
         }))
-      case None => markCases(cases, names, index + 1, out)
+      case None => markCases(cases, scope, inTail, index + 1, out)
     end
   end
 end
 
 func markDefault(
   value: Option[Ref[ir3.Expr]],
-  names: Slice[String]
+  scope: TailScope,
+  inTail: Bool
 ) -> Option[Ref[ir3.Expr]]
   switch value
-    case Some(expr) => Some(Ref.new(markTail(expr.value(), names, true)))
+    case Some(expr) => Some(Ref.new(markTail(expr.value(), scope, inTail)))
     case None => None
   end
 end

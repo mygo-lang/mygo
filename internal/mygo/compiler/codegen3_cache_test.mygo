@@ -1009,6 +1009,33 @@ func TestCodegen3SummaryValidationReusesSharedDependencies(t: Ref[testing.T]) ->
     case Err(err) => t.Fatalf("cold graph: %v", err)
     case Ok(_) => ()
   end
+  let target = filepath.Join(root, "top")
+  let files = compileAbsoluteBootstrapDir(target, cold, true).UnwrapOr([])
+  let unique = Set.New[String]()
+  let paths = files.Fold(unique, func(seen: Set[String], path: String) -> Set[String] seen.Add(path) end)
+  if files.Len() != paths.Len() || files.Len() != 4 then
+    t.Fatalf("diamond outputs: %d paths, %d unique", files.Len(), paths.Len())
+  end
+  let cached = compileAbsoluteBootstrapDir(target, codegen3EarlyHitState(t, root), true).UnwrapOr([])
+  if cached.Len() != files.Len() then
+    t.Fatalf("warm outputs: %d, cold: %d", cached.Len(), files.Len())
+  end
+  let base = filepath.Join(root, "base")
+  writeFixture(t, base, "base.mygo", "package base\nfunc Value() -> Int 2 end\n")
+  writeFixture(t, base, "extra.mygo", "package base\nfunc Extra() -> Int 3 end\n")
+  let changed = compileAbsoluteBootstrapDir(target, codegen3EarlyHitState(t, root), true).UnwrapOr([])
+  if changed.Len() != 5 then
+    t.Fatalf("changed dependency outputs: %d", changed.Len())
+  end
+  t.Setenv("MYGO_CACHE", "off")
+  let uncached = compileAbsoluteBootstrapDir(target, codegen3EarlyHitState(t, root), true).UnwrapOr([])
+  let names = changed.Map(func(path: String) -> String filepath.Base(path) end)
+  if uncached.Len() != names.Len() || !uncached.Fold(true, func(ok: Bool, path: String) -> Bool
+    ok && names.Contains(filepath.Base(path))
+  end) then
+    t.Fatal("cached and uncached output membership differs")
+  end
+  t.Setenv("MYGO_CACHE", cold.CacheRoot)
   let warm = codegen3EarlyHitState(t, root)
   let top = filepath.Join(root, "top")
   let fingerprint = codegen3SourceFingerprint(top, warm)

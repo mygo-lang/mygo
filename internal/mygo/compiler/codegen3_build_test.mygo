@@ -1005,3 +1005,55 @@ func TestCodegen3TestCommandRunsExternalTestPackage(t: Ref[testing.T]) -> ()
     end
   end)
 end
+
+func TestCodegen3MatchTailRuntime(t: Ref[testing.T]) -> ()
+  let dir = t.TempDir()
+  t.Setenv("MYGO_CACHE", t.TempDir())
+  writeFixture(t, dir, "go.mod", "module example.invalid/tail\n\ngo 1.24\n")
+  writeFixture(t, dir, "tail.mygo", """package tail
+func Count(n: Int) -> Int
+  switch n
+    case 0 => 0
+    case _ then
+      switch n
+        case 1 => 0
+        case _ => Count(n - 1)
+      end
+    end
+  end
+end
+func Even(n: Int) -> Bool
+  switch n
+    case 0 => true
+    case _ then
+      if n == 1 then
+        false
+      else
+        switch n
+          case 2 => true
+          case _ => Odd(n - 1)
+        end
+      end
+    end
+  end
+end
+func Odd(n: Int) -> Bool
+  switch n
+    case 0 => false
+    case _ => Even(n - 1)
+  end
+end
+""")
+  writeFixture(t, dir, "tail_test.go", """package tail
+import "testing"
+import "runtime/debug"
+func TestTail(t *testing.T) {
+  defer debug.SetMaxStack(debug.SetMaxStack(1048576))
+  if Count(1000000) != 0 || !Even(1000000) || Odd(1000000) { t.Fatal("wrong result") }
+}
+""")
+  switch buildCodegen3(dir, codegen3CacheTestOptions(), true, [])
+    case Err(err) => t.Fatalf("match tail calls: %v", err)
+    case Ok(_) => ()
+  end
+end

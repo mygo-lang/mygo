@@ -1449,3 +1449,47 @@ func TestUnbox3PreservesEffectOfUnusedAllocation(t: Ref[testing.T]) -> ()
     t.Fatal("Unbox3 dropped the effectful allocated value:\n" + text)
   end
 end
+
+func optResultJoin(call: ir3.Expr) -> ir3.Expr
+  let jump = optExpr(ir3.ExprKind.JumpExpr("done", [call]))
+  let result = optExpr(ir3.ExprKind.VarExpr("result"))
+  let block = optExpr(ir3.ExprKind.BlockExpr("done", [optIntParam("result")], Ref.new(result)))
+  optExpr(ir3.ExprKind.SeqExpr(Ref.new(jump), Ref.new(block)))
+end
+
+func TestTailcall3ResultJoin(t: Ref[testing.T]) -> ()
+  let join = optResultJoin(optTailCall("run", optExpr(ir3.ExprKind.ConstExpr("1"))))
+  let returned = optExpr(ir3.ExprKind.ReturnExpr(Some(Ref.new(join))))
+  let result = ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(returned)))
+  if !strings.Contains(result, "apply direct tail") then
+    t.Fatal(result)
+  end
+  let nested = optExpr(ir3.ExprKind.FunctionExpr([], Ref.new(join)))
+  if strings.Contains(ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(nested))), "apply direct tail") then
+    t.Fatal("crossed closure boundary")
+  end
+end
+
+func TestTailcall3MutualResultJoin(t: Ref[testing.T]) -> ()
+  var pkg = optMutualPackage()
+  pkg.Decls = pkg.Decls.Map(func(decl: ir3.Decl) -> ir3.Decl
+    switch decl.Kind
+      case FunctionDecl(types, params, results, body) then
+        ir3.Decl {
+          Name: decl.Name, Exported: decl.Exported, Path: decl.Path, Pos: decl.Pos,
+          Kind: ir3.DeclKind.FunctionDecl(types, params, results, optResultJoin(body)),
+        }
+      end
+      case _ => decl
+    end
+  end)
+  let result = ir3.DumpPackage(Tailcall3(pkg))
+  if !strings.Contains(result, "__mygo_tail_scc_0") then
+    t.Fatal(result)
+  end
+  let ordinary = optResultJoin(optTailCall("other", optExpr(ir3.ExprKind.ConstExpr("1"))))
+  let text = ir3.DumpPackage(Tailcall3(optimizerPackageWithBody(ordinary)))
+  if !strings.Contains(text, "jump done") then
+    t.Fatal(text)
+  end
+end

@@ -102,8 +102,20 @@ func rewrite(expr: ir3.Expr, ctx: RewriteCtx) -> ir3.Expr
         ir3.ExprKind.BlockExpr(label, params, Ref.new(rewrite(body.value(), ctx)))
       )
     end
-    case JumpExpr(label, args) =>
-      withKind(expr, ir3.ExprKind.JumpExpr(label, rewriteList(args, ctx, 0, [])))
+    case JumpExpr(label, args) then
+      let values = rewriteList(args, ctx, 0, [])
+      let jump = withKind(expr, ir3.ExprKind.JumpExpr(label, values))
+      if values.Len() == 1 then
+        let value = values.Get(0).UnwrapOr(jump)
+        if collectTailTargets(value, 0, []).Contains(ctx.Dispatcher) then
+          forwardTailResult(jump, label, value, ctx.Dispatcher)
+        else
+          jump
+        end
+      else
+        jump
+      end
+    end
     case RaiseExpr(label, args) =>
       withKind(expr, ir3.ExprKind.RaiseExpr(label, rewriteList(args, ctx, 0, [])))
     case AllocExpr(kindName, args) =>

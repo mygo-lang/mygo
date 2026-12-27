@@ -119,3 +119,32 @@ import . "github.com/mygo-lang/mygo/prelude"
 	}
  /*line codegen3_join_test.mygo:163:3*/	return
  /*line zz_codegen3_join.gen_test.go:121:1*/}
+ /*line codegen3_join_test.mygo:184:1*/func TestCodegen3TailResultJump(t *testing.T) {
+	typ := ast2.MonoType__TCon__Ctor("Int")
+	call := cg3TypedExpr(ir3.ExprKind__ApplyExpr__Ctor(&[]ir3.Expr{cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("count"))}[0], []ir3.Expr{cg3MinusOne("n")}, ir3.CallKind__Direct__Ctor(), false, ir3.Effect__Pure__Ctor()), typ)
+	jump := cg3IntExpr(ir3.ExprKind__JumpExpr__Ctor("done", []ir3.Expr{call}))
+	result := cg3IntExpr(ir3.ExprKind__VarExpr__Ctor("result"))
+	block := cg3IntExpr(ir3.ExprKind__BlockExpr__Ctor("done", []ir3.Param{cg3Param("result", "Int")}, &result))
+	chain := cg3IntExpr(ir3.ExprKind__IfExpr__Ctor(&[]ir3.Expr{cg3IsZero("n")}[0], &[]ir3.Expr{cg3IntExpr(ir3.ExprKind__JumpExpr__Ctor("done", []ir3.Expr{cg3IntExpr(ir3.ExprKind__ConstExpr__Ctor("0"))}))}[0], &jump))
+	body := cg3IntExpr(ir3.ExprKind__SeqExpr__Ctor(&chain, &block))
+	decl := cg3Function("count", []ir3.Param{cg3Param("n", "Int")}, []ast2.MonoType{typ}, body, "sample.mygo")
+ /*line codegen3_join_test.mygo:200:3*/	__mygo_expr_0 := GenerateFiles(optimizer3.Tailcall3(cg3Package([]ir3.Decl{decl})))
+	if __mygo_match___mygo_expr_2, ok := __mygo_expr_0.(Result__Err[map[string]string, string]); ok {
+ /*line codegen3_join_test.mygo:201:26*/		t.Fatal(__mygo_match___mygo_expr_2.F0)
+ /*line zz_codegen3_join.gen_test.go:134:1*/	} else {
+ /*line codegen3_join_test.mygo:200:3*/		if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Ok[map[string]string, string]); ok {
+			source := cg3Source(t, __mygo_match___mygo_expr_1.F0, "zz_sample.gen.go")
+ /*line codegen3_join_test.mygo:204:7*/			if !strings.Contains(source, "continue") || strings.Count(source, "count(") != 1 {
+ /*line codegen3_join_test.mygo:205:9*/				t.Fatal(source)
+ /*line codegen3_join_test.mygo:204:7*/			} else {
+ /*line zz_codegen3_join.gen_test.go:140:1*/			}
+ /*line codegen3_join_test.mygo:200:3*/			failure := goast.TypeCheckSource(source)
+			if failure != "" {
+ /*line codegen3_join_test.mygo:208:29*/				t.Fatal(failure)
+ /*line codegen3_join_test.mygo:200:3*/			} else {
+ /*line zz_codegen3_join.gen_test.go:145:1*/			}
+ /*line codegen3_join_test.mygo:200:3*/		} else {
+ /*line zz_codegen3_join.gen_test.go:147:1*/		}
+	}
+ /*line codegen3_join_test.mygo:200:3*/	return
+ /*line zz_codegen3_join.gen_test.go:150:1*/}

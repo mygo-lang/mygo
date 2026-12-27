@@ -1244,3 +1244,19 @@ import . "github.com/mygo-lang/mygo/prelude"
 	})
  /*line codegen3_build_test.mygo:1002:3*/	return
  /*line zz_codegen3_build.gen_test.go:1246:1*/}
+ /*line codegen3_build_test.mygo:1009:1*/func TestCodegen3MatchTailRuntime(t *testing.T) {
+	dir := t.TempDir()
+ /*line codegen3_build_test.mygo:1011:3*/	t.Setenv("MYGO_CACHE", t.TempDir())
+ /*line codegen3_build_test.mygo:1012:3*/	writeFixture(t, dir, "go.mod", "module example.invalid/tail\n\ngo 1.24\n")
+ /*line codegen3_build_test.mygo:1013:3*/	writeFixture(t, dir, "tail.mygo", "package tail\nfunc Count(n: Int) -> Int\n  switch n\n    case 0 => 0\n    case _ then\n      switch n\n        case 1 => 0\n        case _ => Count(n - 1)\n      end\n    end\n  end\nend\nfunc Even(n: Int) -> Bool\n  switch n\n    case 0 => true\n    case _ then\n      if n == 1 then\n        false\n      else\n        switch n\n          case 2 => true\n          case _ => Odd(n - 1)\n        end\n      end\n    end\n  end\nend\nfunc Odd(n: Int) -> Bool\n  switch n\n    case 0 => false\n    case _ => Even(n - 1)\n  end\nend\n")
+ /*line codegen3_build_test.mygo:1047:3*/	writeFixture(t, dir, "tail_test.go", "package tail\nimport \"testing\"\nimport \"runtime/debug\"\nfunc TestTail(t *testing.T) {\n  defer debug.SetMaxStack(debug.SetMaxStack(1048576))\n  if Count(1000000) != 0 || !Even(1000000) || Odd(1000000) { t.Fatal(\"wrong result\") }\n}\n")
+ /*line codegen3_build_test.mygo:1055:3*/	__mygo_expr_0 := buildCodegen3(dir, codegen3CacheTestOptions(), true, []string{})
+	if __mygo_match___mygo_expr_1, ok := __mygo_expr_0.(Result__Err[struct{}, error]); ok {
+ /*line codegen3_build_test.mygo:1056:22*/		t.Fatalf("match tail calls: %v", __mygo_match___mygo_expr_1.F0)
+ /*line codegen3_build_test.mygo:1055:3*/	} else {
+		if _, ok := __mygo_expr_0.(Result__Ok[struct{}, error]); ok {
+		} else {
+ /*line zz_codegen3_build.gen_test.go:1259:1*/		}
+	}
+ /*line codegen3_build_test.mygo:1055:3*/	return
+ /*line zz_codegen3_build.gen_test.go:1262:1*/}

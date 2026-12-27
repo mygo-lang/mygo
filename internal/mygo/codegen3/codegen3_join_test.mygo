@@ -180,3 +180,32 @@ func TestCodegen3MutualTailCallSccLoop(t: Ref[testing.T]) -> ()
     case Err(message) => t.Fatal("GenerateFiles() failed: " + message)
   end
 end
+
+func TestCodegen3TailResultJump(t: Ref[testing.T]) -> ()
+  let typ = ast2.MonoType.TCon("Int")
+  let call = cg3TypedExpr(ir3.ExprKind.ApplyExpr(
+    Ref.new(cg3IntExpr(ir3.ExprKind.VarExpr("count"))),
+    [cg3MinusOne("n")], ir3.CallKind.Direct, false, ir3.Effect.Pure
+  ), typ)
+  let jump = cg3IntExpr(ir3.ExprKind.JumpExpr("done", [call]))
+  let result = cg3IntExpr(ir3.ExprKind.VarExpr("result"))
+  let block = cg3IntExpr(ir3.ExprKind.BlockExpr("done", [cg3Param("result", "Int")], Ref.new(result)))
+  let chain = cg3IntExpr(ir3.ExprKind.IfExpr(
+    Ref.new(cg3IsZero("n")),
+    Ref.new(cg3IntExpr(ir3.ExprKind.JumpExpr("done", [cg3IntExpr(ir3.ExprKind.ConstExpr("0"))]))),
+    Ref.new(jump)
+  ))
+  let body = cg3IntExpr(ir3.ExprKind.SeqExpr(Ref.new(chain), Ref.new(block)))
+  let decl = cg3Function("count", [cg3Param("n", "Int")], [typ], body, "sample.mygo")
+  switch GenerateFiles(optimizer3.Tailcall3(cg3Package([decl])))
+    case Err(message) => t.Fatal(message)
+    case Ok(files) then
+      let source = cg3Source(t, files, "zz_sample.gen.go")
+      if !strings.Contains(source, "continue") || strings.Count(source, "count(") != 1 then
+        t.Fatal(source)
+      end
+      let failure = goast.TypeCheckSource(source)
+      if failure != "" then t.Fatal(failure) end
+    end
+  end
+end

@@ -27,7 +27,7 @@ func functionBodyStmtsFunction(
   switch functionBodyStmtsCoreWithPresence(body, params, name, presence.HasJoin)
     case Ok(stmts) then
       if presence.HasSelfTail then
-        Ok([goast.InfiniteFor(stmts)])
+        Ok(goast.AppendStmts(tailParameterSlots(params, 0, []), [goast.InfiniteFor(stmts)]))
       else
         Ok(stmts)
       end

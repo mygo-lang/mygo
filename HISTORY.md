@@ -1,5 +1,21 @@
 ## Recent Work
 
+- After merge `b1f2c8d`, the dependency walk from `441eeb6` could expand
+  shared imports repeatedly. The compiler now records each generated path
+  once and reuses the full dependency output list on cache hits. Tailcall3
+  follows match result jumps for self and mutual recursion, including nested
+  matches. Codegen3 updates the original parameters even when a pattern
+  shadows a parameter name.
+- Verified with Go 1.26.10. Both codegen3 builds below used separate empty
+  caches and exited successfully. The LSP build previously overflowed the
+  stack in `appendBootstrapStringsAt`.
+
+  ```sh
+  go build -o /tmp/mygo-codegen2 ./cmd/mygo
+  MYGO_CACHE=$(mktemp -d) /tmp/mygo-codegen2 --codegen3 --opt-level=2 build -o /tmp/mygo-codegen3 ./cmd/mygo
+  MYGO_CACHE=$(mktemp -d) /tmp/mygo-codegen3 --codegen3 --opt-level=2 build -o /tmp/mygo-lsp ./cmd/mygo-lsp
+  ```
+
 - **Go FFI receiver impls and codegen3 dynamic dispatch**: MyGO `impl` blocks on
   Go FFI receiver types now lower static calls such as `http.Client.New(...)`
   to their generated helpers in codegen2 and codegen3. Imported enum

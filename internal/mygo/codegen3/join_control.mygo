@@ -53,7 +53,11 @@ func selfTailOrReturn(
     case ApplyExpr(callee, args, kind, tail, effect) then
       let selfTail = tail && isSelfCallee(callee.value(), ctx.SelfName)
       if selfTail then
-        selfTailStmtsWithTemps(args, ctx.ParamNames, 0, [], [])
+        # Keep temporary declarations out of the scope of forward join jumps.
+        switch selfTailStmtsWithTemps(args, ctx.ParamNames, 0, [], [])
+          case Ok(stmts) => Ok([goast.ScopedBlock(stmts)])
+          case Err(message) => Err(message)
+        end
       else
         if inTail then
           valueReturnStmt(expr)
@@ -121,6 +125,19 @@ func selfTailStmtsWithTemps(
   end
 end
 
+# A match binder may shadow a parameter. Capture the original address
+# before entering the loop so updates always reach the parameter.
+func tailParameterSlots(params: Slice[String], index: Int, out: Slice[goast.Stmt]) -> Slice[goast.Stmt]
+  if index >= params.Len() then
+    out
+  else
+    let name = params.Get(index).UnwrapOr("")
+    let slot = "__mygo_tail_slot_" + index.ToString()
+    let address = goast.Unary("&", goast.Ident(localGoName(name)))
+    tailParameterSlots(params, index + 1, out.Append(goast.LocalFromParts(slot, "", address)))
+  end
+end
+
 func selfTailAssignments(
   params: Slice[String],
   temps: Slice[String],
@@ -139,7 +156,7 @@ func selfTailAssignments(
               temps,
               index + 1,
               out.Append(goast.Assign(
-                [goast.Ident(localGoName(param))],
+                [goast.Unary("*", goast.Ident("__mygo_tail_slot_" + index.ToString()))],
                 "=",
                 [goast.Ident(localGoName(temp))]
               ))

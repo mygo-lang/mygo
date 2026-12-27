@@ -1463,11 +1463,10 @@ func bootstrapTryCodegen3EarlyHit(
             switch bootstrapHydrateCodegen3EarlyHitDependencies(
               dir,
               state,
-              summary,
-              0
+              summary
             )
               case Err(_) => None
-              case Ok(_) then
+              case Ok(paths) then
                 state.PackageKeys.Set(dir, summary.PackageKey)
                 state.PackageInputKeys.Set(dir, summary.InputKey)
                 bootstrapRecordStage(state, "cache-early-hit")
@@ -1477,7 +1476,7 @@ func bootstrapTryCodegen3EarlyHit(
                     state,
                     entry,
                     [],
-                    [],
+                    paths,
                     bootstrapTimingStart()
                   ))
                 else
@@ -1498,40 +1497,31 @@ end
 func bootstrapHydrateCodegen3EarlyHitDependencies(
   dir: String,
   state: BootstrapState,
-  summary: codegen3PackageSummary,
-  index: Int
-) -> Result[(), Error]
-  if index >= summary.Dependencies.Len() then
-    Ok(())
-  else
-    switch summary.Dependencies.Get(index)
-      case None => bootstrapHydrateCodegen3EarlyHitDependencies(dir, state, summary, index + 1)
-      case Some(dependency) then
-        switch bootstrapHydrateCodegen3EarlyHitDependency(dir, state, dependency)
-          case Err(err) => Err(err)
-          case Ok(_) => bootstrapHydrateCodegen3EarlyHitDependencies(
-            dir,
-            state,
-            summary,
-            index + 1
-          )
-        end
-      end
+  summary: codegen3PackageSummary
+) -> Result[Slice[String], Error]
+  summary.Dependencies.Fold(
+    Ok([] as Slice[String]) as Result[Slice[String], Error],
+    func(acc: Result[Slice[String], Error], dependency: codegen3SummaryDependency) -> Result[Slice[String], Error]
+      acc.AndThen(func(files: Slice[String]) -> Result[Slice[String], Error]
+        bootstrapHydrateCodegen3EarlyHitDependency(dir, state, dependency).Map(
+          func(paths: Slice[String]) -> Slice[String] bootstrapMergeWrittenPaths(files, paths) end
+        )
+      end)
     end
-  end
+  )
 end
 
 func bootstrapHydrateCodegen3EarlyHitDependency(
   dir: String,
   state: BootstrapState,
   dependency: codegen3SummaryDependency
-) -> Result[(), Error]
+) -> Result[Slice[String], Error]
   let workspace = bootstrapWorkspaceRoot(dir)
   switch bootstrapResolveImport(workspace, dir, dependency.Path)
     case Err(err) => Err(bootstrapContext("cache-dependency", dir, err))
     case Ok(depDir) then
       switch state.Compiled.Get(depDir)
-        case Some(_) => Ok(())
+        case Some(files) => Ok(files)
         case None then
           let fingerprint = codegen3SourceFingerprint(depDir, state)
           switch codegen3ReadPackageSummary(fingerprint)
@@ -1549,15 +1539,14 @@ func bootstrapHydrateCodegen3EarlyHitDependency(
                 switch bootstrapHydrateCodegen3EarlyHitDependencies(
                   depDir,
                   state,
-                  depSummary,
-                  0
+                  depSummary
                 )
                   case Err(err) => Err(err)
-                  case Ok(_) => bootstrapEmitHydratedCodegen3Dependency(
+                  case Ok(paths) => bootstrapEmitHydratedCodegen3Dependency(
                     depDir,
                     state,
                     depSummary,
-                    dependency
+                    dependency, paths
                   )
                 end
               end
@@ -1573,25 +1562,16 @@ func bootstrapEmitHydratedCodegen3Dependency(
   depDir: String,
   state: BootstrapState,
   depSummary: codegen3PackageSummary,
-  dependency: codegen3SummaryDependency
-) -> Result[(), Error]
+  dependency: codegen3SummaryDependency,
+  paths: Slice[String]
+) -> Result[Slice[String], Error]
   let depEntry = codegen3CacheLookup(depSummary.PackageKey)
   if depEntry == "" then
     Err(bootstrapCodegen3Error(
       "cache dependency entry is missing for " + dependency.Path
     ))
   else
-    switch bootstrapFinishCodegen3CacheHit(
-      depDir,
-      state,
-      depEntry,
-      [],
-      [],
-      bootstrapTimingStart()
-    )
-      case Err(err) => Err(err)
-      case Ok(_) => Ok(())
-    end
+    bootstrapFinishCodegen3CacheHit(depDir, state, depEntry, [], paths, bootstrapTimingStart())
   end
 end
 
@@ -1627,7 +1607,9 @@ func bootstrapFinishCodegen3CacheHitAtOutput(
                 state,
                 preludeWritten,
                 dependencyFiles,
-                files,
+                files.Filter(func(path: String) -> Bool
+                  filepath.Base(path) != "zz_mygo_metadata.gen.go"
+                end),
                 started,
                 totalStarted
               )

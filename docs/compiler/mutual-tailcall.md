@@ -4,6 +4,8 @@
 > with an identical lowered calling convention, including self and mutual tail
 > recursion.
 
+A final switch can return through a result block. Tailcall3 follows a jump to that block when it returns its sole parameter unchanged. A recursive call can then continue the loop directly. Other calls still pass their values through the join.
+
 ## Backend selection
 
 Codegen2 remains the default backend and retains the legacy interface-based ADT
